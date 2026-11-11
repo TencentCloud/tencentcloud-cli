@@ -65,7 +65,7 @@ def login(args, profile, language):
     characters = string.ascii_letters + string.digits
     state = ''.join(random.choice(characters) for x in range(32))
 
-    token = _get_token(auth_url, state, language)
+    token = _get_token(auth_url, state, language, profile)
 
     if token["State"] != state:
         raise ValueError("invalid state %s" % token["state"])
@@ -100,11 +100,14 @@ def login(args, profile, language):
         return
 
     specified_role = args.get("rolename", "")
+    specified_role_id = args.get("roleid", "")
+    role_key = "RoleConfigurationId" if specified_role_id else "RoleConfigurationName"
+    specified_role = specified_role_id or specified_role
     if specified_role:
-        role = next((x for x in roles if x["RoleConfigurationName"] == specified_role), None)
+        role = next((x for x in roles if x[role_key] == specified_role), None)
         if not role:
             print_message(
-                _("specified_role_not_found") % (specified_role, ",".join(x["RoleConfigurationName"] for x in roles)))
+                _("specified_role_not_found") % (specified_role, ",".join(x[role_key] for x in roles)))
             return
     else:
         default_idx = 0
@@ -115,6 +118,7 @@ def login(args, profile, language):
         role = roles[idx]
 
     print_message("role: %s" % role["RoleConfigurationName"])
+    print_message("role id: %s" % role["RoleConfigurationId"])
 
     saml_resp = sso.gen_saml_response(
         login_token, "RoleSAML", account["Uin"], "", role["RoleConfigurationId"], site)
@@ -134,14 +138,21 @@ def login(args, profile, language):
         "zoneId": token_info["ZoneId"],
         "site": site,
         "authUrl": auth_url,
-        "expiresAt": int(time.time()) + 3600 * 12,
+        "expiresAt": token.get("ExpiresAt") or int(token_info.get("ExpiresAt") or 0) or int(time.time()) + 3600 * 12,
     }
-    sso.save_credential(cred, sso_info, profile)
+    sso.save_credential(cred, sso_info, profile, login_token)
 
     print_message(_("login_success") % sso.cred_path_of_profile(profile))
 
 
-def _get_token(auth_url, state, language):
+def _get_token(auth_url, state, language, profile):
+    """优先复用本地缓存的 SSO 登录态，否则走浏览器登录。"""
+    cached = sso.load_login_token(profile)
+    if cached:
+        print_message(_("login_token_valid") % ((cached["expiresAt"] - time.time()) / 60))
+        return {"Token": cached["token"], "Site": cached["site"],
+                "State": state, "ExpiresAt": cached["expiresAt"]}
+
     cli_params = {
         "lang": language,
         "site": configs.SITE,
