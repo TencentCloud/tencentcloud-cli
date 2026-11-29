@@ -16,6 +16,14 @@
         "title": "增加当前集群的节点规格配置"
       }
     ],
+    "AddShellScriptTask": [
+      {
+        "document": "生成集群脚本任务",
+        "input": "POST / HTTP/1.1\nHost: emr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddShellScriptTask\n<公共请求参数>\n\n{\n    \"InstanceId\": \"emr-fhalla\",\n    \"ShellFileList\": [\n        {\n            \"CosFileName\": \"test.sh\",\n            \"Domain\": \"\",\n            \"RunOrder\": 0,\n            \"CosSecretId\": \"\",\n            \"WhenRun\": \"\",\n            \"Region\": \"ap-guangzhou\",\n            \"Args\": [\n                \"1\"\n            ],\n            \"Bucket\": \"fhada-afjak\",\n            \"CosSecretKey\": \"\",\n            \"AppId\": \"412343214312\",\n            \"Path\": \"\",\n            \"CosFileURI\": \"\"\n        }\n    ],\n    \"CustomTaskName\": \"\",\n    \"TimeOut\": 0,\n    \"HostUUIDList\": [\n        \"fhafdlalfdhjafhdakhfdkahd\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 0,\n        \"RequestId\": \"fhaldfhlahfdlahfdlahflahdj\"\n    }\n}",
+        "title": "生成集群脚本任务"
+      }
+    ],
     "AddUsersForUserManager": [
       {
         "document": "",

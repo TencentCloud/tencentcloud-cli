@@ -175,6 +175,13 @@
       "output": "CreateCommonMixStreamResponse",
       "status": "online"
     },
+    "CreateCustomDictTemplate": {
+      "document": "创建单个字幕模板。",
+      "input": "CreateCustomDictTemplateRequest",
+      "name": "创建自定义词库模板",
+      "output": "CreateCustomDictTemplateResponse",
+      "status": "online"
+    },
     "CreateLiveAvatarCloneFigure": {
       "document": "调用该接口，用于创建数字人直播间/AIGC直播间话术。",
       "input": "CreateLiveAvatarCloneFigureRequest",
@@ -355,6 +362,13 @@
       "input": "CreateScreenshotTaskRequest",
       "name": "创建截图任务",
       "output": "CreateScreenshotTaskResponse",
+      "status": "online"
+    },
+    "CreateSubtitleTemplate": {
+      "document": "创建单个字幕模板。",
+      "input": "CreateSubtitleTemplateRequest",
+      "name": "创建字幕模板",
+      "output": "CreateSubtitleTemplateResponse",
       "status": "online"
     },
     "CreateVideoRedrawTask": {
@@ -810,6 +824,20 @@
       "input": "DescribeConcurrentRecordStreamNumRequest",
       "name": "查询并发录制路数",
       "output": "DescribeConcurrentRecordStreamNumResponse",
+      "status": "online"
+    },
+    "DescribeCustomDictTemplate": {
+      "document": "获取单个字幕热词模板。",
+      "input": "DescribeCustomDictTemplateRequest",
+      "name": "获取自定义词库模板",
+      "output": "DescribeCustomDictTemplateResponse",
+      "status": "online"
+    },
+    "DescribeCustomDictTemplates": {
+      "document": "返回当前用户的字幕热词模板列表。",
+      "input": "DescribeCustomDictTemplatesRequest",
+      "name": "获取自定义词库模板列表",
+      "output": "DescribeCustomDictTemplatesResponse",
       "status": "online"
     },
     "DescribeDeliverBandwidthList": {
@@ -1414,6 +1442,20 @@
       "output": "DescribeStreamPushInfoListResponse",
       "status": "online"
     },
+    "DescribeSubtitleTemplate": {
+      "document": "获取单个字幕模板。",
+      "input": "DescribeSubtitleTemplateRequest",
+      "name": "获取字幕模板",
+      "output": "DescribeSubtitleTemplateResponse",
+      "status": "online"
+    },
+    "DescribeSubtitleTemplates": {
+      "document": "返回当前用户的字幕模板列表。",
+      "input": "DescribeSubtitleTemplatesRequest",
+      "name": "获取字幕模板列表",
+      "output": "DescribeSubtitleTemplatesResponse",
+      "status": "online"
+    },
     "DescribeTimeShiftRecordDetail": {
       "document": "前提调用 DescribeTimeShiftStreamList 获得请求必要参数。查询指定范围内的时移流录制详情，最大支持24小时范围查询。",
       "input": "DescribeTimeShiftRecordDetailRequest",
@@ -1561,6 +1603,13 @@
       "output": "ModifyCasterOutputInfoResponse",
       "status": "online"
     },
+    "ModifyCustomDictTemplate": {
+      "document": "新增自定义词库模板。",
+      "input": "ModifyCustomDictTemplateRequest",
+      "name": "修改自定义词库模板",
+      "output": "ModifyCustomDictTemplateResponse",
+      "status": "online"
+    },
     "ModifyLiveAvatarRoom": {
       "document": "调用该接口，用于修改数字人(包括AIGC数字人)直播间。",
       "input": "ModifyLiveAvatarRoomRequest",
@@ -1692,6 +1741,13 @@
       "input": "ModifyPullStreamStatusRequest",
       "name": "修改拉流配置状态(该接口已下线,请使用新接口 ModifyLivePullStreamTask)",
       "output": "ModifyPullStreamStatusResponse",
+      "status": "online"
+    },
+    "ModifySubtitleTemplate": {
+      "document": "修改字幕模板。",
+      "input": "ModifySubtitleTemplateRequest",
+      "name": "修改字幕模板",
+      "output": "ModifySubtitleTemplateResponse",
       "status": "online"
     },
     "ReleaseCaster": {
@@ -7011,6 +7067,43 @@
       ],
       "type": "object"
     },
+    "CreateCustomDictTemplateRequest": {
+      "document": "CreateCustomDictTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕热词模板。</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCustomDictTemplateResponse": {
+      "document": "CreateCustomDictTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "8388609",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateLiveAvatarCloneFigureRequest": {
       "document": "CreateLiveAvatarCloneFigure请求参数结构体",
       "members": [
@@ -9710,6 +9803,43 @@
           "name": "TaskId",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateSubtitleTemplateRequest": {
+      "document": "CreateSubtitleTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板。</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateSubtitleTemplateResponse": {
+      "document": "CreateSubtitleTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "8390557",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -12818,6 +12948,89 @@
           "example": "无",
           "member": "ConcurrentRecordStreamNum",
           "name": "DataInfoList",
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplateRequest": {
+      "document": "DescribeCustomDictTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplateResponse": {
+      "document": "DescribeCustomDictTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板。</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplate",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplatesRequest": {
+      "document": "DescribeCustomDictTemplates请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>页码。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNum",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>某页大小。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomDictTemplatesResponse": {
+      "document": "DescribeCustomDictTemplates返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板列表。</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplates",
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
@@ -18749,6 +18962,70 @@
       ],
       "type": "object"
     },
+    "DescribeSubtitleTemplateRequest": {
+      "document": "DescribeSubtitleTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "8389633",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplateResponse": {
+      "document": "DescribeSubtitleTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板。</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplatesRequest": {
+      "document": "DescribeSubtitleTemplates请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeSubtitleTemplatesResponse": {
+      "document": "DescribeSubtitleTemplates返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板列表。</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplates",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeTimeShiftRecordDetailRequest": {
       "document": "DescribeTimeShiftRecordDetail请求参数结构体",
       "members": [
@@ -20066,6 +20343,144 @@
           "required": false,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "HotWordsTemplate": {
+      "document": "字幕热词模板。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>",
+          "example": "4707278",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板名称。 CreateHotWordsTemplate 必填。</p>",
+          "example": "term4707278",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述</p>",
+          "example": "临时模板用于查询测试",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>热词|权重， 逗号分隔。</p>",
+          "example": "as|2",
+          "member": "string",
+          "name": "WordList",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p>",
+          "example": "2025-07-03 16:09:02",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间。</p>",
+          "example": "2025-07-03 20:15:50",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>词库类型. hotword:热词; term:术语词库。</p>",
+          "example": "term",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语库id,仅当type为term时有效。</p>",
+          "example": "term-8fe52b82d9d725db5651",
+          "member": "string",
+          "name": "TermBase",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语时有效，源语言。</p>",
+          "example": "zh",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语时有效，目标语言。</p>",
+          "example": "en",
+          "member": "string",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语时有效，是否双向。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Reversible",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语时有效，术语对。</p>",
+          "example": "无",
+          "member": "TermPhrase",
+          "name": "TermPhrase",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -21775,6 +22190,43 @@
     "ModifyCasterResponse": {
       "document": "ModifyCaster返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCustomDictTemplateRequest": {
+      "document": "ModifyCustomDictTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>直播字幕模板。</p>",
+          "example": "无",
+          "member": "HotWordsTemplate",
+          "name": "CustomDictTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCustomDictTemplateResponse": {
+      "document": "ModifyCustomDictTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "8388608",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -23982,6 +24434,43 @@
     "ModifyPullStreamStatusResponse": {
       "document": "ModifyPullStreamStatus返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySubtitleTemplateRequest": {
+      "document": "ModifySubtitleTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>直播字幕模板。</p>",
+          "example": "无",
+          "member": "SubtitleTemplate",
+          "name": "SubtitleTemplate",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySubtitleTemplateResponse": {
+      "document": "ModifySubtitleTemplate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。</p>",
+          "example": "8390548",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -28094,6 +28583,430 @@
       ],
       "usage": "out"
     },
+    "SubtitleTemplate": {
+      "document": "字幕模板。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>",
+          "example": "8390557",
+          "member": "int64",
+          "name": "TemplateId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>",
+          "example": "subtitletestmarryjiang12",
+          "member": "string",
+          "name": "TemplateName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕描述信息。</p>",
+          "example": "23",
+          "member": "string",
+          "name": "Description",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字体。</p>",
+          "example": "hkjgh.ttf",
+          "member": "string",
+          "name": "Font",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字体颜色。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "FontColor",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否展示背景框。0：不展示；3：展示。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "DisplayBackgroundBox",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>水平距离。</p>",
+          "example": "25",
+          "member": "int64",
+          "name": "XPositionPercent",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>垂直距离。</p>",
+          "example": "53",
+          "member": "int64",
+          "name": "YPositionPercent",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大显示行数。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "MaxLines",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每行最大字数。</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "MaxWordsPerLine",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预览内容。</p>",
+          "example": "此处为测试1字幕，Here are the test subtitles",
+          "member": "string",
+          "name": "PreviewContent",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预览窗口宽。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "PreviewWindowWidth",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预览窗口高。</p>",
+          "example": "1280",
+          "member": "int64",
+          "name": "PreviewWindowHeight",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景框颜色。</p>",
+          "example": "15057985",
+          "member": "int64",
+          "name": "BackgroundBoxColor",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "BackgroundBoxAlpha",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>",
+          "example": "auto",
+          "member": "string",
+          "name": "SourceLanguage",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标语言。</p>",
+          "example": "[\"id\"]",
+          "member": "string",
+          "name": "TargetLanguage",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>翻译字幕字体。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hkjgh.ttf",
+          "member": "string",
+          "name": "TranslateSubtitleFont",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>翻译字体的颜色。</p>",
+          "example": "1122809",
+          "member": "int64",
+          "name": "TranslateSubtitleFontColor",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2",
+          "member": "int64",
+          "name": "DisplayMode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10000",
+          "member": "int64",
+          "name": "DelayTimeMS",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>热词 ID 。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1790",
+          "member": "int64",
+          "name": "HotWordsConfID",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>术语库id。</p>",
+          "example": "8388630",
+          "member": "int64",
+          "name": "TermBaseConfID",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "BackgroundType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "9800",
+          "member": "int64",
+          "name": "TextBoxWidthPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景图片的url，图片上传到cos后的地址。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*ew**-1302487817.cos.ap-guan*zh*u.**qcloud.c*m/ref2va/re*-1.png",
+          "member": "string",
+          "name": "BackgroudPicURL",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicXPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicYPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicWidthPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "BackgroundPicHeightPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>",
+          "example": "250",
+          "member": "int64",
+          "name": "TextBoxXPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>",
+          "example": "3000",
+          "member": "int64",
+          "name": "TextBoxYPositionPercent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>",
+          "example": "101006",
+          "member": "int64",
+          "name": "AudioTranslationVoiceType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AuditConfId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的审核模板的biztype</p>",
+          "example": "1931988714825715712",
+          "member": "string",
+          "name": "AudioTextBizType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>",
+          "example": "hardsub",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>",
+          "example": "mono",
+          "member": "string",
+          "name": "SubtitleLangType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "SwitchAvatarEditingSceneRequest": {
       "document": "SwitchAvatarEditingScene请求参数结构体",
       "members": [
@@ -28646,6 +29559,34 @@
         }
       ],
       "usage": "out"
+    },
+    "TermPhrase": {
+      "document": "术语对",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>源语言。</p>",
+          "example": "ASR",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标语言。</p>",
+          "example": "语音识别",
+          "member": "string",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "TimeShiftBillData": {
       "document": "时移计费明细数据。",

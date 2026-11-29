@@ -855,6 +855,14 @@
         "output": "{\n    \"Response\": {\n        \"VoiceId\": \"xiaoming_02_aidniwqndq\",\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\",\n        \"PreviewUrl\": \"https://xxx.mp3\"\n    }\n}",
         "title": "创建一个声音克隆，带试听文本"
       }
+    ],
+    "VoiceDesign": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: trtc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: VoiceDesign\n<公共请求参数>\n\n{\n    \"SdkAppId\": 1000000222,\n    \"VoiceName\": \"test_voice\",\n    \"Prompt\": \"专业的客服声音\",\n    \"PreviewText\": \"你好\",\n    \"Model\": \"flow_01_ex\"\n}",
+        "output": "{\n    \"Response\": {\n        \"PreviewVoices\": [\n            {\n                \"PreviewAudio\": \"https://tts-clone-1258344699.cos.ap-beijing.myqcloud.com/dev-ex/1*0001****/preview/m**_test_voice_xekbb0n9x477tluqkut33.mp3?q-sign-algorithm=sha1&q-ak=**ID*EVYLuDF0UhdIhphJfkY5MM6ZlgKhndC&q-si***time=1795677989%3B1795764449&q-key-time=179567*989%3B1795764449&q-header-list=host*q-url-param-list=&q-signatur*=f5b460875d1c2172ba9f*4c*f595a5*8d*c2ead1\",\n                \"VoiceId\": \"m**_test_voice_xek*b0*9x47*tluq*ut3*\"\n            }\n        ],\n        \"RequestId\": \"73220492-b0ad-475a-be63-0ac269d58d4e\"\n    }\n}",
+        "title": "音色设计"
+      }
     ]
   },
   "version": "1.0"

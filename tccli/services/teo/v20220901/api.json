@@ -8230,7 +8230,7 @@
         {
           "disabled": false,
           "document": "<p>站点 ID。</p>",
-          "example": "zone-3eoxdpew5tad",
+          "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
           "required": true,
@@ -8239,7 +8239,7 @@
         {
           "disabled": false,
           "document": "<p>推理服务的名称。长度限制不超过 30 个字符，仅支持小写字母、数字、连字符，以字母开头，数字或字母结尾，不支持重复。</p>",
-          "example": "infer-test-1",
+          "example": "inference-service-demo",
           "member": "string",
           "name": "Name",
           "required": true,
@@ -8247,8 +8247,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>",
-          "example": "8080",
+          "document": "<p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>",
+          "example": "5000",
           "member": "int64",
           "name": "ListenPort",
           "required": true,
@@ -8308,7 +8308,7 @@
         {
           "disabled": false,
           "document": "<p>服务 ID。</p>",
-          "example": "inf-v9p19vsxaov8",
+          "example": "inf-************",
           "member": "string",
           "name": "ServiceId",
           "output_required": true,
@@ -24038,6 +24038,17 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器健康检查配置。</p>",
+          "example": "无",
+          "member": "InferenceHealthCheckConfig",
+          "name": "HealthCheckConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -24080,6 +24091,15 @@
           "name": "EnvironmentVariables",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器健康检查配置。</p>",
+          "example": "无",
+          "member": "InferenceHealthCheckConfig",
+          "name": "HealthCheckConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "usage": "in"
@@ -24377,6 +24397,45 @@
       ],
       "usage": "out"
     },
+    "InferenceHealthCheckConfig": {
+      "document": "边缘推理健康检查配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>启动探针。</p><p>若不填充，则不配置启动探针检查。</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "StartupProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>存活探针。</p><p>若不填充，则不配置存活探针检查。</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "LivenessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>就绪探针。</p><p>若不填充，则不配置就绪探针检查。</p>",
+          "example": "无",
+          "member": "InferenceProbe",
+          "name": "ReadinessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "InferenceManualInstanceConfig": {
       "document": "推理服务人工设置实例配置。",
       "members": [
@@ -24388,6 +24447,184 @@
           "name": "FixedInstanceCount",
           "output_required": false,
           "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbe": {
+      "document": "推理探针。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>探针检查类型。</p><p>枚举值：</p><ul><li>HTTPGet： HTTP GET 方式检查；</li><li>TCPSocket： TCP 套接字方式检查；</li><li>GRPC： GRPC 方式检查。</li></ul><p>默认值：HTTPGet</p>",
+          "example": "HTTPGet",
+          "member": "string",
+          "name": "ProbeType",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP GET 请求检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>HTTPGet</code> 时必填。</p><p> 探测    HTTP 响应状态码大于等于 200 且小于 400 时判定为健康。</p>",
+          "example": "无",
+          "member": "InferenceProbeHTTPGetConfig",
+          "name": "HTTPGet",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TCP 套接字检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>TCPSocket</code> 时必填。</p><p>探测成功建立 TCP 连接即视为健康。</p>",
+          "example": "无",
+          "member": "InferenceProbeTCPSocketConfig",
+          "name": "TCPSocket",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GRPC 检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>GRPC</code> 时必填。</p><p>调用 gRPC 健康检查接口，响应的 <code>status</code> 为 <code>SERVING</code> 视为健康。</p>",
+          "example": "无",
+          "member": "InferenceProbeGRPCConfig",
+          "name": "GRPC",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>初始延迟时间。</p><p>取值范围：[0, 600]</p><p>单位：秒</p><p>默认值：0</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "InitialDelaySeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>探测时间间隔。</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：10</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PeriodSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>探测超时时间</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：1</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TimeoutSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>探测成功阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：1</p><p>启动探针和存活探针取值固定为 1 。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SuccessThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>探测失败阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：3</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "FailureThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeGRPCConfig": {
+      "document": "推理探针 gRPC 检查配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>探测端口</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>",
+          "example": "8080",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>探测服务名称。</p><p>入参限制：最大长度为 256 个字符。</p><p>如果未填充，则使用 gRPC 定义的默认行为。</p>",
+          "example": "TestService",
+          "member": "string",
+          "name": "Service",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeHTTPGetConfig": {
+      "document": "推理探针 HTTP GET 请求配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>HTTP 探测路径。</p><p>参数格式：必须以 <code>/</code> 开头，最大长度 256 个字符。</p><p>默认值：<code>/health</code></p>",
+          "example": "/healthz",
+          "member": "string",
+          "name": "Path",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP 探测端口。</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>",
+          "example": "8081",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InferenceProbeTCPSocketConfig": {
+      "document": "推理探针 TCP 套接字检查配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TCP 套接字探测端口。</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>",
+          "example": "8080",
+          "member": "int64",
+          "name": "Port",
+          "output_required": false,
+          "required": false,
           "type": "int",
           "value_allowed_null": false
         }
@@ -24678,7 +24915,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "推理服务 ID。",
+          "document": "<p>推理服务 ID。</p>",
           "example": "inf-9f8***4a3210",
           "member": "string",
           "name": "ServiceId",
@@ -24688,7 +24925,7 @@
         },
         {
           "disabled": false,
-          "document": "推理服务的名称。",
+          "document": "<p>推理服务的名称。</p>",
           "example": "image-classification-service",
           "member": "string",
           "name": "Name",
@@ -24698,7 +24935,7 @@
         },
         {
           "disabled": false,
-          "document": "描述信息。",
+          "document": "<p>描述信息。</p>",
           "example": "Image inference based on ResNet50 model",
           "member": "string",
           "name": "Description",
@@ -24708,7 +24945,7 @@
         },
         {
           "disabled": false,
-          "document": "模型服务需要监听的端口。仅支持 1-65535 之间的整数。",
+          "document": "<p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>",
           "example": "8080",
           "member": "int64",
           "name": "ListenPort",
@@ -24718,7 +24955,7 @@
         },
         {
           "disabled": false,
-          "document": "推理服务的请求路径列表。最多支持 20 个路径。",
+          "document": "<p>推理服务的请求路径列表。最多支持 20 个路径。</p>",
           "example": "[\"/predictions\"]",
           "member": "string",
           "name": "RequestPaths",
@@ -24728,7 +24965,7 @@
         },
         {
           "disabled": false,
-          "document": "推理服务的容器配置。",
+          "document": "<p>推理服务的容器配置。</p>",
           "example": "无",
           "member": "InferenceContainerConfig",
           "name": "Containers",
@@ -24738,7 +24975,7 @@
         },
         {
           "disabled": false,
-          "document": "推理服务的资源配置。",
+          "document": "<p>推理服务的资源配置。</p>",
           "example": "无",
           "member": "InferenceResourceConfig",
           "name": "ResourceConfig",
@@ -24748,7 +24985,17 @@
         },
         {
           "disabled": false,
-          "document": "推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>",
+          "document": "<p>推理服务亲和性配置。</p>",
+          "example": "无",
+          "member": "InferenceAffinityConfig",
+          "name": "AffinityConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>",
           "example": "Running",
           "member": "string",
           "name": "Status",
@@ -24758,7 +25005,7 @@
         },
         {
           "disabled": false,
-          "document": "伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>",
+          "document": "<p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>",
           "example": "Normal",
           "member": "string",
           "name": "ScalingStatus",
@@ -24768,7 +25015,7 @@
         },
         {
           "disabled": false,
-          "document": "当前运行中的实例数量。",
+          "document": "<p>当前运行中的实例数量。</p>",
           "example": "0",
           "member": "int64",
           "name": "CurrentInstanceCount",
@@ -24778,7 +25025,7 @@
         },
         {
           "disabled": false,
-          "document": "推理访问地址，可通过链接访问底层模型进行推理。",
+          "document": "<p>推理访问地址，可通过链接访问底层模型进行推理。</p>",
           "example": "https://model-zone-***0300.edgeone-ai.com",
           "member": "string",
           "name": "InferenceURL",
@@ -24788,7 +25035,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2025-12-09T10:00:00Z",
           "member": "string",
           "name": "CreateTime",
@@ -24798,7 +25045,7 @@
         },
         {
           "disabled": false,
-          "document": "最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2025-12-09T10:30:00Z",
           "member": "string",
           "name": "UpdateTime",
@@ -28193,7 +28440,7 @@
         {
           "disabled": false,
           "document": "<p>站点 ID。</p>",
-          "example": "zone-3rp44jsombkh",
+          "example": "zone-************",
           "member": "string",
           "name": "ZoneId",
           "required": true,
@@ -28202,7 +28449,7 @@
         {
           "disabled": false,
           "document": "<p>推理服务 ID。</p>",
-          "example": "inf-fe8ddvif05h4",
+          "example": "inf-************",
           "member": "string",
           "name": "ServiceId",
           "required": true,
@@ -28210,8 +28457,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>",
-          "example": "8080",
+          "document": "<p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>",
+          "example": "5000",
           "member": "int64",
           "name": "ListenPort",
           "required": false,
@@ -38680,7 +38927,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "智能加速配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>智能加速配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "SmartRoutingParameters",
           "name": "SmartRouting",
@@ -38691,7 +38938,7 @@
         },
         {
           "disabled": false,
-          "document": "缓存过期时间配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>缓存过期时间配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CacheConfigParameters",
           "name": "Cache",
@@ -38702,7 +38949,7 @@
         },
         {
           "disabled": false,
-          "document": "浏览器缓存配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>浏览器缓存配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "MaxAgeParameters",
           "name": "MaxAge",
@@ -38713,7 +38960,7 @@
         },
         {
           "disabled": false,
-          "document": "节点缓存键配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>节点缓存键配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CacheKeyConfigParameters",
           "name": "CacheKey",
@@ -38724,7 +38971,7 @@
         },
         {
           "disabled": false,
-          "document": "缓存预刷新配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>缓存预刷新配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CachePrefreshParameters",
           "name": "CachePrefresh",
@@ -38735,7 +38982,7 @@
         },
         {
           "disabled": false,
-          "document": "离线缓存配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>离线缓存配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "OfflineCacheParameters",
           "name": "OfflineCache",
@@ -38746,7 +38993,7 @@
         },
         {
           "disabled": false,
-          "document": "智能压缩配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>智能压缩配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CompressionParameters",
           "name": "Compression",
@@ -38757,7 +39004,7 @@
         },
         {
           "disabled": false,
-          "document": "访问协议强制 HTTPS 跳转配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>访问协议强制 HTTPS 跳转配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ForceRedirectHTTPSParameters",
           "name": "ForceRedirectHTTPS",
@@ -38768,7 +39015,7 @@
         },
         {
           "disabled": false,
-          "document": "HSTS 相关配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>HSTS 相关配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "HSTSParameters",
           "name": "HSTS",
@@ -38779,7 +39026,7 @@
         },
         {
           "disabled": false,
-          "document": "TLS 相关配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>TLS 相关配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TLSConfigParameters",
           "name": "TLSConfig",
@@ -38790,7 +39037,7 @@
         },
         {
           "disabled": false,
-          "document": "OCSP 装订配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>OCSP 装订配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "OCSPStaplingParameters",
           "name": "OCSPStapling",
@@ -38801,7 +39048,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP2 相关配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>HTTP2 相关配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "HTTP2Parameters",
           "name": "HTTP2",
@@ -38812,7 +39059,7 @@
         },
         {
           "disabled": false,
-          "document": "QUIC 访问配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>QUIC 访问配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "QUICParameters",
           "name": "QUIC",
@@ -38823,7 +39070,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP2 回源配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>HTTP2 回源配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "UpstreamHTTP2Parameters",
           "name": "UpstreamHTTP2",
@@ -38834,7 +39081,7 @@
         },
         {
           "disabled": false,
-          "document": "IPv6 访问配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>IPv6 访问配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "IPv6Parameters",
           "name": "IPv6",
@@ -38845,7 +39092,7 @@
         },
         {
           "disabled": false,
-          "document": "WebSocket 配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>WebSocket 配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "WebSocketParameters",
           "name": "WebSocket",
@@ -38856,7 +39103,7 @@
         },
         {
           "disabled": false,
-          "document": "POST 请求传输配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>POST 请求传输配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PostMaxSizeParameters",
           "name": "PostMaxSize",
@@ -38867,7 +39114,7 @@
         },
         {
           "disabled": false,
-          "document": "客户端 IP 回源请求头配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>客户端 IP 回源请求头配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ClientIPHeaderParameters",
           "name": "ClientIPHeader",
@@ -38878,7 +39125,7 @@
         },
         {
           "disabled": false,
-          "document": "回源时是否携带客户端 IP 所属地域信息的配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>回源时是否携带客户端 IP 所属地域信息的配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ClientIPCountryParameters",
           "name": "ClientIPCountry",
@@ -38889,7 +39136,7 @@
         },
         {
           "disabled": false,
-          "document": "gRPC 协议支持配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>gRPC 协议支持配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "GrpcParameters",
           "name": "Grpc",
@@ -38900,7 +39147,7 @@
         },
         {
           "disabled": false,
-          "document": "网络错误日志记录配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网络错误日志记录配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "NetworkErrorLoggingParameters",
           "name": "NetworkErrorLogging",
@@ -38911,7 +39158,7 @@
         },
         {
           "disabled": false,
-          "document": "中国大陆加速优化配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>中国大陆加速优化配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AccelerateMainlandParameters",
           "name": "AccelerateMainland",
@@ -38922,7 +39169,7 @@
         },
         {
           "disabled": false,
-          "document": "标准 Debug 配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>标准 Debug 配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "StandardDebugParameters",
           "name": "StandardDebug",

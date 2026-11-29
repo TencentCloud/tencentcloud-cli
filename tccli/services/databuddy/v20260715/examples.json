@@ -24,6 +24,22 @@
         "title": "demo"
       }
     ],
+    "BatchAttachAssetTag": [
+      {
+        "document": "资产打标示例",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchAttachAssetTag\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"Items\": [\n        {\n            \"AssetType\": \"TABLE\",\n            \"AssetGuid\": \"tccatalog.v1.uid2254701890013358136@251436191_ap-guangzhou_TABLE\",\n            \"Tags\": [\n                {\n                    \"TagId\": 429,\n                    \"TagName\": \"ceshiyixia\",\n                    \"TagValueId\": 324,\n                    \"TagValue\": \"hello\",\n                    \"Type\": 1,\n                    \"CreateCustomTag\": true\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"FailureCount\": 0,\n            \"Results\": [\n                {\n                    \"Message\": \"成功\",\n                    \"Success\": true\n                }\n            ],\n            \"SuccessCount\": 1\n        },\n        \"RequestId\": \"b751ebf1-485b-43a8-96de-db4b1f58ef9e\"\n    }\n}",
+        "title": "BatchAttachAssetTag 示例"
+      }
+    ],
+    "CreateAnalysisSpace": [
+      {
+        "document": "创建分析空间",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAnalysisSpace\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"Name\": \"分析空间名称\",\n    \"Description\": \"分析空间描述\",\n    \"Resources\": [\n        {\n            \"ResourceType\": \"TABLE\",\n            \"ResourceId\": \"test_milechen.test.test\"\n        }\n    ],\n    \"ExampleQuestions\": [\n        \"What data is available in this space and what analyses can be performed?\"\n    ],\n    \"SpaceType\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AnalysisSpaceId\": \"868495281246203904\"\n        },\n        \"RequestId\": \"2f8e0a6d-0ae0-4142-855a-6c4b70fcff10\"\n    }\n}",
+        "title": "创建分析空间"
+      }
+    ],
     "CreateCatalog": [
       {
         "document": "",
@@ -88,12 +104,36 @@
         "title": "创建模型版本"
       }
     ],
+    "CreateQuery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateQuery\n<公共请求参数>\n\n{\n    \"QueryName\": \"ives1.sql\",\n    \"WorkspaceId\": \"17623497097012366\",\n    \"ParentFolderId\": \"871064252303982592\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AppId\": \"251436191\",\n            \"CreateTime\": \"1785486027\",\n            \"CreateUserUin\": \"700002164618\",\n            \"InchargeUserUin\": \"700002164618\",\n            \"ParentFolderId\": \"871064252303982592\",\n            \"Path\": \"/Workspace/ivesjcjiang/ives1.sql\",\n            \"Permissions\": \"[MANAGE]\",\n            \"QueryConfig\": {\n                \"AdvanceConfig\": \"\",\n                \"DefaultCatalog\": \"\",\n                \"DefaultSchema\": \"\",\n                \"ExtraParams\": \"\",\n                \"Params\": \"\",\n                \"ResourceId\": \"\"\n            },\n            \"QueryId\": \"871064780018728960\",\n            \"QueryName\": \"ives1.sql\",\n            \"ReleaseStatus\": false,\n            \"Status\": \"active\",\n            \"Storage\": {\n                \"Content\": \"\",\n                \"StoragePath\": \"\",\n                \"StorageType\": 0\n            },\n            \"UpdateTime\": \"1785486027\",\n            \"UpdateUserUin\": \"700002164618\",\n            \"WorkspaceId\": \"17623497097012366\"\n        },\n        \"RequestId\": \"594176a9-2a2e-458d-9e2e-3d5bb8d66ba6\"\n    }\n}",
+        "title": "创建SQL脚本"
+      }
+    ],
+    "CreateScheduledTask": [
+      {
+        "document": "创建定时任务",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateScheduledTask\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"Name\": \"你好\",\n    \"Prompt\": \"你好\",\n    \"Schedule\": \"0 0 9 * * *\",\n    \"SessionType\": 1,\n    \"ScheduleType\": 1,\n    \"AnalysisSpaceId\": \"870276404603285504\",\n    \"SkillIds\": \"anomaly-insight\",\n    \"ModelId\": \"custom-local:glm-5.1\",\n    \"StartTime\": \"0\",\n    \"EndTime\": \"0\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Task\": {\n                \"AnalysisSpaceId\": \"870276404603285504\",\n                \"CreateTime\": \"1785400105263\",\n                \"CreateUserUin\": \"700002164618\",\n                \"EndTime\": \"0\",\n                \"ModelId\": \"custom-local:glm-5.1\",\n                \"ModifyTime\": \"1785400105541\",\n                \"Name\": \"你好\",\n                \"Prompt\": \"你好\",\n                \"Schedule\": \"0 0 9 * * *\",\n                \"ScheduleType\": 1,\n                \"ScheduledTaskId\": \"87582\",\n                \"SessionType\": 1,\n                \"SkillIds\": \"anomaly-insight\",\n                \"StartTime\": \"0\",\n                \"Status\": 1,\n                \"UpdateUserUin\": \"700002164618\",\n                \"WorkspaceId\": \"17678671667189298\"\n            }\n        },\n        \"RequestId\": \"6c004406-e27a-4e1d-a6ea-19fbc3b6bc20\"\n    }\n}",
+        "title": "创建定时任务"
+      }
+    ],
     "CreateSchema": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSchema\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"Name\": \"my_schema\",\n    \"WorkspaceId\": \"17697667906247629\",\n    \"Comment\": \"这是一个Schema\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"Data\": {\n            \"Schema\": {\n                \"Name\": \"my_schema\",\n                \"Comment\": \"这是一个Schema\"\n            }\n        }\n    }\n}",
         "title": "创建Schema"
+      }
+    ],
+    "CreateTags": [
+      {
+        "document": "创建标签",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateTags\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"Tags\": [\n        {\n            \"Name\": \"ringlwu_tag_0814_01\",\n            \"Description\": \"测试标签\",\n            \"Control\": 1,\n            \"TagValues\": [\n                {\n                    \"TagValue\": \"big\",\n                    \"Weight\": 10\n                }\n            ],\n            \"Type\": 2,\n            \"SourceType\": 2\n        }\n    ],\n    \"Shared\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"ErrorCode\": \"\",\n                    \"ErrorMessage\": \"\",\n                    \"IsNewAdd\": false,\n                    \"Result\": 1,\n                    \"TagId\": \"5836\",\n                    \"TagName\": \"ringlwu_tag_0814_01\",\n                    \"TagValues\": [\n                        {\n                            \"ErrorCode\": \"\",\n                            \"ErrorMessage\": \"\",\n                            \"IsNewAdd\": false,\n                            \"Result\": 1,\n                            \"TagValue\": \"big\",\n                            \"TagValueId\": \"5885\"\n                        }\n                    ]\n                }\n            ],\n            \"Message\": \"创建成功\",\n            \"TagIds\": [\n                \"5836\"\n            ],\n            \"Tags\": [\n                {\n                    \"TagId\": \"5836\",\n                    \"TagValueIds\": [\n                        \"5885\"\n                    ]\n                }\n            ]\n        },\n        \"RequestId\": \"397296ae-3ba8-4b9f-9ca3-e3a0023f0adb\"\n    }\n}",
+        "title": "创建标签"
       }
     ],
     "CreateVolume": [
@@ -170,12 +210,28 @@
         "title": "CreateWorkspaceRole"
       }
     ],
+    "DeleteAnalysisSpace": [
+      {
+        "document": "删除分析空间",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAnalysisSpace\n<公共请求参数>\n\n{\n    \"AnalysisSpaceId\": \"867787826435899392\",\n    \"WorkspaceId\": \"17761588656557477\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AnalysisSpaceId\": \"867787826435899392\",\n            \"Status\": true\n        },\n        \"RequestId\": \"b39621b3-d811-482b-bc05-683a5b5dee09\"\n    }\n}",
+        "title": "删除分析空间"
+      }
+    ],
     "DeleteCatalog": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCatalog\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"Data\": {\n            \"Result\": true\n        }\n    }\n}",
         "title": "删除数据目录"
+      }
+    ],
+    "DeleteCompute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: wedata.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"ws-001\",\n    \"ComputeResourceId\": \"res-001\",\n    \"ForceDelete\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true,\n            \"HasRunningTasks\": false\n        },\n        \"RequestId\": \"d28b4aa5-262a-4fb3-87d8-87c036b6341a\"\n    }\n}",
+        "title": "删除计算资源"
       }
     ],
     "DeleteConsoleGroups": [
@@ -218,6 +274,22 @@
         "title": "删除模型"
       }
     ],
+    "DeleteQuery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteQuery\n<公共请求参数>\n\n{\n    \"QueryId\": \"871064780018728960\",\n    \"WorkspaceId\": \"17623497097012366\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"QueryId\": \"871064780018728960\",\n            \"Status\": true\n        },\n        \"RequestId\": \"ba58b9f9-c786-4fb6-98a6-e723fd3e04bf\"\n    }\n}",
+        "title": "删除SQL脚本"
+      }
+    ],
+    "DeleteScheduledTask": [
+      {
+        "document": "删除定时任务",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteScheduledTask\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17761588656557477\",\n    \"ScheduledTaskId\": \"87581\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"857bc931-0ecd-441e-8d2a-50c1227ed046\"\n    }\n}",
+        "title": "删除定时任务"
+      }
+    ],
     "DeleteSchema": [
       {
         "document": "",
@@ -232,6 +304,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteTable\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"SchemaName\": \"my_schema\",\n    \"TableName\": \"my_table\",\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"Data\": {\n            \"Result\": true\n        }\n    }\n}",
         "title": "删除表"
+      }
+    ],
+    "DeleteTags": [
+      {
+        "document": "删除标签示例",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteTags\nX-TC-Version: 2026-07-15\nX-TC-Timestamp: 1753833600\nX-TC-Region: ap-guangzhou\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"TagIds\": [\n        \"384\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Message\": \"删除成功\",\n            \"TagIds\": [\n                \"384\"\n            ]\n        },\n        \"RequestId\": \"example-req-id-001\"\n    }\n}",
+        "title": "DeleteTags 示例"
       }
     ],
     "DeleteView": [
@@ -272,6 +352,22 @@
         "input": "POST / HTTP/1.1\nHost: wedata.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteWorkspaceRole\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"1\",\n    \"RoleId\": \"784448714810134528\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"ffade50f-0ed2-41ac-bfa1-1263b97fb15c\"\n    }\n}",
         "title": "demo"
+      }
+    ],
+    "GetAnalysisSpace": [
+      {
+        "document": "获取分析空间详情",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetAnalysisSpace\n<公共请求参数>\n\n{\n    \"AnalysisSpaceId\": \"868495281246203904\",\n    \"WorkspaceId\": \"17678671667189298\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AnalysisSpaceId\": \"868495281246203904\",\n            \"CreateTime\": \"1784873411035\",\n            \"CreateUserUin\": \"700002164619\",\n            \"Description\": \"分析空间描述\",\n            \"ExampleQuestions\": [\n                \"What data is available in this space and what analyses can be performed?\"\n            ],\n            \"KbId\": \"kb_eb944a86b8fc4d63a5aa1d0827a56416\",\n            \"ModifyTime\": \"1784873411035\",\n            \"Name\": \"分析空间名称\",\n            \"PermissionInfo\": {\n                \"AuthList\": [\n                    \"analysis_space_view\"\n                ],\n                \"Permission\": \"MANAGE\"\n            },\n            \"SpaceType\": 1,\n            \"UpdateUserUin\": \"700002164619\"\n        },\n        \"RequestId\": \"286fabe4-cd34-41ab-bd45-f9569edbe553\"\n    }\n}",
+        "title": "获取分析空间详情"
+      }
+    ],
+    "GetAssetTags": [
+      {
+        "document": "查询资产标签示例",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetAssetTags\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"QueryItems\": [\n        {\n            \"AssetType\": \"TABLE\",\n            \"AssetGuid\": \"test_guid\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"AssetGuid\": \"test_guid\",\n                    \"AssetType\": \"TABLE\",\n                    \"Tags\": [\n                        {\n                            \"IsDeleted\": false,\n                            \"TagId\": \"6111\",\n                            \"TagName\": \"\",\n                            \"TagValue\": \"\",\n                            \"TagValueId\": \"0\",\n                            \"Type\": 1\n                        }\n                    ]\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"f4e6d86e-24b0-413f-9a10-43952cd6bda0\"\n    }\n}",
+        "title": "GetAssetTags 示例"
       }
     ],
     "GetCatalog": [
@@ -330,6 +426,22 @@
         "title": "获取模型版本详情"
       }
     ],
+    "GetQuery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetQuery\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"QueryId\": \"872515267143819264\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AppId\": \"251436191\",\n            \"CreateTime\": \"1785831850\",\n            \"CreateUserUin\": \"700002164618\",\n            \"InchargeUserUin\": \"700002164618\",\n            \"ParentFolderId\": \"805133524604895232\",\n            \"Path\": \"/Workspace/bbbbnnnn.sql\",\n            \"Permissions\": \"[MANAGE]\",\n            \"QueryConfig\": {\n                \"AdvanceConfig\": \"\",\n                \"DefaultCatalog\": \"capi_no_delete_table\",\n                \"DefaultSchema\": \"capi_no_delete_schema\",\n                \"ExtraParams\": \"\",\n                \"Params\": \"eyIyMjIiOiIzNDMzNCJ9\",\n                \"ResourceId\": \"res-0473a6c4\"\n            },\n            \"QueryId\": \"872515267143819264\",\n            \"QueryName\": \"bbbbnnnn.sql\",\n            \"ReleaseStatus\": false,\n            \"Status\": \"active\",\n            \"Storage\": {\n                \"Content\": \"\",\n                \"StoragePath\": \"\",\n                \"StorageType\": 0\n            },\n            \"UpdateTime\": \"1785833782\",\n            \"UpdateUserUin\": \"700002164618\",\n            \"WorkspaceId\": \"17697667906247629\"\n        },\n        \"RequestId\": \"74fafb75-98d8-475a-a9d4-fc20f335c4b0\"\n    }\n}",
+        "title": "获取SQL脚本详情"
+      }
+    ],
+    "GetQueryRun": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetQueryRun\n<公共请求参数>\n\n{\n    \"ExecutionId\": \"8862efce8f0411f19e9c5254001f81ed\",\n    \"RunId\": \"6820260803142824038\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Content\": \"\",\n            \"CostTime\": \"0\",\n            \"CreateTime\": \"\",\n            \"DashBoardConf\": \"\",\n            \"Data\": \"\",\n            \"ResultFilePath\": \"\",\n            \"ResultSchema\": [],\n            \"TotalCount\": \"0\"\n        },\n        \"RequestId\": \"c76543af-c89d-4730-adb1-10a29bcb277f\"\n    }\n}",
+        "title": "获取SQL脚本运行记录的结果"
+      }
+    ],
     "GetSchema": [
       {
         "document": "查询schema详情",
@@ -360,6 +472,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetTables\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"FullNames\": [\n        \"my_catalog.my_schema.my_table\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"AssetGuid\": \"tccatalog.v1.xxx\",\n                    \"Name\": \"my_table\"\n                }\n            ]\n        }\n    }\n}",
         "title": "批量获取表元数据"
+      }
+    ],
+    "GetTags": [
+      {
+        "document": "批量查询标签名称和值 示例",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetTags\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"QueryItems\": [\n        {\n            \"TagId\": \"359\",\n            \"TagValueIds\": [\n                \"278\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"TagId\": \"359\",\n                    \"TagName\": \"数据安全\",\n                    \"TagValues\": [\n                        {\n                            \"TagValue\": \"标签值\",\n                            \"TagValueId\": \"278\"\n                        }\n                    ]\n                }\n            ],\n            \"Message\": \"查询成功\"\n        },\n        \"RequestId\": \"acc40a3c-57d9-41a4-b504-9915e3043b91\"\n    }\n}",
+        "title": "GetTags"
       }
     ],
     "GetView": [
@@ -410,6 +530,14 @@
         "title": "示例"
       }
     ],
+    "GrantEntityPermission": [
+      {
+        "document": "授权实体权限",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GrantEntityPermission\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17663856806379896\",\n    \"Grants\": [\n        {\n            \"PrincipalUin\": \"700002206353\",\n            \"PrincipalType\": \"User\",\n            \"EntityId\": \"res-f812a8f8\",\n            \"EntityType\": \"COMPUTE_RESOURCE\",\n            \"Permission\": \"VIEW\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AllSuccess\": true,\n            \"FailedItems\": []\n        },\n        \"RequestId\": \"f5f0c5e7-c38c-4959-88e7-be14e04d8382\"\n    }\n}",
+        "title": "GrantEntityPermission"
+      }
+    ],
     "KillWorkflowRun": [
       {
         "document": "OnlyKillPendingRuns=true 时仅终止等待资源中的实例，运行中的不受影响",
@@ -428,6 +556,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: KillWorkflowRun\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"WorkflowId\": \"8e116990-d2b2-451a-84d3-2f890b38de4f\",\n    \"KillAllRuns\": true\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20260923172209_000001\",\n                    \"WorkflowId\": \"8e116990-d2b2-451a-84d3-2f890b38de4f\",\n                    \"WorkflowName\": \"\",\n                    \"WorkflowRunId\": \"8e116990-d2b2-451a-84d3-2f890b38de4f_1790155291965\"\n                }\n            ]\n        },\n        \"RequestId\": \"c227081f-3a22-43e7-8ca6-557cc006efbc\"\n    }\n}",
         "title": "终止所有运行中的实例"
+      }
+    ],
+    "ListAnalysisSpaces": [
+      {
+        "document": "查询分析空间列表",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListAnalysisSpaces\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"SpaceType\": 1,\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"AnalysisSpaceId\": \"868502852862504960\",\n                    \"CreateTime\": \"1784875216217\",\n                    \"CreateUserUin\": \"700002164619\",\n                    \"Description\": \"\",\n                    \"Name\": \"jademaTest0724cq2\",\n                    \"SpaceType\": 1\n                }\n            ],\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 39,\n            \"TotalPageNumber\": 4\n        },\n        \"RequestId\": \"c8f2a9d1-3afe-4b7a-b624-5e63f829fe33\"\n    }\n}",
+        "title": "查询分析空间列表"
       }
     ],
     "ListCatalogNames": [
@@ -478,6 +614,30 @@
         "title": "示例1"
       }
     ],
+    "ListEntityPermissionScopes": [
+      {
+        "document": "查询实体权限类型",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListEntityPermissionScopes\n<公共请求参数>\n\n{\n    \"EntityType\": \"FILE\",\n    \"WorkspaceId\": \"1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Permissions\": [\n                \"MANAGE\"\n            ]\n        },\n        \"RequestId\": \"cdad224c-3a24-40f3-b937-22ad9acd2ec2\"\n    }\n}",
+        "title": "ListEntityPermissionScopes"
+      }
+    ],
+    "ListEntityPermissions": [
+      {
+        "document": "查询实体已授权列表",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListEntityPermissions\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17663856806379896\",\n    \"EntityId\": \"res-f812a8f8\",\n    \"EntityType\": \"COMPUTE_RESOURCE\",\n    \"PageNumber\": 1,\n    \"PageSize\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"IsAdmin\": false,\n                    \"IsInherit\": false,\n                    \"IsOwner\": false,\n                    \"Permission\": \"EDIT\",\n                    \"PrincipalName\": \"abelteng\",\n                    \"PrincipalType\": \"User\",\n                    \"PrincipalUin\": \"700002206335\"\n                }\n            ],\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 6,\n            \"TotalPageNumber\": 1\n        },\n        \"RequestId\": \"87d6b290-22d7-45e5-84a3-b10ffac43d23\"\n    }\n}",
+        "title": "ListEntityPermissions"
+      }
+    ],
+    "ListEntityTypeMetas": [
+      {
+        "document": "查询实体类型元数据",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListEntityTypeMetas\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"1\",\n    \"SceneType\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"DisplayName\": \"文件夹\",\n                    \"EntityType\": \"FOLDER\"\n                }\n            ]\n        },\n        \"RequestId\": \"8e38b8b9-2c81-4ff9-9088-cca251c243ec\"\n    }\n}",
+        "title": "ListEntityTypeMetas"
+      }
+    ],
     "ListFeatureTables": [
       {
         "document": "",
@@ -508,6 +668,38 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListModels\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"SchemaName\": \"my_schema\",\n    \"MaxResults\": 10,\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"Name\": \"my_model\",\n                    \"Comment\": \"这是一个模型\"\n                }\n            ],\n            \"TotalCount\": \"1\",\n            \"NextPageToken\": \"\"\n        }\n    }\n}",
         "title": "分页获取模型列表"
+      }
+    ],
+    "ListQueries": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListQueries\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"PageNumber\": 1,\n    \"PageSize\": 100\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"QueryId\": \"871064780018728960\",\n                    \"UpdateTime\": \"1785486027236\"\n                }\n            ],\n            \"PageNumber\": 1,\n            \"PageSize\": 100,\n            \"TotalCount\": \"108\",\n            \"TotalPageNumber\": \"0\"\n        },\n        \"RequestId\": \"f4720fd4-a224-4b39-ae5d-a90cac098781\"\n    }\n}",
+        "title": "获取SQL脚本列表"
+      }
+    ],
+    "ListQueryRuns": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListQueryRuns\n<公共请求参数>\n\n{\n    \"QueryId\": \"831897538112569344\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [],\n            \"PageNumber\": 0,\n            \"PageSize\": 0,\n            \"TotalCount\": \"1\",\n            \"TotalPageNumber\": \"0\"\n        },\n        \"RequestId\": \"9a4e2752-73a8-4fbe-bc1c-787344bd2e8a\"\n    }\n}",
+        "title": "获取SQL脚本的所有运行记录"
+      }
+    ],
+    "ListReleasedQueries": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListReleasedQueries\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"NodePath\": \"/Workspace/Users/wedata30-dev@tencent.com@700002164618/aaa.sql\",\n                    \"QueryConfig\": {\n                        \"AdvanceConfig\": \"\",\n                        \"DefaultCatalog\": \"\",\n                        \"DefaultSchema\": \"\",\n                        \"ExtraParams\": \"\",\n                        \"Params\": \"e30=\",\n                        \"ResourceId\": \"\"\n                    },\n                    \"QueryId\": \"819579790470070272\",\n                    \"QueryName\": \"aaa.sql\",\n                    \"VersionId\": \"827193273070493696\"\n                }\n            ],\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": \"17\",\n            \"TotalPageNumber\": \"2\"\n        },\n        \"RequestId\": \"beda904a-bdf2-49cf-9f31-0be4af2d92d6\"\n    }\n}",
+        "title": "获取已发布的SQL脚本列表"
+      }
+    ],
+    "ListScheduledTaskLogs": [
+      {
+        "document": "success",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListScheduledTaskLogs\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9961e2f3-e667-4734-aedc-763c5994ce73\"\n    }\n}",
+        "title": "success"
       }
     ],
     "ListScheduledTasks": [
@@ -548,6 +740,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListTables\n<公共请求参数>\n\n{\n    \"MaxResults\": 20,\n    \"CatalogName\": \"DataLakeCatalog\",\n    \"SchemaName\": \"ericpuwang_test\",\n    \"WorkspaceId\": \"17678671667189298\",\n    \"FetchOption\": {\n        \"FetchOwners\": false,\n        \"FetchUserInfo\": false,\n        \"FetchFeatureTableDetail\": true,\n        \"FetchPermissions\": true\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"Name\": \"lyw_wine_0203_v1\",\n                    \"Comment\": \"\",\n                    \"Columns\": [\n                        {\n                            \"Name\": \"wine_id\",\n                            \"Type\": \"integer\",\n                            \"Comment\": \"红酒样本ID\",\n                            \"FieldSetting\": \"\",\n                            \"IsPrimaryKey\": false,\n                            \"Tags\": []\n                        }\n                    ],\n                    \"Properties\": [\n                        {\n                            \"Key\": \"feature_engine_name\",\n                            \"Value\": \"\"\n                        }\n                    ],\n                    \"Partitioning\": [],\n                    \"Indexes\": [],\n                    \"Audit\": {\n                        \"Creator\": \"700002164619\",\n                        \"LastModifier\": \"700002164619\",\n                        \"CreatedAt\": \"1770090803564\",\n                        \"LastModifiedAt\": \"1770090804293\",\n                        \"CreatorName\": \"700002164619\",\n                        \"LastModifierName\": \"700002164619\"\n                    },\n                    \"TableFormat\": \"TCIceberg\",\n                    \"AssetGuid\": \"tccatalog.v1.uid2130426800038882810@260073493_ap-guangzhou_TABLE\",\n                    \"TableType\": \"Managed\",\n                    \"FilesSize\": \"\",\n                    \"FilesCount\": \"\",\n                    \"FeatureTableType\": \"Offline\",\n                    \"FeatureTableDetail\": {\n                        \"PrimaryKeys\": [\n                            \"wine_id\"\n                        ],\n                        \"TimestampField\": \"event_timestamp\",\n                        \"SourceTableName\": \"\",\n                        \"WorkflowId\": \"\",\n                        \"OnlineTableName\": \"\"\n                    },\n                    \"PermissionDetail\": {\n                        \"Permissions\": [\n                            \"ALL_PRIVILEGES\"\n                        ],\n                        \"CatalogWorkspacePrivilege\": \"WORKSPACE_READWRITE\",\n                        \"DenyPrivilegeList\": []\n                    },\n                    \"Tags\": []\n                }\n            ],\n            \"NextPageToken\": \"eyJvZmZzZXQiOjIwfQ==\"\n        },\n        \"RequestId\": \"c7839865-7824-4b29-986f-176470dc22d8\"\n    }\n}",
         "title": "获取table列表"
+      }
+    ],
+    "ListTags": [
+      {
+        "document": "查询标签列表示例",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListTags\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"TagIds\": [\n        \"359\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Items\": [\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642635\",\n                    \"CreateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"Description\": \"用于数据安全字段\",\n                    \"ModifyTime\": \"1785642635\",\n                    \"SecurityTypes\": [],\n                    \"SourceType\": 2,\n                    \"TagId\": \"359\",\n                    \"TagName\": \"数据安全\",\n                    \"TagValues\": [\n                        {\n                            \"CreateTime\": \"1785652500\",\n                            \"CreateUserUin\": \"700002164618\",\n                            \"ModifyTime\": \"1785652500\",\n                            \"TagId\": \"359\",\n                            \"TagValue\": \"标签值\",\n                            \"TagValueId\": \"278\",\n                            \"UpdateUserUin\": \"700002164618\",\n                            \"Weight\": 1\n                        }\n                    ],\n                    \"Type\": 2,\n                    \"UpdateUserUin\": \"wedata30-dev@tencent.com\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                },\n                {\n                    \"Control\": 1,\n                    \"CreateTime\": \"1785642700\",\n                    \"CreateUserUin\": \"700002164618\",\n                    \"Description\": \"手机号脱敏标签\",\n                    \"MaskPolicy\": {\n                        \"BindTime\": \"1735689600000\",\n                        \"PolicyId\": \"17676143448574812\",\n                        \"PolicyName\": \"my_mask_policy\"\n                    },\n                    \"ModifyTime\": \"1785642700\",\n                    \"SecurityTypes\": [\n                        \"PII\"\n                    ],\n                    \"SourceType\": 2,\n                    \"TagId\": \"360\",\n                    \"TagName\": \"手机号\",\n                    \"TagValues\": [],\n                    \"Type\": 4,\n                    \"UpdateUserUin\": \"700002164618\",\n                    \"WorkspaceId\": \"17697667906247629\"\n                }\n            ],\n            \"Message\": \"查询成功\",\n            \"PageNumber\": 1,\n            \"PageSize\": 10,\n            \"TotalCount\": 2,\n            \"TotalPageNumber\": 1\n        },\n        \"RequestId\": \"2d771135-2a62-4fbd-89a7-1bbe29c26b88\"\n    }\n}",
+        "title": "ListTags 示例"
       }
     ],
     "ListViewNames": [
@@ -644,6 +844,14 @@
         "title": "示例"
       }
     ],
+    "PublishQuery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PublishQuery\n<公共请求参数>\n\n{\n    \"QueryId\": \"827504236005879808\",\n    \"WorkspaceId\": \"17697667906247629\",\n    \"QueryConfig\": {\n        \"Params\": \"e30=\"\n    },\n    \"Storage\": {\n        \"Content\": \"c2hvdyB0YWJsZXM7\",\n        \"StorageType\": 1\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"509ed777-c5fb-42f6-8e45-9b6cf0f2fbe9\"\n    }\n}",
+        "title": "发布SQL脚本"
+      }
+    ],
     "ReadProductJson": [
       {
         "document": "",
@@ -690,6 +898,14 @@
         "title": "重跑工作流"
       }
     ],
+    "RevokeEntityPermission": [
+      {
+        "document": "回收实体权限",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RevokeEntityPermission\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17663856806379896\",\n    \"Grants\": [\n        {\n            \"PrincipalUin\": \"700002206353\",\n            \"PrincipalType\": \"User\",\n            \"EntityId\": \"res-f812a8f8\",\n            \"EntityType\": \"COMPUTE_RESOURCE\",\n            \"Permission\": \"USE\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AllSuccess\": true,\n            \"FailedItems\": []\n        },\n        \"RequestId\": \"ef370c9d-0dfa-43bd-aa18-5cb1e979257a\"\n    }\n}",
+        "title": "RevokeEntityPermission"
+      }
+    ],
     "RunWorkflow": [
       {
         "document": "",
@@ -730,6 +946,20 @@
         "title": "解绑工作流Bundle信息"
       }
     ],
+    "UpdateAnalysisSpace": [
+      {
+        "document": "更新分析空间",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateAnalysisSpace\n<公共请求参数>\n\n{\n    \"AnalysisSpaceId\": \"867787826435899392\",\n    \"WorkspaceId\": \"17761588656557477\",\n    \"ExampleQuestions\": [\n        \"示例问题 1\"\n    ],\n    \"Name\": \"UpdateAnalysisSpace\",\n    \"Description\": \"UpdateAnalysisSpace\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AnalysisSpaceId\": \"867787826435899392\"\n        },\n        \"RequestId\": \"5a41f61b-cc08-4120-97e3-1490566377cc\"\n    }\n}",
+        "title": "更新分析空间"
+      },
+      {
+        "document": "更新分析空间1",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateAnalysisSpace\n<公共请求参数>\n\n{\n    \"AnalysisSpaceId\": \"868269694226710528\",\n    \"WorkspaceId\": \"17697667906247629\",\n    \"ExampleQuestions\": [\n        \"今日营业额多少\"\n    ],\n    \"HomepageImage\": \"https://wedata.cdn.tencent.com/w3/20260910225218-1b75075/static/image/images/banner-img.36ae01a3.png\",\n    \"WelcomeMessage\": \"上午好\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AnalysisSpaceId\": \"868269694226710528\"\n        },\n        \"RequestId\": \"7358886e-3537-463d-915e-46b6a4179050\"\n    }\n}",
+        "title": "更新分析空间1"
+      }
+    ],
     "UpdateCatalog": [
       {
         "document": "修改数据目录的注释",
@@ -752,6 +982,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateConsoleUsers\n<公共请求参数>\n\n{\n    \"UserUins\": [\n        \"700002692363\"\n    ],\n    \"RoleIds\": [\n        \"2001\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"8661d046-6c57-486f-a08b-88747e518112\"\n    }\n}",
         "title": "示例"
+      }
+    ],
+    "UpdateEntityPermission": [
+      {
+        "document": "更新实体权限",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateEntityPermission\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17663856806379896\",\n    \"Grants\": [\n        {\n            \"PrincipalUin\": \"700002206353\",\n            \"PrincipalType\": \"User\",\n            \"EntityId\": \"res-f812a8f8\",\n            \"EntityType\": \"COMPUTE_RESOURCE\",\n            \"Permission\": \"MANAGE\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AllSuccess\": true,\n            \"FailedItems\": []\n        },\n        \"RequestId\": \"5ada1a0b-13f5-44ee-b1c9-94cab17ad277\"\n    }\n}",
+        "title": "UpdateEntityPermission"
       }
     ],
     "UpdateFile": [
@@ -802,6 +1040,28 @@
         "title": "1"
       }
     ],
+    "UpdateQuery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateQuery\n<公共请求参数>\n\n{\n    \"QueryId\": \"831897538112569344\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AppId\": \"251436191\",\n            \"CreateTime\": \"1776147829\",\n            \"CreateUserUin\": \"700002164618\",\n            \"InchargeUserUin\": \"700002164618\",\n            \"ParentFolderId\": \"805025383351402496\",\n            \"Path\": \"/Workspace/pefer.sql\",\n            \"Permissions\": \"[MANAGE]\",\n            \"QueryId\": \"831897538112569344\",\n            \"QueryName\": \"pefer.sql\",\n            \"ReleaseStatus\": false,\n            \"Status\": \"active\",\n            \"Storage\": {\n                \"Content\": \"\",\n                \"StoragePath\": \"\",\n                \"StorageType\": 0\n            },\n            \"UpdateTime\": \"1776147898\",\n            \"UpdateUserUin\": \"700002164618\",\n            \"WorkspaceId\": \"17697410068842890\"\n        },\n        \"RequestId\": \"86c8fdd2-ce7c-4fde-a79e-2069db97d2aa\"\n    }\n}",
+        "title": "更新SQL脚本"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateQuery\n<公共请求参数>\n\n{\n    \"QueryId\": \"872515267143819264\",\n    \"WorkspaceId\": \"17697667906247629\",\n    \"QueryConfig\": {\n        \"AdvanceConfig\": \"eyIzIjoiNCIsIjIyMiI6IjM0MzM0In0=\",\n        \"DefaultCatalog\": \"capi_no_delete_table\",\n        \"DefaultSchema\": \"capi_no_delete_schema\",\n        \"ExtraParams\": \"额外参数json字符串\",\n        \"Params\": \"eyIyMjIiOiIzNDMzNCJ9\",\n        \"ResourceId\": \"res-0473a6c4\",\n        \"SqlSyntax\": \"DORIS_SQL\",\n        \"ClusterId\": \"res-0473a6c4\"\n    },\n    \"Storage\": {\n        \"Content\": \"c2VsZWN0ICogZnJvbSBjYXBpX25vX2RlbGV0ZV90YWJsZS5jYXBpX25vX2RlbGV0ZV9zY2hlbWEuY2FwaV9ub19kZWxldGVfdGFibGU7DQog\",\n        \"StorageType\": 1\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"AppId\": \"251436191\",\n            \"CreateTime\": \"1785831850\",\n            \"CreateUserUin\": \"700002164618\",\n            \"InchargeUserUin\": \"700002164618\",\n            \"ParentFolderId\": \"805133524604895232\",\n            \"Path\": \"/Workspace/bbbbnnnn.sql\",\n            \"Permissions\": \"[MANAGE]\",\n            \"QueryConfig\": {\n                \"AdvanceConfig\": \"eyIzIjoiNCIsIjIyMiI6IjM0MzM0In0=\",\n                \"DefaultCatalog\": \"capi_no_delete_table\",\n                \"DefaultSchema\": \"capi_no_delete_schema\",\n                \"ExtraParams\": \"额外参数json字符串\",\n                \"Params\": \"eyIyMjIiOiIzNDMzNCJ9\",\n                \"ResourceId\": \"res-0473a6c4\"\n            },\n            \"QueryId\": \"872515267143819264\",\n            \"QueryName\": \"bbbbnnnn.sql\",\n            \"ReleaseStatus\": false,\n            \"Status\": \"active\",\n            \"Storage\": {\n                \"Content\": \"\",\n                \"StoragePath\": \"\",\n                \"StorageType\": 0\n            },\n            \"UpdateTime\": \"1787823166\",\n            \"UpdateUserUin\": \"700002164618\",\n            \"WorkspaceId\": \"17697667906247629\"\n        },\n        \"RequestId\": \"31a480ae-60ba-43e5-bc60-cf4bb549e21b\"\n    }\n}",
+        "title": "更新SQL脚本示例"
+      }
+    ],
+    "UpdateScheduledTask": [
+      {
+        "document": "只更新 MCPIds 字段，其它字段保持原值",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateScheduledTask\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"ScheduledTaskId\": \"90521\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Task\": {\n                \"AnalysisSpaceId\": \"890318468616564736\",\n                \"CreateTime\": \"1791875313993\",\n                \"CreateUserUin\": \"700002164619\",\n                \"EndTime\": \"0\",\n                \"MCPIds\": \"3b9a448717916228157141a8461e5\",\n                \"ModelId\": \"glm-5.1\",\n                \"ModifyTime\": \"1791901984488\",\n                \"Name\": \"e2e-skill-1013-150816-改\",\n                \"Prompt\": \"分析今天的数据\",\n                \"Schedule\": \"0 0 10 * * *\",\n                \"ScheduleType\": 1,\n                \"ScheduledTaskId\": \"90521\",\n                \"SessionType\": 1,\n                \"SkillIds\": \"0f2366df1790154119664a8e3e110\",\n                \"StartTime\": \"0\",\n                \"Status\": 0,\n                \"UpdateUserUin\": \"700002164619\",\n                \"WorkspaceId\": \"17678671667189298\"\n            }\n        },\n        \"RequestId\": \"9c391c1a-ea19-42bd-b8d7-56fc25d0e67a\"\n    }\n}",
+        "title": "更新定时任务的 MCPIds"
+      }
+    ],
     "UpdateSchema": [
       {
         "document": "修改Schema的注释",
@@ -824,6 +1084,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateTableColumn\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"SchemaName\": \"my_schema\",\n    \"TableName\": \"my_table\",\n    \"WorkspaceId\": \"17697667906247629\",\n    \"Columns\": [\n        {\n            \"Name\": \"col1\",\n            \"Comment\": \"updated column comment\"\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Result\": true,\n            \"FailedColumns\": []\n        },\n        \"RequestId\": \"dc612ad6-cce7-440c-a53f-b6335c43a0ef\"\n    }\n}",
         "title": "修改表字段描述"
+      }
+    ],
+    "UpdateTags": [
+      {
+        "document": "修改标签",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateTags\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"Tags\": [\n        {\n            \"TagId\": 429,\n            \"Name\": \"rename_tag\",\n            \"Description\": \"update描述\",\n            \"Control\": 3,\n            \"TagValues\": [\n                {\n                    \"TagValueId\": 324,\n                    \"TagValue\": \"hello\",\n                    \"Weight\": 4,\n                    \"DeleteFlag\": false\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Message\": \"更新成功\",\n            \"TagIds\": [\n                \"429\"\n            ]\n        },\n        \"RequestId\": \"4a3d832e-c371-4d55-a4a8-94bf39644851\"\n    }\n}",
+        "title": "修改标签"
       }
     ],
     "UpdateView": [

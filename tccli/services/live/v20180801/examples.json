@@ -218,6 +218,14 @@
         "title": "申请混流-使用自定义布局参数"
       }
     ],
+    "CreateCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCustomDictTemplate\n<公共请求参数>\n\n{\n    \"CustomDictTemplate\": {\n        \"Name\": \"termbase\",\n        \"Description\": \"Description\",\n        \"Type\": \"term\",\n        \"Source\": \"zh\",\n        \"Target\": \"en\",\n        \"Reversible\": false,\n        \"TermPhrase\": [\n            {\n                \"Source\": \"计算机\",\n                \"Target\": \"computer\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9dd231eb-2ed3-4822-9366-07de55b310d0\",\n        \"TemplateId\": 8388609\n    }\n}",
+        "title": "示例"
+      }
+    ],
     "CreateLiveAvatarCloneFigure": [
       {
         "document": "",
@@ -441,6 +449,14 @@
         "document": "",
         "input": "https://live.tencentcloudapi.com/?Action=CreateScreenshotTask\n&AppName=live\n&DomainName=5000.live.push.com\n&StreamName=livetest\n&StartTime=1589889600\n&EndTime=1589904000\n&TemplateId=0\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"eac6b301-a322-493a-8e36-83b295459397\",\n        \"TaskId\": \"UpTbk5RSVhRQFkAAfHwQCCjcRD0lRFcZ0xTSlNTQltlRVRLU1JAWW9EUb\"\n    }\n}",
+        "title": "示例"
+      }
+    ],
+    "CreateSubtitleTemplate": [
+      {
+        "document": "示例",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSubtitleTemplate\n<公共请求参数>\n\n{\n    \"SubtitleTemplate\": {\n        \"TemplateName\": \"subtitlechs2chs\",\n        \"Description\": \"中文转中文\",\n        \"Font\": \"simhei.ttf\",\n        \"FontColor\": \"44299\",\n        \"XPositionPercent\": 20,\n        \"YPositionPercent\": 20,\n        \"MaxLines\": 20,\n        \"MaxWordsPerLine\": 20,\n        \"PreviewContent\": \"直播字幕\",\n        \"PreviewWindowWidth\": 20,\n        \"PreviewWindowHeight\": 20,\n        \"BackgroundBoxColor\": 111,\n        \"BackgroundBoxAlpha\": 111,\n        \"SourceLanguage\": \"zh\",\n        \"TargetLanguage\": [\n            \"ch\",\n            \"zh\"\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b135fef2-22ef-4c85-bf90-4b86e33b5474\",\n        \"TemplateId\": 29\n    }\n}",
         "title": "示例"
       }
     ],
@@ -962,6 +978,22 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeConcurrentRecordStreamNum\n<公共请求参数>\n\n{\n    \"PushDomains\": [\n        \"5000.livepush.com\"\n    ],\n    \"EndTime\": \"2019-03-01 T12:00:00+08:00\",\n    \"StartTime\": \"2019-03-01T00:00:00+08:00\",\n    \"LiveType\": \"NormalLive\",\n    \"MainlandOrOversea\": \"Mainland\"\n}",
         "output": "{\n    \"Response\": {\n        \"DataInfoList\": [\n            {\n                \"Time\": \"2019-03-01T01:00:00+08:00\",\n                \"Num\": 100\n            }\n        ],\n        \"RequestId\": \"8e50cdb5-56dc-408b-89b0-31818958d424\"\n    }\n}",
         "title": "请求示例"
+      }
+    ],
+    "DescribeCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomDictTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 3487\n}",
+        "output": "{\n    \"Response\": {\n        \"CustomDictTemplate\": {\n            \"CreateTime\": \"2025-07-03 16:09:02\",\n            \"Description\": \"DescriptionTest\",\n            \"Name\": \"termbase001\",\n            \"Reversible\": false,\n            \"Source\": \"zh\",\n            \"Target\": \"en\",\n            \"TemplateId\": 3487,\n            \"TermBase\": \"term-8fe52b82d9d725db5651\",\n            \"TermPhrase\": [\n                {\n                    \"Source\": \"计算机\",\n                    \"Target\": \"computer\"\n                },\n                {\n                    \"Source\": \"世界\",\n                    \"Target\": \"world\"\n                }\n            ],\n            \"Type\": \"term\",\n            \"UpdateTime\": \"2025-07-03 20:15:50\",\n            \"WordList\": \"\"\n        },\n        \"RequestId\": \"3b842e88-cb50-4c2f-9933-52fb4f5e98a3\"\n    }\n}",
+        "title": "示例"
+      }
+    ],
+    "DescribeCustomDictTemplates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomDictTemplates\n<公共请求参数>\n\n{\n    \"PageNum\": 1,\n    \"PageSize\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"CustomDictTemplates\": [\n            {\n                \"CreateTime\": \"2025-07-03 16:09:02\",\n                \"Description\": \"DescriptionTest\",\n                \"Name\": \"termbase001\",\n                \"Reversible\": false,\n                \"Source\": \"zh\",\n                \"Target\": \"en\",\n                \"TemplateId\": 3487,\n                \"TermBase\": \"\",\n                \"TermPhrase\": [\n                    {\n                        \"Source\": \"计算机\",\n                        \"Target\": \"computer\"\n                    },\n                    {\n                        \"Source\": \"世界\",\n                        \"Target\": \"world\"\n                    }\n                ],\n                \"Type\": \"term\",\n                \"UpdateTime\": \"2025-07-03 20:15:50\",\n                \"WordList\": \"\"\n            },\n            {\n                \"CreateTime\": \"2025-07-03 11:29:31\",\n                \"Description\": \"\",\n                \"Name\": \"termtest01\",\n                \"TemplateId\": 3486,\n                \"Type\": \"term\",\n                \"UpdateTime\": \"2025-07-03 11:29:31\",\n                \"WordList\": \"\"\n            }\n        ],\n        \"RequestId\": \"9d8119ab-5ca0-4d65-846e-6810fa2808cd\"\n    }\n}",
+        "title": "示例"
       }
     ],
     "DescribeDeliverBandwidthList": [
@@ -1652,6 +1684,22 @@
         "title": "请求示例"
       }
     ],
+    "DescribeSubtitleTemplate": [
+      {
+        "document": "示例",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubtitleTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 27\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8382bd63-a7fa-44b4-9d7e-ca3cc1e3c887\",\n        \"SubtitleTemplate\": {\n            \"BackgroundBoxColor\": 0,\n            \"BackgroundBoxAlpha\": 20,\n            \"Description\": \"中文转英文\",\n            \"DisplayBackgroundBox\": 3,\n            \"Font\": \"simhei.ttf\",\n            \"FontColor\": \"44288\",\n            \"MaxLines\": 2,\n            \"MaxWordsPerLine\": 20,\n            \"PreviewContent\": \"直播字幕功能\",\n            \"PreviewWindowHeight\": 1920,\n            \"PreviewWindowWidth\": 1920,\n            \"SourceLanguage\": \"en\",\n            \"TargetLanguage\": [\n                \"zh\",\n                \"en\"\n            ],\n            \"TemplateId\": 27,\n            \"TemplateName\": \"subtitlechs2eng\",\n            \"XPositionPercent\": 30,\n            \"YPositionPercent\": 20\n        }\n    }\n}",
+        "title": "示例"
+      }
+    ],
+    "DescribeSubtitleTemplates": [
+      {
+        "document": "示例",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubtitleTemplates\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"40514242-0866-45a7-9249-832fec88fdd3\",\n        \"SubtitleTemplates\": [\n            {\n                \"BackgroundBoxColor\": 0,\n                \"BackgroundBoxAlpha\": 20,\n                \"Description\": \"中文转英文\",\n                \"DisplayBackgroundBox\": 3,\n                \"Font\": \"simhei.ttf\",\n                \"FontColor\": \"44288\",\n                \"MaxLines\": 2,\n                \"MaxWordsPerLine\": 20,\n                \"PreviewContent\": \"直播字幕功能\",\n                \"PreviewWindowHeight\": 1920,\n                \"PreviewWindowWidth\": 1920,\n                \"SourceLanguage\": \"en\",\n                \"TargetLanguage\": [\n                    \"zh\",\n                    \"en\"\n                ],\n                \"TemplateId\": 27,\n                \"TemplateName\": \"subtitlechs2eng\",\n                \"XPositionPercent\": 30,\n                \"YPositionPercent\": 20\n            },\n            {\n                \"BackgroundBoxColor\": 9846591,\n                \"BackgroundBoxAlpha\": 20,\n                \"Description\": \"中文转中文\",\n                \"DisplayBackgroundBox\": 3,\n                \"Font\": \"simhei.ttf\",\n                \"FontColor\": \"44288\",\n                \"MaxLines\": 2,\n                \"MaxWordsPerLine\": 30,\n                \"PreviewContent\": \"直播字幕功能\",\n                \"PreviewWindowHeight\": 30,\n                \"PreviewWindowWidth\": 20,\n                \"SourceLanguage\": \"zh\",\n                \"TargetLanguage\": [\n                    \"zh\",\n                    \"en\"\n                ],\n                \"TemplateId\": 28,\n                \"TemplateName\": \"subtitlechs2chs\",\n                \"XPositionPercent\": 20,\n                \"YPositionPercent\": 30\n            }\n        ]\n    }\n}",
+        "title": "示例"
+      }
+    ],
     "DescribeTimeShiftRecordDetail": [
       {
         "document": "查询时移流录制详情",
@@ -1820,6 +1868,14 @@
         "title": "修改Index为1的推流信息"
       }
     ],
+    "ModifyCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCustomDictTemplate\n<公共请求参数>\n\n{\n    \"CustomDictTemplate\": {\n        \"TemplateId\": 8388608,\n        \"Name\": \"hotword\",\n        \"Description\": \"Descrip\",\n        \"Type\": \"term\",\n        \"Source\": \"zh\",\n        \"Target\": \"en\",\n        \"Reversible\": false,\n        \"TermPhrase\": [\n            {\n                \"Source\": \"生活\",\n                \"Target\": \"life\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"32bb92b5-ec4f-4693-8914-f195b0b8db68\",\n        \"TemplateId\": 8388608\n    }\n}",
+        "title": "示例"
+      }
+    ],
     "ModifyLiveAvatarRoom": [
       {
         "document": "",
@@ -1970,6 +2026,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPullStreamStatus\n<公共请求参数>\n\n{\n    \"Status\": \"2\",\n    \"ConfigIds\": [\n        \"965423\",\n        \"865412\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
         "title": "请求示例"
+      }
+    ],
+    "ModifySubtitleTemplate": [
+      {
+        "document": "示例",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySubtitleTemplate\n<公共请求参数>\n\n{\n    \"SubtitleTemplate\": {\n        \"TemplateId\": 28,\n        \"TargetLanguage\": [\n            \"zh\",\n            \"en\"\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"af844f5a-e2ea-476f-80b9-fbe4ac0d4782\",\n        \"TemplateId\": 28\n    }\n}",
+        "title": "示例"
       }
     ],
     "ReleaseCaster": [

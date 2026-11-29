@@ -120,7 +120,7 @@
       "status": "online"
     },
     "DescribeModelList": {
-      "document": "查询模型列表。\n\n支持按模型 ID、模型名称、模型能力等条件筛选，支持分页和排序。",
+      "document": "查询模型列表。\n\n支持按模型 ID、模型名称等条件筛选，支持分页和排序。",
       "input": "DescribeModelListRequest",
       "name": "查询模型列表",
       "output": "DescribeModelListResponse",

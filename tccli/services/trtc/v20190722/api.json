@@ -685,6 +685,13 @@
       "name": "声音克隆",
       "output": "VoiceCloneResponse",
       "status": "online"
+    },
+    "VoiceDesign": {
+      "document": "声音设计",
+      "input": "VoiceDesignRequest",
+      "name": "声音设计",
+      "output": "VoiceDesignResponse",
+      "status": "online"
     }
   },
   "metadata": {
@@ -9134,6 +9141,32 @@
       ],
       "usage": "in"
     },
+    "PreviewVoiceItem": {
+      "document": "试听声音信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>音色id</p>",
+          "example": "m**_t*s*_voice_jv*l*12kqtig4y6lwh*h6",
+          "member": "string",
+          "name": "VoiceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>试听音频url</p>",
+          "example": "https://tts-clone-1258344699.cos.ap-beijing.myqcloud.com/dev-ex/***001****/pre*iew/mvd_test_voice_jvqlb12kqti",
+          "member": "string",
+          "name": "PreviewAudio",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "PronunciationDict": {
       "document": "多音字/生僻字发音纠正词典条目。指定特定词语在本次请求中使用的发音。",
       "members": [
@@ -14318,6 +14351,88 @@
         }
       ],
       "usage": "in"
+    },
+    "VoiceDesignRequest": {
+      "document": "VoiceDesign请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TRTC的SdkAppId</p>",
+          "example": "1000000222",
+          "member": "uint64",
+          "name": "SdkAppId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音色名字</p>",
+          "example": "test_voice",
+          "member": "string",
+          "name": "VoiceName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音色描述</p>",
+          "example": "专业的客服声音",
+          "member": "string",
+          "name": "Prompt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>试听文本</p>",
+          "example": "你好",
+          "member": "string",
+          "name": "PreviewText",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>",
+          "example": "flow_01_ex",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>拓展参数</p>",
+          "example": "\"test_extra_params\"",
+          "member": "string",
+          "name": "ExtraParams",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "VoiceDesignResponse": {
+      "document": "VoiceDesign返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>音色预览</p>",
+          "example": "无",
+          "member": "PreviewVoiceItem",
+          "name": "PreviewVoices",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "VoicePrint": {
       "document": "声纹配置参数",

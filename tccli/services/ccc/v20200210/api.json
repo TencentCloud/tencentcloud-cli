@@ -3742,6 +3742,15 @@
           "name": "ConcurrencyLimit",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>",
+          "example": "无",
+          "member": "HolidaySetting",
+          "name": "HolidaySetting",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -4679,6 +4688,34 @@
         }
       ],
       "type": "object"
+    },
+    "DateRange": {
+      "document": "日期范围，格式为 2027-04-13",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>开始日期（包含）</p>",
+          "example": "2026-11-21",
+          "member": "string",
+          "name": "StartDate",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束日期（包含）</p>",
+          "example": "2026-11-21",
+          "member": "string",
+          "name": "EndDate",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "DeleteCCCSkillGroupRequest": {
       "document": "DeleteCCCSkillGroup请求参数结构体",
@@ -8754,6 +8791,67 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "HolidaySetting": {
+      "document": "节假日设置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>",
+          "example": "BR",
+          "member": "string",
+          "name": "Country",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "Policy",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>",
+          "example": "无",
+          "member": "TimeRange",
+          "name": "HolidayTimeRanges",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用自定义节假日</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CustomHolidayEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>",
+          "example": "无",
+          "member": "DateRange",
+          "name": "CustomHolidays",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],

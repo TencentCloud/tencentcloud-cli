@@ -46,3 +46,44 @@ Output:
 }
 ```
 
+**Example 2: 查询已开启记忆的 Agent**
+
+Filters 传 Name=MemoryEnabled、Values=["true"]；记忆页的 Agent 下拉固定这样查询
+
+Input: 
+
+```
+tccli workbuddyenterprise DescribeAgentList --cli-unfold-argument  \
+    --Offset 0 \
+    --Limit 20 \
+    --Filters.0.Name MemoryEnabled \
+    --Filters.0.Values true
+```
+
+Output: 
+```
+{
+    "Response": {
+        "TotalCount": 1,
+        "AgentSet": [
+            {
+                "AgentId": "736918300000000001",
+                "AgentName": "数据分析助手",
+                "Description": "负责每日运营数据的汇总与分析",
+                "CreatedTime": "2026-06-01T09:00:00Z",
+                "ModifiedTime": "2026-09-10T15:20:00Z",
+                "A2AEnabled": true,
+                "SessionCount": 42,
+                "Model": "hunyuan-turbos-latest",
+                "LatestVersionId": "2087791755109965825",
+                "LatestVersionName": "prod-3",
+                "CreatorUin": "100012345678",
+                "AccountId": "1438693592234206274",
+                "MemoryEnabled": true
+            }
+        ],
+        "RequestId": "3c6d138e-1234-5678-9abc-def012345678"
+    }
+}
+```
+
