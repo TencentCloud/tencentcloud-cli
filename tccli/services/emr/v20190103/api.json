@@ -802,7 +802,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群实例Id",
+          "document": "<p>集群实例Id</p>",
           "example": "emr-examples",
           "member": "string",
           "name": "InstanceId",
@@ -811,7 +811,7 @@
         },
         {
           "disabled": false,
-          "document": "节点类型 CORE TASK ROUTER",
+          "document": "<p>节点类型 CORE TASK ROUTER</p>",
           "example": "CORE",
           "member": "string",
           "name": "ResourceType",
@@ -820,7 +820,7 @@
         },
         {
           "disabled": false,
-          "document": "资源详情",
+          "document": "<p>资源详情</p>",
           "example": "无",
           "member": "Resource",
           "name": "ResourceConfig",
@@ -829,7 +829,7 @@
         },
         {
           "disabled": false,
-          "document": "付费模式",
+          "document": "<p>付费模式</p>",
           "example": "1",
           "member": "int64",
           "name": "PayMode",
@@ -838,7 +838,7 @@
         },
         {
           "disabled": false,
-          "document": "是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置",
+          "document": "<p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>",
           "example": "DEFAULT",
           "member": "string",
           "name": "IsDefault",
@@ -847,7 +847,7 @@
         },
         {
           "disabled": false,
-          "document": "地域ID",
+          "document": "<p>地域ID</p>",
           "example": "100002",
           "member": "int64",
           "name": "ZoneId",
@@ -856,7 +856,7 @@
         },
         {
           "disabled": false,
-          "document": "添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数",
+          "document": "<p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>",
           "example": "无",
           "member": "Resource",
           "name": "MultipleResourceConfig",
@@ -865,7 +865,7 @@
         },
         {
           "disabled": false,
-          "document": "类型为ComputeResource和EMR以及默认，默认为EMR",
+          "document": "<p>类型为ComputeResource和EMR以及默认，默认为EMR</p>",
           "example": "ComputeResource",
           "member": "string",
           "name": "ResourceBaseType",
@@ -874,7 +874,7 @@
         },
         {
           "disabled": false,
-          "document": "计算资源id",
+          "document": "<p>计算资源id</p>",
           "example": "emr-cr-xxxxx",
           "member": "string",
           "name": "ComputeResourceId",
@@ -883,10 +883,19 @@
         },
         {
           "disabled": false,
-          "document": "硬件类型",
+          "document": "<p>硬件类型</p>",
           "example": "HOST",
           "member": "string",
           "name": "HardwareResourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>",
+          "example": "native",
+          "member": "string",
+          "name": "NodeType",
           "required": false,
           "type": "string"
         }
@@ -14886,6 +14895,15 @@
           "example": "ng-53x6vsfp",
           "member": "string",
           "name": "NodeGroupId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>",
+          "example": "native",
+          "member": "string",
+          "name": "NodeType",
           "required": false,
           "type": "string"
         }

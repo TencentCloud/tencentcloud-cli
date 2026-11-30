@@ -6,27 +6,24 @@ Input:
 
 ```
 tccli cfs CreateCfsFileSystem --cli-unfold-argument  \
-    --NetInterface VPC \
-    --Zone ap-beijing-1 \
-    --PGroupId pgroupbasic \
-    --FsName test_fs \
-    --VpcId vpc-123abc \
-    --SubnetId subnet-123abc
+    --Zone ap-guangzhou-2 \
+    --NetInterface vpc \
+    --PGroupId pgroupbasic
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "fjo8aejo-fjei-32eu-2je9-fhue83nd81",
-        "CreationTime": "2017-11-23 20:51:34",
-        "CreationToken": "test_fs",
-        "FileSystemId": "cfs-ocakq8tt",
-        "LifeCycleState": "creating",
+        "CreationTime": "",
+        "CreationToken": "",
+        "Encrypted": false,
+        "FileSystemId": "",
+        "FsName": "",
+        "LifeCycleState": "",
         "SizeByte": 0,
-        "ZoneId": 800001,
-        "FsName": "test_fs",
-        "Encrypted": false
+        "ZoneId": 10002,
+        "RequestId": "ebefc528-894a-4bc7-85a3-b060cb61c208"
     }
 }
 ```

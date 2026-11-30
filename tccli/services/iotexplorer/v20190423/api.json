@@ -7322,7 +7322,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则名称",
+          "document": "<p>规则名称</p>",
           "example": "test_create",
           "member": "string",
           "name": "RuleName",
@@ -7331,12 +7331,21 @@
         },
         {
           "disabled": false,
-          "document": "规则内容",
+          "document": "<p>规则内容</p>",
           "example": "无",
           "member": "TopicRulePayload",
           "name": "TopicRulePayload",
           "required": true,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-3i9qaxqd3rf",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -17153,7 +17162,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "请求的页数",
+          "document": "<p>请求的页数</p>",
           "example": "1",
           "member": "int64",
           "name": "PageNum",
@@ -17162,12 +17171,21 @@
         },
         {
           "disabled": false,
-          "document": "分页的大小",
+          "document": "<p>分页的大小</p>",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-3i9qaxqd3rf",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -17177,7 +17195,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则总数量",
+          "document": "<p>规则总数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCnt",
@@ -17187,7 +17205,7 @@
         },
         {
           "disabled": false,
-          "document": "规则列表",
+          "document": "<p>规则列表</p>",
           "example": "无",
           "member": "TopicRuleInfo",
           "name": "Rules",
@@ -24925,11 +24943,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则名",
+          "document": "<p>规则名</p>",
           "example": "test_create",
           "member": "string",
           "name": "RuleName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-3hdhsueish",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
           "type": "string"
         }
       ],
@@ -24940,7 +24967,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "搜索到的规则总数",
+          "document": "<p>搜索到的规则总数</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCnt",
@@ -24950,7 +24977,7 @@
         },
         {
           "disabled": false,
-          "document": "规则信息列表",
+          "document": "<p>规则信息列表</p>",
           "example": "无",
           "member": "TopicRuleInfo",
           "name": "Rules",
@@ -28386,7 +28413,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则名称。",
+          "document": "<p>规则名称。</p>",
           "example": "温度达到20开空调",
           "member": "string",
           "name": "RuleName",
@@ -28396,7 +28423,7 @@
         },
         {
           "disabled": false,
-          "document": "规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==",
+          "document": "<p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>",
           "example": "U0VMRUNUICAgRlJPTSAnJChwcm9kdWN0aWQpLyQoZGV2aWNlbmFtZSkvZXZlbnQn",
           "member": "string",
           "name": "Sql",
@@ -28406,7 +28433,7 @@
         },
         {
           "disabled": false,
-          "document": "规则描述。",
+          "document": "<p>规则描述。</p>",
           "example": "温度达到20开空调",
           "member": "string",
           "name": "Description",
@@ -28416,7 +28443,7 @@
         },
         {
           "disabled": false,
-          "document": "行为的JSON字符串。",
+          "document": "<p>行为的JSON字符串。</p>",
           "example": "[\"*\"]",
           "member": "string",
           "name": "Actions",
@@ -28426,12 +28453,22 @@
         },
         {
           "disabled": false,
-          "document": "是否禁用规则",
+          "document": "<p>是否禁用规则</p>",
           "example": "false",
           "member": "bool",
           "name": "RuleDisabled",
           "output_required": true,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-14321412",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -28442,7 +28479,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则名称",
+          "document": "<p>规则名称</p>",
           "example": "物联数据规则转发",
           "member": "string",
           "name": "RuleName",
@@ -28452,7 +28489,7 @@
         },
         {
           "disabled": false,
-          "document": "规则描述",
+          "document": "<p>规则描述</p>",
           "example": "这是一个物联规则转发数据",
           "member": "string",
           "name": "Description",
@@ -28462,7 +28499,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "1680230233",
           "member": "int64",
           "name": "CreatedAt",
@@ -28472,12 +28509,22 @@
         },
         {
           "disabled": false,
-          "document": "规则是否禁用",
+          "document": "<p>规则是否禁用</p>",
           "example": "false",
           "member": "bool",
           "name": "RuleDisabled",
           "output_required": true,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-2grfugruc",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

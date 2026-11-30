@@ -7,6 +7,13 @@
       "output": "BlockProjectResponse",
       "status": "online"
     },
+    "CancelDeployment": {
+      "document": "取消 Pending 或 Process 状态的部署。",
+      "input": "CancelDeploymentRequest",
+      "name": "取消部署",
+      "output": "CancelDeploymentResponse",
+      "status": "online"
+    },
     "CreateDeployment": {
       "document": "创建部署。上传制品时 ViaMeta 和 Provider 传 Upload，TempBucketPath 传已上传对象的路径。",
       "input": "CreateDeploymentRequest",
@@ -19,6 +26,13 @@
       "input": "CreateProjectRequest",
       "name": "创建项目",
       "output": "CreateProjectResponse",
+      "status": "online"
+    },
+    "CreateTenantToken": {
+      "document": "为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。",
+      "input": "CreateTenantTokenRequest",
+      "name": "签发子 API Token",
+      "output": "CreateTenantTokenResponse",
       "status": "online"
     },
     "CreateZoneCustomDomain": {
@@ -47,6 +61,13 @@
       "input": "DeleteProjectEnvsRequest",
       "name": "删除项目环境变量",
       "output": "DeleteProjectEnvsResponse",
+      "status": "online"
+    },
+    "DeleteTokens": {
+      "document": "按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。",
+      "input": "DeleteTokensRequest",
+      "name": "删除 API Token",
+      "output": "DeleteTokensResponse",
       "status": "online"
     },
     "DescribeCosTempToken": {
@@ -118,6 +139,13 @@
       "name": "修改自定义域名环境",
       "output": "ModifyZoneCustomDomainEnvResponse",
       "status": "online"
+    },
+    "RevertDeployment": {
+      "document": "把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。",
+      "input": "RevertDeploymentRequest",
+      "name": "回滚生产部署",
+      "output": "RevertDeploymentResponse",
+      "status": "online"
     }
   },
   "metadata": {
@@ -163,6 +191,61 @@
     "BlockProjectResponse": {
       "document": "BlockProject返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CancelDeploymentRequest": {
+      "document": "CancelDeployment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CancelDeploymentResponse": {
+      "document": "CancelDeployment返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>已取消的部署 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -535,6 +618,15 @@
           "name": "CodingProjectId",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>",
+          "example": "standard",
+          "member": "string",
+          "name": "BuildMachine",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -548,6 +640,100 @@
           "example": "makers-************",
           "member": "string",
           "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateTenantTokenRequest": {
+      "document": "CreateTenantToken请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token 名称，1 到 128 个字符</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "TenantId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>",
+          "example": "3600",
+          "member": "int64",
+          "name": "Expired",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateTenantTokenResponse": {
+      "document": "CreateTenantToken返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>签发的子 Token</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TenantTokenData",
+          "name": "TokenData",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号 AppId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1300000000",
+          "member": "int64",
+          "name": "AppId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>主账号 Uin</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700*********",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>调用方子账号 Uin</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700*********",
+          "member": "string",
+          "name": "SubAccountUin",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
@@ -810,6 +996,61 @@
     "DeleteProjectResponse": {
       "document": "DeleteProject返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteTokensRequest": {
+      "document": "DeleteTokens请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要删除的 Token ID 列表</p>",
+          "example": "[\"tenant-************\"]",
+          "member": "string",
+          "name": "TokenIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户 ID。传了就作废该租户下的全部子 Token</p>",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "TenantId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteTokensResponse": {
+      "document": "DeleteTokens返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>删除的 Token 数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "DeleteCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -2106,6 +2347,15 @@
           "name": "NodeJsVersion",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>",
+          "example": "standard",
+          "member": "string",
+          "name": "BuildMachine",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -2776,6 +3026,61 @@
       ],
       "usage": "out"
     },
+    "RevertDeploymentRequest": {
+      "document": "RevertDeployment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RevertDeploymentResponse": {
+      "document": "RevertDeployment返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>切换后的生产部署 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "************",
+          "member": "string",
+          "name": "DeploymentId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "SwitchConfig": {
       "document": "开关配置",
       "members": [
@@ -2785,6 +3090,82 @@
           "example": "off",
           "member": "string",
           "name": "Switch",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "TenantTokenData": {
+      "document": "子 API Token",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Token ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "tenant-************",
+          "member": "string",
+          "name": "TokenId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "****************************************************************",
+          "member": "string",
+          "name": "Token",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token 名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "capi-doc-1130",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token 类型，恒为 tenant</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "tenant",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近活跃时间，Unix 秒。从未使用时为空</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796028519",
+          "member": "int64",
+          "name": "Active",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>过期时间，Unix 秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796028519",
+          "member": "int64",
+          "name": "Expired",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-30T07:48:39.263Z",
+          "member": "string",
+          "name": "CreatedOn",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true

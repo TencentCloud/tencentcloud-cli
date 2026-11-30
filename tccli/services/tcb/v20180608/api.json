@@ -19134,15 +19134,6 @@
           "name": "IgnoreSysLog",
           "required": false,
           "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>固定IP配置</p>",
-          "example": "无",
-          "member": "FunctionEipConfigFixed",
-          "name": "EipConfig",
-          "required": false,
-          "type": "list"
         }
       ],
       "type": "object"

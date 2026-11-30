@@ -4516,7 +4516,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。",
+          "document": "<p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>",
           "example": "[\"push\"]",
           "member": "string",
           "name": "EventList",
@@ -4527,7 +4527,7 @@
         },
         {
           "disabled": false,
-          "document": "工蜂项目 ID 或项目路径，不能为空。",
+          "document": "<p>工蜂项目 ID 或项目路径，不能为空。</p>",
           "example": "group/project",
           "member": "string",
           "name": "ProjectId",
@@ -4538,7 +4538,7 @@
         },
         {
           "disabled": false,
-          "document": "分支规则列表，最多 20 个；空表示全部分支。",
+          "document": "<p>分支规则列表，最多 20 个；空表示全部分支。</p>",
           "example": "[\"main\"]",
           "member": "string",
           "name": "BranchRuleList",
@@ -4549,13 +4549,24 @@
         },
         {
           "disabled": false,
-          "document": "合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。",
+          "document": "<p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>",
           "example": "[\"merge\"]",
           "member": "string",
           "name": "MRActionList",
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目名称</p>",
+          "example": "Agent-exec-server",
+          "member": "string",
+          "name": "ProjectName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -5330,7 +5341,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。",
+          "document": "<p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>",
           "example": "[\"story::create\"]",
           "member": "string",
           "name": "EventList",
@@ -5341,12 +5352,23 @@
         },
         {
           "disabled": false,
-          "document": "TAPD 项目 ID，不能为空。",
+          "document": "<p>TAPD 项目 ID，不能为空。</p>",
           "example": "123******",
           "member": "string",
           "name": "ProjectId",
           "output_required": false,
           "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目名称</p>",
+          "example": "智能体开发平台",
+          "member": "string",
+          "name": "ProjectName",
+          "output_required": false,
+          "required": false,
           "type": "string",
           "value_allowed_null": false
         }

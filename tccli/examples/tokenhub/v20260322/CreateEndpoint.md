@@ -8,6 +8,7 @@ Input:
 tccli tokenhub CreateEndpoint --cli-unfold-argument  \
     --EndpointName GLM-4 Flash \
     --ModelId deepseek-v3.2 \
+    --ServiceType TEXT_GENERATION \
     --ChargeType FREE
 ```
 

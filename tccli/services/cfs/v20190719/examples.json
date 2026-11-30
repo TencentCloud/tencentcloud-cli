@@ -8,6 +8,14 @@
         "title": "配置生命周期策略关联目录"
       }
     ],
+    "BindAccessCert": [
+      {
+        "document": "绑定访问凭证",
+        "input": "https://cfs.tencentcloudapi.com/?Action=BindAccessCert\n&CertId=cfscert-1234abcd\n&FileSystemId=cfs-12345\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\"\n    }\n}",
+        "title": "绑定访问凭证"
+      }
+    ],
     "BindAutoSnapshotPolicy": [
       {
         "document": "绑定文件系统快照策略",
@@ -43,8 +51,8 @@
     "CreateCfsFileSystem": [
       {
         "document": "创建文件系统场景",
-        "input": "https://cfs.tencentcloudapi.com/?Action=CreateCfsFileSystem\n&NetInterface=VPC\n&Zone=ap-beijing-1\n&PGroupId=pgroupbasic\n&FsName=test_fs\n&VpcId=vpc-123abc\n&SubnetId=subnet-123abc\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"CreationTime\": \"2017-11-23 20:51:34\",\n        \"CreationToken\": \"test_fs\",\n        \"FileSystemId\": \"cfs-ocakq8tt\",\n        \"LifeCycleState\": \"creating\",\n        \"SizeByte\": 0,\n        \"ZoneId\": 800001,\n        \"FsName\": \"test_fs\",\n        \"Encrypted\": false\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: cfs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCfsFileSystem\n<公共请求参数>\n\n{\n    \"Zone\": \"ap-guangzhou-2\",\n    \"NetInterface\": \"vpc\",\n    \"PGroupId\": \"pgroupbasic\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CreationTime\": \"\",\n        \"CreationToken\": \"\",\n        \"Encrypted\": false,\n        \"FileSystemId\": \"\",\n        \"FsName\": \"\",\n        \"LifeCycleState\": \"\",\n        \"SizeByte\": 0,\n        \"ZoneId\": 10002,\n        \"RequestId\": \"ebefc528-894a-4bc7-85a3-b060cb61c208\"\n    }\n}",
         "title": "创建文件系统实例"
       }
     ],
@@ -118,6 +126,14 @@
         "input": "POST / HTTP/1.1\nHost: cfs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateMigrationTask\n<公共请求参数>\n\n{\n    \"BucketRegion\": \"ap-nanjing\",\n    \"SrcService\": \"COS\",\n    \"CoverType\": 1,\n    \"SrcSecretKey\": \"*****************************\",\n    \"BucketPath\": \"cos/\",\n    \"MigrationMode\": 0,\n    \"FileSystemId\": \"cfs-8dd58fd7\",\n    \"BucketName\": \"test-1-1256238147\",\n    \"FsPath\": \"/test/\",\n    \"MigrationType\": 0,\n    \"TaskName\": \"migrate1\",\n    \"SrcSecretId\": \"**************************************************\",\n    \"FsName\": \"oldfs\"\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"cfsmigrate-dfe9b1f2\",\n        \"RequestId\": \"91cd4a08-a105-4c59-b229-82f0fs7363b8\"\n    }\n}",
         "title": "创建迁移任务"
+      }
+    ],
+    "DeleteAccessCert": [
+      {
+        "document": "删除访问凭证",
+        "input": "https://cfs.tencentcloudapi.com/?Action=DeleteAccessCert\n&CertId=cfscert-1234abcd\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"CertId\": \"cfscert-1234abcd\"\n    }\n}",
+        "title": "删除访问凭证"
       }
     ],
     "DeleteAutoDeletePolicy": [
@@ -206,6 +222,14 @@
         "input": "POST / HTTP/1.1\nHost: cfs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteUserQuota\n<公共请求参数>\n\n{\n    \"FileSystemId\": \"cfs-12345\",\n    \"UserType\": \"Uid\",\n    \"UserId\": \"1000\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\"\n    }\n}",
         "title": "删除文件系统配额"
+      }
+    ],
+    "DescribeAccessCerts": [
+      {
+        "document": "查询访问凭证列表",
+        "input": "https://cfs.tencentcloudapi.com/?Action=DescribeAccessCerts\n&Offset=0\n&Limit=10\n&CertDesc=cfstest\n&CertIds.0=cfscert-123\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"Certs\": [\n            {\n                \"CertId\": \"cfscert-123\",\n                \"CertDesc\": \"cfstest\",\n                \"Status\": \"Activated\",\n                \"OperatorUin\": \"1123\",\n                \"CertHash\": \"xyz123\",\n                \"CreateTime\": \"2022-01-01 00:00:00\",\n                \"UpdateTime\": \"2022-01-01 00:00:00\",\n                \"BindFileSystems\": [\n                    {\n                        \"FileSystemId\": \"cfs-123\",\n                        \"Status\": \"Activated\",\n                        \"CreateTime\": \"2022-01-01 00:00:00\",\n                        \"UpdateTime\": \"2022-01-01 00:00:00\"\n                    }\n                ]\n            }\n        ],\n        \"TotalCount\": 1\n    }\n}",
+        "title": "查询访问凭证列表"
       }
     ],
     "DescribeAutoDeletePolicies": [
@@ -376,6 +400,14 @@
         "title": "文件系统目录操作接口"
       }
     ],
+    "DownloadAccessCert": [
+      {
+        "document": "下载访问凭证",
+        "input": "https://cfs.tencentcloudapi.com/?Action=DownloadAccessCert\n&CertId=cfscert-1234abcd\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"CertId\": \"cfscert-1234abcd\",\n        \"CertData\": \"*\"\n    }\n}",
+        "title": "下载访问凭证"
+      }
+    ],
     "ModifyAutoDeletePolicy": [
       {
         "document": "",
@@ -490,12 +522,28 @@
         "title": "终止迁移任务"
       }
     ],
+    "UnbindAccessCert": [
+      {
+        "document": "解绑访问凭证",
+        "input": "https://cfs.tencentcloudapi.com/?Action=UnbindAccessCert\n&CertId=cfscert-1234abcd\n&FileSystemId=cfs-12345\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\"\n    }\n}",
+        "title": "解绑访问凭证"
+      }
+    ],
     "UnbindAutoSnapshotPolicy": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: cfs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnbindAutoSnapshotPolicy\n<公共请求参数>\n\n{\n    \"AutoSnapshotPolicyId\": \"asp-12345\",\n    \"FileSystemIds\": \"cfs-12345\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\",\n        \"AutoSnapshotPolicyId\": \"asp-12345\"\n    }\n}",
         "title": "解绑文件系统"
+      }
+    ],
+    "UpdateAccessCert": [
+      {
+        "document": "",
+        "input": "https://cfs.tencentcloudapi.com/?Action=UpdateAccessCert\n&CertDesc=cfsabc\n&CertId=cfscert-12345678\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fjo8aejo-fjei-32eu-2je9-fhue83nd81\"\n    }\n}",
+        "title": "更新访问凭证"
       }
     ],
     "UpdateAutoSnapshotPolicy": [

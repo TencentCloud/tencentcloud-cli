@@ -2970,7 +2970,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "转自适应码流模板唯一标识。",
+          "document": "<p>转自适应码流模板唯一标识。</p>",
           "example": "105965",
           "member": "uint64",
           "name": "Definition",
@@ -2980,7 +2980,7 @@
         },
         {
           "disabled": false,
-          "document": "模板类型，取值范围：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
+          "document": "<p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>",
           "example": "Custom",
           "member": "string",
           "name": "Type",
@@ -2990,7 +2990,7 @@
         },
         {
           "disabled": false,
-          "document": "转自适应码流模板名称。",
+          "document": "<p>转自适应码流模板名称。</p>",
           "example": "转自适应码流模板",
           "member": "string",
           "name": "Name",
@@ -3000,7 +3000,7 @@
         },
         {
           "disabled": false,
-          "document": "转自适应码流模板描述信息。",
+          "document": "<p>转自适应码流模板描述信息。</p>",
           "example": "转自适应码流模板",
           "member": "string",
           "name": "Comment",
@@ -3010,7 +3010,7 @@
         },
         {
           "disabled": false,
-          "document": "转自适应码流格式，取值范围：\n<li>HLS，</li>\n<li>MPEG-DASH。</li>",
+          "document": "<p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>",
           "example": "HLS",
           "member": "string",
           "name": "Format",
@@ -3020,7 +3020,7 @@
         },
         {
           "disabled": false,
-          "document": "转自适应码流输入流参数信息，最多输入10路流。",
+          "document": "<p>转自适应码流输入流参数信息，最多输入10路流。</p>",
           "example": "无",
           "member": "AdaptiveStreamTemplate",
           "name": "StreamInfos",
@@ -3030,7 +3030,7 @@
         },
         {
           "disabled": false,
-          "document": "是否禁止视频低码率转高码率，取值范围：\n<li>0：否，</li>\n<li>1：是。</li>",
+          "document": "<p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>",
           "example": "0",
           "member": "uint64",
           "name": "DisableHigherVideoBitrate",
@@ -3040,7 +3040,7 @@
         },
         {
           "disabled": false,
-          "document": "是否禁止视频分辨率转高分辨率，取值范围：\n<li>0：否，</li>\n<li>1：是。</li>",
+          "document": "<p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>",
           "example": "0",
           "member": "uint64",
           "name": "DisableHigherVideoResolution",
@@ -3050,7 +3050,7 @@
         },
         {
           "disabled": false,
-          "document": "模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>模板创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2024-12-27T09:06:08Z",
           "member": "string",
           "name": "CreateTime",
@@ -3060,7 +3060,7 @@
         },
         {
           "disabled": false,
-          "document": "模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>模板最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2024-12-27T09:06:08Z",
           "member": "string",
           "name": "UpdateTime",
@@ -3070,7 +3070,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为纯音频，0表示视频，1表示纯音频\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否为纯音频，0表示视频，1表示纯音频</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "PureAudio",
@@ -3080,7 +3080,7 @@
         },
         {
           "disabled": false,
-          "document": "hls 分片类型，可选值：\n<li>ts-segment：HLS+TS 切片</li>\n<li>ts-byterange：HLS+TS byte range</li>\n<li>mp4-segment：HLS+MP4 切片</li>\n<li>mp4-byterange：HLS+MP4 byte range</li>\n<li>ts-packed-audio：TS+Packed Audio</li>\n<li>mp4-packed-audio：MP4+Packed Audio</li>\n默认值：ts-segment\n\n注：自适应码流的hls分片格式已此字段为准\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "ts-segment",
           "member": "string",
           "name": "SegmentType",
@@ -3364,7 +3364,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "能力配置开关，可选值：\n<li>ON：开启；</li>\n<li>OFF：关闭。</li>\n默认值：ON。",
+          "document": "<p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。",
           "example": "ON",
           "member": "string",
           "name": "Switch",
@@ -3375,7 +3375,7 @@
         },
         {
           "disabled": false,
-          "document": "类型，可选值：\n<li>standard：通用超分</li>\n<li>super：高级超分super版。</li>\n<li>ultra：高级超分ultra版。</li>\n默认值：standard。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "standard",
           "member": "string",
           "name": "Type",
@@ -3386,7 +3386,7 @@
         },
         {
           "disabled": false,
-          "document": "输出图片模式，默认percent。\n<li> aspect: 超分至指定宽高的较大矩形。</li>\n<li> fixed: 超分至固定宽高，强制缩放。</li>\n<li> percent: 超分倍率，可以为小数。</li>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "percent",
           "member": "string",
           "name": "Mode",
@@ -3397,7 +3397,7 @@
         },
         {
           "disabled": false,
-          "document": "超分倍率，可以为小数。\n注意：当Mode等于percent时使用。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2.0",
           "member": "float",
           "name": "Percent",
@@ -3408,7 +3408,7 @@
         },
         {
           "disabled": false,
-          "document": "目标图片宽度，不能超过4096。\n注意：当Mode等于aspect或fixed时，优先使用此配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1280",
           "member": "int64",
           "name": "Width",
@@ -3419,7 +3419,7 @@
         },
         {
           "disabled": false,
-          "document": "目标图片高度，不能超过4096。\n注意：当Mode等于aspect或fixed时，优先使用此配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "720",
           "member": "int64",
           "name": "Height",
@@ -3430,7 +3430,7 @@
         },
         {
           "disabled": false,
-          "document": "目标图片长边长度，不能超过4096。\n注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1280",
           "member": "int64",
           "name": "LongSide",
@@ -3441,7 +3441,7 @@
         },
         {
           "disabled": false,
-          "document": "目标图片短边长度，不能超过4096。\n注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1280",
           "member": "int64",
           "name": "ShortSide",
@@ -5053,7 +5053,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "视频内容分析模板 ID。",
+          "document": "<p>视频内容分析模板 ID。</p>",
           "example": "28",
           "member": "uint64",
           "name": "Definition",
@@ -5064,7 +5064,7 @@
         },
         {
           "disabled": false,
-          "document": "扩展参数，其值为序列化的 json字符串。\n注意：此参数为定制需求参数，参考如下：\n[智能檫除](https://cloud.tencent.com/document/product/862/101530)\n[智能拆条](https://cloud.tencent.com/document/product/862/112098)\n[高光集锦](https://cloud.tencent.com/document/product/862/107280)\n[智能横转竖](https://cloud.tencent.com/document/product/862/112112)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>扩展参数，其值为序列化的 json字符串。<br>注意：此参数为定制需求参数，参考如下：<br><a href=\"https://cloud.tencent.com/document/product/862/101530\">智能擦除</a><br><a href=\"https://cloud.tencent.com/document/product/862/112098\">智能拆条</a><br><a href=\"https://cloud.tencent.com/document/product/862/107280\">高光集锦</a><br><a href=\"https://cloud.tencent.com/document/product/862/112112\">智能横转竖</a></p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "\"{\\\"htv\\\": {} }\"",
           "member": "string",
           "name": "ExtendedParameter",
@@ -6116,7 +6116,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>目标比例，如 &quot;16:9&quot;</p>",
+          "document": "<p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>",
           "example": "1:1",
           "member": "string",
           "name": "AspectRatio",
@@ -6127,7 +6127,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>",
+          "document": "<p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>",
           "example": "1024",
           "member": "int64",
           "name": "Width",
@@ -6138,7 +6138,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>",
+          "document": "<p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>",
           "example": "1024",
           "member": "int64",
           "name": "Height",
@@ -6247,7 +6247,7 @@
         {
           "disabled": false,
           "document": "<p>电商平台视觉模板id</p><p>如需个性化定制视觉模板，请提交工单。</p>",
-          "example": "30000",
+          "example": "50",
           "member": "int64",
           "name": "Definition",
           "output_required": false,
@@ -6312,8 +6312,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li></ul>",
-          "example": "WAND-suite-1.0-flash",
+          "document": "<p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li><li>suite-1.0-lite： suite-1.0-lite</li></ul>",
+          "example": "suite-1.0-flash",
           "member": "string",
           "name": "Model",
           "output_required": false,
@@ -12846,7 +12846,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "元素类型。取值有：\n<li>Video：视频元素。</li>\n<li>Audio：音频元素。</li>\n<li>Image：图片元素。</li>\n<li>Transition：转场元素。</li>\n<li>Subtitle：字幕元素。</li>\n<li>Empty：空白元素。</li>",
+          "document": "<p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>",
           "example": "Video",
           "member": "string",
           "name": "Type",
@@ -12855,7 +12855,7 @@
         },
         {
           "disabled": false,
-          "document": "视频元素，当 Type = Video 时有效。",
+          "document": "<p>视频元素，当 Type = Video 时有效。</p>",
           "example": "无",
           "member": "ComposeVideoItem",
           "name": "Video",
@@ -12864,7 +12864,7 @@
         },
         {
           "disabled": false,
-          "document": "音频元素，当 Type = Audio 时有效。",
+          "document": "<p>音频元素，当 Type = Audio 时有效。</p>",
           "example": "无",
           "member": "ComposeAudioItem",
           "name": "Audio",
@@ -12873,7 +12873,7 @@
         },
         {
           "disabled": false,
-          "document": "图片元素，当 Type = Image 时有效。",
+          "document": "<p>图片元素，当 Type = Image 时有效。</p>",
           "example": "无",
           "member": "ComposeImageItem",
           "name": "Image",
@@ -12882,7 +12882,7 @@
         },
         {
           "disabled": false,
-          "document": "转场元素，当 Type = Transition 时有效。",
+          "document": "<p>转场元素，当 Type = Transition 时有效。</p>",
           "example": "无",
           "member": "ComposeTransitionItem",
           "name": "Transition",
@@ -12891,7 +12891,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕元素，当 Type = Subtitle 是有效。",
+          "document": "<p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>",
           "example": "无",
           "member": "ComposeSubtitleItem",
           "name": "Subtitle",
@@ -12900,7 +12900,7 @@
         },
         {
           "disabled": false,
-          "document": "空白元素，当 Type = Empty 时有效。用于时间轴的占位。",
+          "document": "<p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>",
           "example": "无",
           "member": "ComposeEmptyItem",
           "name": "Empty",
@@ -13577,7 +13577,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。",
+          "document": "<p>工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。</p>",
           "example": "CosVideoFile-125xxx88",
           "member": "string",
           "name": "Bucket",
@@ -13588,7 +13588,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流绑定的 COS Bucket 所属园区，如 ap-chongiqng。",
+          "document": "<p>工作流绑定的 COS Bucket 所属园区，如 aap-chongqing。</p>",
           "example": "ap-nanjing",
           "member": "string",
           "name": "Region",
@@ -13599,7 +13599,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流绑定的输入路径目录，必须为绝对路径，即以 `/` 开头和结尾。如`/movie/201907/`，不填代表根目录`/`。",
+          "document": "<p>工作流绑定的输入路径目录，必须为绝对路径，即以 <code>/</code> 开头和结尾。如<code>/movie/201907/</code>，不填代表根目录<code>/</code>。</p>",
           "example": "/trigger-dir/",
           "member": "string",
           "name": "Dir",
@@ -13610,7 +13610,7 @@
         },
         {
           "disabled": false,
-          "document": "支持的所有格式如下：\n\n- 视频文件扩展名，支持以下选择，共15种：\n`.mp4`、`.avi`、`.mov`、`.wmv`、`.flv`、`.mkv`、`.mpg`、`.mpeg`、`.rm`、`.rmvb`、`.asf`、`.3gp`、`.webm`、`.ts`、`.m4v`\n\n- 音频文件扩展名，支持以下选择，共7种：\n`.mp3`、`.wav`、`.aac`、`.flac`、`.ogg`、`.m4a`、`.amr`\n\n- 字幕文件扩展名，支持以下选择，共2种：\n`.vtt`、`.srt`\n\n- `*`：支持任意文件格式\n\n- 不传或者传空列表：支持系统预设文件格式（视频：`.mp4`、`.ts`、`.flv`、`.wmv`、`.asf`、`.rm`、`.rmvb`、`.mpg`、`.mpeg`、`.3gp`、`.mov`、`.webm`、`.mkv`、`.avi`、`.m4v`，音频：`.mp3`、`.m4a`、`.flac`、`.ogg`、`.wav`、`.amr`、`.aac`，字幕：`.vtt`、`.srt`）\n\n**注意**：\n1. 如果传入的格式列表中有`*`则表示为支持任意文件格式。\n2. 扩展名传入时带不带`.`都可以，比如 `.mp4` 或 `mp4` 均支持。\n3. 自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。",
+          "document": "<p>支持的所有格式如下：</p><ul><li><p>视频文件扩展名，支持以下选择，共15种：<br><code>.mp4</code>、<code>.avi</code>、<code>.mov</code>、<code>.wmv</code>、<code>.flv</code>、<code>.mkv</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.asf</code>、<code>.3gp</code>、<code>.webm</code>、<code>.ts</code>、<code>.m4v</code></p></li><li><p>音频文件扩展名，支持以下选择，共7种：<br><code>.mp3</code>、<code>.wav</code>、<code>.aac</code>、<code>.flac</code>、<code>.ogg</code>、<code>.m4a</code>、<code>.amr</code></p></li><li><p>字幕文件扩展名，支持以下选择，共2种：<br><code>.vtt</code>、<code>.srt</code></p></li><li><p><code>*</code>：支持任意文件格式</p></li><li><p>不传或者传空列表：支持系统预设文件格式（视频：<code>.mp4</code>、<code>.ts</code>、<code>.flv</code>、<code>.wmv</code>、<code>.asf</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.3gp</code>、<code>.mov</code>、<code>.webm</code>、<code>.mkv</code>、<code>.avi</code>、<code>.m4v</code>，音频：<code>.mp3</code>、<code>.m4a</code>、<code>.flac</code>、<code>.ogg</code>、<code>.wav</code>、<code>.amr</code>、<code>.aac</code>，字幕：<code>.vtt</code>、<code>.srt</code>）</p></li></ul><p><strong>注意</strong>：</p><ol><li>如果传入的格式列表中有<code>*</code>则表示为支持任意文件格式。</li><li>扩展名传入时带不带<code>.</code>都可以，比如 <code>.mp4</code> 或 <code>mp4</code> 均支持。</li><li>自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。</li></ol>",
           "example": "[\"mp4\",\"flv\",\"mov\"]",
           "member": "string",
           "name": "Formats",
@@ -14717,7 +14717,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "0 临时热词 1 文件热词",
+          "document": "<p>0 临时热词 1 文件热词</p>",
           "example": "0",
           "member": "uint64",
           "name": "Type",
@@ -14726,7 +14726,7 @@
         },
         {
           "disabled": false,
-          "document": "热词库名称",
+          "document": "<p>热词库名称</p>",
           "example": "HotwordsName",
           "member": "string",
           "name": "Name",
@@ -14735,7 +14735,7 @@
         },
         {
           "disabled": false,
-          "document": "热词库文本，Type为 0 必选",
+          "document": "<p>热词库文本，Type为 0 必选</p>",
           "example": "腾讯云|10,语音识别|5,ASR|10",
           "member": "string",
           "name": "Content",
@@ -14744,7 +14744,7 @@
         },
         {
           "disabled": false,
-          "document": "热词库文件的 base64 的内容，Type 为 1 必选\n\n",
+          "document": "<p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>",
           "example": "data:text/plain;base64,5a123test4566=",
           "member": "string",
           "name": "FileContent",
@@ -14753,7 +14753,7 @@
         },
         {
           "disabled": false,
-          "document": "上传的文件名",
+          "document": "<p>上传的文件名</p>",
           "example": "example.txt",
           "member": "string",
           "name": "FileName",
@@ -14768,7 +14768,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "热词库 id",
+          "document": "<p>热词库 id</p>",
           "example": "hwd-aexxxxxxxxxxxxxx1481",
           "member": "string",
           "name": "HotwordsId",
@@ -15070,7 +15070,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "采样类型，取值：\n<li>Percent：按百分比。</li>\n<li>Time：按时间间隔。</li>",
+          "document": "<p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>",
           "example": "Percent",
           "member": "string",
           "name": "SampleType",
@@ -15079,7 +15079,7 @@
         },
         {
           "disabled": false,
-          "document": "采样间隔。\n<li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>\n<li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>",
+          "document": "<p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>",
           "example": "10",
           "member": "uint64",
           "name": "SampleInterval",
@@ -15088,7 +15088,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的行数。",
+          "document": "<p>雪碧图中小图的行数。</p>",
           "example": "5",
           "member": "uint64",
           "name": "RowCount",
@@ -15097,7 +15097,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的列数。",
+          "document": "<p>雪碧图中小图的列数。</p>",
           "example": "10",
           "member": "uint64",
           "name": "ColumnCount",
@@ -15106,7 +15106,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图模板名称，长度限制：64 个字符。",
+          "document": "<p>雪碧图模板名称，长度限制：64 个字符。</p>",
           "example": "雪碧图模板1",
           "member": "string",
           "name": "Name",
@@ -15115,8 +15115,8 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
-          "example": "54",
+          "document": "<p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
+          "example": "128",
           "member": "uint64",
           "name": "Width",
           "required": false,
@@ -15124,8 +15124,8 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
-          "example": "96",
+          "document": "<p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
+          "example": "128",
           "member": "uint64",
           "name": "Height",
           "required": false,
@@ -15133,7 +15133,7 @@
         },
         {
           "disabled": false,
-          "document": "分辨率自适应，可选值：\n<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>\n<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>\n默认值：open。",
+          "document": "<p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。",
           "example": "open",
           "member": "string",
           "name": "ResolutionAdaptive",
@@ -15142,8 +15142,8 @@
         },
         {
           "disabled": false,
-          "document": "填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：\n<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>\n<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>\n默认值：black 。",
-          "example": "black ",
+          "document": "<p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。",
+          "example": "black",
           "member": "string",
           "name": "FillType",
           "required": false,
@@ -15151,7 +15151,7 @@
         },
         {
           "disabled": false,
-          "document": "模板描述信息，长度限制：256 个字符。",
+          "document": "<p>模板描述信息，长度限制：256 个字符。</p>",
           "example": "雪碧图模板",
           "member": "string",
           "name": "Comment",
@@ -15160,7 +15160,7 @@
         },
         {
           "disabled": false,
-          "document": "图片格式，取值为 jpg、png、webp。默认为 jpg。",
+          "document": "<p>图片格式，取值为 jpg、png、webp。默认为 jpg。</p>",
           "example": "jpg",
           "member": "string",
           "name": "Format",
@@ -15175,7 +15175,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "雪碧图模板唯一标识。",
+          "document": "<p>雪碧图模板唯一标识。</p>",
           "example": "1008",
           "member": "uint64",
           "name": "Definition",
@@ -16204,7 +16204,7 @@
         {
           "disabled": false,
           "document": "素材名称，长度限制：20 个字符。",
-          "example": "",
+          "example": "张三",
           "member": "string",
           "name": "Name",
           "required": true,
@@ -16213,7 +16213,7 @@
         {
           "disabled": false,
           "document": "素材应用场景，可选值：\n1. Recognition：用于内容识别，等价于 Recognition.Face。\n2. Review：用于不适宜内容识别，等价于 Review.Face。\n3. All：包含以上全部，等价于 1+2。",
-          "example": "",
+          "example": "[\"All\"]",
           "member": "string",
           "name": "Usages",
           "required": true,
@@ -16222,7 +16222,7 @@
         {
           "disabled": false,
           "document": "素材描述，长度限制：1024 个字符。",
-          "example": "",
+          "example": "人脸识别测试",
           "member": "string",
           "name": "Description",
           "required": false,
@@ -16231,7 +16231,7 @@
         {
           "disabled": false,
           "document": "素材图片 [Base64](https://tools.ietf.org/html/rfc4648) 编码后的字符串，仅支持 jpeg、png 图片格式。数组长度限制：5 张图片。\n注意：图片必须是单人像五官较清晰的照片，像素不低于 200*200。",
-          "example": "",
+          "example": "[\"XXXXiBCAIAAAD8G1zUXXXX\"]",
           "member": "string",
           "name": "FaceContents",
           "required": false,
@@ -16239,8 +16239,8 @@
         },
         {
           "disabled": false,
-          "document": "素材标签\n<li>数组长度限制：20 个标签；</li>\n<li>单个标签长度限制：128 个字符。</li>",
-          "example": "",
+          "document": "素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>",
+          "example": "[\"tag1\"]",
           "member": "string",
           "name": "Tags",
           "required": false,
@@ -16255,7 +16255,7 @@
         {
           "disabled": false,
           "document": "素材信息。",
-          "example": "",
+          "example": "无",
           "member": "AiSamplePerson",
           "name": "Person",
           "output_required": true,
@@ -16265,7 +16265,7 @@
         {
           "disabled": false,
           "document": "处理失败的五官定位信息。",
-          "example": "",
+          "example": "无",
           "member": "AiSampleFailFaceInfo",
           "name": "FailFaceInfoSet",
           "output_required": true,
@@ -16596,7 +16596,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "编排名称，最多128字符。同一个用户该名称唯一。",
+          "document": "<p>编排名称，最多128字符。同一个用户该名称唯一。</p>",
           "example": "trans-100020-100030-100040",
           "member": "string",
           "name": "ScheduleName",
@@ -16605,7 +16605,7 @@
         },
         {
           "disabled": false,
-          "document": "编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。",
+          "document": "<p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>",
           "example": "无",
           "member": "WorkflowTrigger",
           "name": "Trigger",
@@ -16614,7 +16614,7 @@
         },
         {
           "disabled": false,
-          "document": "编排任务列表。",
+          "document": "<p>编排任务列表。</p>",
           "example": "无",
           "member": "Activity",
           "name": "Activities",
@@ -16623,7 +16623,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。",
+          "document": "<p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -16632,7 +16632,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。\n如果不填，表示与触发文件所在的目录一致。",
+          "document": "<p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>",
           "example": "/tmp/",
           "member": "string",
           "name": "OutputDir",
@@ -16641,7 +16641,7 @@
         },
         {
           "disabled": false,
-          "document": "任务的事件通知配置，不填代表不获取事件通知。",
+          "document": "<p>任务的事件通知配置，不填代表不获取事件通知。</p>",
           "example": "无",
           "member": "TaskNotifyConfig",
           "name": "TaskNotifyConfig",
@@ -16650,7 +16650,7 @@
         },
         {
           "disabled": false,
-          "document": "资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。",
+          "document": "<p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>",
           "example": "vts-213xxxx02-0",
           "member": "string",
           "name": "ResourceId",
@@ -16665,7 +16665,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "编排 ID。",
+          "document": "<p>编排 ID。</p>",
           "example": "157482",
           "member": "int64",
           "name": "ScheduleId",
@@ -16788,7 +16788,7 @@
         {
           "disabled": false,
           "document": "<p>智能字幕字幕语言类型<br>0: 源语言<br>1: 翻译语言<br>2: 源语言+翻译语言<br>当TranslateSwitch为OFF时仅支持取0<br>当TranslateSwitch为ON时仅支持取1或2</p>",
-          "example": "0",
+          "example": "2",
           "member": "int64",
           "name": "SubtitleType",
           "required": true,
@@ -18103,7 +18103,7 @@
         {
           "disabled": false,
           "document": "<b>关键词应用场景，可选值：</b>\n1. Recognition.Ocr：通过光学字符识别技术，进行内容识别；\n2. Recognition.Asr：通过音频识别技术，进行内容识别；\n3. Review.Ocr：通过光学字符识别技术，进行不适宜内容识别；\n4. Review.Asr：通过音频识别技术，进行不适宜内容识别；\n<b>可合并简写为：</b>\n5. Recognition：通过光学字符识别技术、音频识别技术，进行内容识别，等价于 1+2；\n6. Review：通过光学字符识别技术、音频识别技术，进行不适宜内容识别，等价于 3+4；\n7. All：通过光学字符识别技术、音频识别技术，进行内容识别、不适宜内容识别，等价于 1+2+3+4。",
-          "example": "",
+          "example": "[\"All\"]",
           "member": "string",
           "name": "Usages",
           "required": true,
@@ -18112,7 +18112,7 @@
         {
           "disabled": false,
           "document": "关键词，数组长度限制：100。",
-          "example": "",
+          "example": "无",
           "member": "AiSampleWordInfo",
           "name": "Words",
           "required": true,
@@ -18138,7 +18138,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作流名称，最多128字符。同一个用户该名称唯一。",
+          "document": "<p>工作流名称，最多128字符。同一个用户该名称唯一。</p>",
           "example": "trans-100020-100030-100040",
           "member": "string",
           "name": "WorkflowName",
@@ -18147,7 +18147,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。",
+          "document": "<p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>",
           "example": "无",
           "member": "WorkflowTrigger",
           "name": "Trigger",
@@ -18156,7 +18156,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。",
+          "document": "<p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -18165,8 +18165,8 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。\n如果不填，表示与触发文件所在的目录一致。",
-          "example": "\"\"",
+          "document": "<p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>",
+          "example": "/tmp/",
           "member": "string",
           "name": "OutputDir",
           "required": false,
@@ -18174,7 +18174,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理类型任务参数。",
+          "document": "<p>媒体处理类型任务参数。</p>",
           "example": "无",
           "member": "MediaProcessTaskInput",
           "name": "MediaProcessTask",
@@ -18183,7 +18183,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容审核类型任务参数。",
+          "document": "<p>视频内容审核类型任务参数。</p>",
           "example": "无",
           "member": "AiContentReviewTaskInput",
           "name": "AiContentReviewTask",
@@ -18192,7 +18192,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容分析类型任务参数。",
+          "document": "<p>视频内容分析类型任务参数。</p>",
           "example": "无",
           "member": "AiAnalysisTaskInput",
           "name": "AiAnalysisTask",
@@ -18201,7 +18201,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容识别类型任务参数。",
+          "document": "<p>视频内容识别类型任务参数。</p>",
           "example": "无",
           "member": "AiRecognitionTaskInput",
           "name": "AiRecognitionTask",
@@ -18210,7 +18210,7 @@
         },
         {
           "disabled": false,
-          "document": "任务的事件通知配置，不填代表不获取事件通知。",
+          "document": "<p>任务的事件通知配置，不填代表不获取事件通知。</p>",
           "example": "无",
           "member": "TaskNotifyConfig",
           "name": "TaskNotifyConfig",
@@ -18219,7 +18219,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。",
+          "document": "<p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
           "example": "0",
           "member": "int64",
           "name": "TaskPriority",
@@ -18234,7 +18234,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作流 ID。",
+          "document": "<p>工作流 ID。</p>",
           "example": "157482",
           "member": "int64",
           "name": "WorkflowId",
@@ -18299,7 +18299,7 @@
         {
           "disabled": false,
           "document": "<p>用户自定义变量类型。</p><p>参数格式：PascalCase格式。</p><p>不能为UserPrompt。默认平台模板未适配自定义内容，如需适配需提交工单。</p>",
-          "example": "FobiddenDescription",
+          "example": "UserPrompts",
           "member": "string",
           "name": "Type",
           "output_required": false,
@@ -18620,7 +18620,7 @@
         {
           "disabled": false,
           "document": "素材 ID。",
-          "example": "",
+          "example": "100010",
           "member": "string",
           "name": "PersonId",
           "required": true,
@@ -20144,7 +20144,7 @@
         {
           "disabled": false,
           "document": "转动图模板唯一标识过滤条件，数组长度限制：100。",
-          "example": "[\"10001\\r\\n\"]",
+          "example": "[10001]",
           "member": "uint64",
           "name": "Definitions",
           "required": false,
@@ -20171,7 +20171,7 @@
         {
           "disabled": false,
           "document": "模板类型过滤条件，可选值：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
-          "example": "“”",
+          "example": "Preset",
           "member": "string",
           "name": "Type",
           "required": false,
@@ -20180,7 +20180,7 @@
         {
           "disabled": false,
           "document": "转动图模板标识过滤条件，长度限制：64 个字符。",
-          "example": "“”",
+          "example": "webp转动图模板",
           "member": "string",
           "name": "Name",
           "required": false,
@@ -22857,7 +22857,7 @@
         {
           "disabled": false,
           "document": "拉取的素材类型，可选值：\n<li>UserDefine：用户自定义素材库；</li>\n<li>Default：系统默认素材库。</li>\n\n默认值：UserDefine，拉取用户自定义素材库素材。\n说明：如果是拉取系统默认素材库，只能使用素材名字或者素材 ID + 素材名字的方式进行拉取，且人脸图片只返回一张。",
-          "example": "",
+          "example": "UserDefine",
           "member": "string",
           "name": "Type",
           "required": false,
@@ -22866,7 +22866,7 @@
         {
           "disabled": false,
           "document": "素材 ID，数组长度限制：100。",
-          "example": "",
+          "example": "[\"10001\"]",
           "member": "string",
           "name": "PersonIds",
           "required": false,
@@ -22875,7 +22875,7 @@
         {
           "disabled": false,
           "document": "素材名称，数组长度限制：20。",
-          "example": "",
+          "example": "[\"素材\"]",
           "member": "string",
           "name": "Names",
           "required": false,
@@ -22884,7 +22884,7 @@
         {
           "disabled": false,
           "document": "素材标签，数组长度限制：20。",
-          "example": "",
+          "example": "[\"视频\"]",
           "member": "string",
           "name": "Tags",
           "required": false,
@@ -22893,7 +22893,7 @@
         {
           "disabled": false,
           "document": "分页偏移量，默认值：0。",
-          "example": "",
+          "example": "0",
           "member": "uint64",
           "name": "Offset",
           "required": false,
@@ -22902,7 +22902,7 @@
         {
           "disabled": false,
           "document": "返回记录条数，默认值：100，最大值：100。",
-          "example": "",
+          "example": "100",
           "member": "uint64",
           "name": "Limit",
           "required": false,
@@ -22917,7 +22917,7 @@
         {
           "disabled": false,
           "document": "符合条件的记录总数。",
-          "example": "",
+          "example": "1",
           "member": "uint64",
           "name": "TotalCount",
           "output_required": true,
@@ -22927,7 +22927,7 @@
         {
           "disabled": false,
           "document": "素材信息。",
-          "example": "",
+          "example": "无",
           "member": "AiSamplePerson",
           "name": "PersonSet",
           "output_required": true,
@@ -23367,7 +23367,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "智能擦除模板唯一标识过滤条件，数组长度限制：100。",
+          "document": "<p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>",
           "example": "[30]",
           "member": "int64",
           "name": "Definitions",
@@ -23376,7 +23376,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量，默认值：0。",
+          "document": "<p>分页偏移量，默认值：0。</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -23385,7 +23385,7 @@
         },
         {
           "disabled": false,
-          "document": "返回记录条数，默认值：10，最大值：100。",
+          "document": "<p>返回记录条数，默认值：10，最大值：100。</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -23394,7 +23394,7 @@
         },
         {
           "disabled": false,
-          "document": "模板类型过滤条件，不填则返回所有，可选值：\n* Preset：系统预置模板；\n* Custom：用户自定义模板。",
+          "document": "<p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>",
           "example": "Preset",
           "member": "string",
           "name": "Type",
@@ -23403,8 +23403,8 @@
         },
         {
           "disabled": false,
-          "document": "智能擦除模板擦除类型过滤条件。\n- subtitle 去字幕\n- watermark 去水印\n- privacy 隐私保护",
-          "example": "擦除模板类型",
+          "document": "<p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>",
+          "example": "subtitle",
           "member": "string",
           "name": "EraseType",
           "required": false,
@@ -23412,7 +23412,7 @@
         },
         {
           "disabled": false,
-          "document": "智能擦除模板名过滤条件，长度限制：64 个字符。",
+          "document": "<p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>",
           "example": "擦除模板1",
           "member": "string",
           "name": "Name",
@@ -23427,7 +23427,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "符合过滤条件的记录总数。",
+          "document": "<p>符合过滤条件的记录总数。</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -23437,7 +23437,7 @@
         },
         {
           "disabled": false,
-          "document": "智能擦除模板详情列表。",
+          "document": "<p>智能擦除模板详情列表。</p>",
           "example": "无",
           "member": "SmartEraseTemplateItem",
           "name": "SmartEraseTemplateSet",
@@ -23551,8 +23551,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定时间点截图模板唯一标识过滤条件，数组长度限制：100。",
-          "example": "10001",
+          "document": "<p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>",
+          "example": "[10001]",
           "member": "uint64",
           "name": "Definitions",
           "required": false,
@@ -23560,7 +23560,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量，默认值：0。",
+          "document": "<p>分页偏移量，默认值：0。</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -23569,7 +23569,7 @@
         },
         {
           "disabled": false,
-          "document": "返回记录条数，默认值：10，最大值：100。",
+          "document": "<p>返回记录条数，默认值：10，最大值：100。</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -23578,7 +23578,7 @@
         },
         {
           "disabled": false,
-          "document": "模板类型过滤条件，可选值：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
+          "document": "<p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>",
           "example": "Preset",
           "member": "string",
           "name": "Type",
@@ -23587,7 +23587,7 @@
         },
         {
           "disabled": false,
-          "document": "指定时间点截图模板标识过滤条件，长度限制：64 个字符。",
+          "document": "<p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>",
           "example": "截图模板",
           "member": "string",
           "name": "Name",
@@ -23602,7 +23602,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "符合过滤条件的记录总数。",
+          "document": "<p>符合过滤条件的记录总数。</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -23612,7 +23612,7 @@
         },
         {
           "disabled": false,
-          "document": "指定时间点截图模板详情列表。",
+          "document": "<p>指定时间点截图模板详情列表。</p>",
           "example": "无",
           "member": "SnapshotByTimeOffsetTemplate",
           "name": "SnapshotByTimeOffsetTemplateSet",
@@ -27104,7 +27104,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "编排唯一表示。",
+          "document": "<p>编排唯一标识。</p>",
           "example": "0",
           "member": "int64",
           "name": "ScheduleId",
@@ -28571,7 +28571,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "调用后端接口名称。",
+          "document": "<p>调用后端接口名称。</p>",
           "example": "ExampleFunc",
           "member": "string",
           "name": "FunctionName",
@@ -28580,8 +28580,8 @@
         },
         {
           "disabled": false,
-          "document": "接口参数，具体参数格式调用时与后端协调。",
-          "example": "XXX",
+          "document": "<p>接口参数，具体参数格式调用时与后端协调。</p>",
+          "example": "ExampleArg",
           "member": "string",
           "name": "FunctionArg",
           "required": true,
@@ -28595,8 +28595,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "处理结果打包后的字符串，具体与后台一同协调。",
-          "example": "XXX",
+          "document": "<p>处理结果打包后的字符串，具体与后台一同协调。</p>",
+          "example": "ExampleResult",
           "member": "string",
           "name": "Result",
           "output_required": true,
@@ -30428,7 +30428,7 @@
         {
           "disabled": false,
           "document": "<p>图层在画布中的位置与尺寸，必填。长度为 4 的数组 [X1, Y1, X2, Y2]：左上角 + 右下角坐标，要求 X2 &gt; X1、Y2 &gt;    Y1。</p><p>两种语义（与图片擦除能力的 BoundingBox 对齐）：</p><ul><li>像素：坐标值，取值范围 [-10240,    10240]，允许为负或超出画布（超出部分被裁掉）；</li><li>比例：各值 ∈ [-1, 1]，按画布宽高换算（x 乘画布宽、y    乘画布高）。</li></ul><p>图层会缩放填满该矩形；超出画布的部分一律裁掉，输出尺寸恒等于画布尺寸。</p>",
-          "example": "[0]",
+          "example": "[0,509,594,717]",
           "member": "float",
           "name": "BoundingBox",
           "output_required": false,
@@ -32397,7 +32397,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "录制模板唯一标识。",
+          "document": "<p>录制模板唯一标识。</p>",
           "example": "20001",
           "member": "int64",
           "name": "Definition",
@@ -32407,8 +32407,8 @@
         },
         {
           "disabled": false,
-          "document": "HLS 配置参数",
-          "example": "hls",
+          "document": "<p>HLS 配置参数</p>",
+          "example": "无",
           "member": "HLSConfigureInfo",
           "name": "HLSConfigure",
           "output_required": false,
@@ -32417,8 +32417,8 @@
         },
         {
           "disabled": false,
-          "document": "MP4配置参数",
-          "example": "{\"interval\":600}",
+          "document": "<p>MP4配置参数</p>",
+          "example": "无",
           "member": "MP4ConfigureInfo",
           "name": "MP4Configure",
           "output_required": false,
@@ -32427,7 +32427,7 @@
         },
         {
           "disabled": false,
-          "document": "录制模板名称。",
+          "document": "<p>录制模板名称。</p>",
           "example": "录制模板",
           "member": "string",
           "name": "Name",
@@ -32437,7 +32437,7 @@
         },
         {
           "disabled": false,
-          "document": "模板描述信息。",
+          "document": "<p>模板描述信息。</p>",
           "example": "默认录制模板",
           "member": "string",
           "name": "Comment",
@@ -32447,8 +32447,8 @@
         },
         {
           "disabled": false,
-          "document": "模板类型，取值：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
-          "example": "Preset或Custom",
+          "document": "<p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>",
+          "example": "Preset",
           "member": "string",
           "name": "Type",
           "output_required": true,
@@ -32457,7 +32457,7 @@
         },
         {
           "disabled": false,
-          "document": "模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2023-10-23T22:30:00+08:00",
           "member": "string",
           "name": "CreateTime",
@@ -32467,7 +32467,7 @@
         },
         {
           "disabled": false,
-          "document": "模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2023-10-23T22:30:00+08:00",
           "member": "string",
           "name": "UpdateTime",
@@ -32477,7 +32477,7 @@
         },
         {
           "disabled": false,
-          "document": "录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。",
+          "document": "<p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>",
           "example": "video",
           "member": "string",
           "name": "RecordType",
@@ -37445,7 +37445,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "雪碧图模板唯一标识。",
+          "document": "<p>雪碧图模板唯一标识。</p>",
           "example": "10001",
           "member": "uint64",
           "name": "Definition",
@@ -37454,7 +37454,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图模板名称，长度限制：64 个字符。",
+          "document": "<p>雪碧图模板名称，长度限制：64 个字符。</p>",
           "example": "雪碧图模板1",
           "member": "string",
           "name": "Name",
@@ -37463,8 +37463,8 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
-          "example": "54",
+          "document": "<p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
+          "example": "128",
           "member": "uint64",
           "name": "Width",
           "required": false,
@@ -37472,8 +37472,8 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
-          "example": "96",
+          "document": "<p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
+          "example": "128",
           "member": "uint64",
           "name": "Height",
           "required": false,
@@ -37481,7 +37481,7 @@
         },
         {
           "disabled": false,
-          "document": "分辨率自适应，可选值：\n<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>\n<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>\n默认值：open。",
+          "document": "<p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。",
           "example": "open",
           "member": "string",
           "name": "ResolutionAdaptive",
@@ -37490,7 +37490,7 @@
         },
         {
           "disabled": false,
-          "document": "采样类型，取值：\n<li>Percent：按百分比。</li>\n<li>Time：按时间间隔。</li>",
+          "document": "<p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>",
           "example": "Percent",
           "member": "string",
           "name": "SampleType",
@@ -37499,7 +37499,7 @@
         },
         {
           "disabled": false,
-          "document": "采样间隔。\n<li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>\n<li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>",
+          "document": "<p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>",
           "example": "10",
           "member": "uint64",
           "name": "SampleInterval",
@@ -37508,7 +37508,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的行数。",
+          "document": "<p>雪碧图中小图的行数。</p>",
           "example": "5",
           "member": "uint64",
           "name": "RowCount",
@@ -37517,7 +37517,7 @@
         },
         {
           "disabled": false,
-          "document": "雪碧图中小图的列数。",
+          "document": "<p>雪碧图中小图的列数。</p>",
           "example": "10",
           "member": "uint64",
           "name": "ColumnCount",
@@ -37526,8 +37526,8 @@
         },
         {
           "disabled": false,
-          "document": "填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：\n<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>\n<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>\n默认值：black 。",
-          "example": "black ",
+          "document": "<p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。",
+          "example": "black",
           "member": "string",
           "name": "FillType",
           "required": false,
@@ -37535,7 +37535,7 @@
         },
         {
           "disabled": false,
-          "document": "模板描述信息，长度限制：256 个字符。",
+          "document": "<p>模板描述信息，长度限制：256 个字符。</p>",
           "example": "雪碧图模板",
           "member": "string",
           "name": "Comment",
@@ -37544,7 +37544,7 @@
         },
         {
           "disabled": false,
-          "document": "图片格式，取值可以为 jpg、png、webp。",
+          "document": "<p>图片格式，取值可以为 jpg、png、webp。</p>",
           "example": "jpg",
           "member": "string",
           "name": "Format",
@@ -38278,7 +38278,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "编排唯一标识。",
+          "document": "<p>编排唯一标识。</p>",
           "example": "20010",
           "member": "int64",
           "name": "ScheduleId",
@@ -38287,7 +38287,7 @@
         },
         {
           "disabled": false,
-          "document": "编排名称。",
+          "document": "<p>编排名称。</p>",
           "example": "编排1",
           "member": "string",
           "name": "ScheduleName",
@@ -38296,7 +38296,7 @@
         },
         {
           "disabled": false,
-          "document": "编排绑定的触发规则。",
+          "document": "<p>编排绑定的触发规则。</p>",
           "example": "无",
           "member": "WorkflowTrigger",
           "name": "Trigger",
@@ -38305,7 +38305,7 @@
         },
         {
           "disabled": false,
-          "document": "编排任务列表。\n注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。",
+          "document": "<p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>",
           "example": "无",
           "member": "Activity",
           "name": "Activities",
@@ -38314,7 +38314,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理的文件输出存储位置。",
+          "document": "<p>媒体处理的文件输出存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -38323,7 +38323,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。\n注意：如果设置为空，则表示取消老配置的OutputDir值。",
+          "document": "<p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>",
           "example": "/tmp/",
           "member": "string",
           "name": "OutputDir",
@@ -38332,7 +38332,7 @@
         },
         {
           "disabled": false,
-          "document": "任务的事件通知配置。",
+          "document": "<p>任务的事件通知配置。</p>",
           "example": "无",
           "member": "TaskNotifyConfig",
           "name": "TaskNotifyConfig",
@@ -38341,7 +38341,7 @@
         },
         {
           "disabled": false,
-          "document": "资源ID，需要保证对应资源是开启状态。",
+          "document": "<p>资源ID，需要保证对应资源是开启状态。</p>",
           "example": "974e52bf-****-fdeca9b2d290",
           "member": "string",
           "name": "ResourceId",
@@ -41395,7 +41395,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "图片处理的文件输入信息。",
+          "document": "<p>图片处理的文件输入信息。</p>",
           "example": "无",
           "member": "MediaInputInfo",
           "name": "InputInfo",
@@ -41404,7 +41404,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。",
+          "document": "<p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -41413,7 +41413,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。",
+          "document": "<p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>",
           "example": "/image/",
           "member": "string",
           "name": "OutputDir",
@@ -41422,7 +41422,7 @@
         },
         {
           "disabled": false,
-          "document": "输出路径，可以为相对路径或者绝对路径。\n若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。\n相对路径示例：\n<li>文件名_{变量名}.{format}</li>\n<li>文件名.{format}</li>\n绝对路径示例：\n<li>/自定义路径/文件名_{变量名}.{format}</li>\n如果不填，则默认为相对路径：{inputName}.{format}。",
+          "document": "<p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href=\"https://cloud.tencent.com/document/product/862/37039\">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。",
           "example": "{inputName}.{format}",
           "member": "string",
           "name": "OutputPath",
@@ -41431,7 +41431,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理模板唯一标识。\n图片模板功能内测中，如需使用请提交工单申请。",
+          "document": "<p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>",
           "example": "20001",
           "member": "uint64",
           "name": "Definition",
@@ -41440,7 +41440,7 @@
         },
         {
           "disabled": false,
-          "document": "资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。",
+          "document": "<p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>",
           "example": "vts-24000-0",
           "member": "string",
           "name": "ResourceId",
@@ -41449,7 +41449,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理参数。",
+          "document": "<p>图片处理参数。</p>",
           "example": "无",
           "member": "ImageTaskInput",
           "name": "ImageTask",
@@ -41458,7 +41458,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理编排场景 ID。\n\n- 30000：文字水印擦除\n- 30010：图片扩展\n- 30100：换装场景",
+          "document": "<p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>",
           "example": "30000",
           "member": "uint64",
           "name": "ScheduleId",
@@ -41467,7 +41467,7 @@
         },
         {
           "disabled": false,
-          "document": "图片处理附加参数。",
+          "document": "<p>图片处理附加参数。</p>",
           "example": "无",
           "member": "AddOnParameter",
           "name": "AddOnParameter",
@@ -41476,7 +41476,16 @@
         },
         {
           "disabled": false,
-          "document": "图片处理拓展参数。",
+          "document": "<p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>",
+          "example": "无",
+          "member": "TaskNotifyConfig",
+          "name": "TaskNotifyConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片处理拓展参数。</p>",
           "example": "{\"FilterConfig\":{\"Switch\":\"ON\"}}",
           "member": "string",
           "name": "StdExtInfo",
@@ -41491,7 +41500,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务 ID。",
+          "document": "<p>任务 ID。</p>",
           "example": "125xxx65-procedurev2-bffb15f07530b57bc1aabb01fac74bca",
           "member": "string",
           "name": "TaskId",
@@ -42893,7 +42902,7 @@
         {
           "disabled": false,
           "document": "<p>任务ID</p>",
-          "example": "4deda860-a9a0-47e3-81f1-00cadf02a44c",
+          "example": "251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0",
           "member": "string",
           "name": "TaskId",
           "required": false,
@@ -44053,7 +44062,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作流 ID。",
+          "document": "<p>工作流 ID。</p>",
           "example": "10",
           "member": "int64",
           "name": "WorkflowId",
@@ -44062,8 +44071,8 @@
         },
         {
           "disabled": false,
-          "document": "工作流名称，最多128字符。同一个用户该名称唯一。",
-          "example": "“”",
+          "document": "<p>工作流名称，最多128字符。同一个用户该名称唯一。</p>",
+          "example": "工作流1",
           "member": "string",
           "name": "WorkflowName",
           "required": true,
@@ -44071,7 +44080,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。",
+          "document": "<p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>",
           "example": "无",
           "member": "WorkflowTrigger",
           "name": "Trigger",
@@ -44080,7 +44089,7 @@
         },
         {
           "disabled": false,
-          "document": "视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。",
+          "document": "<p>视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -44089,8 +44098,8 @@
         },
         {
           "disabled": false,
-          "document": "视频处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。\n如果不填，表示与触发文件所在的目录一致，即`{inputDir}`。",
-          "example": "无",
+          "document": "<p>视频处理生成的文件输出的目标目录，必须以 / 开头和结尾，如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致，即<code>{inputDir}</code>。</p>",
+          "example": "/movie/test/",
           "member": "string",
           "name": "OutputDir",
           "required": false,
@@ -44098,7 +44107,7 @@
         },
         {
           "disabled": false,
-          "document": "视频处理类型任务参数。",
+          "document": "<p>视频处理类型任务参数。</p>",
           "example": "无",
           "member": "MediaProcessTaskInput",
           "name": "MediaProcessTask",
@@ -44107,7 +44116,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容审核类型任务参数。",
+          "document": "<p>视频内容审核类型任务参数。</p>",
           "example": "无",
           "member": "AiContentReviewTaskInput",
           "name": "AiContentReviewTask",
@@ -44116,7 +44125,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容分析类型任务参数。",
+          "document": "<p>视频内容分析类型任务参数。</p>",
           "example": "无",
           "member": "AiAnalysisTaskInput",
           "name": "AiAnalysisTask",
@@ -44125,7 +44134,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容识别类型任务参数。",
+          "document": "<p>视频内容识别类型任务参数。</p>",
           "example": "无",
           "member": "AiRecognitionTaskInput",
           "name": "AiRecognitionTask",
@@ -44134,8 +44143,8 @@
         },
         {
           "disabled": false,
-          "document": "工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。",
-          "example": "无",
+          "document": "<p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
+          "example": "0",
           "member": "int64",
           "name": "TaskPriority",
           "required": false,
@@ -44143,7 +44152,7 @@
         },
         {
           "disabled": false,
-          "document": "任务的事件通知信息，不填代表不获取事件通知。",
+          "document": "<p>任务的事件通知信息，不填代表不获取事件通知。</p>",
           "example": "无",
           "member": "TaskNotifyConfig",
           "name": "TaskNotifyConfig",
@@ -44274,7 +44283,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "S3 bucket。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>S3 bucket。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "mps-us-125678",
           "member": "string",
           "name": "S3Bucket",
@@ -44285,8 +44294,8 @@
         },
         {
           "disabled": false,
-          "document": "S3 bucket 对应的区域，目前支持：  \nus-east-1  \neu-west-3\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "us-east-1 ",
+          "document": "<p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "us-east-1",
           "member": "string",
           "name": "S3Region",
           "output_required": false,
@@ -44296,7 +44305,7 @@
         },
         {
           "disabled": false,
-          "document": "S3 bucket 中的媒体资源路径。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>S3 bucket 中的媒体资源路径。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "/test.mp4",
           "member": "string",
           "name": "S3Object",
@@ -44307,7 +44316,7 @@
         },
         {
           "disabled": false,
-          "document": "AWS 内网访问 媒体资源的秘钥id。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>AWS 内网访问 媒体资源的密钥id。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "6bb5******eff",
           "member": "string",
           "name": "S3SecretId",
@@ -44318,7 +44327,7 @@
         },
         {
           "disabled": false,
-          "document": "AWS 内网访问 媒体资源的秘钥key。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>AWS 内网访问 媒体资源的密钥key。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "6bbc5******eff",
           "member": "string",
           "name": "S3SecretKey",
@@ -44335,7 +44344,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "S3 bucket。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>S3 bucket。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "mps-test",
           "member": "string",
           "name": "S3Bucket",
@@ -44346,7 +44355,7 @@
         },
         {
           "disabled": false,
-          "document": "S3 bucket 对应的区域。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>S3 bucket 对应的区域。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "us-east-1",
           "member": "string",
           "name": "S3Region",
@@ -44357,7 +44366,7 @@
         },
         {
           "disabled": false,
-          "document": "AWS 内网上传 媒体资源的秘钥id。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>AWS 内网上传 媒体资源的密钥id。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "AKI**********5W",
           "member": "string",
           "name": "S3SecretId",
@@ -44368,7 +44377,7 @@
         },
         {
           "disabled": false,
-          "document": "AWS 内网上传 媒体资源的秘钥key。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>AWS 内网上传 媒体资源的密钥key。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "d6abvc123********ABCS",
           "member": "string",
           "name": "S3SecretKey",
@@ -45662,7 +45671,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "编排任务 ID。",
+          "document": "<p>编排任务 ID。</p>",
           "example": "2xxxxx123-ScheduleTask-1sbhsbhbhactest3a3aacxxx123",
           "member": "string",
           "name": "TaskId",
@@ -45672,8 +45681,8 @@
         },
         {
           "disabled": false,
-          "document": "任务流状态，取值：\n<li>PROCESSING：处理中；</li>\n<li>FINISH：已完成。</li>",
-          "example": "FAIL",
+          "document": "<p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>",
+          "example": "FINISH",
           "member": "string",
           "name": "Status",
           "output_required": true,
@@ -45682,7 +45691,7 @@
         },
         {
           "disabled": false,
-          "document": "源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。",
+          "document": "<p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>",
           "example": "70000",
           "member": "int64",
           "name": "ErrCode",
@@ -45692,7 +45701,7 @@
         },
         {
           "disabled": false,
-          "document": "源异常时返回对应异常Message，否则请使用各个具体任务的 Message。",
+          "document": "<p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>",
           "example": "source file err",
           "member": "string",
           "name": "Message",
@@ -45702,8 +45711,8 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理的目标文件信息。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "NULL",
+          "document": "<p>媒体处理的目标文件信息。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "MediaInputInfo",
           "name": "InputInfo",
           "output_required": true,
@@ -45712,8 +45721,8 @@
         },
         {
           "disabled": false,
-          "document": "原始视频的元信息。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "NULL",
+          "document": "<p>原始视频的元信息。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "MediaMetaData",
           "name": "MetaData",
           "output_required": true,
@@ -45722,8 +45731,8 @@
         },
         {
           "disabled": false,
-          "document": "编排任务输出。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "NULL",
+          "document": "<p>编排任务输出。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "ActivityResult",
           "name": "ActivityResultSet",
           "output_required": true,
@@ -46302,7 +46311,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "请求解密秘钥uri地址。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>请求解密秘钥uri地址。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "http://test.qq.com?vid=xxx",
           "member": "string",
           "name": "Uri",
@@ -46313,8 +46322,8 @@
         },
         {
           "disabled": false,
-          "document": "加密key(十六进制32字节字符串)。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "14367588ab31370e32ae000544bd007d",
+          "document": "<p>加密key(十六进制32字节字符串)。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "14367588ab**********000544bd007d",
           "member": "string",
           "name": "Key",
           "output_required": false,
@@ -46324,8 +46333,8 @@
         },
         {
           "disabled": false,
-          "document": "加密初始化向量(十六进制32字节字符串)。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "452ac1553f19b846e2f2c4cffd8f4a9b",
+          "document": "<p>加密初始化向量(十六进制32字节字符串)。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "452ac1553f1***********cffd8f4a9b",
           "member": "string",
           "name": "Vector",
           "output_required": false,
@@ -47951,7 +47960,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "时间点截图模板唯一标识。",
+          "document": "<p>时间点截图模板唯一标识。</p>",
           "example": "239287",
           "member": "uint64",
           "name": "Definition",
@@ -47961,7 +47970,7 @@
         },
         {
           "disabled": false,
-          "document": "模板类型，取值范围：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
+          "document": "<p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>",
           "example": "Custom",
           "member": "string",
           "name": "Type",
@@ -47971,7 +47980,7 @@
         },
         {
           "disabled": false,
-          "document": "时间点截图模板名称。",
+          "document": "<p>时间点截图模板名称。</p>",
           "example": "时间点截图模板",
           "member": "string",
           "name": "Name",
@@ -47981,7 +47990,7 @@
         },
         {
           "disabled": false,
-          "document": "模板描述信息。",
+          "document": "<p>模板描述信息。</p>",
           "example": "时间点截图模板",
           "member": "string",
           "name": "Comment",
@@ -47991,7 +48000,7 @@
         },
         {
           "disabled": false,
-          "document": "截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
+          "document": "<p>截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
           "example": "400",
           "member": "uint64",
           "name": "Width",
@@ -48001,7 +48010,7 @@
         },
         {
           "disabled": false,
-          "document": "截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。\n<li>当 Width、Height 均为 0，则分辨率同源；</li>\n<li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>\n<li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>\n<li>当 Width、Height 均非 0，则分辨率按用户指定。</li>\n默认值：0。",
+          "document": "<p>截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。",
           "example": "400",
           "member": "uint64",
           "name": "Height",
@@ -48011,7 +48020,7 @@
         },
         {
           "disabled": false,
-          "document": "分辨率自适应，可选值：\n<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>\n<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>\n默认值：open。",
+          "document": "<p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。",
           "example": "open",
           "member": "string",
           "name": "ResolutionAdaptive",
@@ -48021,7 +48030,7 @@
         },
         {
           "disabled": false,
-          "document": "图片格式。",
+          "document": "<p>图片格式。</p>",
           "example": "jpg",
           "member": "string",
           "name": "Format",
@@ -48031,7 +48040,7 @@
         },
         {
           "disabled": false,
-          "document": "模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2024-05-07T12:14:58Z",
           "member": "string",
           "name": "CreateTime",
@@ -48041,7 +48050,7 @@
         },
         {
           "disabled": false,
-          "document": "模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2024-05-07T12:15:39Z",
           "member": "string",
           "name": "UpdateTime",
@@ -48051,7 +48060,7 @@
         },
         {
           "disabled": false,
-          "document": "填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：\n<li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>\n<li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>\n<li>black：留白，保持视频宽高比不变，边缘剩余部分使用白色填充。</li>\n<li>black：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>\n默认值：black 。",
+          "document": "<p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充；</li><li>white：留白，保持视频宽高比不变，边缘剩余部分使用白色填充；</li><li>gauss：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>默认值：black 。",
           "example": "black",
           "member": "string",
           "name": "FillType",
@@ -48547,7 +48556,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源标记，该字段内容为用户自定义；\n支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。\n该字段对应Speke请求中的cid字段。\n注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。",
+          "document": "<p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>",
           "example": "123xx",
           "member": "string",
           "name": "ResourceId",
@@ -48558,7 +48567,7 @@
         },
         {
           "disabled": false,
-          "document": "DRM厂商访问地址，该字段内容从DRM厂商获取。\n\n注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密",
+          "document": "<p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>",
           "example": "https://fe.drmtoday.com/frontend/cpix/v1/xxxxx?ticket=xxxxx",
           "member": "string",
           "name": "KeyServerUrl",
@@ -48569,8 +48578,8 @@
         },
         {
           "disabled": false,
-          "document": "加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。",
-          "example": "452ac1553f19b846e2f2c4cffd8f4a9b",
+          "document": "<p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>",
+          "example": "452ac1553f19b******2**c*********",
           "member": "string",
           "name": "Vector",
           "output_required": false,
@@ -48580,7 +48589,7 @@
         },
         {
           "disabled": false,
-          "document": "加密方式，可选值：\ncbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；\ncenc：PlayReady，Widevine，Widevine+Playready支持；\n\n若不填\nFairPlay 默认cbcs;\nPlayReady，Widevine 默认cenc;\nWideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;\nWidevine+Playready默认cenc;",
+          "document": "<p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>",
           "example": "cbcs",
           "member": "string",
           "name": "EncryptionMethod",
@@ -48591,7 +48600,7 @@
         },
         {
           "disabled": false,
-          "document": "子流加密规则，默认 preset0\npreset0：全部子流使用同一个key加密；\npreset1：每个子流使用不同的key加密；\n",
+          "document": "<p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>",
           "example": "preset0",
           "member": "string",
           "name": "EncryptionPreset",
@@ -48857,6 +48866,15 @@
       "members": [
         {
           "disabled": false,
+          "document": "<p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>",
+          "example": "3.6",
+          "member": "string",
+          "name": "ModelVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>",
           "example": "a warrior holding a sword",
           "member": "string",
@@ -49019,7 +49037,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "字幕压制模块背景配置开关，0关闭，1开启，默认0",
+          "document": "<p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>",
           "example": "0",
           "member": "int64",
           "name": "SubtitleBoardConfigSwitch",
@@ -49030,7 +49048,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕背景底板的x轴坐标位置；支持像素和百分比格式：\n\n- 像素：Npx，N范围：[-4096,4096]。\n- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。\n\n默认值：0px。\n注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：\n![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)\n",
+          "document": "<p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "BoardX",
@@ -49041,7 +49059,7 @@
         },
         {
           "disabled": false,
-          "document": "BoardX单位, 0 像素，1百分比，默认为0，像素",
+          "document": "<p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>",
           "example": "0",
           "member": "int64",
           "name": "BoardXUnit",
@@ -49052,7 +49070,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕背景底板的y轴坐标位置；支持像素和百分比格式：\n\n- 像素：Npx，N范围：[0,4096]。\n- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。\n\n不传表示不开启字幕背景底板。\n注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：\n![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)\n",
+          "document": "<p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "BoardY",
@@ -49063,7 +49081,7 @@
         },
         {
           "disabled": false,
-          "document": "BoardY单位, 0 像素，1百分比，默认为0，像素",
+          "document": "<p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>",
           "example": "0",
           "member": "int64",
           "name": "BoardYUnit",
@@ -49074,7 +49092,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的宽度，正整数。\n- 代表像素时，取值范围：[0,4096]。\n- 代表百分数时，[0, 100]。\n开启底板且不填此值时，默认源视频宽像素的90%。\n",
+          "document": "<p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>",
           "example": "90",
           "member": "int64",
           "name": "BoardWidth",
@@ -49085,7 +49103,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的宽度单位，0 像素，1百分比，默认为0，像素\n",
+          "document": "<p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>",
           "example": "0",
           "member": "int64",
           "name": "BoardWidthUnit",
@@ -49096,7 +49114,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的高度，正整数。\n- 代表像素时，取值范围：[0,4096]。\n- 代表百分数时，[0, 100]。\n开启底板且不填此值时，默认为源视频高像素的15%。\n",
+          "document": "<p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>",
           "example": "15",
           "member": "int64",
           "name": "BoardHeight",
@@ -49107,7 +49125,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的高度单位，0 像素，1百分比，默认为0，像素\n",
+          "document": "<p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>",
           "example": "0",
           "member": "int64",
           "name": "BoardHeightUnit",
@@ -49118,7 +49136,7 @@
         },
         {
           "disabled": false,
-          "document": "底板颜色。格式：0xRRGGBB，\n默认值：0x000000（黑色）。",
+          "document": "<p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>",
           "example": "0x000000",
           "member": "string",
           "name": "BoardColor",
@@ -49129,7 +49147,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕背景板透明度，取值范围：[0, 1]\n<li>0：完全透明</li>\n<li>1：完全不透明</li>\n默认值：0.8。",
+          "document": "<p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。",
           "example": "0",
           "member": "float",
           "name": "BoardAlpha",
@@ -49179,7 +49197,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>",
+          "document": "<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>",
           "example": "50",
           "member": "int64",
           "name": "FontSize",
@@ -49213,7 +49231,7 @@
         {
           "disabled": false,
           "document": "<p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。",
-          "example": "0.0",
+          "example": "1",
           "member": "float",
           "name": "FontAlpha",
           "output_required": false,
@@ -49223,7 +49241,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "PosX",
@@ -49245,7 +49263,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "4",
           "member": "int64",
           "name": "PosY",
@@ -49530,7 +49548,7 @@
         {
           "disabled": false,
           "document": "<p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>",
-          "example": "0.0",
+          "example": "1",
           "member": "float",
           "name": "OutlineAlpha",
           "output_required": false,
@@ -49623,7 +49641,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "文字阴影配置开关，0关闭，1开启，默认0",
+          "document": "<p>文字阴影配置开关，0关闭，1开启，默认0</p>",
           "example": "0",
           "member": "int64",
           "name": "SubtitleShadowConfigSwitch",
@@ -49634,7 +49652,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影宽度，默认单位像素，底层默认值为0，无阴影\n",
+          "document": "<p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>",
           "example": "0.0",
           "member": "float",
           "name": "ShadowWidth",
@@ -49645,7 +49663,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影宽度单位， 0 像素，1百分比，默认为0，像素\n",
+          "document": "<p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>",
           "example": "0",
           "member": "int64",
           "name": "ShadowWidthUnit",
@@ -49656,7 +49674,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）\n",
+          "document": "<p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>",
           "example": "0x000000",
           "member": "string",
           "name": "ShadowColor",
@@ -49667,8 +49685,8 @@
         },
         {
           "disabled": false,
-          "document": "阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）\n",
-          "example": "0.0",
+          "document": "<p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>",
+          "example": "1",
           "member": "float",
           "name": "ShadowAlpha",
           "output_required": false,
@@ -49684,7 +49702,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "要压制到视频中的字幕文件地址。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>要压制到视频中的字幕文件地址。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "https://test-13xxxx46.cos.ap-nanjing.myqcloud.com/xxxxx/subtitle/1.srt",
           "member": "string",
           "name": "Path",
@@ -49695,7 +49713,7 @@
         },
         {
           "disabled": false,
-          "document": "指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。\n\n- 注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。\n\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。</p><ul><li>注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "StreamIndex",
@@ -49706,7 +49724,7 @@
         },
         {
           "disabled": false,
-          "document": "要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "MediaInputInfo",
           "name": "SubtitleFileInput",
@@ -49717,7 +49735,7 @@
         },
         {
           "disabled": false,
-          "document": "压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType\n",
+          "document": "<p>压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType</p>",
           "example": "无",
           "member": "MediaInputInfo",
           "name": "FontFileInput",
@@ -49728,7 +49746,7 @@
         },
         {
           "disabled": false,
-          "document": "字体类型，支持：\n<li>hei.ttf：黑体</li>\n<li>song.ttf：宋体</li>\n<li>kai.ttf（推荐）或 simkai.ttf：楷体</li>\n<li>msyh.ttf：微软雅黑</li>\n<li>msyhbd.ttf：微软雅黑加粗</li>\n<li>hkjgt.ttf：华康金刚体</li>\n<li>dhttx.ttf：典黑体特细</li>\n<li>xqgdzt.ttf：喜鹊古字典体</li>\n<li>qpcyt.ttf：巧拼超圆体</li>\n<li>arial.ttf：仅支持英文</li>\n<li>dinalternate.ttf：DIN Alternate Bold</li>\n<li>helveticalt.ttf：Helvetica</li>\n<li>helveticains.ttf：Helvetica Inserat</li>\n<li>trajanpro.ttf：TrajanPro-Bold</li>\n<li>korean.ttf：韩语</li>\n<li>japanese.ttf：日语</li>\n<li>thai.ttf：泰语</li>\n<li>roboto.ttf：Roboto</li>\n<li>notosans.ttf：NotoSans</li>\n<li>notosansthai.ttf：泰语NotoSansThai</li>\n<li>sarabun.ttf：泰语Sarabun</li>\n<li>kanit.ttf：泰语Kanit</li>\n<li>charmonman.ttf：泰语Charmonman</li>\n<li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li>\n<li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li>\n<li>notosanstc.ttf：粤语思源黑体NotoSansTC</li>\n<li>notosanskr.ttf：韩语NotoSansKR</li>\n<li>gothica1.ttf：韩语GothicA1</li>\n<li>nanummyeongjo.ttf：韩语NanumMyeongjo</li>\n<li>notosansjp.ttf：日语NotoSansJP</li>\n<li>notoserifjp.ttf：日语NotoSerifJP</li>\n<li>shipporimincho.ttf：日语ShipporiMincho</li>\n默认：hei.ttf 黑体。\n<br>注意：\n<li>楷体推荐使用kai.ttf</li>\n<li>填了FontFileInput时FontFileInput优先</li>\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字体类型，支持：</p><li>hei.ttf：黑体</li><li>song.ttf：宋体</li><li>kai.ttf（推荐）或 simkai.ttf：楷体</li><li>msyh.ttf：微软雅黑</li><li>msyhbd.ttf：微软雅黑加粗</li><li>hkjgt.ttf：华康金刚体</li><li>dhttx.ttf：典黑体特细</li><li>xqgdzt.ttf：喜鹊古字典体</li><li>qpcyt.ttf：巧拼超圆体</li><li>arial.ttf：仅支持英文</li><li>dinalternate.ttf：DIN Alternate Bold</li><li>helveticalt.ttf：Helvetica</li><li>helveticains.ttf：Helvetica Inserat</li><li>trajanpro.ttf：TrajanPro-Bold</li><li>korean.ttf：韩语</li><li>japanese.ttf：日语</li><li>thai.ttf：泰语</li><li>roboto.ttf：Roboto</li><li>notosans.ttf：NotoSans</li><li>notosansthai.ttf：泰语NotoSansThai</li><li>sarabun.ttf：泰语Sarabun</li><li>kanit.ttf：泰语Kanit</li><li>charmonman.ttf：泰语Charmonman</li><li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li><li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li><li>notosanstc.ttf：粤语思源黑体NotoSansTC</li><li>notosanskr.ttf：韩语NotoSansKR</li><li>gothica1.ttf：韩语GothicA1</li><li>nanummyeongjo.ttf：韩语NanumMyeongjo</li><li>notosansjp.ttf：日语NotoSansJP</li><li>notoserifjp.ttf：日语NotoSerifJP</li><li>shipporimincho.ttf：日语ShipporiMincho</li>默认：hei.ttf 黑体。<br>注意：<li>楷体推荐使用kai.ttf</li><li>填了FontFileInput时FontFileInput优先</li>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "kai.ttf",
           "member": "string",
           "name": "FontType",
@@ -49739,7 +49757,7 @@
         },
         {
           "disabled": false,
-          "document": "字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：\n\n- 像素：Npx，N范围：(0,4096]。\n- 百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。\n\n不填且字幕文件无设置时，默认源视频高度的5%。\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "50px",
           "member": "string",
           "name": "FontSize",
@@ -49750,7 +49768,7 @@
         },
         {
           "disabled": false,
-          "document": "字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0xFFFFFF",
           "member": "string",
           "name": "FontColor",
@@ -49761,7 +49779,7 @@
         },
         {
           "disabled": false,
-          "document": "文字透明度，取值范围：(0, 1]\n<li>0：完全透明</li>\n<li>1：完全不透明</li>\n默认值：1。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1.0",
           "member": "float",
           "name": "FontAlpha",
@@ -49772,7 +49790,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：\n\n- 像素：Npx，N范围：[0,4096]。\n- 百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。\n\n默认值：源视频高度*4%。\n注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：\n![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "4%",
           "member": "string",
           "name": "YPos",
@@ -49783,7 +49801,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕背景底板的y轴坐标位置；支持像素和百分比格式：\n\n- 像素：Npx，N范围：[0,4096]。\n- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。\n\n不传表示不开启字幕背景底板。\n注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：\n![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1%",
           "member": "string",
           "name": "BoardY",
@@ -49794,7 +49812,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的宽度，正整数。\n- 代表像素时，取值范围：[0,4096]。\n- 代表百分数时，[0, 100]。\n开启底板且不填此值时，默认源视频宽像素的90%。\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1920",
           "member": "int64",
           "name": "BoardWidth",
@@ -49805,7 +49823,7 @@
         },
         {
           "disabled": false,
-          "document": "底板的高度，正整数。\n- 代表像素时，取值范围：[0,4096]。\n- 代表百分数时，[0, 100]。\n开启底板且不填此值时，默认为源视频高像素的15%。\n\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "100",
           "member": "int64",
           "name": "BoardHeight",
@@ -49816,7 +49834,7 @@
         },
         {
           "disabled": false,
-          "document": "底板颜色。格式：0xRRGGBB，\n默认值：0x000000（黑色）。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0x000000",
           "member": "string",
           "name": "BoardColor",
@@ -49827,7 +49845,7 @@
         },
         {
           "disabled": false,
-          "document": "字幕背景板透明度，取值范围：[0, 1]\n<li>0：完全透明</li>\n<li>1：完全不透明</li>\n默认值：0.8。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.8",
           "member": "float",
           "name": "BoardAlpha",
@@ -49838,7 +49856,7 @@
         },
         {
           "disabled": false,
-          "document": "描边宽度。浮点数。\n- 代表像素值时， [0, 1000]。\n- 代表百分数时，[0, 100]。\n不填默认源视频高度的0.3%。\n",
+          "document": "<p>描边宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认源视频高度的0.3%。</li></ul>",
           "example": "1.0",
           "member": "float",
           "name": "OutlineWidth",
@@ -49849,7 +49867,7 @@
         },
         {
           "disabled": false,
-          "document": "描边颜色。6位16进制RGB。不填默认黑色。\n",
+          "document": "<p>描边颜色。6位16进制RGB。不填默认黑色。</p>",
           "example": "0x000000",
           "member": "string",
           "name": "OutlineColor",
@@ -49860,7 +49878,7 @@
         },
         {
           "disabled": false,
-          "document": "描边透明度。(0，1] 正浮点数。不填默认1，完全不透明\n",
+          "document": "<p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>",
           "example": "0.8",
           "member": "float",
           "name": "OutlineAlpha",
@@ -49871,7 +49889,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影宽度。浮点数。\n- 代表像素值时， [0, 1000]。\n- 代表百分数时，[0, 100]。\n不填默认无阴影。\n",
+          "document": "<p>阴影宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认无阴影。</li></ul>",
           "example": "1.0",
           "member": "float",
           "name": "ShadowWidth",
@@ -49882,7 +49900,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）\n",
+          "document": "<p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>",
           "example": "0x000000",
           "member": "string",
           "name": "ShadowColor",
@@ -49893,7 +49911,7 @@
         },
         {
           "disabled": false,
-          "document": "阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）\n",
+          "document": "<p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>",
           "example": "0.9",
           "member": "float",
           "name": "ShadowAlpha",
@@ -49904,7 +49922,7 @@
         },
         {
           "disabled": false,
-          "document": "行间距。正整数。\n- 代表像素值时， [0, 1000]。\n- 代表百分数时，[0, 100]。不填默认0。\n",
+          "document": "<p>行间距。正整数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。不填默认0。</li></ul>",
           "example": "5",
           "member": "int64",
           "name": "LineSpacing",
@@ -49915,7 +49933,7 @@
         },
         {
           "disabled": false,
-          "document": "对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。\n",
+          "document": "<p>对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。</p>",
           "example": "bottom",
           "member": "string",
           "name": "Alignment",
@@ -49926,7 +49944,7 @@
         },
         {
           "disabled": false,
-          "document": "默认0。为1时BoardWidth代表百分之几，以视频宽为基准\n",
+          "document": "<p>默认0。为1时BoardWidth代表百分之几，以视频宽为基准</p>",
           "example": "1",
           "member": "int64",
           "name": "BoardWidthUnit",
@@ -49937,7 +49955,7 @@
         },
         {
           "disabled": false,
-          "document": "默认0。为1时BoardHeight代表百分之几，以视频高为基准\n",
+          "document": "<p>默认0。为1时BoardHeight代表百分之几，以视频高为基准</p>",
           "example": "1",
           "member": "int64",
           "name": "BoardHeightUnit",
@@ -49948,7 +49966,7 @@
         },
         {
           "disabled": false,
-          "document": "默认0。为1时OutlineWidth代表百分之几，以视频高为基准\n",
+          "document": "<p>默认0。为1时OutlineWidth代表百分之几，以视频高为基准</p>",
           "example": "1",
           "member": "int64",
           "name": "OutlineWidthUnit",
@@ -49959,7 +49977,7 @@
         },
         {
           "disabled": false,
-          "document": "默认0。为1时ShadowWidth代表百分之几，以视频高为基准\n",
+          "document": "<p>默认0。为1时ShadowWidth代表百分之几，以视频高为基准</p>",
           "example": "1",
           "member": "int64",
           "name": "ShadowWidthUnit",
@@ -49970,7 +49988,7 @@
         },
         {
           "disabled": false,
-          "document": "默认0。为1时LineSpacing代表百分之几，以视频高为基准\n",
+          "document": "<p>默认0。为1时LineSpacing代表百分之几，以视频高为基准</p>",
           "example": "1",
           "member": "int64",
           "name": "LineSpacingUnit",
@@ -50518,8 +50536,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "媒体处理输出对象存储位置的类型，支持：\n<li>COS：COS存储</li>\n<li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li>\n<li> VOD：点播专业版 </li>",
-          "example": "NULL",
+          "document": "<p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>",
+          "example": "COS",
           "member": "string",
           "name": "Type",
           "output_required": true,
@@ -50529,7 +50547,7 @@
         },
         {
           "disabled": false,
-          "document": "当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CosOutputStorage",
           "name": "CosOutputStorage",
@@ -50540,7 +50558,7 @@
         },
         {
           "disabled": false,
-          "document": "当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "S3OutputStorage",
           "name": "S3OutputStorage",
@@ -50551,7 +50569,7 @@
         },
         {
           "disabled": false,
-          "document": "当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "VODOutputStorage",
           "name": "VODOutputStorage",
@@ -51769,7 +51787,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "转码模板唯一标识。",
+          "document": "<p>转码模板唯一标识。</p>",
           "example": "0",
           "member": "string",
           "name": "Definition",
@@ -51779,7 +51797,7 @@
         },
         {
           "disabled": false,
-          "document": "封装格式，取值：mp4、flv、hls、mp3、flac、ogg。",
+          "document": "<p>封装格式，取值：mp4、flv、hls、mp3、flac、ogg。</p>",
           "example": "mp4",
           "member": "string",
           "name": "Container",
@@ -51789,7 +51807,7 @@
         },
         {
           "disabled": false,
-          "document": "转码模板名称。",
+          "document": "<p>转码模板名称。</p>",
           "example": "transcode1",
           "member": "string",
           "name": "Name",
@@ -51799,7 +51817,7 @@
         },
         {
           "disabled": false,
-          "document": "模板描述信息。",
+          "document": "<p>模板描述信息。</p>",
           "example": "转码模板1",
           "member": "string",
           "name": "Comment",
@@ -51809,7 +51827,7 @@
         },
         {
           "disabled": false,
-          "document": "模板类型，取值：\n<li>Preset：系统预置模板；</li>\n<li>Custom：用户自定义模板。</li>",
+          "document": "<p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>",
           "example": "Custom",
           "member": "string",
           "name": "Type",
@@ -51819,7 +51837,7 @@
         },
         {
           "disabled": false,
-          "document": "是否去除视频数据，取值：\n<li>0：保留；</li>\n<li>1：去除。</li>",
+          "document": "<p>是否去除视频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>",
           "example": "0",
           "member": "int64",
           "name": "RemoveVideo",
@@ -51829,7 +51847,7 @@
         },
         {
           "disabled": false,
-          "document": "是否去除音频数据，取值：\n<li>0：保留；</li>\n<li>1：去除。</li>",
+          "document": "<p>是否去除音频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>",
           "example": "0",
           "member": "int64",
           "name": "RemoveAudio",
@@ -51839,7 +51857,7 @@
         },
         {
           "disabled": false,
-          "document": "视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。",
+          "document": "<p>视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。</p>",
           "example": "无",
           "member": "VideoTemplateInfo",
           "name": "VideoTemplate",
@@ -51849,7 +51867,7 @@
         },
         {
           "disabled": false,
-          "document": "音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。",
+          "document": "<p>音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。</p>",
           "example": "无",
           "member": "AudioTemplateInfo",
           "name": "AudioTemplate",
@@ -51859,7 +51877,7 @@
         },
         {
           "disabled": false,
-          "document": "极速高清转码参数。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>极速高清转码参数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TEHDConfig",
           "name": "TEHDConfig",
@@ -51869,7 +51887,7 @@
         },
         {
           "disabled": false,
-          "document": "封装格式过滤条件，可选值：\n<li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li>\n<li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>",
+          "document": "<p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>",
           "example": "Video",
           "member": "string",
           "name": "ContainerType",
@@ -51879,7 +51897,7 @@
         },
         {
           "disabled": false,
-          "document": "模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2023-10-17T14:59:45.123Z",
           "member": "string",
           "name": "CreateTime",
@@ -51889,7 +51907,7 @@
         },
         {
           "disabled": false,
-          "document": "模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>模板最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2023-11-17T14:59:45.123Z",
           "member": "string",
           "name": "UpdateTime",
@@ -51899,7 +51917,7 @@
         },
         {
           "disabled": false,
-          "document": "音视频增强配置。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>音视频增强配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "EnhanceConfig",
           "name": "EnhanceConfig",
@@ -51909,7 +51927,7 @@
         },
         {
           "disabled": false,
-          "document": "转码模板别名称。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>转码模板别名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "mps_transcode1",
           "member": "string",
           "name": "AliasName",
@@ -52995,7 +53013,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户自定文本审核任务开关，可选值：\n<li>ON：开启自定义文本审核任务；</li>\n<li>OFF：关闭自定义文本审核任务。</li>",
+          "document": "<p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>",
           "example": "ON",
           "member": "string",
           "name": "Switch",
@@ -53006,7 +53024,7 @@
         },
         {
           "disabled": false,
-          "document": "用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。\n标签个数最多 10 个，每个标签长度最多 16 个字符。",
+          "document": "<p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>",
           "example": "[\"自定义文本过滤标签1\"]",
           "member": "string",
           "name": "LabelSet",
@@ -53017,7 +53035,7 @@
         },
         {
           "disabled": false,
-          "document": "判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。",
+          "document": "<p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。</p>",
           "example": "100",
           "member": "int64",
           "name": "BlockConfidence",
@@ -53028,7 +53046,7 @@
         },
         {
           "disabled": false,
-          "document": "判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。",
+          "document": "<p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。</p>",
           "example": "85",
           "member": "int64",
           "name": "ReviewConfidence",
@@ -53045,7 +53063,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户自定文本审核任务开关，可选值：\n<li>ON：开启自定义文本审核任务；</li>\n<li>OFF：关闭自定义文本审核任务。</li>",
+          "document": "<p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>",
           "example": "ON",
           "member": "string",
           "name": "Switch",
@@ -53054,7 +53072,7 @@
         },
         {
           "disabled": false,
-          "document": "用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。\n标签个数最多 10 个，每个标签长度最多 16 个字符。",
+          "document": "<p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>",
           "example": "[\"entertainment\", \"sport\"]",
           "member": "string",
           "name": "LabelSet",
@@ -53063,7 +53081,7 @@
         },
         {
           "disabled": false,
-          "document": "判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。",
+          "document": "<p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。</p>",
           "example": "90",
           "member": "int64",
           "name": "BlockConfidence",
@@ -53072,7 +53090,7 @@
         },
         {
           "disabled": false,
-          "document": "判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。",
+          "document": "<p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。</p>",
           "example": "80",
           "member": "int64",
           "name": "ReviewConfidence",
@@ -54256,7 +54274,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>",
+          "document": "<p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>",
           "example": "male",
           "member": "string",
           "name": "Gender",
@@ -54849,8 +54867,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作流 ID。",
-          "example": "435xxx",
+          "document": "<p>工作流 ID。</p>",
+          "example": "435",
           "member": "int64",
           "name": "WorkflowId",
           "output_required": true,
@@ -54859,7 +54877,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流名称。",
+          "document": "<p>工作流名称。</p>",
           "example": "workname",
           "member": "string",
           "name": "WorkflowName",
@@ -54869,7 +54887,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流状态，取值范围：\n<li>Enabled：已启用，</li>\n<li>Disabled：已禁用。</li>",
+          "document": "<p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>",
           "example": "Enabled",
           "member": "string",
           "name": "Status",
@@ -54879,7 +54897,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。",
+          "document": "<p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>",
           "example": "无",
           "member": "WorkflowTrigger",
           "name": "Trigger",
@@ -54889,7 +54907,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理的文件输出存储位置。",
+          "document": "<p>媒体处理的文件输出存储位置。</p>",
           "example": "无",
           "member": "TaskOutputStorage",
           "name": "OutputStorage",
@@ -54899,7 +54917,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理类型任务参数。",
+          "document": "<p>媒体处理类型任务参数。</p>",
           "example": "无",
           "member": "MediaProcessTaskInput",
           "name": "MediaProcessTask",
@@ -54909,7 +54927,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容审核类型任务参数。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>视频内容审核类型任务参数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AiContentReviewTaskInput",
           "name": "AiContentReviewTask",
@@ -54919,7 +54937,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容分析类型任务参数。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>视频内容分析类型任务参数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AiAnalysisTaskInput",
           "name": "AiAnalysisTask",
@@ -54929,7 +54947,7 @@
         },
         {
           "disabled": false,
-          "document": "视频内容识别类型任务参数。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>视频内容识别类型任务参数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AiRecognitionTaskInput",
           "name": "AiRecognitionTask",
@@ -54939,7 +54957,7 @@
         },
         {
           "disabled": false,
-          "document": "任务的事件通知信息，不填代表不获取事件通知。",
+          "document": "<p>任务的事件通知信息，不填代表不获取事件通知。</p>",
           "example": "无",
           "member": "TaskNotifyConfig",
           "name": "TaskNotifyConfig",
@@ -54949,7 +54967,7 @@
         },
         {
           "disabled": false,
-          "document": "任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。",
+          "document": "<p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
           "example": "0",
           "member": "int64",
           "name": "TaskPriority",
@@ -54959,7 +54977,7 @@
         },
         {
           "disabled": false,
-          "document": "媒体处理生成的文件输出的目标目录，如`/movie/201907/`。",
+          "document": "<p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>",
           "example": "/output/",
           "member": "string",
           "name": "OutputDir",
@@ -54969,7 +54987,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>工作流创建时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2024-03-21T18:12:49+08:00",
           "member": "string",
           "name": "CreateTime",
@@ -54979,7 +54997,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。",
+          "document": "<p>工作流最后修改时间，使用 <a href=\"https://cloud.tencent.com/document/product/862/37710#52\">ISO 日期格式</a>。</p>",
           "example": "2024-03-21T18:12:49+08:00",
           "member": "string",
           "name": "UpdateTime",

@@ -158,6 +158,14 @@
         "title": "创建实时编辑数字人"
       }
     ],
+    "CreateAvatarRealtimeSession": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png\",\n    \"ActionEnabled\": true,\n    \"ActionLibraryId\": \"0\",\n    \"Moderation\": \"disabled\",\n    \"IdleMotionEnabled\": \"false\",\n    \"PublishCdnUrl\": \"rtmp://5000.livepush.myqcloud.com/live/vidu_s2_avatar_test?txSecret=3f935d243a3ee2f49cf5784d68b9b43f&txTime=6c05602e\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"LiveId\": \"1017622645455200256\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"f1f1a27d-9e5f-4670-a9ba-0d74985cedfb\"\n    }\n}",
+        "title": "创建实时会话数字人"
+      }
+    ],
     "CreateCaster": [
       {
         "document": "请求创建导播台",
@@ -850,6 +858,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\"\n}",
         "output": "{\n    \"Response\": {\n        \"CallMode\": \"video\",\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"CreatedAt\": \"1792050995\",\n        \"EndTime\": \"0\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Phase\": \"active\",\n        \"StartTime\": \"1792050998\",\n        \"Status\": \"on_live\",\n        \"TraceId\": \"82e7b0074f492b41ca0152ae7e608ef3\",\n        \"RequestId\": \"e568960c-4894-4670-9e30-e3242f0ee5da\"\n    }\n}",
         "title": "查询实时会话状态"
+      }
+    ],
+    "DescribeAvatarRealtimeSession": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CallMode\": \"video\",\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"CreatedAt\": \"1794291661\",\n        \"EndTime\": \"0\",\n        \"LiveId\": \"1017622645455200256\",\n        \"StartTime\": \"1794291663\",\n        \"Status\": \"on_live\",\n        \"TraceId\": \"d113dfbb2639833a35e2e755a730a616\",\n        \"RequestId\": \"beceec38-f161-44a8-b878-37d92de90c98\"\n    }\n}",
+        "title": "获取实时会话流信息"
       }
     ],
     "DescribeBackupStreamList": [
@@ -1804,6 +1820,14 @@
         "title": "请求示例"
       }
     ],
+    "InterruptAvatarRealtime": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: InterruptAvatarRealtime\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"LiveId\": \"1017622645455200256\",\n        \"RequestId\": \"7de691a8-adde-466d-b51f-c1a68b4160a2\"\n    }\n}",
+        "title": "打断实时会话"
+      }
+    ],
     "ModifyAuditKeywordLib": [
       {
         "document": "",
@@ -2068,6 +2092,14 @@
         "title": "请求示例"
       }
     ],
+    "SendAvatarRealtimeText": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SendAvatarRealtimeText\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\",\n    \"Text\": \"你好呀，我叫小雅\",\n    \"AudioUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/251006357_1513228069406219337.wav\",\n    \"ActionText\": \"微笑，打招呼\",\n    \"Interrupt\": false,\n    \"Voice\": \"Chinese (Mandarin)_News_Anchor\",\n    \"Speed\": \"1.0\",\n    \"EnableLLM\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"AudioUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/251006357_1513228069406219337.wav\",\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"DurationMs\": 106603,\n        \"LiveId\": \"1017622645455200256\",\n        \"RequestId\": \"18824354-fd15-4d0e-b3f0-1a769129d5b2\"\n    }\n}",
+        "title": "发送实时会话文本"
+      }
+    ],
     "SendLiveCloudEffect": [
       {
         "document": "",
@@ -2128,6 +2160,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\"\n}",
         "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"RequestId\": \"ded2be84-7656-4ab9-8cf1-a7fdf57787c7\"\n    }\n}",
         "title": "停止数字人实时编辑"
+      }
+    ],
+    "StopAvatarRealtimeSession": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"LiveId\": \"1017348273691693056\",\n        \"RequestId\": \"fa28bbb0-8a14-4bbf-b249-4aaa216c6f97\"\n    }\n}",
+        "title": "停止实时会话"
       }
     ],
     "StopCasterPgm": [
@@ -2208,6 +2248,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SwitchAvatarEditingScene\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\",\n    \"EditingType\": \"virtual_tryon\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png\"\n}",
         "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"RequestId\": \"3bee3e96-48ab-46b8-ac6a-238467576596\"\n    }\n}",
         "title": "切换实时编辑场景"
+      }
+    ],
+    "SwitchAvatarRealtimePrompt": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SwitchAvatarRealtimePrompt\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\",\n    \"OpType\": \"switch\",\n    \"Images\": [\n        {\n            \"ImageUri\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n            \"ImageId\": \"1\",\n            \"Kind\": \"garment\",\n            \"UserText\": \"给模特换上衣服\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"ImageNum\": 1,\n        \"LiveId\": \"1017622645455200256\",\n        \"OpType\": \"switch\",\n        \"RequestId\": \"dfbb9954-4053-4718-81e9-f148fb38bde8\"\n    }\n}",
+        "title": "实时会话切换提示"
       }
     ],
     "SwitchBackupStream": [

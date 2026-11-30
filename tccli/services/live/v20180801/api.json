@@ -133,6 +133,13 @@
       "output": "CreateAvatarEditingLiveResponse",
       "status": "online"
     },
+    "CreateAvatarRealtimeSession": {
+      "document": "调用该接口，用于创建数字人直播间。",
+      "input": "CreateAvatarRealtimeSessionRequest",
+      "name": "创建实时会话数字人",
+      "output": "CreateAvatarRealtimeSessionResponse",
+      "status": "online"
+    },
     "CreateCaster": {
       "document": "该接口用来创建新的导播台",
       "input": "CreateCasterRequest",
@@ -712,6 +719,13 @@
       "input": "DescribeAvatarEditingLiveRequest",
       "name": "查询数字人实时编辑直播间状态",
       "output": "DescribeAvatarEditingLiveResponse",
+      "status": "online"
+    },
+    "DescribeAvatarRealtimeSession": {
+      "document": "调用该接口，查询数字人直播间信息列表。",
+      "input": "DescribeAvatarRealtimeSessionRequest",
+      "name": "查询数字人实时会话状态",
+      "output": "DescribeAvatarRealtimeSessionResponse",
       "status": "online"
     },
     "DescribeBackupStreamList": {
@@ -1547,6 +1561,13 @@
       "output": "InsertTaskTemporaryFilesResponse",
       "status": "online"
     },
+    "InterruptAvatarRealtime": {
+      "document": "调用该接口，用于停止数字人直播间。",
+      "input": "InterruptAvatarRealtimeRequest",
+      "name": "中断实时会话数字人",
+      "output": "InterruptAvatarRealtimeResponse",
+      "status": "online"
+    },
     "ModifyAuditKeywordLib": {
       "document": "更新关键词库信息，直播审核功能使用。",
       "input": "ModifyAuditKeywordLibRequest",
@@ -1778,6 +1799,13 @@
       "output": "ResumeLiveStreamResponse",
       "status": "online"
     },
+    "SendAvatarRealtimeText": {
+      "document": "调用该接口，用于临时驱动数字人播报。",
+      "input": "SendAvatarRealtimeTextRequest",
+      "name": "发送实时数字人驱动文本",
+      "output": "SendAvatarRealtimeTextResponse",
+      "status": "online"
+    },
     "SendLiveCloudEffect": {
       "document": "使用该接口发送云端特效到线上正活跃的直播流，观众可在播放端看到特效从直播流画面中展示。",
       "input": "SendLiveCloudEffectRequest",
@@ -1825,6 +1853,13 @@
       "input": "StopAvatarEditingLiveRequest",
       "name": "停止实时编辑数字人",
       "output": "StopAvatarEditingLiveResponse",
+      "status": "online"
+    },
+    "StopAvatarRealtimeSession": {
+      "document": "调用该接口，用于停止数字人直播间。",
+      "input": "StopAvatarRealtimeSessionRequest",
+      "name": "停止实时会话数字人",
+      "output": "StopAvatarRealtimeSessionResponse",
       "status": "online"
     },
     "StopCasterPgm": {
@@ -1895,6 +1930,13 @@
       "input": "SwitchAvatarEditingSceneRequest",
       "name": "切换数字人实时编辑场景",
       "output": "SwitchAvatarEditingSceneResponse",
+      "status": "online"
+    },
+    "SwitchAvatarRealtimePrompt": {
+      "document": "调用该接口，用于临时驱动数字人播报。",
+      "input": "SwitchAvatarRealtimePromptRequest",
+      "name": "切换数字人实时会话参考图",
+      "output": "SwitchAvatarRealtimePromptResponse",
       "status": "online"
     },
     "SwitchBackupStream": {
@@ -6601,6 +6643,127 @@
           "example": "vidu_s2_editing_test_2",
           "member": "string",
           "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAvatarRealtimeSessionRequest": {
+      "document": "CreateAvatarRealtimeSession请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>各种编辑场景的参考图</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
+          "member": "string",
+          "name": "ImageUrl",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ActionEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>",
+          "example": "0",
+          "member": "string",
+          "name": "ActionLibraryId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>",
+          "example": "disabled",
+          "member": "string",
+          "name": "Moderation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>",
+          "example": "false",
+          "member": "string",
+          "name": "IdleMotionEnabled",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>",
+          "example": "rtmp://5000.livepush.myqcloud.com/live/vidu_s2_avatar_test?txSecret=3f935d243a3ee2f49cf5784d68b9b43f&txTime=6c05602e",
+          "member": "string",
+          "name": "PublishCdnUrl",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAvatarRealtimeSessionResponse": {
+      "document": "CreateAvatarRealtimeSession返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1017622645455200256",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>",
+          "example": "waiting",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生成的直播画面转推失败信息</p>",
+          "example": "“error”",
+          "member": "string",
+          "name": "RelayError",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -12082,6 +12245,113 @@
           "disabled": false,
           "document": "<p>跟踪ID，用于查日志</p>",
           "example": "82e7b0074f492b41ca0152ae7e608ef3",
+          "member": "string",
+          "name": "TraceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAvatarRealtimeSessionRequest": {
+      "document": "DescribeAvatarRealtimeSession请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAvatarRealtimeSessionResponse": {
+      "document": "DescribeAvatarRealtimeSession返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1017622645455200256",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话流的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li><li>not_exist： 不存在</li></ul>",
+          "example": "on_live",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出Mode</p>",
+          "example": "video",
+          "member": "string",
+          "name": "CallMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>",
+          "example": "1794291661",
+          "member": "string",
+          "name": "CreatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开播时刻</p>",
+          "example": "1794291663",
+          "member": "string",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，如果还没结束则该值为0</p>",
+          "example": "0",
+          "member": "string",
+          "name": "EndTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跟踪ID，用于查日志</p>",
+          "example": "d113dfbb2639833a35e2e755a730a616",
           "member": "string",
           "name": "TraceId",
           "output_required": false,
@@ -20721,6 +20991,53 @@
       ],
       "type": "object"
     },
+    "InterruptAvatarRealtimeRequest": {
+      "document": "InterruptAvatarRealtime请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流的ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InterruptAvatarRealtimeResponse": {
+      "document": "InterruptAvatarRealtime返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流的ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话ID</p>",
+          "example": "1017622645455200256",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "LiveAvatarCloneFigureInfo": {
       "document": "数字人直播间克隆形象信息",
       "members": [
@@ -20928,6 +21245,56 @@
           "example": "2026-09-04 20:44:13",
           "member": "string",
           "name": "EstimatedCompleteTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LiveAvatarMaterials": {
+      "document": "一些素材库，用于实时会话过程中增加参考图等",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>切换场景所需要的参考图</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png",
+          "member": "string",
+          "name": "ImageUri",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每张参考图的唯一标识，由调用方自己定义，核心作用是后续能定点移除这张图</p>",
+          "example": "1",
+          "member": "string",
+          "name": "ImageId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换场景的类型</p><p>枚举值：</p><ul><li>object： 加手持物或者道具</li><li>garment： 换装</li><li>background： 换背景</li></ul><p>默认值：为空，表示服务端自动识别</p>",
+          "example": "garment",
+          "member": "string",
+          "name": "Kind",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换场景，配合参考图，更好的呈现效果</p>",
+          "example": "给模特换上衣服",
+          "member": "string",
+          "name": "UserText",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -27289,6 +27656,156 @@
       ],
       "usage": "out"
     },
+    "SendAvatarRealtimeTextRequest": {
+      "document": "SendAvatarRealtimeText请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>如果EnableLLm为false，则数字人会口播该文本；如果EnableLLm为true，则数字人会根据文本内容进行回复</p>",
+          "example": "你好呀，我叫小雅",
+          "member": "string",
+          "name": "Text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语音链接，会直接驱动数字人说话；与Text只用有一个有值，如果二者都有值，AudioUrl优先</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/251006357_1513228069406219337.wav",
+          "member": "string",
+          "name": "AudioUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>控制数字人的动作</p>",
+          "example": "微笑，打招呼",
+          "member": "string",
+          "name": "ActionText",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否打断前面的对话</p><p>枚举值：</p><ul><li>ture： 打断</li><li>false： 不打断</li></ul><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Interrupt",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TTS 音色，必须传入 MiniMax 支持的VoiceId</p>",
+          "example": "Chinese (Mandarin)_News_Anchor",
+          "member": "string",
+          "name": "Voice",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语速</p>",
+          "example": "1.0",
+          "member": "string",
+          "name": "Speed",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否使用大模型，如果不使用，则数字人会口播该文本；如果使用，则数字人会根据文本内容进行回复</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "EnableLLM",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "SendAvatarRealtimeTextResponse": {
+      "document": "SendAvatarRealtimeText返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1017622645455200256",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数字人口播的音频链接</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/251006357_1513228069406219337.wav",
+          "member": "string",
+          "name": "AudioUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次数字人口播时长</p><p>单位：ms</p>",
+          "example": "106603",
+          "member": "uint64",
+          "name": "DurationMs",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选用大模型时的问题</p>",
+          "example": "你好，我叫小雅",
+          "member": "string",
+          "name": "Question",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选用大模型时的答案</p>",
+          "example": "小雅，你好，我叫安安",
+          "member": "string",
+          "name": "Answer",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "SendLiveCloudEffectRequest": {
       "document": "SendLiveCloudEffect请求参数结构体",
       "members": [
@@ -28005,6 +28522,53 @@
           "disabled": false,
           "document": "<p>实时编辑会话ID</p>",
           "example": "1008224608114978816",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "StopAvatarRealtimeSessionRequest": {
+      "document": "StopAvatarRealtimeSession请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待发起实时会话流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "StopAvatarRealtimeSessionResponse": {
+      "document": "StopAvatarRealtimeSession返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待实时会话流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话ID</p>",
+          "example": "1017348273691693056",
           "member": "string",
           "name": "LiveId",
           "output_required": false,
@@ -29061,6 +29625,91 @@
           "name": "LiveId",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "SwitchAvatarRealtimePromptRequest": {
+      "document": "SwitchAvatarRealtimePrompt请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>",
+          "example": "switch",
+          "member": "string",
+          "name": "OpType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换动作的具体参数</p>",
+          "example": "无",
+          "member": "LiveAvatarMaterials",
+          "name": "Images",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "SwitchAvatarRealtimePromptResponse": {
+      "document": "SwitchAvatarRealtimePrompt返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "vidu_s2_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1017622645455200256",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>动作类型</p><p>枚举值：</p><ul><li>switch： 切换</li><li>remove： 删除</li></ul>",
+          "example": "switch",
+          "member": "string",
+          "name": "OpType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次操作的个数</p><p>单位：个</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "ImageNum",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {

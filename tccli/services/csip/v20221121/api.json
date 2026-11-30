@@ -1785,6 +1785,27 @@
       "output": "DescribeCWPLicenseBindScheduleResponse",
       "status": "online"
     },
+    "DescribeCWPMachineApps": {
+      "document": "主机资产指纹-软件应用列表",
+      "input": "DescribeCWPMachineAppsRequest",
+      "name": "查询主机软件应用列表",
+      "output": "DescribeCWPMachineAppsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineCoreModules": {
+      "document": "主机资产指纹-内核模块列表",
+      "input": "DescribeCWPMachineCoreModulesRequest",
+      "name": "查询主机内核模块列表",
+      "output": "DescribeCWPMachineCoreModulesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineDatabases": {
+      "document": "主机资产指纹-数据库列表",
+      "input": "DescribeCWPMachineDatabasesRequest",
+      "name": "查询主机软件数据库列表",
+      "output": "DescribeCWPMachineDatabasesResponse",
+      "status": "online"
+    },
     "DescribeCWPMachineDetail": {
       "document": "主机详情",
       "input": "DescribeCWPMachineDetailRequest",
@@ -1792,11 +1813,109 @@
       "output": "DescribeCWPMachineDetailResponse",
       "status": "online"
     },
+    "DescribeCWPMachineEnvs": {
+      "document": "主机资产指纹-环境变量列表",
+      "input": "DescribeCWPMachineEnvsRequest",
+      "name": "查询主机环境变量列表",
+      "output": "DescribeCWPMachineEnvsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineInitServices": {
+      "document": "主机资产指纹-启动服务列表",
+      "input": "DescribeCWPMachineInitServicesRequest",
+      "name": "查询主机初始化服务列表",
+      "output": "DescribeCWPMachineInitServicesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineJars": {
+      "document": "主机资产指纹-Jar包列表",
+      "input": "DescribeCWPMachineJarsRequest",
+      "name": "查询主机Jar包列表",
+      "output": "DescribeCWPMachineJarsResponse",
+      "status": "online"
+    },
     "DescribeCWPMachineOsList": {
       "document": "查询可筛选操作系统列表.",
       "input": "DescribeCWPMachineOsListRequest",
       "name": "查询机器操作系统列表（CWP）",
       "output": "DescribeCWPMachineOsListResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachinePlanTasks": {
+      "document": "主机资产指纹-计划任务列表",
+      "input": "DescribeCWPMachinePlanTasksRequest",
+      "name": "查询主机计划任务列表",
+      "output": "DescribeCWPMachinePlanTasksResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachinePorts": {
+      "document": "主机资产指纹-端口",
+      "input": "DescribeCWPMachinePortsRequest",
+      "name": "查询主机端口列表",
+      "output": "DescribeCWPMachinePortsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineProcess": {
+      "document": "主机资产指纹-进程列表",
+      "input": "DescribeCWPMachineProcessRequest",
+      "name": "查询主机软件进程列表",
+      "output": "DescribeCWPMachineProcessResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineSystemPkgs": {
+      "document": "主机资产指纹-系统安装包列表",
+      "input": "DescribeCWPMachineSystemPkgsRequest",
+      "name": "查询主机系统安装包列表",
+      "output": "DescribeCWPMachineSystemPkgsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineSystems": {
+      "document": "主机资产指纹-资源监控列表",
+      "input": "DescribeCWPMachineSystemsRequest",
+      "name": "查询主机资源监控列表",
+      "output": "DescribeCWPMachineSystemsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineUsers": {
+      "document": "主机列表",
+      "input": "DescribeCWPMachineUsersRequest",
+      "name": "查询主机用户列表",
+      "output": "DescribeCWPMachineUsersResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineVersionStatistics": {
+      "document": "统计主机防护版本数量",
+      "input": "DescribeCWPMachineVersionStatisticsRequest",
+      "name": "查询主机防护版本统计",
+      "output": "DescribeCWPMachineVersionStatisticsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebApps": {
+      "document": "主机资产指纹-Web应用列表",
+      "input": "DescribeCWPMachineWebAppsRequest",
+      "name": "查询主机Web应用列表",
+      "output": "DescribeCWPMachineWebAppsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebFrames": {
+      "document": "主机资产指纹-Web框架列表",
+      "input": "DescribeCWPMachineWebFramesRequest",
+      "name": "查询主机Web框架列表",
+      "output": "DescribeCWPMachineWebFramesResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebLocations": {
+      "document": "主机资产指纹-Web站点列表",
+      "input": "DescribeCWPMachineWebLocationsRequest",
+      "name": "查询主机Web站点列表",
+      "output": "DescribeCWPMachineWebLocationsResponse",
+      "status": "online"
+    },
+    "DescribeCWPMachineWebServices": {
+      "document": "主机资产指纹-Web应用列表",
+      "input": "DescribeCWPMachineWebServicesRequest",
+      "name": "查询主机Web服务列表",
+      "output": "DescribeCWPMachineWebServicesResponse",
       "status": "online"
     },
     "DescribeCWPMachines": {
@@ -4065,6 +4184,13 @@
       "input": "DescribeVulComponentRelateHostRequest",
       "name": "获取漏洞组件关联主机",
       "output": "DescribeVulComponentRelateHostResponse",
+      "status": "online"
+    },
+    "DescribeVulFixRecommendList": {
+      "document": "查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。",
+      "input": "DescribeVulFixRecommendListRequest",
+      "name": "查询同资产同组件可合并修复的漏洞",
+      "output": "DescribeVulFixRecommendListResponse",
       "status": "online"
     },
     "DescribeVulFixTaskDetail": {
@@ -22039,7 +22165,7 @@
       "usage": "out"
     },
     "ConditionMatch": {
-      "document": "高级镜像条件匹配（三个匹配串有且仅有一个非空）",
+      "document": "高级镜像条件匹配（5个匹配串有且仅有一个非空）",
       "members": [
         {
           "disabled": false,
@@ -22080,6 +22206,28 @@
           "example": "CONTAINS",
           "member": "string",
           "name": "MatchType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点ID匹配字符串</p>",
+          "example": "eks",
+          "member": "string",
+          "name": "NodeIDMatchString",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点名称匹配字符串</p>",
+          "example": "workload",
+          "member": "string",
+          "name": "NodeNameMatchString",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -43284,6 +43432,201 @@
       ],
       "type": "object"
     },
+    "DescribeCWPMachineAppsRequest": {
+      "document": "DescribeCWPMachineApps请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineAppsResponse": {
+      "document": "DescribeCWPMachineApps返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>软件应用列表</p>",
+          "example": "无",
+          "member": "MachineApp",
+          "name": "Apps",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineCoreModulesRequest": {
+      "document": "DescribeCWPMachineCoreModules请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineCoreModulesResponse": {
+      "document": "DescribeCWPMachineCoreModules返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>内核模块列表</p>",
+          "example": "无",
+          "member": "MachineCoreModule",
+          "name": "CoreModules",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "57",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineDatabasesRequest": {
+      "document": "DescribeCWPMachineDatabases请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineDatabasesResponse": {
+      "document": "DescribeCWPMachineDatabases返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据库列表</p>",
+          "example": "无",
+          "member": "MachineDatabase",
+          "name": "Databases",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCWPMachineDetailRequest": {
       "document": "DescribeCWPMachineDetail请求参数结构体",
       "members": [
@@ -43330,6 +43673,201 @@
       ],
       "type": "object"
     },
+    "DescribeCWPMachineEnvsRequest": {
+      "document": "DescribeCWPMachineEnvs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineEnvsResponse": {
+      "document": "DescribeCWPMachineEnvs返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境变量列表</p>",
+          "example": "无",
+          "member": "MachineEnv",
+          "name": "Envs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "43",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineInitServicesRequest": {
+      "document": "DescribeCWPMachineInitServices请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineInitServicesResponse": {
+      "document": "DescribeCWPMachineInitServices返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>启动服务列表</p>",
+          "example": "无",
+          "member": "MachineInitService",
+          "name": "InitServices",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineJarsRequest": {
+      "document": "DescribeCWPMachineJars请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-casd2r\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineJarsResponse": {
+      "document": "DescribeCWPMachineJars返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Jar包列表</p>",
+          "example": "无",
+          "member": "MachineJar",
+          "name": "Jars",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "45",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCWPMachineOsListRequest": {
       "document": "DescribeCWPMachineOsList请求参数结构体",
       "members": [
@@ -43356,6 +43894,723 @@
           "name": "List",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePlanTasksRequest": {
+      "document": "DescribeCWPMachinePlanTasks请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePlanTasksResponse": {
+      "document": "DescribeCWPMachinePlanTasks返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>计划任务列表</p>",
+          "example": "无",
+          "member": "MachinePlanTask",
+          "name": "PlanTasks",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePortsRequest": {
+      "document": "DescribeCWPMachinePorts请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachinePortsResponse": {
+      "document": "DescribeCWPMachinePorts返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>端口列表</p>",
+          "example": "无",
+          "member": "MachinePort",
+          "name": "MachinePorts",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineProcessRequest": {
+      "document": "DescribeCWPMachineProcess请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineProcessResponse": {
+      "document": "DescribeCWPMachineProcess返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进程列表</p>",
+          "example": "无",
+          "member": "MachineProcess",
+          "name": "Processes",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "29",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemPkgsRequest": {
+      "document": "DescribeCWPMachineSystemPkgs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemPkgsResponse": {
+      "document": "DescribeCWPMachineSystemPkgs返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>系统安装包列表</p>",
+          "example": "无",
+          "member": "MachineSystemPkg",
+          "name": "SystemPkgs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "627",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemsRequest": {
+      "document": "DescribeCWPMachineSystems请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineSystemsResponse": {
+      "document": "DescribeCWPMachineSystems返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源监控列表</p>",
+          "example": "无",
+          "member": "MachineSystem",
+          "name": "Systems",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineUsersRequest": {
+      "document": "DescribeCWPMachineUsers请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineUsersResponse": {
+      "document": "DescribeCWPMachineUsers返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号列表</p>",
+          "example": "无",
+          "member": "MachineUser",
+          "name": "Users",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "29",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineVersionStatisticsRequest": {
+      "document": "DescribeCWPMachineVersionStatistics请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineVersionStatisticsResponse": {
+      "document": "DescribeCWPMachineVersionStatistics返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>基础版主机数</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "BasicVersionNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>专业版主机数</p>",
+          "example": "3",
+          "member": "uint64",
+          "name": "ProVersionNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>旗舰版主机数</p>",
+          "example": "6",
+          "member": "uint64",
+          "name": "FlagshipNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>普惠版主机数</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "GeneralNum",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebAppsRequest": {
+      "document": "DescribeCWPMachineWebApps请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebAppsResponse": {
+      "document": "DescribeCWPMachineWebApps返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web应用列表</p>",
+          "example": "无",
+          "member": "MachineWebApp",
+          "name": "WebApps",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebFramesRequest": {
+      "document": "DescribeCWPMachineWebFrames请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebFramesResponse": {
+      "document": "DescribeCWPMachineWebFrames返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web框架列表</p>",
+          "example": "无",
+          "member": "MachineWebFrame",
+          "name": "WebFrames",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebLocationsRequest": {
+      "document": "DescribeCWPMachineWebLocations请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebLocationsResponse": {
+      "document": "DescribeCWPMachineWebLocations返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web站点列表</p>",
+          "example": "无",
+          "member": "MachineWebLocation",
+          "name": "WebLocations",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebServicesRequest": {
+      "document": "DescribeCWPMachineWebServices请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-a01\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-4ty8h8gy",
+          "member": "string",
+          "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPMachineWebServicesResponse": {
+      "document": "DescribeCWPMachineWebServices返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Web服务列表</p>",
+          "example": "无",
+          "member": "MachineWebService",
+          "name": "WebServices",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -69176,6 +70431,129 @@
       ],
       "type": "object"
     },
+    "DescribeVulFixRecommendListRequest": {
+      "document": "DescribeVulFixRecommendList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>",
+          "example": "[55124]",
+          "member": "int64",
+          "name": "VulIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>",
+          "example": "[\"ins-gxfzwb5y\"]",
+          "member": "string",
+          "name": "InstanceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVulFixRecommendListResponse": {
+      "document": "DescribeVulFixRecommendList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>漏洞列表。首项固定为当前漏洞（IsCurrent=true），其余为推荐合并修复的漏洞</p>",
+          "example": "无",
+          "member": "VulFixRecommendItem",
+          "name": "Data",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数量，含当前漏洞</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推荐漏洞数量，不含当前漏洞</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "RecommendCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前漏洞在所选资产上命中的组件名称列表，用于前端展示「相同资产+相同组件」提示</p>",
+          "example": "[\"openssl\", \"zlib\"]",
+          "member": "string",
+          "name": "BaseComponents",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>全量漏洞ID列表（含当前漏洞）。用于前端跨页全选后提交修复任务，避免分页导致漏选</p>",
+          "example": "[10001, 10002, 10003, 10004, 10005, 10006, 10007]",
+          "member": "int64",
+          "name": "AllVulIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推荐结果是否被截断。<br>true 表示所选资产数超过 500，或推荐漏洞数超过 50，本次未返回完整推荐</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Truncated",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeVulFixTaskDetailRequest": {
       "document": "DescribeVulFixTaskDetail请求参数结构体",
       "members": [
@@ -78065,6 +79443,56 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>",
+          "example": "无",
+          "member": "RuleContentContainerEscape",
+          "name": "ContainerEscapeRules",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存马扫描白名单内容</p>",
+          "example": "无",
+          "member": "RuleContentMemShellScan",
+          "name": "MemShellScanRule",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>漏洞防御和内存马注入白名单内容</p>",
+          "example": "无",
+          "member": "RuleContentRaspAllow",
+          "name": "RaspAllowRule",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>直接选择的容器节点列表</p>",
+          "example": "[\"lhins-fd50boni\"]",
+          "member": "string",
+          "name": "ContainerNodeInstanceIDs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>直接选择的超级节点列表</p>",
+          "example": "[\"bb66de201a668c515e77606776651677\"]",
+          "member": "string",
+          "name": "SuperNodeUniqueIDs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -78605,7 +80033,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>告警大类</p>",
+          "document": "<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>",
           "example": "VIRUS_TROJAN",
           "member": "string",
           "name": "AlertCategory",
@@ -78749,7 +80177,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API）</p>",
+          "document": "<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/APP_PROTECTION）</p><p>枚举值：</p><ul><li>VIRUS_TROJAN： 病毒木马</li><li>ABNORMAL_LOGIN： 异常登录</li><li>HOST_BEHAVIOR： 主机行为</li><li>NETWORK_BEHAVIOR： 网络行为</li><li>AI_LINK_ENGINE： 多行为攻击</li><li>K8S_API： K8s API 异常请求</li><li>APP_PROTECTION： 应用防护</li></ul>",
           "example": "VIRUS_TROJAN",
           "member": "string",
           "name": "AlertCategory",
@@ -78760,7 +80188,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK）</p>",
+          "document": "<p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST）</p><p>枚举值：</p><ul><li>MALWARE_FILE： 恶意文件</li><li>MALWARE_PROCESS： 恶意进程</li><li>RISK_LOGIN： 异常登录</li><li>BRUTE_FORCE： 密码破解</li><li>MALICIOUS_REQUEST： 恶意请求</li><li>HIGH_RISK_COMMAND： 高危命令</li><li>PRIVILEGE_ESCALATION： 本地提权</li><li>REVERSE_SHELL： 反弹Shell</li><li>NETWORK_ATTACK： 网络攻击</li><li>VUL_DEFENSE： 漏洞防御</li><li>MEMORY_SHELL_INJECT： 内存马注入</li><li>MEMORY_SHELL_SCAN： 内存马扫描</li><li>MULTI_BEHAVIOR_ATTACK： 多行为攻击</li><li>ABNORMAL_K8S_API_REQUEST： K8s API 异常请求</li></ul>",
           "example": "MALWARE_FILE",
           "member": "string",
           "name": "AlertSubType",
@@ -79347,6 +80775,28 @@
           "example": "f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3",
           "member": "string",
           "name": "PodUniqueId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用防护漏洞名称/攻击类型</p>",
+          "example": "恶意类加载",
+          "member": "string",
+          "name": "RaspAttackType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Java 内存马类型展示名，仅 MEMORY_SHELL_SCAN返回</p>",
+          "example": "Servlet型",
+          "member": "string",
+          "name": "MemshellTypeName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -81161,7 +82611,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "查询数量限制",
+          "document": "<p>查询数量限制</p>",
           "example": "10",
           "member": "int64",
           "name": "Limit",
@@ -81170,7 +82620,7 @@
         },
         {
           "disabled": false,
-          "document": "查询偏移位置",
+          "document": "<p>查询偏移位置</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -81179,7 +82629,7 @@
         },
         {
           "disabled": false,
-          "document": "排序采用升序还是降序 升:asc 降 desc",
+          "document": "<p>排序采用升序还是降序 升:asc 降 desc</p>",
           "example": "Desc",
           "member": "string",
           "name": "Order",
@@ -81188,7 +82638,7 @@
         },
         {
           "disabled": false,
-          "document": "需排序的字段",
+          "document": "<p>需排序的字段</p>",
           "example": "insert_time",
           "member": "string",
           "name": "By",
@@ -81197,8 +82647,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤的列及内容",
-          "example": "[       {         \"Name\": \"Status\",         \"Values\": [           \"0\"         ],         \"OperatorType\": 7       },       {         \"Name\": \"Uin\",         \"Values\": [           \"100065\"         ],         \"OperatorType\": 7       }     ]",
+          "document": "<p>过滤的列及内容</p>",
+          "example": "无",
           "member": "WhereFilter",
           "name": "Filters",
           "required": false,
@@ -81206,7 +82656,7 @@
         },
         {
           "disabled": false,
-          "document": "可填无， 日志使用查询时间",
+          "document": "<p>可填无， 日志使用查询时间</p>",
           "example": "2022-05-23 16:42:22",
           "member": "string",
           "name": "StartTime",
@@ -81215,7 +82665,7 @@
         },
         {
           "disabled": false,
-          "document": "可填无， 日志使用查询时间",
+          "document": "<p>可填无， 日志使用查询时间</p>",
           "example": "2022-05-23 16:42:22",
           "member": "string",
           "name": "EndTime",
@@ -90462,6 +91912,198 @@
       ],
       "usage": "out"
     },
+    "MachineApp": {
+      "document": "主机资产指纹-软件应用",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>二进制路径</p>",
+          "example": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java",
+          "member": "string",
+          "name": "BinPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配置路径</p>",
+          "example": "/usr/share/tomcat/conf/server.xml",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述</p>",
+          "example": "Tomcat 服务器是一个免费的开放源代码的Web 应用服务器，属于轻量级应用服务器，在中小型系统和并发访问用户不是很多的场合下被普遍使用，是开发和调试JSP 程序的首选",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联进程数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "7",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineBaseInfo": {
+      "document": "机器基本信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号AppId</p>",
+          "example": "260199983",
+          "member": "uint64",
+          "name": "AppId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-pgueupab",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例名称</p>",
+          "example": "172_27_0_105",
+          "member": "string",
+          "name": "InstanceName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作系统信息</p>",
+          "example": "Windows_Server_2025_Datacenter-ServerDatacenter",
+          "member": "string",
+          "name": "OsInfo",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网IP</p>",
+          "example": "172.27.0.105",
+          "member": "string",
+          "name": "PrivateIP",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机唯一标识</p>",
+          "example": "2cb64fd0-65de-46b4-878b-de5bce618ea6",
+          "member": "string",
+          "name": "Quuid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>外网IP</p>",
+          "example": "45.40.254.226",
+          "member": "string",
+          "name": "WanIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineClearHistory": {
       "document": "机器清理记录对象",
       "members": [
@@ -90531,6 +92173,288 @@
           "example": "2026-01-01 00:00:00",
           "member": "string",
           "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineCoreModule": {
+      "document": "主机资产指纹-内核模块",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>描述</p>",
+          "example": "iSCSI Transport Interface",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内核模块ID</p>",
+          "example": "4746438",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>依赖模块数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ModuleCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "scsi_transport_iscsi",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径</p>",
+          "example": "/lib/modules/3.10.0-1160.119.1.el7.x86_64/kernel/drivers/scsi/scsi_transport_iscsi.ko.xz",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>被依赖进程数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>大小</p>",
+          "example": "108101",
+          "member": "int64",
+          "name": "Size",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "2.0-870",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineDatabase": {
+      "document": "主机资产指纹-数据库",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定IP</p>",
+          "example": "::",
+          "member": "string",
+          "name": "BindIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配置文件路径</p>",
+          "example": "/etc/my.cnf",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据路径</p>",
+          "example": "/var/lib/mysql",
+          "member": "string",
+          "name": "DataPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库ID</p>",
+          "example": "102002",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470099",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属分组</p>",
+          "example": "group-for-test",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志文件路径</p>",
+          "example": "/var/lib/mysql/VM-16-4-centos.log",
+          "member": "string",
+          "name": "LogPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "MySQL",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>端口</p>",
+          "example": "3306",
+          "member": "string",
+          "name": "Port",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议</p>",
+          "example": "tcp",
+          "member": "string",
+          "name": "Proto",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行用户</p>",
+          "example": "mysql",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "5.7.44",
+          "member": "string",
+          "name": "Version",
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
@@ -91054,6 +92978,92 @@
       ],
       "usage": "out"
     },
+    "MachineEnv": {
+      "document": "主机资产指纹-环境变量",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "IFS",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户</p>",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>值</p>",
+          "example": "$' \\t\\n'",
+          "member": "string",
+          "name": "Value",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineExtraInfo": {
       "document": "机器额外信息",
       "members": [
@@ -91120,6 +93130,218 @@
       ],
       "usage": "out"
     },
+    "MachineInitService": {
+      "document": "主机资产指纹-启动服务",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780819935",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开机自启</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "IsAutoRun",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "ldconfig",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径</p>",
+          "example": "/tmp",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "unknow",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780907287",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户</p>",
+          "example": "user1",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineJar": {
+      "document": "主机资产指纹-Jar包",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780881134",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Jar包记录ID</p>",
+          "example": "1018500",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "tomcat-juli.jar",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径</p>",
+          "example": "/usr/share/tomcat/lib/tomcat-juli.jar",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "3",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780899225",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineLoginType": {
       "document": "主机登录方式",
       "members": [
@@ -91159,6 +93381,746 @@
       ],
       "usage": "both"
     },
+    "MachinePlanTask": {
+      "document": "主机资产指纹-计划任务",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>命令</p>",
+          "example": "flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'",
+          "member": "string",
+          "name": "Command",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配置路径</p>",
+          "example": "/var/spool/cron/root",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行周期</p>",
+          "example": "*/5 * * * *",
+          "member": "string",
+          "name": "Cycle",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用状态，取值：0-未启用，1-启用</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户</p>",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachinePort": {
+      "document": "主机资产指纹-端口",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定IP</p>",
+          "example": "127.0.0.1",
+          "member": "string",
+          "name": "BindIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470099",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属分组</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程MD5</p>",
+          "example": "c75df552ae482fb4a534369321cbde58",
+          "member": "string",
+          "name": "Md5",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启动参数</p>",
+          "example": "/usr/lib/jvm/jre/bin/java -.t ****** atalina.startup.Bootstrap start",
+          "member": "string",
+          "name": "Param",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>父进程名</p>",
+          "example": "systemd",
+          "member": "string",
+          "name": "ParentProcessName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程ID</p>",
+          "example": "6721",
+          "member": "string",
+          "name": "Pid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>端口</p>",
+          "example": "8080",
+          "member": "string",
+          "name": "Port",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>父进程PID</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Ppid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程名称</p>",
+          "example": "org.apache.catalina.startup.Bootstrap",
+          "member": "string",
+          "name": "ProcessName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程路径</p>",
+          "example": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java",
+          "member": "string",
+          "name": "ProcessPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程版本</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "ProcessVersion",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议</p>",
+          "example": "tcp",
+          "member": "string",
+          "name": "Proto",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启动时间（Unix时间戳）</p>",
+          "example": "1780466988",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TTY</p>",
+          "example": "?",
+          "member": "string",
+          "name": "Teletype",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行用户</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineProcess": {
+      "document": "主机资产指纹-进程",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进程说明</p>",
+          "example": "控制台窗口主机",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780907601",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属分组</p>",
+          "example": "mysql",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数字签名，取值：0-无，1-有</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "HasSign",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否包安装，取值：0-否，1-是</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "InstallByPackage",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程MD5</p>",
+          "example": "32e904c0517d0e27060d470ea5f1cd48",
+          "member": "string",
+          "name": "Md5",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "wmiprvse.exe",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>软件包名</p>",
+          "example": "bash",
+          "member": "string",
+          "name": "PackageName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启动参数</p>",
+          "example": "C:\\WINDOWS\\system32\\wbem\\wmiprvse.exe",
+          "member": "string",
+          "name": "Param",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>父进程名</p>",
+          "example": "svchost.exe",
+          "member": "string",
+          "name": "ParentProcessName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径</p>",
+          "example": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程ID</p>",
+          "example": "2256",
+          "member": "string",
+          "name": "Pid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>父进程PID</p>",
+          "example": "868",
+          "member": "string",
+          "name": "Ppid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启动时间（Unix时间戳）</p>",
+          "example": "1780906310",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TTY</p>",
+          "example": "?",
+          "member": "string",
+          "name": "Tty",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程状态</p>",
+          "example": "S",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780907601",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户</p>",
+          "example": "SYSTEM",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "10.0.26100.7309",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineSystem": {
+      "document": "主机资产指纹-资源监控",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CPU信息</p>",
+          "example": "AMD EPYC 9K65 192-Core Processor",
+          "member": "string",
+          "name": "Cpu",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU使用率</p>",
+          "example": "0.04",
+          "member": "string",
+          "name": "CpuLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU负载指标</p>",
+          "example": "0.0200",
+          "member": "string",
+          "name": "CpuLoadNum",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU核数</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "CpuSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>磁盘使用率</p>",
+          "example": "15.25",
+          "member": "string",
+          "name": "DiskLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>磁盘大小(MB)</p>",
+          "example": "50267",
+          "member": "uint64",
+          "name": "DiskSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1779677921",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存使用率</p>",
+          "example": "30.87",
+          "member": "string",
+          "name": "MemLoad",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存大小(MB)</p>",
+          "example": "1966",
+          "member": "uint64",
+          "name": "MemSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分区数</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "PartitionCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineSystemPkg": {
+      "document": "主机资产指纹-系统安装包",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>描述</p>",
+          "example": "The ROOT and examples web applications for Apache Tomcat",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安装时间（Unix时间戳）</p>",
+          "example": "1780466989",
+          "member": "int64",
+          "name": "InstallTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "tomcat-webapps",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "rpm",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MachineTag": {
       "document": "服务器标签信息",
       "members": [
@@ -91190,6 +94152,756 @@
           "name": "TagId",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineUser": {
+      "document": "主机资产指纹-账号",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470099",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GID</p>",
+          "example": "53",
+          "member": "string",
+          "name": "Gid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Home目录</p>",
+          "example": "/usr/share/tomcat",
+          "member": "string",
+          "name": "HomePath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否域账号</p>",
+          "example": "999",
+          "member": "int64",
+          "name": "IsDomain",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否root</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsRoot",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否允许SSH远程登录</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsSshLogin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否有sudo权限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsSudo",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近登录时间（Unix时间戳）</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "LastLoginTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录方式</p>",
+          "example": "0",
+          "member": "string",
+          "name": "LoginType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码修改时间</p>",
+          "example": "2026-06-03",
+          "member": "string",
+          "name": "PasswordChangeTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码到期时间</p>",
+          "example": "永不过期",
+          "member": "string",
+          "name": "PasswordDueTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码锁定时间（天）</p>",
+          "example": "-1",
+          "member": "int64",
+          "name": "PasswordLockDays",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码状态</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PasswordStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认shell路径</p>",
+          "example": "/sbin/nologin",
+          "member": "string",
+          "name": "Shell",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>shell登录性</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ShellLoginStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态</p>",
+          "example": "0",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>UID</p>",
+          "example": "53",
+          "member": "string",
+          "name": "Uid",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902824",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号类型，取值：0-访客，1-标准，2-管理员</p>",
+          "example": "999",
+          "member": "int64",
+          "name": "UserType",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebApp": {
+      "document": "主机资产指纹-Web应用",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用描述</p>",
+          "example": "这是一个描述",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>域名</p>",
+          "example": "www.example.com",
+          "member": "string",
+          "name": "Domain",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1704067200",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "WordPress",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>插件数</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "PluginCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>根路径</p>",
+          "example": "/var/www/html/wordpress",
+          "member": "string",
+          "name": "RootPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务类型</p>",
+          "example": "PHP",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1704067200",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "6.4.2",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>虚拟路径</p>",
+          "example": "/blog",
+          "member": "string",
+          "name": "VirtualPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebFrame": {
+      "document": "主机资产指纹-Web框架",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780541645",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>语言</p>",
+          "example": "Java",
+          "member": "string",
+          "name": "Lang",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "shiro",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径</p>",
+          "example": "/root/apache-tomcat-9.0.97/webapps/samples-web-1.2.4/WEB-INF/lib/",
+          "member": "string",
+          "name": "Path",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务类型</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780907531",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "1.2.4",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebLocation": {
+      "document": "主机资产指纹-Web站点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>启动命令</p>",
+          "example": "prestart ****",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定IP</p>",
+          "example": "21.101.*.38",
+          "member": "string",
+          "name": "Ip",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主目录</p>",
+          "example": "/usr/share/tomcat/webapps/ROOT",
+          "member": "string",
+          "name": "MainPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主目录所有者</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "MainPathOwner",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>域名</p>",
+          "example": "localhost",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路径数</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "PathCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>拥有者权限</p>",
+          "example": "drwxr-xr-x",
+          "member": "string",
+          "name": "Permission",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>端口</p>",
+          "example": "8080",
+          "member": "string",
+          "name": "Port",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议</p>",
+          "example": "http",
+          "member": "string",
+          "name": "Proto",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全模块状态，取值：0-未启用，1-启用，999-空（仅nginx）</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SafeStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务类型</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "ServiceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行用户</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Web站点ID</p>",
+          "example": "c27258b9602bf5e5250be4f3cd850dc8",
+          "member": "string",
+          "name": "WebId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "MachineWebService": {
+      "document": "主机资产指纹-Web服务",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>二进制路径</p>",
+          "example": "/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java",
+          "member": "string",
+          "name": "BinPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配置路径</p>",
+          "example": "/usr/share/tomcat/conf/server.xml",
+          "member": "string",
+          "name": "ConfigPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次采集时间（Unix时间戳）</p>",
+          "example": "1780470098",
+          "member": "int64",
+          "name": "FirstTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Web服务ID</p>",
+          "example": "131012",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安装路径</p>",
+          "example": "/usr/share/tomcat",
+          "member": "string",
+          "name": "InstallPath",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否新增</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsNew",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基本信息</p>",
+          "example": "无",
+          "member": "MachineBaseInfo",
+          "name": "MachineInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "Tomcat",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联进程数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ProcessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据更新时间（Unix时间戳）</p>",
+          "example": "1780902825",
+          "member": "int64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户</p>",
+          "example": "tomcat",
+          "member": "string",
+          "name": "User",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本</p>",
+          "example": "7.0.76",
+          "member": "string",
+          "name": "Version",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -95162,7 +98874,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>",
+          "document": "<p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>",
           "example": "ip_outbound",
           "member": "string",
           "name": "ContentType",
@@ -95402,6 +99114,51 @@
           "name": "K8sApiRule",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>",
+          "example": "无",
+          "member": "RuleContentContainerEscape",
+          "name": "ContainerEscapeRules",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存马扫描白名单内容</p>",
+          "example": "无",
+          "member": "RuleContentMemShellScan",
+          "name": "MemShellScanRule",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>漏洞防御和内存马注入白名单内容</p>",
+          "example": "无",
+          "member": "RuleContentRaspAllow",
+          "name": "RaspAllowRule",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器高级配置-直接选择容器节点</p>",
+          "example": "无",
+          "member": "InstanceIDWithAppIdItem",
+          "name": "ContainerNodeInstanceIDsWithAppId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器高级配置-直接选择超级节点</p>",
+          "example": "无",
+          "member": "SuperNodeWithAppIdItem",
+          "name": "SuperNodeUniqueIDsWithAppId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -104854,6 +108611,34 @@
       ],
       "usage": "both"
     },
+    "RuleContentContainerEscape": {
+      "document": "容器逃逸白名单规则（ContentType=container_escape）：进程路径 + 进程命令行，命令行必填，仅支持放行",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进程路径（正则，可选）</p>",
+          "example": "/usr/bin/cat",
+          "member": "string",
+          "name": "ProcessPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程命令行（正则，必填）</p>",
+          "example": "/usr/bin/cat /etc/passed",
+          "member": "string",
+          "name": "CmdLine",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "RuleContentFileOperation": {
       "document": "EDR文件操作规则（ContentType=file_operation，高危命令聚合降噪新增）",
       "members": [
@@ -105031,6 +108816,78 @@
       ],
       "usage": "both"
     },
+    "RuleContentMemShellScan": {
+      "document": "内存马扫描放行规则内容：5 个匹配字段的正则（空表示不限制该字段），字段间按 LogicalSymbol 组合；至少填写一个",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "LogicalSymbol",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类名匹配正则</p>",
+          "example": "classname",
+          "member": "string",
+          "name": "ClassNameRegexp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>父类名匹配正则</p>",
+          "example": "superclassname",
+          "member": "string",
+          "name": "SuperClassNameRegexp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>继承的接口匹配正则</p>",
+          "example": "interface",
+          "member": "string",
+          "name": "InterfacesRegexp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>注释匹配正则</p>",
+          "example": "annotation",
+          "member": "string",
+          "name": "AnnotationsRegexp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属类加载器</p>",
+          "example": "loaderclassname",
+          "member": "string",
+          "name": "LoaderClassNameRegexp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "RuleContentProcessInfo": {
       "document": "EDR命令行规则单规则",
       "members": [
@@ -105104,6 +108961,67 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "RuleContentRaspAllow": {
+      "document": "漏洞防御 / 内存马注入放行规则内容，结构对齐 Agent 白名单 INI 段",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>加白方式</p><p>枚举值：</p><ul><li>0： 恶意特征加白</li><li>1： 请求URL加白</li><li>2： IP/URL阻断（暂不支持）</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "FilterType",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>匹配模式</p><p>枚举值：</p><ul><li>0： 完全匹配</li><li>1： 前缀匹配</li><li>2： 后缀匹配</li><li>4： 任意匹配</li><li>5： 部分匹配</li><li>6： 正则匹配</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "MatchMode",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>匹配内容</p>",
+          "example": "rulecontent",
+          "member": "string",
+          "name": "Content",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>攻击类型id</p>",
+          "example": "1",
+          "member": "string",
+          "name": "AttackType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源 IP，IP/IP段，支持ipv4，多个用英文;隔开</p>",
+          "example": "1.1.1.1",
+          "member": "string",
+          "name": "IP",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -109009,6 +112927,34 @@
         }
       ],
       "usage": "out"
+    },
+    "SuperNodeWithAppIdItem": {
+      "document": "超级节点唯一ID",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户ID</p>",
+          "example": "1256299843",
+          "member": "uint64",
+          "name": "AppId",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>超级节点唯一ID</p>",
+          "example": "bb66de201a668c515e77606776651677",
+          "member": "string",
+          "name": "NodeUniqueID",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "SyncDspmAssetsRequest": {
       "document": "SyncDspmAssets请求参数结构体",
@@ -115152,6 +119098,102 @@
         }
       ],
       "usage": "both"
+    },
+    "VulFixRecommendItem": {
+      "document": "可合并修复的漏洞项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "漏洞ID",
+          "example": "10002",
+          "member": "int64",
+          "name": "VulId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "漏洞名称",
+          "example": "Discuz!X 安全漏洞",
+          "member": "string",
+          "name": "VulName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "CVE编号",
+          "example": "CVE-2024-23456",
+          "member": "string",
+          "name": "CveId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否为当前待修复的漏洞。\ntrue 时前端展示「当前漏洞」标签，且该行不可取消勾选",
+          "example": "false",
+          "member": "bool",
+          "name": "IsCurrent",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "影响主机数，已与请求参数 InstanceIds 取交集",
+          "example": "2",
+          "member": "int64",
+          "name": "AffectedHostCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "影响组件数，已限制在当前漏洞的组件范围内",
+          "example": "2",
+          "member": "int64",
+          "name": "AffectedComponentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "影响主机实例ID列表，已与请求参数 InstanceIds 取交集，调用 CreateVulFixTask 时可直接作为该漏洞的修复资产范围",
+          "example": "[\"ins-a1b2c3d4\", \"ins-e5f6g7h8\"]",
+          "member": "string",
+          "name": "InstanceIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "影响组件名称列表，已限制在当前漏洞的组件范围内",
+          "example": "[\"openssl\", \"zlib\"]",
+          "member": "string",
+          "name": "Components",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "修复后是否需要重启系统",
+          "example": "false",
+          "member": "bool",
+          "name": "NeedReboot",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "VulFixStatusItem": {
       "document": "漏洞/KB补丁维度修复状态",

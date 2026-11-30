@@ -1,6 +1,6 @@
 **Example 1: 查询 Agent 详情**
 
-
+读路径恒下发记忆开关
 
 Input: 
 
@@ -34,6 +34,8 @@ Output:
             "A2AStatus": "REGISTERED"
         },
         "AccountId": "1438693592234206274",
+        "MemoryEnabled": true,
+        "MemoryEvolutionEnabled": false,
         "RequestId": "3c6d138e-1234-5678-9abc-def012345678"
     }
 }

@@ -2363,6 +2363,36 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省",
+          "example": "",
+          "member": "string",
+          "name": "CreatorUin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发",
+          "example": "true",
+          "member": "bool",
+          "name": "MemoryEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用",
+          "example": "false",
+          "member": "bool",
+          "name": "MemoryEvolutionEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -5024,7 +5054,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Agent 业务 ID",
+          "document": "<p>Agent 业务 ID</p>",
           "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
@@ -5033,7 +5063,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 名称（可选，仅传递需要更新的字段）",
+          "document": "<p>Agent 名称（可选，仅传递需要更新的字段）</p>",
           "example": "数据分析助手",
           "member": "string",
           "name": "AgentName",
@@ -5042,7 +5072,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 描述（可选）",
+          "document": "<p>Agent 描述（可选）</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -5051,12 +5081,30 @@
         },
         {
           "disabled": false,
-          "document": "头像 URL（可选）",
+          "document": "<p>头像 URL（可选）</p>",
           "example": "https://example.com/avatar/agent-001.png",
           "member": "string",
           "name": "AvatarUrl",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>agent记忆功能开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "MemoryEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>agent记忆进化开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "MemoryEvolutionEnabled",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -5066,7 +5114,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Agent 业务 ID",
+          "document": "<p>Agent 业务 ID</p>",
           "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
@@ -5076,7 +5124,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 名称",
+          "document": "<p>Agent 名称</p>",
           "example": "数据分析助手",
           "member": "string",
           "name": "AgentName",
@@ -5086,7 +5134,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 描述",
+          "document": "<p>Agent 描述</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -5096,7 +5144,7 @@
         },
         {
           "disabled": false,
-          "document": "头像 URL",
+          "document": "<p>头像 URL</p>",
           "example": "https://example.com/avatar/agent-001.png",
           "member": "string",
           "name": "AvatarUrl",
@@ -5106,7 +5154,7 @@
         },
         {
           "disabled": false,
-          "document": "是否调试 Agent",
+          "document": "<p>是否调试 Agent</p>",
           "example": "true",
           "member": "bool",
           "name": "IsDebug",
@@ -5116,7 +5164,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间（RFC3339）",
+          "document": "<p>创建时间（RFC3339）</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "CreatedTime",
@@ -5126,7 +5174,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间（RFC3339）",
+          "document": "<p>更新时间（RFC3339）</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "ModifiedTime",
@@ -5136,7 +5184,7 @@
         },
         {
           "disabled": false,
-          "document": "流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）",
+          "document": "<p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>",
           "example": "无",
           "member": "RoutingItem",
           "name": "RoutingSet",
@@ -5146,7 +5194,7 @@
         },
         {
           "disabled": false,
-          "document": "A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）",
+          "document": "<p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>",
           "example": "无",
           "member": "A2AConfig",
           "name": "A2AConfig",
@@ -5156,7 +5204,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值",
+          "document": "<p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>",
           "example": "ent-9f8e7d6c",
           "member": "string",
           "name": "AccountId",

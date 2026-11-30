@@ -7,6 +7,13 @@
       "output": "ApplyPathLifecyclePolicyResponse",
       "status": "online"
     },
+    "BindAccessCert": {
+      "document": "绑定访问凭证",
+      "input": "BindAccessCertRequest",
+      "name": "绑定访问凭证",
+      "output": "BindAccessCertResponse",
+      "status": "online"
+    },
     "BindAutoSnapshotPolicy": {
       "document": "文件系统绑定快照策略，可以同时绑定多个fs，一个fs 只能跟一个策略绑定",
       "input": "BindAutoSnapshotPolicyRequest",
@@ -105,6 +112,13 @@
       "output": "CreateMigrationTaskResponse",
       "status": "online"
     },
+    "DeleteAccessCert": {
+      "document": "删除访问凭证",
+      "input": "DeleteAccessCertRequest",
+      "name": "删除访问凭证",
+      "output": "DeleteAccessCertResponse",
+      "status": "online"
+    },
     "DeleteAutoDeletePolicy": {
       "document": "删除指定自动删除策略",
       "input": "DeleteAutoDeletePolicyRequest",
@@ -180,6 +194,13 @@
       "input": "DeleteUserQuotaRequest",
       "name": "删除文件系统配额",
       "output": "DeleteUserQuotaResponse",
+      "status": "online"
+    },
+    "DescribeAccessCerts": {
+      "document": "查询访问凭证列表",
+      "input": "DescribeAccessCertsRequest",
+      "name": "查询访问凭证列表",
+      "output": "DescribeAccessCertsResponse",
       "status": "online"
     },
     "DescribeAutoDeletePolicies": {
@@ -329,6 +350,13 @@
       "output": "DoDirectoryOperationResponse",
       "status": "online"
     },
+    "DownloadAccessCert": {
+      "document": "下载访问凭证",
+      "input": "DownloadAccessCertRequest",
+      "name": "下载访问凭证",
+      "output": "DownloadAccessCertResponse",
+      "status": "online"
+    },
     "ModifyAutoDeletePolicy": {
       "document": "修改自动删除策略名称或清理路径",
       "input": "ModifyAutoDeletePolicyRequest",
@@ -413,11 +441,25 @@
       "output": "StopMigrationTaskResponse",
       "status": "online"
     },
+    "UnbindAccessCert": {
+      "document": "解绑访问凭证",
+      "input": "UnbindAccessCertRequest",
+      "name": "解绑访问凭证",
+      "output": "UnbindAccessCertResponse",
+      "status": "online"
+    },
     "UnbindAutoSnapshotPolicy": {
       "document": "解除文件系统绑定的快照策略",
       "input": "UnbindAutoSnapshotPolicyRequest",
       "name": "解绑快照策略",
       "output": "UnbindAutoSnapshotPolicyResponse",
+      "status": "online"
+    },
+    "UpdateAccessCert": {
+      "document": "更新访问凭证描述信息",
+      "input": "UpdateAccessCertRequest",
+      "name": "更新访问凭证",
+      "output": "UpdateAccessCertResponse",
       "status": "online"
     },
     "UpdateAutoSnapshotPolicy": {
@@ -1034,6 +1076,42 @@
       ],
       "usage": "out"
     },
+    "BindAccessCertRequest": {
+      "document": "BindAccessCert请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "访问凭证ID",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "文件系统 ID",
+          "example": "cfs-12345",
+          "member": "string",
+          "name": "FileSystemId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindAccessCertResponse": {
+      "document": "BindAccessCert返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "BindAutoSnapshotPolicyRequest": {
       "document": "BindAutoSnapshotPolicy请求参数结构体",
       "members": [
@@ -1102,6 +1180,148 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CFSCertBindFileSystems": {
+      "document": "CFS文件系统访问凭证绑定的文件系统列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件系统ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-123",
+          "member": "string",
+          "name": "FileSystemId",
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件系统访问凭证状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Activated",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-11-27 16:58:18",
+          "member": "string",
+          "name": "CreateTime",
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-11-27 19:22:18",
+          "member": "string",
+          "name": "UpdateTime",
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CFSCerts": {
+      "document": "CFS文件系统访问凭证列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfscert-1234",
+          "member": "string",
+          "name": "CertId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfstest",
+          "member": "string",
+          "name": "CertDesc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证状态:<br>Activating<br>Activated<br>Deactivating<br>Deactivated<br>Deleting<br>Deleted<br>Unknown</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Activating",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证创建人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "uintest",
+          "member": "string",
+          "name": "OperatorUin",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证Hash</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "123xyz",
+          "member": "string",
+          "name": "CertHash",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2022-01-01 00:00:00",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2022-01-01 00:00:00",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证绑定的文件系统列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CFSCertBindFileSystems",
+          "name": "BindFileSystems",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证类型</p>",
+          "example": "gss",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -1446,6 +1666,15 @@
           "name": "Encrypted",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>",
+          "example": "********-****-****-****-************",
+          "member": "string",
+          "name": "KmsKeyId",
+          "required": false,
+          "type": "string"
         },
         {
           "disabled": false,
@@ -2906,6 +3135,43 @@
       ],
       "usage": "both"
     },
+    "DeleteAccessCertRequest": {
+      "document": "DeleteAccessCert请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "访问凭证ID",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteAccessCertResponse": {
+      "document": "DeleteAccessCert返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "凭证唯一标识",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteAutoDeletePolicyRequest": {
       "document": "DeleteAutoDeletePolicy请求参数结构体",
       "members": [
@@ -3317,6 +3583,80 @@
     "DeleteUserQuotaResponse": {
       "document": "DeleteUserQuota返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAccessCertsRequest": {
+      "document": "DescribeAccessCerts请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证描述</p>",
+          "example": "cfstest",
+          "member": "string",
+          "name": "CertDesc",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证ID列表</p>",
+          "example": "[\"cfscert-1234abcd\"]",
+          "member": "string",
+          "name": "CertIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>起始位置</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>长度</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAccessCertsResponse": {
+      "document": "DescribeAccessCerts返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证列表</p>",
+          "example": "无",
+          "member": "CFSCerts",
+          "name": "Certs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证数量</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -4736,6 +5076,62 @@
           "name": "Result",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DownloadAccessCertRequest": {
+      "document": "DownloadAccessCert请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证ID</p>",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭证读写类型。其中，通用凭证控制仅支持下载读写凭证，配置 RO 下载将不生效，文件后缀为.pem；Turbo凭证支持下载读写凭证、只读凭证，文件后缀.key。</p><p>枚举值：</p><ul><li>RO： 只读凭证，仅Turbo系列文件系统支持，通用系列文件凭证配置后不生效。</li><li>RW： 读写凭证。</li></ul><p>默认值：RW</p>",
+          "example": "RW",
+          "member": "string",
+          "name": "AccessMode",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DownloadAccessCertResponse": {
+      "document": "DownloadAccessCert返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证</p>",
+          "example": "*",
+          "member": "string",
+          "name": "CertData",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证ID</p>",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -7388,6 +7784,42 @@
       ],
       "usage": "both"
     },
+    "UnbindAccessCertRequest": {
+      "document": "UnbindAccessCert请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "访问凭证ID",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "文件系统 ID",
+          "example": "cfs-12345",
+          "member": "string",
+          "name": "FileSystemId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindAccessCertResponse": {
+      "document": "UnbindAccessCert返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "UnbindAutoSnapshotPolicyRequest": {
       "document": "UnbindAutoSnapshotPolicy请求参数结构体",
       "members": [
@@ -7425,6 +7857,42 @@
           "type": "string",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateAccessCertRequest": {
+      "document": "UpdateAccessCert请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>访问凭证ID</p>",
+          "example": "cfscert-1234abcd",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问凭证描述</p>",
+          "example": "cfsabc",
+          "member": "string",
+          "name": "CertDesc",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateAccessCertResponse": {
+      "document": "UpdateAccessCert返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

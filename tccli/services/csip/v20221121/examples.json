@@ -2070,11 +2070,59 @@
         "title": "示例"
       }
     ],
+    "DescribeCWPMachineApps": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineApps\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Apps\": [\n            {\n                \"BinPath\": \"/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java\",\n                \"ConfigPath\": \"/usr/share/tomcat/conf/server.xml\",\n                \"Desc\": \"Tomcat 服务器是一个免费的开放源代码的Web 应用服务器，属于轻量级应用服务器，在中小型系统和并发访问用户不是很多的场合下被普遍使用，是开发和调试JSP 程序的首选\",\n                \"FirstTime\": 1780470098,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"Tomcat\",\n                \"ProcessCount\": 1,\n                \"Type\": \"7\",\n                \"UpdateTime\": 1780902825,\n                \"Version\": \"7.0.76\"\n            }\n        ],\n        \"Total\": 7,\n        \"RequestId\": \"52dc0cf2-d944-43d5-ab3f-72aed8eff38c\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineCoreModules": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineCoreModules\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CoreModules\": [\n            {\n                \"Desc\": \"iSCSI Transport Interface\",\n                \"FirstTime\": 1779677921,\n                \"Id\": \"4746438\",\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"ModuleCount\": 0,\n                \"Name\": \"scsi_transport_iscsi\",\n                \"Path\": \"/lib/modules/3.10.0-1160.119.1.el7.x86_64/kernel/drivers/scsi/scsi_transport_iscsi.ko.xz\",\n                \"ProcessCount\": 0,\n                \"Size\": 108101,\n                \"UpdateTime\": 1780902825,\n                \"Version\": \"2.0-870\"\n            }\n        ],\n        \"Total\": 57,\n        \"RequestId\": \"55c2ed3a-f5b0-4921-88af-145aa1962ba1\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineDatabases": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineDatabases\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Databases\": [\n            {\n                \"BindIp\": \"::\",\n                \"ConfigPath\": \"/etc/my.cnf\",\n                \"DataPath\": \"/var/lib/mysql\",\n                \"DatabaseId\": \"102002\",\n                \"FirstTime\": 1780470099,\n                \"GroupName\": \"\",\n                \"IsNew\": 0,\n                \"LogPath\": \"/var/lib/mysql/VM-16-4-centos.log\",\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"MySQL\",\n                \"Port\": \"3306\",\n                \"Proto\": \"tcp\",\n                \"UpdateTime\": 1780902824,\n                \"User\": \"mysql\",\n                \"Version\": \"5.7.44\"\n            }\n        ],\n        \"Total\": 1,\n        \"RequestId\": \"c8ca4b5f-8e32-4d41-9b8f-fccde8e03ea7\"\n    }\n}",
+        "title": "1"
+      }
+    ],
     "DescribeCWPMachineDetail": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineDetail\n<公共请求参数>\n\n{\n    \"InstanceId\": \"ins-4ty8h8gy\",\n    \"MemberId\": [\n        \"mem-a01\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"MachineDetail\": {\n            \"AgentStatus\": \"ONLINE\",\n            \"AgentVersion\": \"5.3.4.16\",\n            \"AppId\": 260199982,\n            \"AssetTypeName\": \"CVM\",\n            \"BootTime\": 1780303890,\n            \"BuyTime\": 1779676766,\n            \"CloudFromEnum\": \"Tencent\",\n            \"CloudTags\": [\n                {\n                    \"TagKey\": \"test_label\",\n                    \"TagValue\": \"value2\"\n                }\n            ],\n            \"CoreVersion\": \"3.10.0-1160.119.1.el7.x86_64\",\n            \"Cpu\": \"AMD EPYC 9K65 192-Core Processor\",\n            \"CpuLoad\": \"低\",\n            \"CpuSize\": 2,\n            \"DeviceVersion\": \"CVM\",\n            \"Disks\": [\n                {\n                    \"Name\": \"/dev/vda1\",\n                    \"Path\": \"/\",\n                    \"Percent\": 15.25454,\n                    \"Size\": 50267,\n                    \"Type\": \"ext4\",\n                    \"Used\": 7668\n                }\n            ],\n            \"EndTime\": 0,\n            \"ExposedStatus\": \"UNEXPOSED\",\n            \"InstallTime\": 1779245512,\n            \"InstanceID\": \"ins-4ty8h8gy\",\n            \"InstanceStatus\": \"RUNNING\",\n            \"KernelVersion\": \"3.10.0-1160.119.1.el7.x86_64\",\n            \"LatestLiveTime\": 1780506639,\n            \"LatestOfflineTime\": 1780490597,\n            \"MachineIp\": \"172.16.16.4\",\n            \"MachineName\": \"change_centos_tat_no_agent\",\n            \"MachineOs\": \"CentOS 7.8 64位\",\n            \"MachineStatus\": \"RUNNING\",\n            \"MachineWanIp\": \"\",\n            \"MemSize\": 1966,\n            \"MemoryLoad\": \"30.87\",\n            \"NetCards\": [\n                {\n                    \"DnsServer\": \"183.60.83.19,183.60.82.98\",\n                    \"Gateway\": \"172.16.16.1\",\n                    \"Ip\": \"172.16.16.4\",\n                    \"Ipv6\": \"\",\n                    \"Mac\": \"52:54:00:e1:d7:ac\",\n                    \"Name\": \"eth0\"\n                }\n            ],\n            \"OsByAgent\": \"CentOS Linux release 7.8.2003 (Core)\",\n            \"PayMode\": \"PREPAID\",\n            \"ProjectId\": 0,\n            \"ProtectDays\": 19,\n            \"ProtectType\": \"ULTIMATE\",\n            \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n            \"RegionInfo\": {\n                \"Region\": \"ap-guangzhou\",\n                \"RegionCode\": \"gz\",\n                \"RegionId\": 1,\n                \"RegionName\": \"华南地区（广州）\",\n                \"RegionNameEn\": \"South China (Guangzhou)\"\n            },\n            \"Remark\": \"测试一下备注\",\n            \"SerialNumber\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n            \"TagItems\": [\n                {\n                    \"Color\": \"blue\",\n                    \"Description\": \"测试自动打标策略打标签\",\n                    \"ID\": 132,\n                    \"TagKey\": \"委派管理员标签key1\",\n                    \"TagValue\": \"value2\"\n                }\n            ],\n            \"TagModifyInfo\": {\n                \"AppID\": 260199982,\n                \"AssetType\": \"cvm_instance\",\n                \"InstanceID\": \"ins-4ty8h8gy\",\n                \"Provider\": \"tencent\"\n            },\n            \"Uuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n            \"VpcCidrBlock\": \"172.16.0.0/16\",\n            \"VpcId\": \"vpc-8amv7xvn\",\n            \"VpcName\": \"Default-VPC\"\n        },\n        \"RequestId\": \"d9dd67d5-eccd-4f60-8d31-d7820ff3a07c\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineEnvs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineEnvs\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Envs\": [\n            {\n                \"FirstTime\": 1780470098,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"JAVA_HOME\",\n                \"Type\": \"0\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"root\",\n                \"Value\": \"/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64\"\n            }\n        ],\n        \"Total\": 43,\n        \"RequestId\": \"9226415d-b570-4b57-a283-fff16fd73f21\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineInitServices": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineInitServices\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InitServices\": [\n            {\n                \"FirstTime\": 1779677920,\n                \"IsAutoRun\": 1,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"network\",\n                \"Path\": \"\",\n                \"Status\": \"1\",\n                \"Type\": \"unknow\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"\"\n            }\n        ],\n        \"Total\": 2,\n        \"RequestId\": \"7c68a033-4368-4b02-afd4-e65856a44558\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineJars": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineJars\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-casd2r\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Jars\": [\n            {\n                \"FirstTime\": 1780881134,\n                \"Id\": \"1018500\",\n                \"IsNew\": 1,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"tomcat-juli.jar\",\n                \"Path\": \"/usr/share/tomcat/lib/tomcat-juli.jar\",\n                \"Status\": \"0\",\n                \"Type\": \"3\",\n                \"UpdateTime\": 1780899225,\n                \"Version\": \"\"\n            }\n        ],\n        \"Total\": 45,\n        \"RequestId\": \"e71840dc-c1c7-49be-a646-0b4be1acfad8\"\n    }\n}",
         "title": "1"
       }
     ],
@@ -2084,6 +2132,94 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineOsList\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"Name\": \"Linux\",\n                \"MachineOSType\": 1\n            }\n        ],\n        \"RequestId\": \"ec6c0e16-465e-4d40-8926-823b26bd6b8s\"\n    }\n}",
         "title": "获取机器操作系统列表"
+      }
+    ],
+    "DescribeCWPMachinePlanTasks": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachinePlanTasks\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"PlanTasks\": [\n            {\n                \"Command\": \"flock -xn /tmp/stargate.lock -c '/usr/local/qcloud/stargate/admin/start.sh > /dev/null 2>&1 &'\",\n                \"ConfigPath\": \"/var/spool/cron/root\",\n                \"Cycle\": \"*/5 * * * * \",\n                \"FirstTime\": 1779677921,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Status\": \"1\",\n                \"UpdateTime\": 1780902824,\n                \"User\": \"root\"\n            }\n        ],\n        \"Total\": 4,\n        \"RequestId\": \"002e0385-48b6-463f-a287-833f6dd502ee\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachinePorts": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachinePorts\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"MachinePorts\": [\n            {\n                \"BindIp\": \"::\",\n                \"FirstTime\": 1780470099,\n                \"GroupName\": \"tomcat\",\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Md5\": \"c75df552ae482fb4a534369321cbde58\",\n                \"Param\": \"/usr/lib/jvm/jre/bin/java -Djavax.sql.DataSource.Factory=org.apache.commons.dbcp.BasicDataSourceFactory -classpath /usr/share/tomcat/bin/bootstrap.jar:/usr/share/tomcat/bin/tomcat-juli.jar:/usr/share/java/commons-daemon.jar -Dcatalina.base=/usr/share/tomcat -Dcatalina.home=/usr/share/tomcat -Djava.endorsed.dirs= -Djava.io.tmpdir=/var/cache/tomcat/temp -Djava.util.logging.config.file=/usr/share/tomcat/conf/logging.properties -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager org.apache.catalina.startup.Bootstrap start\",\n                \"ParentProcessName\": \"systemd\",\n                \"Pid\": \"6721\",\n                \"Port\": \"8080\",\n                \"Ppid\": \"1\",\n                \"ProcessName\": \"org.apache.catalina.startup.Bootstrap\",\n                \"ProcessPath\": \"/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java\",\n                \"ProcessVersion\": \"7.0.76\",\n                \"Proto\": \"tcp\",\n                \"StartTime\": 1780466988,\n                \"Teletype\": \"?\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"tomcat\"\n            }\n        ],\n        \"Total\": 7,\n        \"RequestId\": \"ebcc4764-1146-4d1e-9e80-cbd387f9c598\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineProcess": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineProcess\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Processes\": [\n            {\n                \"Desc\": \"\",\n                \"FirstTime\": 1780470098,\n                \"GroupName\": \"tomcat\",\n                \"HasSign\": 0,\n                \"InstallByPackage\": 0,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Md5\": \"c75df552ae482fb4a534369321cbde58\",\n                \"Name\": \"org.apache.catalina.startup.Bootstrap\",\n                \"PackageName\": \"\",\n                \"Param\": \"/usr/lib/jvm/jre/bin/java -Djavax.sql.DataSource.Factory=org.apache.commons.dbcp.BasicDataSourceFactory -classpath /usr/share/tomcat/bin/bootstrap.jar:/usr/share/tomcat/bin/tomcat-juli.jar:/usr/share/java/commons-daemon.jar -Dcatalina.base=/usr/share/tomcat -Dcatalina.home=/usr/share/tomcat -Djava.endorsed.dirs= -Djava.io.tmpdir=/var/cache/tomcat/temp -Djava.util.logging.config.file=/usr/share/tomcat/conf/logging.properties -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager org.apache.catalina.startup.Bootstrap start\",\n                \"ParentProcessName\": \"systemd\",\n                \"Path\": \"/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java\",\n                \"Pid\": \"6721\",\n                \"Ppid\": \"1\",\n                \"StartTime\": 1780466988,\n                \"Tty\": \"?\",\n                \"Type\": \"S\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"tomcat\",\n                \"Version\": \"7.0.76\"\n            }\n        ],\n        \"Total\": 29,\n        \"RequestId\": \"ca19ba8c-a8c1-460c-bbe8-ba2246de7ec0\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineSystemPkgs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineSystemPkgs\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"SystemPkgs\": [\n            {\n                \"Desc\": \"The ROOT and examples web applications for Apache Tomcat\",\n                \"FirstTime\": 1780470098,\n                \"InstallTime\": 1780466989,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"tomcat-webapps\",\n                \"Type\": \"rpm\",\n                \"UpdateTime\": 1780902824,\n                \"Version\": \"7.0.76\"\n            }\n        ],\n        \"Total\": 627,\n        \"RequestId\": \"ee636af8-0ea0-4fda-b36a-9f92331ca93d\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineSystems": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineSystems\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Systems\": [\n            {\n                \"Cpu\": \"AMD EPYC 9K65 192-Core Processor\",\n                \"CpuLoad\": \"0.04\",\n                \"CpuLoadNum\": \"0.0200\",\n                \"CpuSize\": 2,\n                \"DiskLoad\": \"15.25\",\n                \"DiskSize\": 50267,\n                \"FirstTime\": 1779677921,\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"MemLoad\": \"30.87\",\n                \"MemSize\": 1966,\n                \"PartitionCount\": 1,\n                \"UpdateTime\": 1780902824\n            }\n        ],\n        \"Total\": 1,\n        \"RequestId\": \"4bb18d47-f4b8-4a1c-b646-df8edb98cd21\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineUsers": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineUsers\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"Filter\": {\n        \"Limit\": 1\n    },\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Total\": 29,\n        \"Users\": [\n            {\n                \"FirstTime\": 1780470099,\n                \"Gid\": \"53\",\n                \"HomePath\": \"/usr/share/tomcat\",\n                \"IsDomain\": 999,\n                \"IsNew\": 0,\n                \"IsRoot\": 0,\n                \"IsSshLogin\": 0,\n                \"IsSudo\": 0,\n                \"LastLoginTime\": 0,\n                \"LoginType\": \"0\",\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"tomcat\",\n                \"PasswordChangeTime\": \"2026-06-03\",\n                \"PasswordDueTime\": \"永不过期\",\n                \"PasswordLockDays\": -1,\n                \"PasswordStatus\": 1,\n                \"Shell\": \"/sbin/nologin\",\n                \"ShellLoginStatus\": 0,\n                \"Status\": \"0\",\n                \"Uid\": \"53\",\n                \"UpdateTime\": 1780902824,\n                \"UserType\": 999\n            }\n        ],\n        \"RequestId\": \"fdd9fca1-ff72-4a1b-aa4e-7344fa05956a\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineVersionStatistics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineVersionStatistics\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"BasicVersionNum\": 4,\n        \"FlagshipNum\": 6,\n        \"GeneralNum\": 0,\n        \"ProVersionNum\": 3,\n        \"RequestId\": \"b9a65c44-9bba-4b76-8267-8814a89ffc38\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineWebApps": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineWebApps\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Total\": 0,\n        \"WebApps\": [],\n        \"RequestId\": \"5dbd3ccc-0604-4995-9d77-7e71ff6fd0b9\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineWebFrames": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineWebFrames\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Total\": 0,\n        \"WebFrames\": [],\n        \"RequestId\": \"b4df3d8e-b67b-424a-84da-a8903698aae8\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineWebLocations": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineWebLocations\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Total\": 1,\n        \"WebLocations\": [\n            {\n                \"Command\": \"\",\n                \"FirstTime\": 1780470098,\n                \"Ip\": \"\",\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"MainPath\": \"/usr/share/tomcat/webapps/ROOT\",\n                \"MainPathOwner\": \"tomcat\",\n                \"Name\": \"localhost\",\n                \"PathCount\": 5,\n                \"Permission\": \"drwxr-xr-x\",\n                \"Port\": \"8080\",\n                \"Proto\": \"http\",\n                \"SafeStatus\": 0,\n                \"ServiceType\": \"Tomcat\",\n                \"UpdateTime\": 1780902825,\n                \"User\": \"tomcat\",\n                \"WebId\": \"c27258b9602bf5e5250be4f3cd850dc8\"\n            }\n        ],\n        \"RequestId\": \"eb7d0c13-7c05-4bd3-bd8b-5c74d3e3b886\"\n    }\n}",
+        "title": "1"
+      }
+    ],
+    "DescribeCWPMachineWebServices": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCWPMachineWebServices\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a01\"\n    ],\n    \"InstanceId\": \"ins-4ty8h8gy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Total\": 1,\n        \"WebServices\": [\n            {\n                \"BinPath\": \"/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.412.b08-1.el7_9.x86_64/jre/bin/java\",\n                \"ConfigPath\": \"/usr/share/tomcat/conf/server.xml\",\n                \"FirstTime\": 1780470098,\n                \"Id\": \"131012\",\n                \"InstallPath\": \"/usr/share/tomcat\",\n                \"IsNew\": 0,\n                \"MachineInfo\": {\n                    \"AppId\": 260199982,\n                    \"InstanceId\": \"ins-4ty8h8gy\",\n                    \"InstanceName\": \"change_centos_tat_no_agent\",\n                    \"OsInfo\": \"CentOS 7.8 64位\",\n                    \"PrivateIP\": \"172.16.16.4\",\n                    \"Quuid\": \"62740df1-aaaf-4787-a0aa-d3ddd72c635a\",\n                    \"WanIp\": \"\"\n                },\n                \"Name\": \"Tomcat\",\n                \"ProcessCount\": 1,\n                \"UpdateTime\": 1780902825,\n                \"User\": \"tomcat\",\n                \"Version\": \"7.0.76\"\n            }\n        ],\n        \"RequestId\": \"716e5d9e-c19b-4a85-ac4a-6a475894d832\"\n    }\n}",
+        "title": "1"
       }
     ],
     "DescribeCWPMachines": [
@@ -4742,6 +4878,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulComponentRelateHost\n<公共请求参数>\n\n{\n    \"VulID\": 45230,\n    \"Name\": \"socat\",\n    \"MemberId\": [\n        \"mem-*******-6f5795752f66e429\"\n    ],\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"EffectVersion\": \"1.7.3.2-2.el7\",\n                \"FixCommand\": \"sudo yum update socat\\n\",\n                \"HostInfo\": {\n                    \"Account\": {\n                        \"AppID\": 260000006,\n                        \"Nick\": \"700002365149\",\n                        \"Uin\": \"700002365149\"\n                    },\n                    \"AgentStatus\": \"ONLINE\",\n                    \"CloudTag\": [],\n                    \"InstanceID\": \"ins-f9mhqqxa\",\n                    \"InstanceStatus\": \"RUNNING\",\n                    \"Name\": \"yancyw自建集群\",\n                    \"PrivateIP\": \"172.16.0.2\",\n                    \"PublicIP\": \"\",\n                    \"QUUID\": \"21fb6c0b-3d49-4529-bd32-7739ab4d9d7c\",\n                    \"TagItem\": [],\n                    \"UUID\": \"21fb6c0b-3d49-4529-bd32-7739ab4d9d7c\"\n                },\n                \"Name\": \"socat\",\n                \"Path\": \"/usr/bin/socat\",\n                \"ProcessID\": \"\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"655d8573-eadb-4ae6-8629-77dbf1da1006\"\n    }\n}",
         "title": "获取组件关联的主机"
+      }
+    ],
+    "DescribeVulFixRecommendList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulFixRecommendList\n<公共请求参数>\n\n{\n    \"VulIds\": [\n        10001\n    ],\n    \"InstanceIds\": [\n        \"ins-a1b2c3d4\",\n        \"ins-e5f6g7h8\"\n    ],\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"VulId\": 10001,\n                \"VulName\": \"Discuz!X 安全漏洞\",\n                \"CveId\": \"CVE-2024-12345\",\n                \"IsCurrent\": true,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 2,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\",\n                    \"zlib\"\n                ],\n                \"NeedReboot\": false\n            },\n            {\n                \"VulId\": 10002,\n                \"VulName\": \"OpenSSL 拒绝服务漏洞\",\n                \"CveId\": \"CVE-2024-23456\",\n                \"IsCurrent\": false,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 1,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\"\n                ],\n                \"NeedReboot\": false\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RecommendCount\": 1,\n        \"BaseComponents\": [\n            \"openssl\",\n            \"zlib\"\n        ],\n        \"AllVulIds\": [\n            10001,\n            10002\n        ],\n        \"Truncated\": false,\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "查询同资产同组件可合并修复的漏洞"
       }
     ],
     "DescribeVulFixTaskDetail": [
