@@ -5421,6 +5421,16 @@
         },
         {
           "disabled": false,
+          "document": "节点内网IP。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10.0.0.7",
+          "member": "string",
+          "name": "PrivateIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "节点所在可用区信息。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "ap-chongqing-1",
           "member": "string",
@@ -5436,6 +5446,16 @@
           "member": "string",
           "name": "NodeState",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ABNORMAL",
+          "member": "string",
+          "name": "HealthStatus",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": true
         },

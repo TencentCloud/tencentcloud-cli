@@ -1423,7 +1423,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "开始时间",
+          "document": "<p>开始时间</p>",
           "example": "1553056487",
           "member": "int64",
           "name": "StartTime",
@@ -1432,7 +1432,7 @@
         },
         {
           "disabled": false,
-          "document": "结束时间",
+          "document": "<p>结束时间</p>",
           "example": "1553056687",
           "member": "int64",
           "name": "EndTime",
@@ -1441,7 +1441,7 @@
         },
         {
           "disabled": false,
-          "document": "检索条件",
+          "document": "<p>检索条件</p>",
           "example": "无",
           "member": "LookupAttribute",
           "name": "LookupAttributes",
@@ -1450,7 +1450,7 @@
         },
         {
           "disabled": false,
-          "document": "查看更多日志的凭证",
+          "document": "<p>查看更多日志的凭证</p>",
           "example": "79ba1f24-c21c-4858-a8e6-a9266b0599ff",
           "member": "string",
           "name": "NextToken",
@@ -1459,7 +1459,7 @@
         },
         {
           "disabled": false,
-          "document": "返回日志的最大条数",
+          "document": "<p>返回日志的最大条数</p>",
           "example": "10",
           "member": "int64",
           "name": "MaxResults",
@@ -1468,8 +1468,8 @@
         },
         {
           "disabled": false,
-          "document": "操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式",
-          "example": "standard ",
+          "document": "<p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>",
+          "example": "standard",
           "member": "string",
           "name": "Mode",
           "required": false,
@@ -1483,7 +1483,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "查看更多日志的凭证",
+          "document": "<p>查看更多日志的凭证</p>",
           "example": "79ba1f24-c21c-4858-a8e6-a9266b0599ff",
           "member": "string",
           "name": "NextToken",
@@ -1493,7 +1493,7 @@
         },
         {
           "disabled": false,
-          "document": "日志集合",
+          "document": "<p>日志集合</p>",
           "example": "无",
           "member": "Event",
           "name": "Events",
@@ -1503,8 +1503,8 @@
         },
         {
           "disabled": false,
-          "document": "日志集合是否结束",
-          "example": "1",
+          "document": "<p>日志集合是否结束</p>",
+          "example": "true",
           "member": "bool",
           "name": "ListOver",
           "output_required": true,
@@ -1513,7 +1513,7 @@
         },
         {
           "disabled": false,
-          "document": "数量",
+          "document": "<p>数量</p>",
           "example": "2",
           "member": "uint64",
           "name": "TotalCount",

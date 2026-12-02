@@ -6006,6 +6006,15 @@
           "name": "UseLatestMinorVersion",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持半同步自定义降级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAutoDegrade",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -6569,6 +6578,15 @@
           "name": "AutoStrategy",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持半同步自定义降级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAutoDegrade",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -7012,6 +7030,15 @@
           "name": "AutoStrategy",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持半同步自定义降级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAutoDegrade",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -10505,6 +10532,16 @@
           "name": "TargetSubVersion",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单点故障时是否自动从半同步降级成异步</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAuto",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         },
         {
@@ -17744,6 +17781,15 @@
           "name": "ProtectMode",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持半同步自定义降级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAutoDegrade",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -23478,6 +23524,15 @@
           "name": "FourthZone",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持半同步自定义降级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SemiSyncAutoDegrade",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

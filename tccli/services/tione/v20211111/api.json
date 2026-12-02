@@ -1603,7 +1603,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "存储桶\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>存储桶</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "encent-cloud-product-release-66666",
           "member": "string",
           "name": "Bucket",
@@ -1614,7 +1614,7 @@
         },
         {
           "disabled": false,
-          "document": "所在地域\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>所在地域</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "ap-beijing",
           "member": "string",
           "name": "Region",
@@ -1625,7 +1625,7 @@
         },
         {
           "disabled": false,
-          "document": "路径列表，目前只支持单个\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>路径列表，目前只支持单个</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"path/\"]",
           "member": "string",
           "name": "Paths",
@@ -1633,6 +1633,17 @@
           "required": true,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>",
+          "example": "{\"file-cache\":{\"max-size-mb\":204800,\"parallel-downloads-per-file\":16},\"logging\":{\"severity\":\"info\"}}",
+          "member": "string",
+          "name": "MountParams",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

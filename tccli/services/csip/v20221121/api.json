@@ -5747,6 +5747,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>实例名称</p>",
+          "example": "VM-80-3-ubuntu",
+          "member": "string",
+          "name": "InstanceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>容器 ID</p>",
           "example": "78ba821d5aa4d5c4117935ae8430b014f3af9bbbace58515032460fec2537a87",
           "member": "string",
@@ -56520,6 +56530,15 @@
           "name": "Filters",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>",
+          "example": "TOTAL_ONLY",
+          "member": "string",
+          "name": "ResponseMode",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -83250,6 +83269,17 @@
           "member": "string",
           "name": "Switch",
           "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>",
+          "example": "AUTO_REPURCHASE",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
           "required": false,
           "type": "string",
           "value_allowed_null": false

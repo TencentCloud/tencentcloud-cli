@@ -12884,7 +12884,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "唯一Id",
+          "document": "<p>唯一Id</p>",
           "example": "1001",
           "member": "uint64",
           "name": "Id",
@@ -12894,7 +12894,7 @@
         },
         {
           "disabled": false,
-          "document": "主机安全客户端唯一标识UUID",
+          "document": "<p>主机安全客户端唯一标识UUID</p>",
           "example": "380add75-bb06-4cc4-84c5-cf806d102fba",
           "member": "string",
           "name": "Uuid",
@@ -12904,7 +12904,7 @@
         },
         {
           "disabled": false,
-          "document": "主机ip",
+          "document": "<p>主机ip</p>",
           "example": "127.0.0.1",
           "member": "string",
           "name": "MachineIp",
@@ -12914,7 +12914,7 @@
         },
         {
           "disabled": false,
-          "document": "主机名",
+          "document": "<p>主机名</p>",
           "example": "aas",
           "member": "string",
           "name": "MachineName",
@@ -12924,7 +12924,7 @@
         },
         {
           "disabled": false,
-          "document": "用户名",
+          "document": "<p>用户名</p>",
           "example": "root",
           "member": "string",
           "name": "UserName",
@@ -12934,7 +12934,7 @@
         },
         {
           "disabled": false,
-          "document": "来源ip",
+          "document": "<p>来源ip</p>",
           "example": "66.12.2.14",
           "member": "string",
           "name": "SrcIp",
@@ -12944,7 +12944,7 @@
         },
         {
           "disabled": false,
-          "document": "SUCCESS：破解成功；FAILED：破解失败",
+          "document": "<p>SUCCESS：破解成功；FAILED：破解失败</p>",
           "example": "FAILED",
           "member": "string",
           "name": "Status",
@@ -12954,7 +12954,7 @@
         },
         {
           "disabled": false,
-          "document": "国家id",
+          "document": "<p>国家id</p>",
           "example": "1",
           "member": "uint64",
           "name": "Country",
@@ -12964,7 +12964,7 @@
         },
         {
           "disabled": false,
-          "document": "城市id",
+          "document": "<p>城市id</p>",
           "example": "1",
           "member": "uint64",
           "name": "City",
@@ -12974,7 +12974,7 @@
         },
         {
           "disabled": false,
-          "document": "省份id",
+          "document": "<p>省份id</p>",
           "example": "1",
           "member": "uint64",
           "name": "Province",
@@ -12984,7 +12984,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "2021-05-25 12:01:50",
           "member": "string",
           "name": "CreateTime",
@@ -12994,7 +12994,7 @@
         },
         {
           "disabled": false,
-          "document": "0 -不阻断(客户端版本不支持)\n1 -已阻断\n2 -阻断失败(程序异常)\n3 -不阻断(内网不阻断)\n4 -可用区不支持阻断\n10-阻断中\n81-不阻断(未开启阻断)\n82-不阻断(非专业版)\n83-不阻断(已加白名单)\n86-不阻断(系统白名单)\n87-不阻断(客户端离线)\n88-不阻断(来源Ip归属相同客户)\n89-不阻断(ipv6不支持阻断)",
+          "document": "<p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>",
           "example": "0",
           "member": "uint64",
           "name": "BanStatus",
@@ -13004,7 +13004,7 @@
         },
         {
           "disabled": false,
-          "document": "事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件",
+          "document": "<p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>",
           "example": "1",
           "member": "uint64",
           "name": "EventType",
@@ -13014,7 +13014,7 @@
         },
         {
           "disabled": false,
-          "document": "发生次数",
+          "document": "<p>发生次数</p>",
           "example": "2",
           "member": "uint64",
           "name": "Count",
@@ -13024,7 +13024,7 @@
         },
         {
           "disabled": false,
-          "document": "机器UUID",
+          "document": "<p>机器UUID</p>",
           "example": "380add75-bb06-4cc4-84c5-cf806d102fba",
           "member": "string",
           "name": "Quuid",
@@ -13034,7 +13034,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为专业版（true/false）",
+          "document": "<p>是否为专业版（true/false）</p>",
           "example": "false",
           "member": "bool",
           "name": "IsProVersion",
@@ -13044,7 +13044,7 @@
         },
         {
           "disabled": false,
-          "document": "被攻击的服务的用户名",
+          "document": "<p>被攻击的服务的用户名</p>",
           "example": "ssh/rdp",
           "member": "string",
           "name": "Protocol",
@@ -13054,7 +13054,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "22",
           "member": "uint64",
           "name": "Port",
@@ -13064,7 +13064,7 @@
         },
         {
           "disabled": false,
-          "document": "最近攻击时间",
+          "document": "<p>最近攻击时间</p>",
           "example": "2021-05-25 12:01:50",
           "member": "string",
           "name": "ModifyTime",
@@ -13074,7 +13074,7 @@
         },
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "ins-fsfsaw",
           "member": "string",
           "name": "InstanceId",
@@ -13084,7 +13084,7 @@
         },
         {
           "disabled": false,
-          "document": "0：待处理，1：忽略，5：已处理，6：加入白名单",
+          "document": "<p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>",
           "example": "1",
           "member": "uint64",
           "name": "DataStatus",
@@ -13094,7 +13094,7 @@
         },
         {
           "disabled": false,
-          "document": "附加信息",
+          "document": "<p>附加信息</p>",
           "example": "无",
           "member": "MachineExtraInfo",
           "name": "MachineExtraInfo",
@@ -13104,7 +13104,7 @@
         },
         {
           "disabled": false,
-          "document": "地理位置中文名",
+          "document": "<p>地理位置中文名</p>",
           "example": "中国:北京市:北京市",
           "member": "string",
           "name": "Location",
@@ -13114,7 +13114,7 @@
         },
         {
           "disabled": false,
-          "document": "威胁等级：0低危，1中危，2高危",
+          "document": "<p>威胁等级：0低危，1中危，2高危</p>",
           "example": "1",
           "member": "uint64",
           "name": "RiskLevel",
@@ -13124,7 +13124,7 @@
         },
         {
           "disabled": false,
-          "document": "事件来源：0--阻断规则，1--威胁情报",
+          "document": "<p>事件来源：0--阻断规则，1--威胁情报</p>",
           "example": "0",
           "member": "int64",
           "name": "DataFrom",
@@ -13134,7 +13134,7 @@
         },
         {
           "disabled": false,
-          "document": "破解状态说明",
+          "document": "<p>破解状态说明</p>",
           "example": "fail",
           "member": "string",
           "name": "AttackStatusDesc",
@@ -13144,7 +13144,7 @@
         },
         {
           "disabled": false,
-          "document": "阻断过期时间（仅阻断中事件有效）",
+          "document": "<p>阻断过期时间（仅阻断中事件有效）</p>",
           "example": "2024-10-30 15:58:43",
           "member": "string",
           "name": "BanExpiredTime",
@@ -13154,12 +13154,22 @@
         },
         {
           "disabled": false,
-          "document": "IP分析",
+          "document": "<p>IP分析</p>",
           "example": "无",
           "member": "IPAnalyse",
           "name": "IPAnalyse",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>机器类型</p>",
+          "example": "CVM",
+          "member": "string",
+          "name": "MachineType",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -44675,6 +44685,16 @@
           "name": "RecentLoginList",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>机器类型</p>",
+          "example": "CVM",
+          "member": "string",
+          "name": "MachineType",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

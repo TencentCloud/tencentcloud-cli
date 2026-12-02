@@ -224,6 +224,13 @@
       "output": "DeleteSchemaResponse",
       "status": "online"
     },
+    "DeleteSemanticModel": {
+      "document": "删除语义实体（YAML格式）",
+      "input": "DeleteSemanticModelRequest",
+      "name": "删除语义模型",
+      "output": "DeleteSemanticModelResponse",
+      "status": "online"
+    },
     "DeleteTable": {
       "document": "删除table",
       "input": "DeleteTableRequest",
@@ -271,6 +278,27 @@
       "input": "DeleteWorkspaceRoleRequest",
       "name": "删除工作空间角色",
       "output": "DeleteWorkspaceRoleResponse",
+      "status": "online"
+    },
+    "DisableSemanticModel": {
+      "document": "下线语义实体（YAML格式）",
+      "input": "DisableSemanticModelRequest",
+      "name": "下线语义模型",
+      "output": "DisableSemanticModelResponse",
+      "status": "online"
+    },
+    "EnableSemanticModel": {
+      "document": "上线语义实体（YAML格式）",
+      "input": "EnableSemanticModelRequest",
+      "name": "上线语义模型",
+      "output": "EnableSemanticModelResponse",
+      "status": "online"
+    },
+    "ExportSemanticModel": {
+      "document": "导出语义资产（YAML格式）",
+      "input": "ExportSemanticModelRequest",
+      "name": "导出语义模型",
+      "output": "ExportSemanticModelResponse",
       "status": "online"
     },
     "GetAnalysisSpace": {
@@ -355,6 +383,13 @@
       "input": "GetSchemaRequest",
       "name": "查询schema详情",
       "output": "GetSchemaResponse",
+      "status": "online"
+    },
+    "GetSemanticModel": {
+      "document": "查询单个语义模型详情",
+      "input": "GetSemanticModelRequest",
+      "name": "查询语义模型详情",
+      "output": "GetSemanticModelResponse",
       "status": "online"
     },
     "GetSessionStatus": {
@@ -586,6 +621,13 @@
       "input": "ListSchemasRequest",
       "name": "查询schema列表",
       "output": "ListSchemasResponse",
+      "status": "online"
+    },
+    "ListSemanticModels": {
+      "document": "查询语义模型列表",
+      "input": "ListSemanticModelsRequest",
+      "name": "查询语义模型列表",
+      "output": "ListSemanticModelsResponse",
       "status": "online"
     },
     "ListTableNames": {
@@ -2708,6 +2750,166 @@
           "required": true,
           "type": "object",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ColVO": {
+      "document": "字段信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "字段名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-colname",
+          "member": "string",
+          "name": "ColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字段属性类型: 0-DIMENSION 1-MEASURE\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "ColAttributeType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字段类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-coltype",
+          "member": "string",
+          "name": "ColType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字段描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-coldesc",
+          "member": "string",
+          "name": "ColDesc",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否分区字段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "PartitionCol",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字典表ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dictcodeid",
+          "member": "string",
+          "name": "DictCodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字典表中文名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dictcodename",
+          "member": "string",
+          "name": "DictCodeName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "TimePrecision",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联维度标识\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dimensionname",
+          "member": "string",
+          "name": "DimensionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联维度名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dimensionlabel",
+          "member": "string",
+          "name": "DimensionLabel",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否选中\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "Selected",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否表达式字段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "IsExpression",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表达式\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-expression",
+          "member": "string",
+          "name": "Expression",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表达式字段ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-expressionid",
+          "member": "string",
+          "name": "ExpressionId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -6313,6 +6515,52 @@
       ],
       "usage": "out"
     },
+    "DeleteSemanticModelRequest": {
+      "document": "DeleteSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "models:\n  - wintersliu0902",
+          "member": "string",
+          "name": "YamlContent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteSemanticModelResponse": {
+      "document": "DeleteSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "YamlOpRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteTableRequest": {
       "document": "DeleteTable请求参数结构体",
       "members": [
@@ -6907,6 +7155,478 @@
       ],
       "usage": "both"
     },
+    "DictItemVO": {
+      "document": "字典项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "字典键\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-key",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字典值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-value",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "DimensionSourceVO": {
+      "document": "维度来源绑定。一个维度可关联多个表/逻辑视图字段，每条绑定描述该来源下的字段信息；物理表和逻辑视图均支持多个、可混合。多来源必须在同一个目录（catalog）下，数据源与目录来源统一取顶层 DimensionVO 对应字段",
+      "members": [
+        {
+          "disabled": false,
+          "document": "绑定记录 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8001",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源类型：0-数据表 1-逻辑视图\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "SourceCategory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源表信息（SourceCategory=0 时有值），含库名/表名/catalog\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SourceVO",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "逻辑视图 ID（SourceCategory=1 时有值）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "17676143448574812",
+          "member": "string",
+          "name": "LogicalViewId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "逻辑视图名称（SourceCategory=1 时有值）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "my_logical_view",
+          "member": "string",
+          "name": "LogicalViewName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "该来源下的维度字段名（各来源的列名可以不同）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "region_code",
+          "member": "string",
+          "name": "ColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "该来源下的字段类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "STRING",
+          "member": "string",
+          "name": "ColType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "该来源下的字段描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "区域编码",
+          "member": "string",
+          "name": "ColDesc",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CASE WHEN city_code < 100 THEN 'T1' ELSE 'T2' END",
+          "member": "string",
+          "name": "Expression",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "该来源下是否分区字段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "PartitionCol",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "PrimaryBinding",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "DimensionTypeParamVO": {
+      "document": "维度类型参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "7",
+          "member": "int64",
+          "name": "WindowUnit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "时间格式\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-timeformat",
+          "member": "string",
+          "name": "TimeFormat",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "TimePrecision",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字典表ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dictcodeid",
+          "member": "string",
+          "name": "DictCodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否开始时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "IsStart",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否结束时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "IsEnd",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字典项列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DictItemVO",
+          "name": "DictItems",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "DisableSemanticModelRequest": {
+      "document": "DisableSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "models:\n  - wintersliu0902",
+          "member": "string",
+          "name": "YamlContent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DisableSemanticModelResponse": {
+      "document": "DisableSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "YamlOpRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object"
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "EdgeRelationVO": {
+      "document": "节点关系",
+      "members": [
+        {
+          "disabled": false,
+          "document": "来源字段名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-sourcenodecolname",
+          "member": "string",
+          "name": "SourceNodeColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "目标字段名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-targetnodecolname",
+          "member": "string",
+          "name": "TargetNodeColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关系类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-relationtype",
+          "member": "string",
+          "name": "RelationType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "EdgeVO": {
+      "document": "节点连接",
+      "members": [
+        {
+          "disabled": false,
+          "document": "连接ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-edgeid",
+          "member": "string",
+          "name": "EdgeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源节点ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-sourcenodeid",
+          "member": "string",
+          "name": "SourceNodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源handle\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-sourcehandle",
+          "member": "string",
+          "name": "SourceHandle",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "目标节点ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-targetnodeid",
+          "member": "string",
+          "name": "TargetNodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "目标handle\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-targethandle",
+          "member": "string",
+          "name": "TargetHandle",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关系列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "EdgeRelationVO",
+          "name": "EdgeRelationList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "连接类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-edgetype",
+          "member": "string",
+          "name": "EdgeType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "customer",
+          "member": "string",
+          "name": "JoinName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "join描述（YAML模型中joins[].description物化到edge的值，可为空串）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "客户表关联",
+          "member": "string",
+          "name": "JoinDescription",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "EnableSemanticModelRequest": {
+      "document": "EnableSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "models:\n  - wintersliu0902",
+          "member": "string",
+          "name": "YamlContent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "EnableSemanticModelResponse": {
+      "document": "EnableSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "YamlOpRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object"
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "EntityTypeMeta": {
       "document": "实体类型元数据",
       "members": [
@@ -6959,6 +7679,193 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ExportSemanticModelRequest": {
+      "document": "ExportSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>",
+          "example": "2134",
+          "member": "string",
+          "name": "SemanticModelId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标 ID，可通过 ListMetrics 接口获取</p>",
+          "example": "1324",
+          "member": "string",
+          "name": "MetricId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度 ID，可通过 ListDimensions 接口获取</p>",
+          "example": "11319",
+          "member": "string",
+          "name": "DimensionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义模型名称</p>",
+          "example": "s1",
+          "member": "string",
+          "name": "SemanticModelName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标名称</p>",
+          "example": "m1",
+          "member": "string",
+          "name": "MetricName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度名称</p>",
+          "example": "d1",
+          "member": "string",
+          "name": "DimensionName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>",
+          "example": "3001",
+          "member": "string",
+          "name": "EntityId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实体名称</p>",
+          "example": "user_entity",
+          "member": "string",
+          "name": "EntityName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ExportSemanticModelResponse": {
+      "document": "ExportSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "ExportYamlRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ExportYamlRsp": {
+      "document": "ExportYaml响应",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "version: 1.0\\nmodel:\\n  name: ecommerce_order_model\\n",
+          "member": "string",
+          "name": "YamlContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "资产类型: MODEL-语义模型 METRIC-指标 DIMENSION-维度",
+          "member": "string",
+          "name": "AssetType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "ecommerce_order_model",
+          "member": "string",
+          "name": "AssetName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ExpressionVO": {
+      "document": "表达式字段",
+      "members": [
+        {
+          "disabled": false,
+          "document": "字段名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-colname",
+          "member": "string",
+          "name": "ColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字段类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-coltype",
+          "member": "string",
+          "name": "ColType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表达式\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-expression",
+          "member": "string",
+          "name": "Expression",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -9689,6 +10596,78 @@
         }
       ],
       "usage": "out"
+    },
+    "GetSemanticModelRequest": {
+      "document": "GetSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型ID，可通过ListSemanticModel接口获取</p>",
+          "example": "407",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型名称</p>",
+          "example": "mock_order_model",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "GetSemanticModelResponse": {
+      "document": "GetSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "GetSemanticModelRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "GetSemanticModelRsp": {
+      "document": "GetSemanticModel响应V4",
+      "members": [
+        {
+          "disabled": false,
+          "document": "语义模型详情\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SemanticModelVO",
+          "name": "Model",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
     },
     "GetSessionStatusRequest": {
       "document": "GetSessionStatus请求参数结构体",
@@ -14486,6 +15465,261 @@
       ],
       "usage": "out"
     },
+    "ListSemanticModelsRequest": {
+      "document": "ListSemanticModels请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "ws-mock-001",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型ID列表，通过ListSemanticModels接口获取</p>",
+          "example": "[\"5001\"]",
+          "member": "string",
+          "name": "IdList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关键词</p>",
+          "example": "order",
+          "member": "string",
+          "name": "KeyWord",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>负责人列表</p>",
+          "example": "[\"mock-owner-001\"]",
+          "member": "string",
+          "name": "OwnerList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新人列表</p>",
+          "example": "[\"mock-updater-001\"]",
+          "member": "string",
+          "name": "UpdateUserList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始更新时间</p>",
+          "example": "1356787654345",
+          "member": "string",
+          "name": "StartUpdateTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束更新时间</p>",
+          "example": "1356787654345",
+          "member": "string",
+          "name": "EndUpdateTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>元数据状态列表</p>",
+          "example": "[1]",
+          "member": "int64",
+          "name": "MetadataStatusList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序方式</p>",
+          "example": "desc",
+          "member": "string",
+          "name": "OrderByUpdateTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页码</p><p>页码，从 1 开始</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>",
+          "example": "63aa7c0f-804e-49d6-b517-940bfdb5fa09",
+          "member": "string",
+          "name": "DatasourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "FilterNullDatasource",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "OrphanOnly",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>",
+          "example": "[1,2,3]",
+          "member": "int64",
+          "name": "DomainIdList",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ListSemanticModelsResponse": {
+      "document": "ListSemanticModels返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "ListSemanticModelsRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ListSemanticModelsRsp": {
+      "document": "ListSemanticModels响应",
+      "members": [
+        {
+          "disabled": false,
+          "document": "模型列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SemanticModelVO",
+          "name": "Models",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "页码\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "PageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "每页大小\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "PageSize",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "已发布总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "PublishTotalCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "已下线总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "DisableTotalCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "满足查询条件的数据总页数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalPageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "ListTableNamesRequest": {
       "document": "ListTableNames请求参数结构体",
       "members": [
@@ -17378,6 +18612,294 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "NodeDataVO": {
+      "document": "节点数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "数据源ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-datasourceid",
+          "member": "string",
+          "name": "DatasourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "数据源名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-datasourcename",
+          "member": "string",
+          "name": "DatasourceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "数据目录名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-catalogname",
+          "member": "string",
+          "name": "CatalogName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "库ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-databaseid",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "库名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-databasename",
+          "member": "string",
+          "name": "DatabaseName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-tableid",
+          "member": "string",
+          "name": "TableId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-tablename",
+          "member": "string",
+          "name": "TableName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表中文名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-tablenamecn",
+          "member": "string",
+          "name": "TableNameCn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-tabledesc",
+          "member": "string",
+          "name": "TableDesc",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-tabletype",
+          "member": "string",
+          "name": "TableType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否主表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "MainNode",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "字段列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ColVO",
+          "name": "ColList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表达式列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ExpressionVO",
+          "name": "ExpressionList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "接入类型: 0-PLATFORM\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "AccessType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源类型: 0-数据表 1-逻辑视图\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "SourceCategory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "逻辑视图ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-logicalviewid",
+          "member": "string",
+          "name": "LogicalViewId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "NodeTreeVO": {
+      "document": "节点树",
+      "members": [
+        {
+          "disabled": false,
+          "document": "节点列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "NodeVO",
+          "name": "NodeList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "连接列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "EdgeVO",
+          "name": "EdgeList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "NodeVO": {
+      "document": "节点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "节点ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-nodeid",
+          "member": "string",
+          "name": "NodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "节点类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-nodetype",
+          "member": "string",
+          "name": "NodeType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "节点坐标\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-position",
+          "member": "string",
+          "name": "Position",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "节点数据\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "NodeDataVO",
+          "name": "NodeData",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "OffsetWindowVO": {
+      "document": "偏移窗口",
+      "members": [
+        {
+          "disabled": false,
+          "document": "偏移窗口值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-offsetwindowvalue",
+          "member": "string",
+          "name": "OffsetWindowValue",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "7",
+          "member": "int64",
+          "name": "OffsetWindowUnit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": true
         }
       ],
@@ -20369,6 +21891,480 @@
       ],
       "usage": "out"
     },
+    "SemanticModelVO": {
+      "document": "语义模型",
+      "members": [
+        {
+          "disabled": false,
+          "document": "ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8001",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "标识\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock_order_amount",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：订单金额指标",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "订单金额",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "元数据状态: 3-草稿 1-已发布 2-已下线\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "MetadataStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "负责人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-owner-001",
+          "member": "string",
+          "name": "OwnerId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "负责人\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：模型负责人",
+          "member": "string",
+          "name": "OwnerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联指标ID列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"8002\"]",
+          "member": "string",
+          "name": "RelatedMetricIdList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联指标列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SimpleMetricVO",
+          "name": "RelatedMetricList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "主节点\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SourceVO",
+          "name": "MainNode",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "节点树\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "NodeTreeVO",
+          "name": "NodeTree",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "发布人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-publisher-001",
+          "member": "string",
+          "name": "PublishUserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "发布人\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：发布人",
+          "member": "string",
+          "name": "PublishUserName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "发布时间（毫秒时间戳）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1749952800000",
+          "member": "string",
+          "name": "PublishTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "应用ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10001",
+          "member": "string",
+          "name": "TenantId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "主账号ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-main-001",
+          "member": "string",
+          "name": "OwnerUserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "子账号ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-sub-001",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "唯一ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-unique-8001",
+          "member": "string",
+          "name": "UniqueId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "读写权限: 0-只读 1-可读写\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "PermissionStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "表列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SourceVO",
+          "name": "TableList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "YAML ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "string",
+          "name": "YamlId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "创建来源类型: 0-表单创建 1-YAML创建\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "CreateSourceType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "创建人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-creator-001",
+          "member": "string",
+          "name": "CreateUserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "创建人\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：创建人",
+          "member": "string",
+          "name": "CreateUserName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "创建时间（毫秒时间戳）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1736906400000",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "更新人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-updater-001",
+          "member": "string",
+          "name": "UpdateUserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "更新人\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：更新人",
+          "member": "string",
+          "name": "UpdateUserName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "更新时间（毫秒时间戳）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1753250400000",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "工作空间ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ws-mock-001",
+          "member": "string",
+          "name": "WorkspaceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "工作空间名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：工作空间",
+          "member": "string",
+          "name": "WorkspaceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "目录ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "9001",
+          "member": "string",
+          "name": "CatalogId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "目录名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：数据目录",
+          "member": "string",
+          "name": "CatalogName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "权限点列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[5]",
+          "member": "int64",
+          "name": "PermissionPoints",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联维度列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SimpleDimensionVO",
+          "name": "RelatedDimensionList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "标签列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TagRefVO",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "逻辑视图列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SimpleLogicalViewVO",
+          "name": "LogicalViewList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>目录来源：TCC / SETATS；直连场景为空串</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TCC",
+          "member": "string",
+          "name": "CatalogSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MYSQL",
+          "member": "string",
+          "name": "DatasourceType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SemanticSkippedOfflineItem": {
+      "document": "Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>",
+          "example": "METRIC",
+          "member": "string",
+          "name": "ItemType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>对象ID</p>",
+          "example": "530088",
+          "member": "int64",
+          "name": "ItemId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>对象名称（label优先，name兜底），用于前端展示</p>",
+          "example": "gmv_30d_avg",
+          "member": "string",
+          "name": "ItemName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>",
+          "example": "当前用户没有该指标的Manage权限，已跳过下线",
+          "member": "string",
+          "name": "Reason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "SessionStatusItem": {
       "document": "会话任务状态单条结果",
       "members": [
@@ -20436,6 +22432,497 @@
       ],
       "usage": "both"
     },
+    "SimpleDimensionVO": {
+      "document": "维度简要信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>维度ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8001",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度标识</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock_order_amount",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度标签</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "订单金额",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：订单金额指标",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度字段名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "region",
+          "member": "string",
+          "name": "ColName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度参数JSON</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DimensionTypeParamVO",
+          "name": "TypeParam",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>字典编码ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-dict-001",
+          "member": "string",
+          "name": "DictCodeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2001",
+          "member": "string",
+          "name": "SourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源表信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SourceVO",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>负责人ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-owner-001",
+          "member": "string",
+          "name": "OwnerId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>负责人名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock：维度负责人",
+          "member": "string",
+          "name": "Owner",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间（毫秒时间戳）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1753250400000",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "string",
+          "name": "LogicalViewId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无逻辑视图",
+          "member": "string",
+          "name": "LogicalViewName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源类型: 0-数据表 1-逻辑视图</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "SourceCategory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否有该维度的查询权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasColumnPermission",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DimensionSourceVO",
+          "name": "SourceList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "关联来源数量（= SourceList 长度，单来源维度为 1）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "SourceCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SimpleLogicalViewVO": {
+      "document": "简要逻辑视图信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-id",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-name",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-description",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SimpleMetricVO": {
+      "document": "简要指标",
+      "members": [
+        {
+          "disabled": false,
+          "document": "指标ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-id",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标英文名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-name",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标标签\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-label",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标业务口径\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-description",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标技术口径\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-calculatedescription",
+          "member": "string",
+          "name": "CalculateDescription",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标备注\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-note",
+          "member": "string",
+          "name": "Note",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标等级: 0-未定义 1-T1 2-T2 3-T3\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "MetricLevel",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "技术负责人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-developownerid",
+          "member": "string",
+          "name": "DevelopOwnerId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "技术负责人名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-developownername",
+          "member": "string",
+          "name": "DevelopOwnerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "业务负责人ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-businessownerid",
+          "member": "string",
+          "name": "BusinessOwnerId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "业务负责人名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-businessownername",
+          "member": "string",
+          "name": "BusinessOwnerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "元数据状态: 3-草稿 1-已发布 2-已下线\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "MetadataStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标首字母索引\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-index",
+          "member": "string",
+          "name": "Index",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "偏移窗口\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "OffsetWindowVO",
+          "name": "OffsetWindow",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "指标过滤条件\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-filter",
+          "member": "string",
+          "name": "Filter",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-sourceid",
+          "member": "string",
+          "name": "SourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "依赖指标SourceId列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"2001\",\"2002\"]",
+          "member": "string",
+          "name": "RelatedSourceIdList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "17861015373084864",
+          "member": "string",
+          "name": "LogicalViewId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源类型：0-数据源表 1-逻辑视图</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "SourceCategory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"42\",\"43\"]",
+          "member": "string",
+          "name": "RelatedLogicalViewIdList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "SingleFieldPartitioning": {
       "document": "单字段分区",
       "members": [
@@ -20449,6 +22936,100 @@
           "required": true,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SourceVO": {
+      "document": "数据源",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ID</p>",
+          "example": "8001",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目录名</p>",
+          "example": "mock：数据目录",
+          "member": "string",
+          "name": "CatalogName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>库名</p>",
+          "example": "mock_db",
+          "member": "string",
+          "name": "DatabaseName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>表名</p>",
+          "example": "mock_dim_region",
+          "member": "string",
+          "name": "TableName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源 ID</p>",
+          "example": "7d859681-9077-4794-bf30-e6016be7fa60",
+          "member": "string",
+          "name": "DatasourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>",
+          "example": "TENCENT_MYSQL",
+          "member": "string",
+          "name": "TableType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "AccessType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "doris_tets",
+          "member": "string",
+          "name": "DatasourceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -21244,6 +23825,67 @@
         }
       ],
       "usage": "out"
+    },
+    "TagRefVO": {
+      "document": "标签引用",
+      "members": [
+        {
+          "disabled": false,
+          "document": "标签ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-labelid",
+          "member": "string",
+          "name": "LabelId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "标签值ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-labelvalueid",
+          "member": "string",
+          "name": "LabelValueId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "标签名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-labelname",
+          "member": "string",
+          "name": "LabelName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "标签值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mock-labelvalue",
+          "member": "string",
+          "name": "LabelValue",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否已失效\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "Stale",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
     },
     "TagValueInfo": {
       "document": "标签值信息",
@@ -27076,6 +29718,266 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "YamlDetail": {
+      "document": "YAML操作详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "名称",
+          "example": "mock_order_amount",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "类型",
+          "example": "配置项类型: MODEL-语义模型 METRIC-指标 DIMENSION-维度",
+          "member": "string",
+          "name": "ItemType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "操作",
+          "example": "操作类型: CREATE-创建 UPDATE-更新 DELETE-删除 DISABLE-下线 ENABLE-上线",
+          "member": "string",
+          "name": "OperationType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "成功",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "错误",
+          "example": "无错误",
+          "member": "string",
+          "name": "ErrorMessage",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "ID",
+          "example": "8001",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "YamlOpRsp": {
+      "document": "YAML操作响应",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>成功</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>消息</p>",
+          "example": "操作成功，共处理1个配置项",
+          "member": "string",
+          "name": "Message",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>汇总</p>",
+          "example": "无",
+          "member": "YamlSummary",
+          "name": "Summary",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型</p>",
+          "example": "无",
+          "member": "YamlDetail",
+          "name": "Model",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>维度</p>",
+          "example": "无",
+          "member": "YamlDetail",
+          "name": "Dimensions",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标</p>",
+          "example": "无",
+          "member": "YamlDetail",
+          "name": "Metrics",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>",
+          "example": "无",
+          "member": "YamlDetail",
+          "name": "Models",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>",
+          "example": "无",
+          "member": "YamlDetail",
+          "name": "Entities",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务ID(Async=true时返回,同步为0)</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TaskStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误摘要(仅FAILED时非空)</p>",
+          "example": "内部错误",
+          "member": "string",
+          "name": "ErrorMessage",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>",
+          "example": "无",
+          "member": "SemanticSkippedOfflineItem",
+          "name": "SkippedOfflineItems",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "YamlSummary": {
+      "document": "YAML操作汇总",
+      "members": [
+        {
+          "disabled": false,
+          "document": "总数",
+          "example": "7",
+          "member": "int64",
+          "name": "TotalItems",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "成功",
+          "example": "7",
+          "member": "int64",
+          "name": "SuccessCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "失败",
+          "example": "0",
+          "member": "int64",
+          "name": "FailedCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "操作类型",
+          "example": "操作类型: CREATE-创建 UPDATE-更新 DELETE-删除 DISABLE-下线 ENABLE-上线",
+          "member": "string",
+          "name": "OperationType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

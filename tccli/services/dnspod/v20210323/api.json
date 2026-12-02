@@ -2698,7 +2698,7 @@
         },
         {
           "disabled": true,
-          "document": "<p>需要添加 TXT 记录的主机记录。</p>",
+          "document": "<p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>",
           "example": "_dnspodcheck",
           "member": "string",
           "name": "Subdomain",
@@ -2743,6 +2743,16 @@
           "member": "string",
           "name": "SubDomain",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>",
+          "example": "2026-07-28 11:35",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         },

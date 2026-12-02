@@ -4378,6 +4378,17 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RCE QPS扩展包</p>",
+          "example": "无",
+          "member": "RCEExtendPkg",
+          "name": "RCEExtendPkg",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
