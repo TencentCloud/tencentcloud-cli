@@ -2071,7 +2071,7 @@
     "SubmitHunyuan3DTask": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: mps.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SubmitHunyuan3DTask\n<公共请求参数>\n\n{\n    \"MultiViewImages\": [\n        {\n            \"ViewType\": \"front\",\n            \"ViewImageUrl\": \"https://hunyuan-base-test-1258344703.cos.ap-guangzhou.myqcloud.com/public/test/eba3542f-5e19-4862-b95d-c2d28e7ef91e-latent.png\"\n        }\n    ],\n    \"EnablePBR\": true\n}",
+        "input": "POST / HTTP/1.1\nHost: mps.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SubmitHunyuan3DTask\n<公共请求参数>\n\n{\n    \"MultiViewImages\": [\n        {\n            \"ViewType\": \"front\",\n            \"ViewImageUrl\": \"https://hunyuan-base-test-1258344703.cos.ap-guangzhou.myqcloud.com/public/test/eba3542f-5e19-4862-b95d-c2d28e7ef91e-latent.png\"\n        }\n    ],\n    \"EnablePBR\": true,\n    \"ModelVersion\": \"3.*\"\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"r_fbdac9ac98c311f18af6166e9d240373\",\n        \"RequestId\": \"1a15321e-f92f-404e-8ccc-8b33d5359f14\"\n    }\n}",
         "title": "多视角图生 3D"
       },

@@ -5930,6 +5930,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话已记录的推理等级</p>",
+          "example": "high",
+          "member": "string",
+          "name": "ThinkingLevel",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

@@ -27,8 +27,16 @@ tccli live ModifyLiveTranscodeTemplate --cli-unfold-argument  \
     --DRMType  \
     --DRMTracks  \
     --IsAdaptiveBitRate 0 \
+    --HlsContainerFormat  \
+    --HlsMp4VideoCodecTag  \
+    --OpenFaceBlur 0 \
+    --Loudness 0 \
+    --SubtitleTemplateId 0 \
     --AudienceDrivenTranscode 1 \
-    --AudienceThreshold 101
+    --AudienceThreshold 101 \
+    --PassthroughSEI 1 \
+    --IdleStopTime 60 \
+    --MaxVideoBitrate 1500
 ```
 
 Output: 

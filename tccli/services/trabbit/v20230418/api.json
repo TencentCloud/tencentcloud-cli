@@ -1939,7 +1939,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例Id",
+          "document": "<p>实例Id</p>",
           "example": "amqp-slrlpeddnr",
           "member": "string",
           "name": "InstanceId",
@@ -1948,7 +1948,7 @@
         },
         {
           "disabled": false,
-          "document": "Vhost参数",
+          "document": "<p>Vhost参数</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -1957,7 +1957,7 @@
         },
         {
           "disabled": false,
-          "document": "队列名称",
+          "document": "<p>队列名称</p>",
           "example": "testQueue",
           "member": "string",
           "name": "QueueName",
@@ -1972,7 +1972,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例id",
+          "document": "<p>实例id</p>",
           "example": "amqp-slrlpeddnr",
           "member": "string",
           "name": "InstanceId",
@@ -1982,7 +1982,7 @@
         },
         {
           "disabled": false,
-          "document": "Vhost参数",
+          "document": "<p>Vhost参数</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -1992,7 +1992,7 @@
         },
         {
           "disabled": false,
-          "document": "队列名称",
+          "document": "<p>队列名称</p>",
           "example": "testQueue",
           "member": "string",
           "name": "QueueName",
@@ -2002,7 +2002,7 @@
         },
         {
           "disabled": false,
-          "document": "队列类型,取值classic或quorum",
+          "document": "<p>队列类型,取值classic或quorum</p>",
           "example": "classic",
           "member": "string",
           "name": "QueueType",
@@ -2012,7 +2012,7 @@
         },
         {
           "disabled": false,
-          "document": "在线消费者数量",
+          "document": "<p>在线消费者数量</p>",
           "example": "10",
           "member": "int64",
           "name": "Consumers",
@@ -2022,7 +2022,7 @@
         },
         {
           "disabled": false,
-          "document": "持久标记",
+          "document": "<p>持久标记</p>",
           "example": "true",
           "member": "bool",
           "name": "Durable",
@@ -2032,7 +2032,7 @@
         },
         {
           "disabled": false,
-          "document": "自动清除",
+          "document": "<p>自动清除</p>",
           "example": "false",
           "member": "bool",
           "name": "AutoDelete",
@@ -2042,7 +2042,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "测试队列",
           "member": "string",
           "name": "Remark",
@@ -2052,7 +2052,7 @@
         },
         {
           "disabled": false,
-          "document": "MessageTTL参数,classic类型专用",
+          "document": "<p>MessageTTL参数,classic类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "MessageTTL",
@@ -2062,7 +2062,7 @@
         },
         {
           "disabled": false,
-          "document": "AutoExpire参数",
+          "document": "<p>AutoExpire参数</p>",
           "example": "1000",
           "member": "int64",
           "name": "AutoExpire",
@@ -2072,7 +2072,7 @@
         },
         {
           "disabled": false,
-          "document": "MaxLength参数",
+          "document": "<p>MaxLength参数</p>",
           "example": "1000",
           "member": "int64",
           "name": "MaxLength",
@@ -2082,7 +2082,7 @@
         },
         {
           "disabled": false,
-          "document": "MaxLengthBytes参数",
+          "document": "<p>MaxLengthBytes参数</p>",
           "example": "1000",
           "member": "int64",
           "name": "MaxLengthBytes",
@@ -2092,7 +2092,7 @@
         },
         {
           "disabled": false,
-          "document": "DeliveryLimit参数,quorum类型专用",
+          "document": "<p>DeliveryLimit参数,quorum类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "DeliveryLimit",
@@ -2102,7 +2102,7 @@
         },
         {
           "disabled": false,
-          "document": "OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx",
+          "document": "<p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>",
           "example": "drop-head",
           "member": "string",
           "name": "OverflowBehaviour",
@@ -2112,7 +2112,7 @@
         },
         {
           "disabled": false,
-          "document": "DeadLetterExchange参数",
+          "document": "<p>DeadLetterExchange参数</p>",
           "example": "testDeadLetterExchange",
           "member": "string",
           "name": "DeadLetterExchange",
@@ -2122,7 +2122,7 @@
         },
         {
           "disabled": false,
-          "document": "DeadLetterRoutingKey参数",
+          "document": "<p>DeadLetterRoutingKey参数</p>",
           "example": "testDeadLetterRoutingKey",
           "member": "string",
           "name": "DeadLetterRoutingKey",
@@ -2132,7 +2132,7 @@
         },
         {
           "disabled": false,
-          "document": "SingleActiveConsumer参数",
+          "document": "<p>SingleActiveConsumer参数</p>",
           "example": "true",
           "member": "bool",
           "name": "SingleActiveConsumer",
@@ -2142,7 +2142,7 @@
         },
         {
           "disabled": false,
-          "document": "MaximumPriority参数,classic类型专用",
+          "document": "<p>MaximumPriority参数,classic类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "MaximumPriority",
@@ -2152,7 +2152,7 @@
         },
         {
           "disabled": false,
-          "document": "LazyMode参数,classic类型专用",
+          "document": "<p>LazyMode参数,classic类型专用</p>",
           "example": "true",
           "member": "bool",
           "name": "LazyMode",
@@ -2162,7 +2162,7 @@
         },
         {
           "disabled": false,
-          "document": "MasterLocator参数,classic类型专用",
+          "document": "<p>MasterLocator参数,classic类型专用</p>",
           "example": "testMasterLocator",
           "member": "string",
           "name": "MasterLocator",
@@ -2172,7 +2172,7 @@
         },
         {
           "disabled": false,
-          "document": "MaxInMemoryLength参数,quorum类型专用",
+          "document": "<p>MaxInMemoryLength参数,quorum类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "MaxInMemoryLength",
@@ -2182,7 +2182,7 @@
         },
         {
           "disabled": false,
-          "document": "MaxInMemoryBytes参数,quorum类型专用",
+          "document": "<p>MaxInMemoryBytes参数,quorum类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "MaxInMemoryBytes",
@@ -2192,7 +2192,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间戳,单位秒",
+          "document": "<p>创建时间戳,单位秒</p>",
           "example": "1669174535",
           "member": "int64",
           "name": "CreateTime",
@@ -2202,7 +2202,7 @@
         },
         {
           "disabled": false,
-          "document": "节点",
+          "document": "<p>节点</p>",
           "example": "rabbit@rabbitmq-broker-0.rabbitmq-broker-internal.amqp-xxx.",
           "member": "string",
           "name": "Node",
@@ -2212,7 +2212,7 @@
         },
         {
           "disabled": false,
-          "document": "仲裁队列死信一致性策略",
+          "document": "<p>仲裁队列死信一致性策略</p>",
           "example": "at-most-once",
           "member": "string",
           "name": "DeadLetterStrategy",
@@ -2222,7 +2222,7 @@
         },
         {
           "disabled": false,
-          "document": "仲裁队列的领导者选举策略",
+          "document": "<p>仲裁队列的领导者选举策略</p>",
           "example": "client-local",
           "member": "string",
           "name": "QueueLeaderLocator",
@@ -2232,7 +2232,7 @@
         },
         {
           "disabled": false,
-          "document": "仲裁队列的初始副本组大小",
+          "document": "<p>仲裁队列的初始副本组大小</p>",
           "example": "3",
           "member": "int64",
           "name": "QuorumInitialGroupSize",
@@ -2242,7 +2242,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为独占队列",
+          "document": "<p>是否为独占队列</p>",
           "example": "true",
           "member": "bool",
           "name": "Exclusive",
@@ -2252,7 +2252,7 @@
         },
         {
           "disabled": false,
-          "document": "生效的策略名",
+          "document": "<p>生效的策略名</p>",
           "example": "test-policy",
           "member": "string",
           "name": "Policy",
@@ -2262,12 +2262,22 @@
         },
         {
           "disabled": false,
-          "document": "扩展参数 key-value",
+          "document": "<p>扩展参数 key-value</p>",
           "example": "{\"x-ordered\": false}",
           "member": "string",
           "name": "Arguments",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>",
+          "example": "-1",
+          "member": "int64",
+          "name": "ConsumerTimeout",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -2486,7 +2496,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群实例Id",
+          "document": "<p>集群实例Id</p>",
           "example": "amqp-slrlpeddnr",
           "member": "string",
           "name": "InstanceId",
@@ -2495,7 +2505,7 @@
         },
         {
           "disabled": false,
-          "document": "vhost名,不传则查询全部",
+          "document": "<p>vhost名,不传则查询全部</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -2504,7 +2514,7 @@
         },
         {
           "disabled": false,
-          "document": "分页Offset",
+          "document": "<p>分页Offset</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -2513,7 +2523,7 @@
         },
         {
           "disabled": false,
-          "document": "分页Limit",
+          "document": "<p>分页Limit</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -2522,8 +2532,8 @@
         },
         {
           "disabled": false,
-          "document": "search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配",
-          "example": "test",
+          "document": "<p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filters",
           "required": false,
@@ -2531,7 +2541,7 @@
         },
         {
           "disabled": false,
-          "document": "排序依据的字段：\nMessageHeapCount - 消息堆积数；\nMessageRateInOut - 生产消费速率之和；\nMessageRateIn - 生产速率；\nMessageRateOut - 消费速率；",
+          "document": "<p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>",
           "example": "MessageHeapCount",
           "member": "string",
           "name": "SortElement",
@@ -2540,8 +2550,8 @@
         },
         {
           "disabled": false,
-          "document": "排序顺序，ascend 或 descend",
-          "example": "ascend",
+          "document": "<p>排序顺序，asc或 desc</p>",
+          "example": "asc",
           "member": "string",
           "name": "SortOrder",
           "required": false,
@@ -2555,7 +2565,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回vhost数量",
+          "document": "<p>返回vhost数量</p>",
           "example": "10",
           "member": "int64",
           "name": "TotalCount",
@@ -2565,7 +2575,7 @@
         },
         {
           "disabled": false,
-          "document": "vhost详情列表",
+          "document": "<p>vhost详情列表</p>",
           "example": "无",
           "member": "RabbitMQVirtualHostInfo",
           "name": "VirtualHostList",
@@ -2938,7 +2948,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例Id",
+          "document": "<p>实例Id</p>",
           "example": "amqp-slrlpeddnr",
           "member": "string",
           "name": "InstanceId",
@@ -2947,7 +2957,7 @@
         },
         {
           "disabled": false,
-          "document": "Vhost参数",
+          "document": "<p>Vhost参数</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -2956,7 +2966,7 @@
         },
         {
           "disabled": false,
-          "document": "队列名称",
+          "document": "<p>队列名称</p>",
           "example": "testQueue",
           "member": "string",
           "name": "QueueName",
@@ -2965,7 +2975,7 @@
         },
         {
           "disabled": false,
-          "document": "新修改的备注",
+          "document": "<p>新修改的备注</p>",
           "example": "testRemark",
           "member": "string",
           "name": "Remark",
@@ -2974,7 +2984,7 @@
         },
         {
           "disabled": false,
-          "document": "MessageTTL参数单位ms,classic类型专用\t",
+          "document": "<p>MessageTTL参数单位ms,classic类型专用</p>",
           "example": "1000",
           "member": "int64",
           "name": "MessageTTL",
@@ -2983,7 +2993,7 @@
         },
         {
           "disabled": false,
-          "document": "DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。",
+          "document": "<p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>",
           "example": "testDeadLetterExchange",
           "member": "string",
           "name": "DeadLetterExchange",
@@ -2992,12 +3002,30 @@
         },
         {
           "disabled": false,
-          "document": "DeadLetterRoutingKey参数。只能包含字母、数字、\".\"、\"-\"，\"@\"，\"_\"",
+          "document": "<p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>",
           "example": "testDeadLetterRoutingKey",
           "member": "string",
           "name": "DeadLetterRoutingKey",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "DeliveryLimit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>",
+          "example": "60",
+          "member": "uint64",
+          "name": "ConsumerTimeout",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -3007,7 +3035,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "队列名称",
+          "document": "<p>队列名称</p>",
           "example": "testQueue",
           "member": "string",
           "name": "QueueName",
@@ -3612,6 +3640,26 @@
           "name": "ConsumerTimeout",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储加密是否开启</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "StoreEncryptEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启的情况下使用的kmskeyid</p>",
+          "example": "abx-adbs",
+          "member": "string",
+          "name": "KmsKeyId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -4394,7 +4442,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "公网域名",
+          "document": "<p>公网域名</p>",
           "example": "127.4.5.1",
           "member": "string",
           "name": "PublicAccessEndpoint",
@@ -4404,7 +4452,7 @@
         },
         {
           "disabled": false,
-          "document": "公网状态",
+          "document": "<p>公网状态</p>",
           "example": "ON",
           "member": "string",
           "name": "PublicDataStreamStatus",
@@ -4414,10 +4462,40 @@
         },
         {
           "disabled": false,
-          "document": "公网CLB实例ID",
+          "document": "<p>公网CLB实例ID</p>",
           "example": "lb-abcd",
           "member": "string",
           "name": "PublicClbId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>tls端口绑定的clb</p>",
+          "example": "lb-abcd",
+          "member": "string",
+          "name": "TlsPublicClbId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>tls公网接入点</p>",
+          "example": "127.4.5.1",
+          "member": "string",
+          "name": "TlsPublicAccessEndpoint",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>tls公网接入点状态</p>",
+          "example": "ON",
+          "member": "string",
+          "name": "TlsPublicDataStreamStatus",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -4506,7 +4584,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例Id",
+          "document": "<p>实例Id</p>",
           "example": "amqp-xxxxxxx",
           "member": "string",
           "name": "InstanceId",
@@ -4516,7 +4594,7 @@
         },
         {
           "disabled": false,
-          "document": "实例名称",
+          "document": "<p>实例名称</p>",
           "example": "测试实例",
           "member": "string",
           "name": "InstanceName",
@@ -4526,7 +4604,7 @@
         },
         {
           "disabled": false,
-          "document": "实例版本号",
+          "document": "<p>实例版本号</p>",
           "example": "1.0.0",
           "member": "string",
           "name": "InstanceVersion",
@@ -4536,7 +4614,7 @@
         },
         {
           "disabled": false,
-          "document": "实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败",
+          "document": "<p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>",
           "example": "0",
           "member": "int64",
           "name": "Status",
@@ -4546,7 +4624,7 @@
         },
         {
           "disabled": false,
-          "document": "TPS",
+          "document": "<p>TPS</p>",
           "example": "500",
           "member": "int64",
           "name": "MaxTps",
@@ -4556,7 +4634,7 @@
         },
         {
           "disabled": false,
-          "document": "带宽",
+          "document": "<p>带宽</p>",
           "example": "10",
           "member": "int64",
           "name": "MaxBandWidth",
@@ -4566,7 +4644,7 @@
         },
         {
           "disabled": false,
-          "document": "集群过期时间",
+          "document": "<p>集群过期时间</p>",
           "example": "1738330089000",
           "member": "uint64",
           "name": "ExpireTime",
@@ -4576,7 +4654,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)",
+          "document": "<p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>",
           "example": "1",
           "member": "uint64",
           "name": "AutoRenewFlag",
@@ -4586,7 +4664,7 @@
         },
         {
           "disabled": false,
-          "document": "0-后付费，1-预付费",
+          "document": "<p>0-后付费，1-预付费</p>",
           "example": "0",
           "member": "uint64",
           "name": "PayMode",
@@ -4596,7 +4674,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "测试集群",
           "member": "string",
           "name": "Remark",
@@ -4606,7 +4684,7 @@
         },
         {
           "disabled": false,
-          "document": "集群规格",
+          "document": "<p>集群规格</p>",
           "example": "专业版",
           "member": "string",
           "name": "SpecName",
@@ -4616,7 +4694,7 @@
         },
         {
           "disabled": false,
-          "document": "异常信息",
+          "document": "<p>异常信息</p>",
           "example": "获取列表失败",
           "member": "string",
           "name": "ExceptionInformation",
@@ -4626,7 +4704,7 @@
         },
         {
           "disabled": false,
-          "document": "公网接入点",
+          "document": "<p>公网接入点</p>",
           "example": "http://127.1.1.1",
           "member": "string",
           "name": "PublicAccessEndpoint",
@@ -4636,7 +4714,7 @@
         },
         {
           "disabled": false,
-          "document": "私有网络接入点",
+          "document": "<p>私有网络接入点</p>",
           "example": "无",
           "member": "RabbitMQServerlessEndpoint",
           "name": "Vpcs",
@@ -4646,7 +4724,7 @@
         },
         {
           "disabled": false,
-          "document": "实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败\n",
+          "document": "<p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>",
           "example": "1",
           "member": "int64",
           "name": "ClusterStatus",
@@ -4656,7 +4734,7 @@
         },
         {
           "disabled": false,
-          "document": "集群类型：1",
+          "document": "<p>集群类型：1</p>",
           "example": "1",
           "member": "uint64",
           "name": "InstanceType",
@@ -4666,7 +4744,7 @@
         },
         {
           "disabled": false,
-          "document": "过期时间",
+          "document": "<p>过期时间</p>",
           "example": "1738330089000",
           "member": "uint64",
           "name": "CreateTime",
@@ -4676,7 +4754,7 @@
         },
         {
           "disabled": false,
-          "document": "为了兼容托管版，固定值 0",
+          "document": "<p>为了兼容托管版，固定值 0</p>",
           "example": "0",
           "member": "int64",
           "name": "NodeCount",
@@ -4686,7 +4764,7 @@
         },
         {
           "disabled": false,
-          "document": "为了兼容托管版，固定值 0",
+          "document": "<p>为了兼容托管版，固定值 0</p>",
           "example": "0",
           "member": "int64",
           "name": "MaxStorage",
@@ -4696,7 +4774,7 @@
         },
         {
           "disabled": false,
-          "document": "隔离时间",
+          "document": "<p>隔离时间</p>",
           "example": "1738330089000",
           "member": "uint64",
           "name": "IsolatedTime",
@@ -4706,7 +4784,7 @@
         },
         {
           "disabled": false,
-          "document": "Serverless 扩展字段",
+          "document": "<p>Serverless 扩展字段</p>",
           "example": "{\"tps\":\"2000\"}",
           "member": "string",
           "name": "ServerlessExt",
@@ -4716,12 +4794,22 @@
         },
         {
           "disabled": false,
-          "document": "实例标签列表",
+          "document": "<p>实例标签列表</p>",
           "example": "无",
           "member": "RabbitMQServerlessTag",
           "name": "Tags",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网TLS接入点</p>",
+          "example": "121.12.45.1:5671",
+          "member": "string",
+          "name": "TlsPublicAccessEndpoint",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

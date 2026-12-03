@@ -651,6 +651,13 @@
       "output": "DescribeResourceSummaryResponse",
       "status": "online"
     },
+    "DescribeResourceUsageList": {
+      "document": "查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源",
+      "input": "DescribeResourceUsageListRequest",
+      "name": "查询账号资源详情",
+      "output": "DescribeResourceUsageListResponse",
+      "status": "online"
+    },
     "DescribeSkillCategoryList": {
       "document": "查询 Skill 分类列表",
       "input": "DescribeSkillCategoryListRequest",
@@ -7172,6 +7179,100 @@
       ],
       "usage": "both"
     },
+    "CommandExecutionInfo": {
+      "document": "消息斜杠命令",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>命令参数；一期为空</p>",
+          "example": "-all",
+          "member": "string",
+          "name": "Args",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令名，一期仅支持 goal</p>",
+          "example": "goal",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>",
+          "example": "3",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令结束原因</p>",
+          "example": "model_complete",
+          "member": "string",
+          "name": "Reason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令运行步数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Round",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "1796109362690",
+          "member": "string",
+          "name": "StartTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "1796109373865",
+          "member": "string",
+          "name": "EndTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令耗时（毫秒）</p>",
+          "example": "11150",
+          "member": "string",
+          "name": "ElapsedMs",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ComplexBilling": {
       "document": "ComplexBilling",
       "members": [
@@ -7943,6 +8044,17 @@
         },
         {
           "disabled": false,
+          "document": "<p>MCP-APP调用信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ConversationMcpApp",
+          "name": "McpApp",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>选项卡列表</p>",
           "example": "[\"mock-option-a\"]",
           "member": "string",
@@ -8097,10 +8209,10 @@
         },
         {
           "disabled": false,
-          "document": "<p>MCP-APP调用信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>安全输入组件</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
-          "member": "ConversationMcpApp",
-          "name": "McpApp",
+          "member": "ConversationSecureInput",
+          "name": "SecureInput",
           "output_required": false,
           "required": false,
           "type": "object",
@@ -8281,7 +8393,7 @@
         {
           "disabled": false,
           "document": "<p>文档业务 ID</p>",
-          "example": "0",
+          "example": "2125479414278490112",
           "member": "string",
           "name": "DocId",
           "output_required": false,
@@ -8303,7 +8415,7 @@
         {
           "disabled": false,
           "document": "<p>文件大小</p>",
-          "example": "0",
+          "example": "324",
           "member": "string",
           "name": "FileSize",
           "output_required": false,
@@ -8335,6 +8447,17 @@
         },
         {
           "disabled": false,
+          "document": "<p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "AuditStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>文件在沙箱中的原始路径</p>",
           "example": "/workdir/123.txt",
           "member": "string",
@@ -8342,17 +8465,6 @@
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "<p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>",
-          "example": "2",
-          "member": "uint64",
-          "name": "AuditStatus",
-          "output_required": false,
-          "required": false,
-          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -8683,6 +8795,17 @@
         },
         {
           "disabled": false,
+          "document": "<p>命令执行信息</p>",
+          "example": "无",
+          "member": "CommandExecutionInfo",
+          "name": "CommandExecutionInfo",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>消息处理开始时间戳（毫秒）</p>",
           "example": "1777542760322",
           "member": "string",
@@ -8709,6 +8832,28 @@
           "example": "true",
           "member": "bool",
           "name": "IsModelGenerated",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否是子 Agent 的消息</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsSubAgent",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否是 Agent Team 模式下的 teammate 成员</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsTeammate",
           "output_required": false,
           "required": false,
           "type": "bool",
@@ -8760,17 +8905,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否是子 Agent 的消息</p>",
-          "example": "true",
-          "member": "bool",
-          "name": "IsSubAgent",
-          "output_required": false,
-          "required": false,
-          "type": "bool",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
           "document": "<p>子 Agent 线程 ID</p>",
           "example": "teammate:b099815a-77a3-4e37-b35f-d796729320f9",
           "member": "string",
@@ -8778,17 +8912,6 @@
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "<p>是否是 Agent Team 模式下的 teammate 成员</p>",
-          "example": "true",
-          "member": "bool",
-          "name": "IsTeammate",
-          "output_required": false,
-          "required": false,
-          "type": "bool",
           "value_allowed_null": false
         },
         {
@@ -8808,6 +8931,17 @@
           "example": "大模型1",
           "member": "string",
           "name": "WorkflowNodeName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>工具描述</p>",
+          "example": "创建输出目录",
+          "member": "string",
+          "name": "ToolDescription",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -9306,6 +9440,95 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ConversationSecureInput": {
+      "document": "安全输入组件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>安全输入组件标题</p>",
+          "example": "泳道测试密钥",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全输入项</p>",
+          "example": "无",
+          "member": "ConversationSecureInputItem",
+          "name": "ItemList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ConversationSecureInputItem": {
+      "document": "安全输入项目",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>安全输入项Key</p>",
+          "example": "LANE_FORM_KEY",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全输入项显示名称</p>",
+          "example": "测试密钥",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全输入项描述</p>",
+          "example": "泳道表单验证所需的测试密钥，提交后将以环境变量 LANE_FORM_KEY 注入沙箱。",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全输入项值</p>",
+          "example": "test@123",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否必填</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsRequired",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -11397,7 +11620,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -16100,6 +16323,53 @@
       ],
       "type": "object"
     },
+    "DescribeResourceUsageListRequest": {
+      "document": "DescribeResourceUsageList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeResourceUsageListResponse": {
+      "document": "DescribeResourceUsageList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>",
+          "example": "无",
+          "member": "ResourceUsage",
+          "name": "ResourceUsage",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>包数量</p>",
+          "example": "11",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeSkillCategoryListRequest": {
       "document": "DescribeSkillCategoryList请求参数结构体",
       "members": [],
@@ -16386,7 +16656,7 @@
           "example": "206************5184",
           "member": "string",
           "name": "AppId",
-          "required": true,
+          "required": false,
           "type": "string"
         }
       ],
@@ -17677,7 +17947,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>置信度阈值</p>",
+          "document": "置信度阈值",
           "example": "0.2",
           "member": "float",
           "name": "Confidence",
@@ -17688,7 +17958,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -17699,7 +17969,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回前 N 条</p>",
+          "document": "返回前 N 条",
           "example": "5",
           "member": "uint64",
           "name": "TopN",
@@ -18133,7 +18403,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>",
+          "document": "是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -18591,10 +18861,27 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>模型名称</p>",
+          "document": "模型名称",
           "example": "Youtu/youtu-reranker-llm",
           "member": "string",
           "name": "ModelName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "FixedValue": {
+      "document": "定义工具的默认值",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>固定值</p>",
+          "example": "100",
+          "member": "string",
+          "name": "Value",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -18625,7 +18912,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -19122,7 +19409,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>数据库检索配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "数据库检索配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DBRetrievalConfig",
           "name": "DbRetrievalConfig",
@@ -19133,7 +19420,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>文档检索配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "文档检索配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DocRetrievalConfig",
           "name": "DocRetrievalConfig",
@@ -19144,7 +19431,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>知识库 ID</p>",
+          "document": "知识库 ID",
           "example": "2084643656683962752",
           "member": "string",
           "name": "KbId",
@@ -19155,7 +19442,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检索可选配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "检索可选配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "RetrievalOption",
           "name": "OptionConfig",
@@ -19166,7 +19453,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>QA 检索配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "QA 检索配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "QARetrievalConfig",
           "name": "QaRetrievalConfig",
@@ -19177,7 +19464,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>rerank 配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "rerank 配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "RerankConfig",
           "name": "RerankConfig",
@@ -19188,7 +19475,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检索过滤配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "检索过滤配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "SearchFilterConfig",
           "name": "SearchFilterConfig",
@@ -19199,7 +19486,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>",
+          "document": "检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>",
           "example": "1",
           "member": "int64",
           "name": "StrategyType",
@@ -19210,7 +19497,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>text2sql 模型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "text2sql 模型\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ModelDetailInfo",
           "name": "TextToSqlModel",
@@ -23684,6 +23971,45 @@
       ],
       "usage": "both"
     },
+    "ParamValueConfig": {
+      "document": "工具入参配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "ParamValueSource",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户指定数据</p>",
+          "example": "无",
+          "member": "FixedValue",
+          "name": "FixedValue",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>系统参数来源</p>",
+          "example": "无",
+          "member": "SystemVariable",
+          "name": "SystemVariable",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "PauseAppTriggerRequest": {
       "document": "PauseAppTrigger请求参数结构体",
       "members": [
@@ -23987,7 +24313,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "参数配置是否隐藏不可见",
+          "document": "<p>参数配置是否隐藏不可见</p>",
           "example": "false",
           "member": "bool",
           "name": "IsGlobalHidden",
@@ -23998,7 +24324,7 @@
         },
         {
           "disabled": false,
-          "document": "参数是否必填",
+          "document": "<p>参数是否必填</p>",
           "example": "true",
           "member": "bool",
           "name": "IsRequired",
@@ -24009,7 +24335,7 @@
         },
         {
           "disabled": false,
-          "document": "参数名称",
+          "document": "<p>参数名称</p>",
           "example": "key",
           "member": "string",
           "name": "Name",
@@ -24020,7 +24346,7 @@
         },
         {
           "disabled": false,
-          "document": "参数值",
+          "document": "<p>参数值</p>",
           "example": "abc123",
           "member": "string",
           "name": "Value",
@@ -24028,6 +24354,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认值配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ParamValueConfig",
+          "name": "DefaultValueConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -25185,7 +25522,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>置信度阈值</p>",
+          "document": "置信度阈值",
           "example": "0.7",
           "member": "float",
           "name": "Confidence",
@@ -25196,7 +25533,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -25207,7 +25544,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回前 N 条</p>",
+          "document": "返回前 N 条",
           "example": "3",
           "member": "uint64",
           "name": "TopN",
@@ -26022,6 +26359,17 @@
           "required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认值配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ParamValueConfig",
+          "name": "DefaultValueConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -26031,7 +26379,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -26042,7 +26390,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>模型名称</p>",
+          "document": "模型名称",
           "example": "Youtu/youtu-reranker-llm",
           "member": "string",
           "name": "ModelName",
@@ -26280,6 +26628,89 @@
       ],
       "usage": "out"
     },
+    "ResourceUsage": {
+      "document": "单项计费资源的配额与用量",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>",
+          "example": "0",
+          "member": "float",
+          "name": "ExpiringQuota",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>",
+          "example": "150000",
+          "member": "float",
+          "name": "Quota",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>",
+          "example": "1",
+          "member": "int64",
+          "name": "Unit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>",
+          "example": "286870748",
+          "member": "float",
+          "name": "Used",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "ResourceType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>",
+          "example": "0",
+          "member": "float",
+          "name": "SendQuota",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>",
+          "example": "0",
+          "member": "float",
+          "name": "PlanQuota",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ResponseParam": {
       "document": "ResponseParam",
       "members": [
@@ -26454,7 +26885,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>时效性检索增强配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "时效性检索增强配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ExpirationAwareness",
           "name": "ExpirationAwareness",
@@ -26465,7 +26896,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>GraphRAG配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "GraphRAG配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "GraphRAG",
           "name": "GraphRag",
@@ -26476,7 +26907,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>表格增强配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "表格增强配置\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TableEnhancement",
           "name": "TableEnhancement",
@@ -26797,6 +27228,17 @@
           "required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图谱问题分解模型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ModelDetailInfo",
+          "name": "GraphDecomposeModel",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -26864,6 +27306,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间 ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -26873,7 +27326,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>",
+          "document": "检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>",
           "example": "2",
           "member": "int64",
           "name": "FilterType",
@@ -26884,7 +27337,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>",
+          "document": "过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID",
           "example": "[\"2067622575842400832\"]",
           "member": "string",
           "name": "FilterValueList",
@@ -26895,7 +27348,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>用户自定义标签 ID</p>",
+          "document": "用户自定义标签 ID",
           "example": "2067622575842400832",
           "member": "string",
           "name": "LabelId",
@@ -26906,7 +27359,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>",
+          "document": "逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>",
           "example": "1",
           "member": "int64",
           "name": "LogicOp",
@@ -26917,7 +27370,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>嵌套检索过滤</p>",
+          "document": "嵌套检索过滤",
           "example": "无",
           "member": "SearchFilter",
           "name": "SearchFilterList",
@@ -26934,7 +27387,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>",
+          "document": "是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识",
           "example": "true",
           "member": "bool",
           "name": "OnlyRetrievalSelectedLabel",
@@ -26945,7 +27398,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检索过滤</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "检索过滤\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "SearchFilter",
           "name": "SearchFilter",
@@ -28464,7 +28917,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>是否启用</p>",
+          "document": "是否启用",
           "example": "true",
           "member": "bool",
           "name": "Enabled",

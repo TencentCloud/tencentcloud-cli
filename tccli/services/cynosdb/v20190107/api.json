@@ -26589,7 +26589,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "cynosdbmysql-jhi2gdi0",
           "member": "string",
           "name": "ClusterId",
@@ -26598,7 +26598,7 @@
         },
         {
           "disabled": false,
-          "document": "要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验",
+          "document": "<p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>",
           "example": "无",
           "member": "ParamItem",
           "name": "ParamList",
@@ -26607,7 +26607,7 @@
         },
         {
           "disabled": false,
-          "document": "维护期间执行-yes,立即执行-no",
+          "document": "<p>维护期间执行-yes,立即执行-no</p>",
           "example": "yes",
           "member": "string",
           "name": "IsInMaintainPeriod",
@@ -26622,12 +26622,22 @@
       "members": [
         {
           "disabled": false,
-          "document": "异步请求Id，用于查询结果",
+          "document": "<p>异步请求Id，用于查询结果</p>",
           "example": "56317d06-8078-4e5c-b675-9e048995c820",
           "member": "string",
           "name": "AsyncRequestId",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务ID</p>",
+          "example": "122424",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -27315,7 +27325,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "cynosdbmysql-j8zw5111",
           "member": "string",
           "name": "ClusterId",
@@ -27324,8 +27334,8 @@
         },
         {
           "disabled": false,
-          "document": "实例ID",
-          "example": "cynosdbmysql-ins-1rfvx111",
+          "document": "<p>实例ID</p>",
+          "example": "[\"cynosdbmysql-ins-i448qqew\"]",
           "member": "string",
           "name": "InstanceIds",
           "required": false,
@@ -27333,8 +27343,8 @@
         },
         {
           "disabled": false,
-          "document": "集群参数列表，例如 [{           \"CurrentValue\":\"2\",        \"ParamName\":\"auto_increment_increment\"}]",
-          "example": "[{\"CurrentValue\":\"2\",\"OldValue\":\"1\",\"ParamName\":\"auto_increment_increment\"}]",
+          "document": "<p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>",
+          "example": "无",
           "member": "ModifyParamItem",
           "name": "ClusterParamList",
           "required": false,
@@ -27342,8 +27352,8 @@
         },
         {
           "disabled": false,
-          "document": "实例参数列表，例如[{           \"CurrentValue\":\"2\",        \"ParamName\":\"innodb_stats_transient_sample_pages\"}]",
-          "example": "[{\"CurrentValue\":\"2\",\"OldValue\":\"1\",\"ParamName\":\"auto_increment_increment\"}]",
+          "document": "<p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>",
+          "example": "无",
           "member": "ModifyParamItem",
           "name": "InstanceParamList",
           "required": false,
@@ -27351,7 +27361,7 @@
         },
         {
           "disabled": false,
-          "document": "yes：在运维时间窗内修改，no：立即执行（默认值）",
+          "document": "<p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>",
           "example": "no",
           "member": "string",
           "name": "IsInMaintainPeriod",
@@ -27366,7 +27376,17 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务ID",
+          "document": "<p>任务ID</p>",
+          "example": "112248",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务流ID</p>",
           "example": "147286",
           "member": "int64",
           "name": "FlowId",
@@ -33233,7 +33253,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "cynosdbpg-bzxxrmtq",
           "member": "string",
           "name": "ClusterId",
@@ -33242,7 +33262,7 @@
         },
         {
           "disabled": false,
-          "document": "回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档",
+          "document": "<p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>",
           "example": "snapRollback",
           "member": "string",
           "name": "RollbackStrategy",
@@ -33251,7 +33271,7 @@
         },
         {
           "disabled": false,
-          "document": "备份文件ID。\n回档策略为按备份文件回档时必填。",
+          "document": "<p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>",
           "example": "1",
           "member": "uint64",
           "name": "RollbackId",
@@ -33260,7 +33280,7 @@
         },
         {
           "disabled": false,
-          "document": "期望回档时间。\n回档策略为timeRollback按时间点回档时必填。",
+          "document": "<p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>",
           "example": "2022-01-20 00:00:00",
           "member": "string",
           "name": "ExpectTime",
@@ -33269,7 +33289,7 @@
         },
         {
           "disabled": false,
-          "document": "期望阈值（已废弃）",
+          "document": "<p>期望阈值（已废弃）</p>",
           "example": "1",
           "member": "uint64",
           "name": "ExpectTimeThresh",
@@ -33278,7 +33298,7 @@
         },
         {
           "disabled": false,
-          "document": "回档数据库列表",
+          "document": "<p>回档数据库列表</p>",
           "example": "无",
           "member": "RollbackDatabase",
           "name": "RollbackDatabases",
@@ -33287,7 +33307,7 @@
         },
         {
           "disabled": false,
-          "document": "回档数据库表列表",
+          "document": "<p>回档数据库表列表</p>",
           "example": "无",
           "member": "RollbackTable",
           "name": "RollbackTables",
@@ -33296,7 +33316,7 @@
         },
         {
           "disabled": false,
-          "document": "按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）",
+          "document": "<p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>",
           "example": "full",
           "member": "string",
           "name": "RollbackMode",
@@ -33305,7 +33325,7 @@
         },
         {
           "disabled": false,
-          "document": "保险箱id",
+          "document": "<p>保险箱id</p>",
           "example": "vault-b5044c44-9e41-4c88-b75d-72a77ed8a759",
           "member": "string",
           "name": "VaultId",
@@ -33320,7 +33340,17 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务流ID",
+          "document": "<p>任务ID</p>",
+          "example": "124221",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务流ID</p>",
           "example": "147283",
           "member": "int64",
           "name": "FlowId",

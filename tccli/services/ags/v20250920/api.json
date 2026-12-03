@@ -105,6 +105,20 @@
       "output": "CreateSessionSpaceResponse",
       "status": "online"
     },
+    "CreateVolume": {
+      "document": "创建 Volume",
+      "input": "CreateVolumeRequest",
+      "name": "创建 Volume",
+      "output": "CreateVolumeResponse",
+      "status": "online"
+    },
+    "CreateVolumeTemplate": {
+      "document": "创建 VolumeTemplate",
+      "input": "CreateVolumeTemplateRequest",
+      "name": "创建 VolumeTemplate",
+      "output": "CreateVolumeTemplateResponse",
+      "status": "online"
+    },
     "DeleteAPIKey": {
       "document": "删除API密钥。注意区别于腾讯云Secret ID Secret Key，本接口删除的是Agent Sandbox专用API key。",
       "input": "DeleteAPIKeyRequest",
@@ -180,6 +194,20 @@
       "input": "DeleteSessionSpaceRequest",
       "name": "删除会话空间",
       "output": "DeleteSessionSpaceResponse",
+      "status": "online"
+    },
+    "DeleteVolume": {
+      "document": "删除 Volume",
+      "input": "DeleteVolumeRequest",
+      "name": "删除 Volume",
+      "output": "DeleteVolumeResponse",
+      "status": "online"
+    },
+    "DeleteVolumeTemplate": {
+      "document": "删除 VolumeTemplate",
+      "input": "DeleteVolumeTemplateRequest",
+      "name": "删除 VolumeTemplate",
+      "output": "DeleteVolumeTemplateResponse",
       "status": "online"
     },
     "DescribeAPIKeyList": {
@@ -364,6 +392,20 @@
       "output": "DescribeSessionsResponse",
       "status": "online"
     },
+    "DescribeVolumeList": {
+      "document": "查询 Volume 列表",
+      "input": "DescribeVolumeListRequest",
+      "name": "查询 Volume 列表",
+      "output": "DescribeVolumeListResponse",
+      "status": "online"
+    },
+    "DescribeVolumeTemplateList": {
+      "document": "查询 VolumeTemplate 列表",
+      "input": "DescribeVolumeTemplateListRequest",
+      "name": "查询 VolumeTemplate 列表",
+      "output": "DescribeVolumeTemplateListResponse",
+      "status": "online"
+    },
     "GetSkillPackageDownloadURL": {
       "document": "获取 Skill 包下载 URL。VersionId 与 Label 互斥；均省略时使用 Stable。响应包含 ResolvedVersionId，便于调用方回填。",
       "input": "GetSkillPackageDownloadURLRequest",
@@ -488,6 +530,20 @@
       "input": "UpdateSandboxToolRequest",
       "name": "更新沙箱工具",
       "output": "UpdateSandboxToolResponse",
+      "status": "online"
+    },
+    "UpdateVolume": {
+      "document": "更新 Volume",
+      "input": "UpdateVolumeRequest",
+      "name": "更新 Volume",
+      "output": "UpdateVolumeResponse",
+      "status": "online"
+    },
+    "UpdateVolumeTemplate": {
+      "document": "更新 VolumeTemplate",
+      "input": "UpdateVolumeTemplateRequest",
+      "name": "更新 VolumeTemplate",
+      "output": "UpdateVolumeTemplateResponse",
       "status": "online"
     }
   },
@@ -758,6 +814,40 @@
       ],
       "usage": "both"
     },
+    "AgentCbsSource": {
+      "document": "AgentCbs 配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AgentCbs 数据盘容量</p>",
+          "example": "20Gi",
+          "member": "string",
+          "name": "Capacity",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AgentCbsSpec": {
+      "document": "AgentCbs 配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>",
+          "example": "20Gi",
+          "member": "string",
+          "name": "Capacity",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AppendEventRequest": {
       "document": "AppendEvent请求参数结构体",
       "members": [
@@ -1000,6 +1090,62 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CfsSource": {
+      "document": "CFS 存储源配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "CFS 文件系统 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-a1b2c3d4",
+          "member": "string",
+          "name": "FileSystemId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "已固化的 CFS 路径，不包含模板变量\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "workspaces/session-s001",
+          "member": "string",
+          "name": "Path",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "CfsSpec": {
+      "document": "CFS 存储模板；PathPattern 表达派生规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-a1b2c3d4",
+          "member": "string",
+          "name": "FileSystemId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "workspaces/${reuse_key}",
+          "member": "string",
+          "name": "PathPattern",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -2095,6 +2241,84 @@
       ],
       "usage": "both"
     },
+    "CosSource": {
+      "document": "COS 存储源配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "COS 访问 Endpoint\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent-assets.cos.ap-guangzhou.myqcloud.com",
+          "member": "string",
+          "name": "Endpoint",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "COS Bucket 名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent-assets",
+          "member": "string",
+          "name": "BucketName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "已固化的 COS Bucket 路径，不包含模板变量\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "workspaces/session-s001",
+          "member": "string",
+          "name": "BucketPath",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "CosSpec": {
+      "document": "COS 存储模板；BucketPathPattern 表达派生规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent-assets.cos.ap-guangzhou.myqcloud.com",
+          "member": "string",
+          "name": "Endpoint",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>COS 存储桶名称。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent-assets",
+          "member": "string",
+          "name": "BucketName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "workspaces/${reuse_key}",
+          "member": "string",
+          "name": "BucketPathPattern",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "CosStorageSource": {
       "document": "沙箱实例对象存储挂载配置",
       "members": [
@@ -3064,6 +3288,195 @@
       ],
       "type": "object"
     },
+    "CreateVolumeRequest": {
+      "document": "CreateVolume请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据卷名称</p>",
+          "example": "volume-a",
+          "member": "string",
+          "name": "VolumeName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>",
+          "example": "ReadWriteMany",
+          "member": "string",
+          "name": "AccessMode",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>",
+          "example": "Cos",
+          "member": "string",
+          "name": "StorageType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Volume 的真实存储信息</p>",
+          "example": "无",
+          "member": "Storage",
+          "name": "Storage",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>幂等 Token，最长 64 字符</p>",
+          "example": "create-volume-coding-agent-skills",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>",
+          "example": "qcs::cam::uin/100000001:roleName/test_role",
+          "member": "string",
+          "name": "StorageRoleArn",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateVolumeResponse": {
+      "document": "CreateVolume返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateVolumeTemplateRequest": {
+      "document": "CreateVolumeTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>volume 模板名称</p>",
+          "example": "test1",
+          "member": "string",
+          "name": "VolumeTemplateName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>",
+          "example": "ReadWriteOnce",
+          "member": "string",
+          "name": "AccessMode",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>",
+          "example": "Retain",
+          "member": "string",
+          "name": "ReclaimPolicy",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板存储规格；内部类型字段与 StorageType 一致</p>",
+          "example": "无",
+          "member": "StorageSpec",
+          "name": "StorageSpec",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>",
+          "example": "Cfs",
+          "member": "string",
+          "name": "StorageType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>派生 Volume 名称模板，可包含 ${reuse_key}</p>",
+          "example": "agent-workspace-${reuse_key}",
+          "member": "string",
+          "name": "VolumeNamePattern",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>预留容量字段，COS/CFS 不生效</p>",
+          "example": "100Gi",
+          "member": "string",
+          "name": "DefaultCapacity",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问底层存储使用的角色 ARN</p>",
+          "example": "qcs::cam::uin/10001:roleName/AGSCFSRole",
+          "member": "string",
+          "name": "StorageRoleArn",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>幂等 Token，最长 64 字符</p>",
+          "example": "create-volume-template-workspace",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateVolumeTemplateResponse": {
+      "document": "CreateVolumeTemplate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CustomConfiguration": {
       "document": "沙箱自定义配置",
       "members": [
@@ -3714,6 +4127,78 @@
     },
     "DeleteSessionSpaceResponse": {
       "document": "DeleteSessionSpace返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteVolumeRequest": {
+      "document": "DeleteVolume请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>稳定 Volume ID，格式 vol-xxxxxxxx</p>",
+          "example": "vol-a1b2c3d4",
+          "member": "string",
+          "name": "VolumeId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>volume 名称</p><p> 和 VolumeId 二选一</p>",
+          "example": "***-vol-9b36c845",
+          "member": "string",
+          "name": "VolumeName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteVolumeResponse": {
+      "document": "DeleteVolume返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteVolumeTemplateRequest": {
+      "document": "DeleteVolumeTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>",
+          "example": "volt-a1b2c3d4",
+          "member": "string",
+          "name": "VolumeTemplateId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>",
+          "example": "e2e-vt-dfb820b8",
+          "member": "string",
+          "name": "VolumeTemplateName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteVolumeTemplateResponse": {
+      "document": "DeleteVolumeTemplate返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -5995,6 +6480,172 @@
           "name": "Sessions",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVolumeListRequest": {
+      "document": "DescribeVolumeList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>",
+          "example": "[\"vol-********-****-****-*****************\"]",
+          "member": "string",
+          "name": "VolumeIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>",
+          "example": "[\"agent-workspace-session-s001\"]",
+          "member": "string",
+          "name": "VolumeNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVolumeListResponse": {
+      "document": "DescribeVolumeList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>",
+          "example": "无",
+          "member": "Volume",
+          "name": "VolumeSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>符合过滤条件且调用者有权限访问的 Volume 总数</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVolumeTemplateListRequest": {
+      "document": "DescribeVolumeTemplateList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>",
+          "example": "[\"volt-********\"]",
+          "member": "string",
+          "name": "VolumeTemplateIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>VolumeTemplate 名称精确过滤列表</p>",
+          "example": "[\"agent-session-workspace\"]",
+          "member": "string",
+          "name": "VolumeTemplateNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量，从 0 开始，默认值为 0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单次返回数量，默认值为 20，最大值为 100</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVolumeTemplateListResponse": {
+      "document": "DescribeVolumeTemplateList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模板列表</p>",
+          "example": "无",
+          "member": "VolumeTemplate",
+          "name": "VolumeTemplateSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -9217,6 +9868,45 @@
       ],
       "type": "object"
     },
+    "Storage": {
+      "document": "Volume 真实存储信息；Cos、Cfs 等类型字段必须且只能设置一个",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>真实 COS 存储来源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CosSource",
+          "name": "Cos",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>真实 CFS 存储来源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsSource",
+          "name": "Cfs",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>AgentCBS 配置</p>",
+          "example": "无",
+          "member": "AgentCbsSource",
+          "name": "AgentCbs",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "StorageMount": {
       "document": "沙箱工具中实例存储挂载配置",
       "members": [
@@ -9331,6 +10021,45 @@
           "example": "无",
           "member": "AgentBucketStorageSource",
           "name": "AgentBucket",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "StorageSpec": {
+      "document": "VolumeTemplate 存储规格；Cos、Cfs 等类型字段必须且只能设置一个",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CosSpec",
+          "name": "Cos",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsSpec",
+          "name": "Cfs",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>",
+          "example": "无",
+          "member": "AgentCbsSpec",
+          "name": "AgentCbs",
           "output_required": false,
           "required": false,
           "type": "object",
@@ -9939,6 +10668,105 @@
       ],
       "type": "object"
     },
+    "UpdateVolumeRequest": {
+      "document": "UpdateVolume请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>稳定 Volume ID，格式 vol-xxxxxxxx</p>",
+          "example": "vol-a1b2c3d4",
+          "member": "string",
+          "name": "VolumeId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>volume 名称</p><p> 和 VolumeId 二选一</p>",
+          "example": "e2e-vol-9b36c845",
+          "member": "string",
+          "name": "VolumeName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateVolumeResponse": {
+      "document": "UpdateVolume返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateVolumeTemplateRequest": {
+      "document": "UpdateVolumeTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>",
+          "example": "volt-a1b2c3d4",
+          "member": "string",
+          "name": "VolumeTemplateId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认容量</p>",
+          "example": "100Gi",
+          "member": "string",
+          "name": "DefaultCapacity",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Template 名称</p><p>和VolumeTemplateId 二选一</p>",
+          "example": "test-volt",
+          "member": "string",
+          "name": "VolumeTemplateName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateVolumeTemplateResponse": {
+      "document": "UpdateVolumeTemplate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "VPCConfig": {
       "document": "沙箱工具VPC相关配置",
       "members": [
@@ -9967,6 +10795,177 @@
       ],
       "usage": "both"
     },
+    "Volume": {
+      "document": "沙箱存储",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "vol-019f83a0-94ba-7216-9071-7db6e6af262a",
+          "member": "string",
+          "name": "VolumeId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Volume 名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "testdel",
+          "member": "string",
+          "name": "VolumeName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ReadWriteMany",
+          "member": "string",
+          "name": "AccessMode",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Retain",
+          "member": "string",
+          "name": "ReclaimPolicy",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ACTIVE",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Cos",
+          "member": "string",
+          "name": "StorageType",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>真实存储信息；内部类型字段与 StorageType 一致</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Storage",
+          "name": "Storage",
+          "output_required": false,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "volt-2k718w7z",
+          "member": "string",
+          "name": "VolumeTemplateId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "one",
+          "member": "string",
+          "name": "ReuseKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "20Gi",
+          "member": "string",
+          "name": "Capacity",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Standalone 自有标签；派生 Volume 投影模板标签</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-07-21T07:42:46Z",
+          "member": "string",
+          "name": "CreatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-07-21T07:42:47Z",
+          "member": "string",
+          "name": "UpdatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "qcs::cam::uin/100000000001:roleName/e2e-placeholder",
+          "member": "string",
+          "name": "StorageRoleArn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>",
+          "example": "rd2xjhpjrs7qqdbg37dwxu7nfdqltvbomp5soe7w",
+          "member": "string",
+          "name": "MountedInstanceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "VolumeRef": {
       "document": "对 Volume 的引用，其中 Name 或 Id 之一必须不为空",
       "members": [
@@ -9987,6 +10986,155 @@
           "example": "vol-01a014e0-b281-8013-9bad-1e**********",
           "member": "string",
           "name": "VolumeId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "VolumeTemplate": {
+      "document": "沙箱存储模板",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "volt-ayzjk6gj",
+          "member": "string",
+          "name": "VolumeTemplateId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "e2e-bind-missing-metadata-96ad39ad",
+          "member": "string",
+          "name": "VolumeTemplateName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ReadWriteMany",
+          "member": "string",
+          "name": "AccessMode",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Retain",
+          "member": "string",
+          "name": "ReclaimPolicy",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ACTIVE",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "StorageSpec",
+          "name": "StorageSpec",
+          "output_required": false,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "AgentCbs",
+          "member": "string",
+          "name": "StorageType",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "derived-${reuse_key}",
+          "member": "string",
+          "name": "VolumeNamePattern",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10Gi",
+          "member": "string",
+          "name": "DefaultCapacity",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "qcs::cam::uin/100000000001:roleName/e2e-placeholder",
+          "member": "string",
+          "name": "StorageRoleArn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板的资源标签。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-09-08T03:19:58Z",
+          "member": "string",
+          "name": "CreatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-09-08T03:19:58Z",
+          "member": "string",
+          "name": "UpdatedAt",
           "output_required": false,
           "required": false,
           "type": "string",

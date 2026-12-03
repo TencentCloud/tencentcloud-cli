@@ -25292,7 +25292,7 @@
         {
           "disabled": false,
           "document": "<p>规则 ID（必填）</p>",
-          "example": "31",
+          "example": "33",
           "member": "int64",
           "name": "Id",
           "required": true,
@@ -25337,7 +25337,7 @@
         {
           "disabled": false,
           "document": "<p>替换动作（必填）：replace / regex_replace / mask</p>",
-          "example": "mask",
+          "example": "replace",
           "member": "string",
           "name": "TransformAction",
           "required": true,
@@ -25355,7 +25355,7 @@
         {
           "disabled": false,
           "document": "<p>替换值</p>",
-          "example": "*",
+          "example": "anonymous_user",
           "member": "string",
           "name": "ReplaceValue",
           "required": false,
@@ -25373,7 +25373,7 @@
         {
           "disabled": false,
           "document": "<p>是否启用</p>",
-          "example": "true",
+          "example": "false",
           "member": "bool",
           "name": "Enabled",
           "required": false,

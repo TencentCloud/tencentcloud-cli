@@ -1939,6 +1939,13 @@
       "output": "DescribeVpnGatewaySslClientsResponse",
       "status": "online"
     },
+    "DescribeVpnGatewaySslServerLogs": {
+      "document": "本接口（DescribeVpnGatewaySslServerLogs）用于查询SSL-VPN-SERVER日志。",
+      "input": "DescribeVpnGatewaySslServerLogsRequest",
+      "name": "查询SSL-VPN-SERVER日志",
+      "output": "DescribeVpnGatewaySslServerLogsResponse",
+      "status": "online"
+    },
     "DescribeVpnGatewaySslServers": {
       "document": "本接口（DescribeVpnGatewaySslServers）用于查询SSL-VPN SERVER 列表信息。",
       "input": "DescribeVpnGatewaySslServersRequest",
@@ -6084,6 +6091,16 @@
           "name": "ServiceLevelMode",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>",
+          "example": "NORMAL",
+          "member": "string",
+          "name": "PostpaidBillingStatus",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -23971,6 +23988,108 @@
       ],
       "type": "object"
     },
+    "DescribeVpnGatewaySslServerLogsRequest": {
+      "document": "DescribeVpnGatewaySslServerLogs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>",
+          "example": "vpns-2vztzjw8",
+          "member": "string",
+          "name": "SslVpnServerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>",
+          "example": "1676989043000",
+          "member": "int64",
+          "name": "StartTime",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>",
+          "example": "1676989043100",
+          "member": "int64",
+          "name": "EndTime",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移量</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求对象个数</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeVpnGatewaySslServerLogsResponse": {
+      "document": "DescribeVpnGatewaySslServerLogs返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志数量</p>",
+          "example": "3",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志</p>",
+          "example": "[\"hostname:vpngw-xxxxxxx 2026-01-01 12:00:00.000 vpngw-xxxxxxx sslvpn-agent[123]: conntrack.go:322 > SSLVPN/CLIENT_ACCESS_LOG: vpnc-xxxxxxxx [DESTROY] TCP src=192.168.0.1:12345,dst=10.0.0.1:80,timestamp=1700000000\"]",
+          "member": "string",
+          "name": "Logs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>时区信息，IANA 时区格式</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeVpnGatewaySslServersRequest": {
       "document": "DescribeVpnGatewaySslServers请求参数结构体",
       "members": [
@@ -29746,7 +29865,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CCN实例ID。形如：ccn-f49l6u0z。",
+          "document": "<p>CCN实例ID。形如：ccn-f49l6u0z。</p>",
           "example": "ccn-gjug0kul",
           "member": "string",
           "name": "CcnId",
@@ -29755,7 +29874,7 @@
         },
         {
           "disabled": false,
-          "document": "CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。",
+          "document": "<p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>",
           "example": "new+name",
           "member": "string",
           "name": "CcnName",
@@ -29764,7 +29883,7 @@
         },
         {
           "disabled": false,
-          "document": "CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。",
+          "document": "<p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>",
           "example": "desc",
           "member": "string",
           "name": "CcnDescription",
@@ -29773,7 +29892,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启等价路由功能。`False` 不开启，`True` 开启。",
+          "document": "<p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>",
           "example": "true",
           "member": "bool",
           "name": "RouteECMPFlag",
@@ -29782,7 +29901,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启路由重叠功能。`False` 不开启，`True` 开启。",
+          "document": "<p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>",
           "example": "true",
           "member": "bool",
           "name": "RouteOverlapFlag",
@@ -29791,7 +29910,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启qos功能。`False` 不开启，`True` 开启。",
+          "document": "<p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>",
           "example": "true",
           "member": "bool",
           "name": "TrafficMarkingPolicyFlag",
@@ -29800,7 +29919,7 @@
         },
         {
           "disabled": false,
-          "document": "是否切换为混合计费",
+          "document": "<p>是否切换为混合计费</p>",
           "example": "true",
           "member": "bool",
           "name": "MixedBillingFlag",

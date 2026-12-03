@@ -11795,7 +11795,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否支持子图解析。</p><p></p><p>默认值：false</p>",
+          "document": "<p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>",
           "example": "true",
           "member": "bool",
           "name": "EnableSubImg",
@@ -11843,6 +11843,36 @@
           "name": "ResultUrl",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>解析失败的页码列表。</p>",
+          "example": "无",
+          "member": "ReconstructDocumentFailedPage",
+          "name": "FailedPages",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>解析成功页数。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SuccessPageNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>解析失败页数。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "FailPageNum",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -15434,6 +15464,15 @@
           "name": "UseNewModel",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableTableCellCoord",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -18365,7 +18404,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否开启子图提取，默认为 false。</p>",
+          "document": "<p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>",
           "example": "false",
           "member": "bool",
           "name": "EnableSubImg",

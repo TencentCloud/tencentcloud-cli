@@ -462,6 +462,13 @@
       "output": "DeleteCasterOutputInfoResponse",
       "status": "online"
     },
+    "DeleteCustomDictTemplate": {
+      "document": "删除字幕热词模板。",
+      "input": "DeleteCustomDictTemplateRequest",
+      "name": "删除自定义词库模板",
+      "output": "DeleteCustomDictTemplateResponse",
+      "status": "online"
+    },
     "DeleteLiveAvatarCloneFigure": {
       "document": "调用该接口，用于删除已有的数字人直播间里面的话术。",
       "input": "DeleteLiveAvatarCloneFigureRequest",
@@ -642,6 +649,13 @@
       "input": "DeleteScreenshotTaskRequest",
       "name": "删除截图任务",
       "output": "DeleteScreenshotTaskResponse",
+      "status": "online"
+    },
+    "DeleteSubtitleTemplate": {
+      "document": "删除字幕模板。",
+      "input": "DeleteSubtitleTemplateRequest",
+      "name": "删除字幕模板",
+      "output": "DeleteSubtitleTemplateResponse",
       "status": "online"
     },
     "DescribeAIGCTaskStatus": {
@@ -9455,6 +9469,51 @@
         },
         {
           "disabled": false,
+          "document": "<p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>",
+          "example": "ts",
+          "member": "string",
+          "name": "HlsContainerFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>",
+          "example": "hev1",
+          "member": "string",
+          "name": "HlsMp4VideoCodecTag",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "OpenFaceBlur",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>响度。</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Loudness",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>直播字幕模板 Id 。</p>",
+          "example": "8389870",
+          "member": "int64",
+          "name": "SubtitleTemplateId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>",
           "example": "1",
           "member": "int64",
@@ -9468,6 +9527,51 @@
           "example": "1001",
           "member": "int64",
           "name": "AudienceThreshold",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>",
+          "example": "48000",
+          "member": "int64",
+          "name": "AudioSampleRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AudioChannels",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否透传 SEI 信息    </p><p>0=否，1=是</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PassthroughSEI",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>",
+          "example": "15",
+          "member": "int64",
+          "name": "IdleStopTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>",
+          "example": "2000",
+          "member": "int64",
+          "name": "MaxVideoBitrate",
           "required": false,
           "type": "int"
         }
@@ -10600,6 +10704,33 @@
       ],
       "type": "object"
     },
+    "DeleteCustomDictTemplateRequest": {
+      "document": "DeleteCustomDictTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "字幕模板 ID 。",
+          "example": "123",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCustomDictTemplateResponse": {
+      "document": "DeleteCustomDictTemplate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteLiveAvatarCloneFigureRequest": {
       "document": "DeleteLiveAvatarCloneFigure请求参数结构体",
       "members": [
@@ -11490,6 +11621,33 @@
     },
     "DeleteScreenshotTaskResponse": {
       "document": "DeleteScreenshotTask返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteSubtitleTemplateRequest": {
+      "document": "DeleteSubtitleTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>字幕模板 ID 。</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "TemplateId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteSubtitleTemplateResponse": {
+      "document": "DeleteSubtitleTemplate返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -24356,6 +24514,51 @@
         },
         {
           "disabled": false,
+          "document": "<p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>",
+          "example": "ts",
+          "member": "string",
+          "name": "HlsContainerFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>",
+          "example": "hev1",
+          "member": "string",
+          "name": "HlsMp4VideoCodecTag",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "OpenFaceBlur",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>响度。</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Loudness",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>直播字幕模板 Id 。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SubtitleTemplateId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>是否智能降码，1 表示智能降码。</p>",
           "example": "1",
           "member": "int64",
@@ -24369,6 +24572,51 @@
           "example": "1001",
           "member": "int64",
           "name": "AudienceThreshold",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>",
+          "example": "48000",
+          "member": "int64",
+          "name": "AudioSampleRate",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>音频声道：1/2</p><p>单位：路</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "AudioChannels",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否透传 SEI 信息</p><p>0=否，1=是</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PassthroughSEI",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "IdleStopTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "MaxVideoBitrate",
           "required": false,
           "type": "int"
         }

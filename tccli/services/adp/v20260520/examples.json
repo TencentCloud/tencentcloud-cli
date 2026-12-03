@@ -774,6 +774,14 @@
         "title": "获取资源套餐和增值包摘要信息"
       }
     ],
+    "DescribeResourceUsageList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: adp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeResourceUsageList\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"ResourceUsage\": [\n            {\n                \"ExpiringQuota\": 0,\n                \"Quota\": 150000,\n                \"ResourceType\": 2,\n                \"Unit\": 3,\n                \"Used\": 0\n            }\n        ],\n        \"TotalCount\": 11,\n        \"RequestId\": \"ad920cb5-9cf2-4161-940d-aaa621983223\"\n    }\n}",
+        "title": "查询计费资源详情"
+      }
+    ],
     "DescribeSkillCategoryList": [
       {
         "document": "",

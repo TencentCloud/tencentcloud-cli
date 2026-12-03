@@ -1326,7 +1326,7 @@
         {
           "disabled": false,
           "document": "<p>下发手机号码，采用 E.164 标准，格式为+[国家或地区码][手机号]，单次请求最多支持200个手机号且要求全为国际/港澳台手机号。 例如：+60198890000， 其中前面有一个+号 ，60为国家码，198890000为手机号。</p>",
-          "example": "+60198890000",
+          "example": "+60198***000",
           "member": "string",
           "name": "PhoneNumber",
           "required": true,
@@ -2008,7 +2008,7 @@
         {
           "disabled": false,
           "document": "<p>手机号码，E.164标准，+[国家或地区码][手机号] ，示例如：+60198890000， 其中前面有一个+号 ，60为国家码，198890000为手机号。</p>",
-          "example": "+60198890000",
+          "example": "+60198***000",
           "member": "string",
           "name": "PhoneNumber",
           "output_required": true,

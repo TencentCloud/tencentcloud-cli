@@ -274,6 +274,12 @@
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateModel\n<公共请求参数>\n\n{\n    \"AccessType\": \"PrivateCustom\",\n    \"ModelProvider\": \"openai\",\n    \"ModelIds\": [\n        {\n            \"ModelId\": \"gpt-40\"\n        }\n    ],\n    \"Keys\": [\n        {\n            \"ApiKey\": \"skey-xasd123fasdadcasdasasd\",\n            \"Name\": \"ekko-test\"\n        }\n    ],\n    \"ServiceProviderName\": \"textbyok-publicbyok\",\n    \"Protocol\": \"openai\",\n    \"ApiBases\": [\n        {\n            \"Protocol\": \"chat\",\n            \"ApiBase\": \"https://example.com\"\n        }\n    ],\n    \"VerifySSL\": false,\n    \"CMRPrivateNetworkTunnelId\": \"pnt-lbepdi5o\"\n}",
         "output": "{\n    \"Response\": {\n        \"KeyIds\": [\n            \"mkey-oieh9r1e\"\n        ],\n        \"ServiceProviderId\": \"byok-m910btm4\",\n        \"RequestId\": \"82771acb-a2fe-4c42-8f90-ba4b21ea67fe\"\n    }\n}",
         "title": "创建 BYOK Model"
+      },
+      {
+        "document": "IntranetSite 也可传英文取值 Mainland Account (Guangzhou) - Pay-as-you-go，效果相同。",
+        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateModel\n<公共请求参数>\n\n{\n    \"AccessType\": \"PublicCustom\",\n    \"ConnectionType\": \"IntranetAccess\",\n    \"IntranetSite\": \"国内站（广州）· 按量计费\",\n    \"Capability\": \"chat\",\n    \"ModelProvider\": \"tokenhub\",\n    \"Protocol\": \"tokenhub\",\n    \"ServiceProviderName\": \"tokenhub-intranet\",\n    \"ModelIds\": [\n        {\n            \"ModelId\": \"gpt-4o\",\n            \"ModelAlias\": \"4o\",\n            \"InputModalities\": [\n                \"text\"\n            ]\n        }\n    ],\n    \"Keys\": [\n        {\n            \"ApiKey\": \"sk-xxxxxxxx\",\n            \"Name\": \"tokenhub-key\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"KeyIds\": [\n            \"mkey-xxxxxxxx\"\n        ],\n        \"ServiceProviderId\": \"byok-xxxxxxxx\",\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "创建 TokenHub 内网接入 BYOK Model"
       }
     ],
     "CreateModelRouter": [

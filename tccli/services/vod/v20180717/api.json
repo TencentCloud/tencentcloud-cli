@@ -1352,7 +1352,7 @@
       "status": "online"
     },
     "ModifyMediaStorageClass": {
-      "document": "修改媒体文件的存储类型。\n当媒体文件的存储类型为标准存储时，可以修改为以下类型：\n<li>低频存储</li>\n<li>归档存储</li>\n<li>深度归档存储</li>\n当媒体文件的当前存储类型为低频存储时，可以修改为以下类型：\n<li>标准存储</li>\n<li>归档存储</li>\n<li>深度归档存储</li>\n当媒体文件的当前存储类型为归档存储时，可以修改为以下类型：\n<li>标准存储</li>\n当媒体文件的当前存储类型为深度归档存储时，可以修改为以下类型：\n<li>标准存储</li>",
+      "document": "修改媒体文件的存储类型。\n当媒体文件的存储类型为标准存储时，可以修改为以下类型：\n- 低频存储\n- 归档存储\n- 深度归档存储\n当媒体文件的当前存储类型为低频存储时，可以修改为以下类型：\n- 标准存储\n- 归档存储\n- 深度归档存储\n当媒体文件的当前存储类型为归档存储时，可以修改为以下类型：\n- 标准存储\n当媒体文件的当前存储类型为深度归档存储时，可以修改为以下类型：\n- 标准存储\n\n**配额说明：**自 2026 年 12 月 1 日起，存储类型转换将消耗相应的每日配额，超出配额将导致操作失败。每个 FileId 每次转换的配额消耗规则如下：\n\n- 从标准存储或低频存储转换为归档存储或深度归档存储时，消耗 1 个类型转换配额。\n- 从归档存储或深度归档存储转换为标准存储或低频存储时，消耗 1 个类型转换配额和 1 个取回配额。\n\n默认每日类型转换配额和取回配额均为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。",
       "input": "ModifyMediaStorageClassRequest",
       "name": "修改媒体文件存储类型",
       "output": "ModifyMediaStorageClassResponse",
@@ -1576,7 +1576,7 @@
       "status": "online"
     },
     "RestoreMedia": {
-      "document": "当媒体文件的存储类型是归档存储或深度归档存储时，是不可访问的。如需访问，则需要调用本接口进行解冻，解冻后可访问的媒体文件是临时的，在有效期过后，则不可访问。",
+      "document": "当媒体文件的存储类型是归档存储或深度归档存储时，是不可访问的。如需访问，则需要调用本接口进行解冻，解冻后可访问的媒体文件是临时的，在有效期过后，则不可访问。\n\n**配额说明：**自 2026 年 12 月 1 日起，文件解冻将消耗每日取回配额。每个 FileId 每次解冻消耗 1 个取回配额，超出每日配额将导致解冻失败。默认每日取回配额为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。",
       "input": "RestoreMediaRequest",
       "name": "解冻媒体文件",
       "output": "RestoreMediaResponse",
@@ -4367,8 +4367,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "语音关键词识别结果集。\n<font color=red>注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。",
-          "example": "null",
+          "document": "<p>语音关键词识别结果集。<br><font color=\"red\">注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。</p>",
+          "example": "无",
           "member": "AiRecognitionTaskAsrWordsResultItem",
           "name": "ResultSet",
           "required": true,
@@ -4377,8 +4377,8 @@
         },
         {
           "disabled": false,
-          "document": "语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。",
-          "example": "htttp://12xxx",
+          "document": "<p>语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。</p>",
+          "example": "http://12xxx",
           "member": "string",
           "name": "ResultSetFileUrl",
           "required": true,
@@ -4387,7 +4387,7 @@
         },
         {
           "disabled": false,
-          "document": "语音关键词识别结果集文件 URL 失效时间，使用  [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>语音关键词识别结果集文件 URL 失效时间，使用  <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2018-10-01T10:00:00Z",
           "member": "string",
           "name": "ResultSetFileUrlExpireTime",
@@ -8123,7 +8123,7 @@
         {
           "disabled": false,
           "document": "<p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式说明</a>。</p>",
-          "example": "0000-00-00T00:00:00Z",
+          "example": "2026-05-14T09:19:59Z",
           "member": "string",
           "name": "ExpireTime",
           "output_required": false,

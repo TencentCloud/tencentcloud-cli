@@ -10068,7 +10068,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "引擎类型。参考值：\n- zookeeper\n- nacos\n- consul\n- apollo\n- eureka\n- polaris",
+          "document": "<p>引擎类型。参考值：</p><ul><li>zookeeper</li><li>nacos</li><li>consul</li><li>apollo</li><li>eureka</li><li>polaris</li></ul>",
           "example": "zookeeper",
           "member": "string",
           "name": "EngineType",
@@ -10077,7 +10077,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页",
+          "document": "<p>引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页</p>",
           "example": "3.5.9",
           "member": "string",
           "name": "EngineVersion",
@@ -10086,7 +10086,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的产品版本。参考值：\n- STANDARD： 标准版\n- PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）\n\n引擎各版本及可选择的规格、节点数说明：\napollo - STANDARD版本\n规格列表：1C2G、2C4G、4C8G、8C16G、16C32G\n节点数：1，2，3，4，5\n\neureka - STANDARD版本\n规格列表：1C2G、2C4G、4C8G、8C16G、16C32G\n节点数：3，4，5\n\npolarismesh - STANDARD版本\n规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000\n\n兼容原spec-xxxxxx形式的规格ID",
+          "document": "<p>引擎的产品版本。参考值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）</li></ul><p>引擎各版本及可选择的规格、节点数说明：<br>apollo - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：1，2，3，4，5</p><p>eureka - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：3，4，5</p><p>polarismesh - STANDARD版本<br>规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000</p><p>兼容原spec-xxxxxx形式的规格ID</p>",
           "example": "STANDARD",
           "member": "string",
           "name": "EngineProductVersion",
@@ -10095,7 +10095,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎所在地域。参考值说明：\n中国区 参考值：\n- ap-guangzhou：广州\n- ap-beijing：北京\n- ap-chengdu：成都\n- ap-chongqing：重庆\n- ap-nanjing：南京\n- ap-shanghai：上海\n- ap-hongkong：香港\n- ap-taipei：台北\n亚太区 参考值：\n- ap-jakarta：雅加达\n- ap-singapore：新加坡\n北美区 参考值\n- na-siliconvalley：硅谷\n- na-ashburn: 弗吉尼亚\n金融专区 参考值\n- ap-beijing-fsi：北京金融\n- ap-shanghai-fsi：上海金融\n- ap-shenzhen-fsi：深圳金融",
+          "document": "<p>引擎所在地域。参考值说明：<br>中国区 参考值：</p><ul><li>ap-guangzhou：广州</li><li>ap-beijing：北京</li><li>ap-chengdu：成都</li><li>ap-chongqing：重庆</li><li>ap-nanjing：南京</li><li>ap-shanghai：上海</li><li>ap-hongkong：香港</li><li>ap-taipei：台北<br>亚太区 参考值：</li><li>ap-jakarta：雅加达</li><li>ap-singapore：新加坡<br>北美区 参考值</li><li>na-siliconvalley：硅谷</li><li>na-ashburn: 弗吉尼亚<br>金融专区 参考值</li><li>ap-beijing-fsi：北京金融</li><li>ap-shanghai-fsi：上海金融</li><li>ap-shenzhen-fsi：深圳金融</li></ul>",
           "example": "ap-beijing",
           "member": "string",
           "name": "EngineRegion",
@@ -10104,7 +10104,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎名称。参考值：\n- eurek-test",
+          "document": "<p>引擎名称。参考值：</p><ul><li>eurek-test</li></ul>",
           "example": "qzone-photo-prod",
           "member": "string",
           "name": "EngineName",
@@ -10113,7 +10113,7 @@
         },
         {
           "disabled": false,
-          "document": "付费类型。参考值：\n- 0：后付费\n- 1：预付费（接口暂不支持创建预付费实例）",
+          "document": "<p>付费类型。参考值：</p><ul><li>0：后付费</li><li>1：预付费（接口暂不支持创建预付费实例）</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "TradeType",
@@ -10122,7 +10122,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的节点规格 ID。参见EngineProductVersion字段说明\n北极星支持的引擎规格ID与节点数对应关系：\n基础版：\nspec-c160bas1 500\nspec-c160bas2 1000\nspec-c160bas3 2000\nspec-c160bas4 5000\nspec-c160bas5 10000\nspec-c160bas6 20000\nspec-c160bas7 50000\n企业版：\nspec-c160pro50 50\nspec-c160pro100 100\nspec-c160pro200 200\nspec-c160pro500 500\nspec-c160pro1k 1000\nspec-c160pro5k 5000\nspec-c160pro10k 10000\nspec-c160pro20k 20000\nspec-c160pro50k 50000\n开发版：\nspec-c160dev1 50",
+          "document": "<p>引擎的节点规格 ID。参见EngineProductVersion字段说明<br>北极星支持的引擎规格ID与节点数对应关系：<br>基础版：<br>spec-c160bas1 500<br>spec-c160bas2 1000<br>spec-c160bas3 2000<br>spec-c160bas4 5000<br>spec-c160bas5 10000<br>spec-c160bas6 20000<br>spec-c160bas7 50000<br>企业版：<br>spec-c160pro50 50<br>spec-c160pro100 100<br>spec-c160pro200 200<br>spec-c160pro500 500<br>spec-c160pro1k 1000<br>spec-c160pro5k 5000<br>spec-c160pro10k 10000<br>spec-c160pro20k 20000<br>spec-c160pro50k 50000<br>开发版：<br>spec-c160dev1 50</p>",
           "example": "1C2G",
           "member": "string",
           "name": "EngineResourceSpec",
@@ -10131,7 +10131,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的节点数量。参见EngineProductVersion字段说明",
+          "document": "<p>引擎的节点数量。参见EngineProductVersion字段说明</p>",
           "example": "3",
           "member": "int64",
           "name": "EngineNodeNum",
@@ -10140,7 +10140,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：\n- vpc-conz6aix",
+          "document": "<p>VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>vpc-conz6aix</li></ul>",
           "example": "vpc-xxxxxx",
           "member": "string",
           "name": "VpcId",
@@ -10149,7 +10149,7 @@
         },
         {
           "disabled": false,
-          "document": "子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：\n- subnet-ahde9me9",
+          "document": "<p>子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>subnet-ahde9me9</li></ul>",
           "example": "subnet-xxxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -10158,8 +10158,8 @@
         },
         {
           "disabled": false,
-          "document": "Apollo 环境配置参数列表。参数说明：\n如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：\n- Name：环境名。参考值：prod, dev, fat, uat\n- EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明\n- EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5\n- StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35\n- VpcId：VPC ID。参考值：vpc-conz6aix\n- SubnetId：子网 ID。参考值：subnet-ahde9me9",
-          "example": "[{\"EnvName\":\"pro\",\"StorageCapacity\":50,\"EngineResourceSpec\":\"spec-xxx\",\"EngineNodeNum\":1}]",
+          "document": "<p>Apollo 环境配置参数列表。参数说明：<br>如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：</p><ul><li>Name：环境名。参考值：prod, dev, fat, uat</li><li>EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明</li><li>EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5</li><li>StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35</li><li>VpcId：VPC ID。参考值：vpc-conz6aix</li><li>SubnetId：子网 ID。参考值：subnet-ahde9me9</li></ul>",
+          "example": "无",
           "member": "ApolloEnvParam",
           "name": "ApolloEnvParams",
           "required": false,
@@ -10167,8 +10167,8 @@
         },
         {
           "disabled": false,
-          "document": "引擎的标签列表。用户自定义的key/value形式，无参考值",
-          "example": "[{\"key\":\"value\"}]",
+          "document": "<p>引擎的标签列表。用户自定义的key/value形式，无参考值</p>",
+          "example": "无",
           "member": "InstanceTagInfo",
           "name": "EngineTags",
           "required": false,
@@ -10176,8 +10176,8 @@
         },
         {
           "disabled": false,
-          "document": "引擎的初始账号信息。可设置参数：\n- Name：控制台初始用户名\n- Password：控制台初始密码\n- Token：引擎接口的管理员 Token",
-          "example": "{\"Name\":\"nacos\",\"Password\":\"xxxxxx\",\"Token\":\"xxxxxx\"}",
+          "document": "<p>引擎的初始账号信息。可设置参数：</p><ul><li>Name：控制台初始用户名</li><li>Password：控制台初始密码</li><li>Token：引擎接口的管理员 Token</li></ul>",
+          "example": "无",
           "member": "EngineAdmin",
           "name": "EngineAdmin",
           "required": false,
@@ -10185,7 +10185,7 @@
         },
         {
           "disabled": false,
-          "document": "预付费时长，以月为单位",
+          "document": "<p>预付费时长，以月为单位</p>",
           "example": "1",
           "member": "int64",
           "name": "PrepaidPeriod",
@@ -10194,7 +10194,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标记，仅预付费使用。参考值：\n- 0：不自动续费\n- 1：自动续费",
+          "document": "<p>自动续费标记，仅预付费使用。参考值：</p><ul><li>0：不自动续费</li><li>1：自动续费</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "PrepaidRenewFlag",
@@ -10203,8 +10203,8 @@
         },
         {
           "disabled": false,
-          "document": "跨地域部署的引擎地域配置详情\nzk标准版没有跨地域部署，请不要填写\nzk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件\n- 固定Leader所在地域当前仅支持跨两个地域\n- leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4",
-          "example": "[{\"EngineRegion\":\"ap-guangzhou\",\"Replica\":2,\"SpecId\":\"1C2G\",\"VpcInfos\":[{\"VpcId\":\"vpc-XXX\",\"SubnetId\":\"subnet-XXX\"}]},{\"EngineRegion\":\"ap-beijing\",\"Replica\":1,\"SpecId\":\"1C2G\",\"VpcInfos\":[{\"VpcId\":\"vpc-XXX\",\"SubnetId\":\"subnet-XXX\"}]}]",
+          "document": "<p>跨地域部署的引擎地域配置详情<br>zk标准版没有跨地域部署，请不要填写<br>zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件</p><ul><li>固定Leader所在地域当前仅支持跨两个地域</li><li>leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4</li></ul>",
+          "example": "无",
           "member": "EngineRegionInfo",
           "name": "EngineRegionInfos",
           "required": false,
@@ -10212,7 +10212,7 @@
         },
         {
           "disabled": false,
-          "document": "zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM\nzk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM",
+          "document": "<p>zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM<br>zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM</p>",
           "example": "CLOUD_SSD",
           "member": "string",
           "name": "StorageType",
@@ -10221,7 +10221,7 @@
         },
         {
           "disabled": false,
-          "document": "zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50",
+          "document": "<p>zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50</p>",
           "example": "50",
           "member": "int64",
           "name": "StorageCapacity",
@@ -10230,7 +10230,7 @@
         },
         {
           "disabled": false,
-          "document": "zk专业版至多有两个盘，且磁盘的容量在50-3200之间\n如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致",
+          "document": "<p>zk专业版至多有两个盘，且磁盘的容量在50-3200之间<br>如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致</p>",
           "example": "无",
           "member": "StorageOption",
           "name": "StorageOption",
@@ -10239,7 +10239,7 @@
         },
         {
           "disabled": false,
-          "document": "ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束",
+          "document": "<p>ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束</p>",
           "example": "STRICT",
           "member": "string",
           "name": "AffinityConstraint",
@@ -10248,7 +10248,7 @@
         },
         {
           "disabled": false,
-          "document": "指定zone id列表",
+          "document": "<p>指定zone id列表</p>",
           "example": "[100006,100007]",
           "member": "int64",
           "name": "ZoneIds",
@@ -10257,12 +10257,21 @@
         },
         {
           "disabled": false,
-          "document": "地域特殊标签，用于区分相同地域，不通的业务属性",
+          "document": "<p>地域特殊标签，用于区分相同地域，不通的业务属性</p>",
           "example": "ziyan_fit",
           "member": "string",
           "name": "EngineRegionTag",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Zookeeper 环境配置参数列表</p>",
+          "example": "无",
+          "member": "ZooKeeperConfigInfo",
+          "name": "ZooKeeperConfigInfoList",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -10272,7 +10281,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "引擎实例 ID",
+          "document": "<p>引擎实例 ID</p>",
           "example": "ins-12345678",
           "member": "string",
           "name": "InstanceId",
@@ -29237,6 +29246,16 @@
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签信息</p>",
+          "example": "无",
+          "member": "InstanceTagInfo",
+          "name": "TagInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -30278,6 +30297,122 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ZooKeeperConfigInfo": {
+      "document": "zk的系统参数描述",
+      "members": [
+        {
+          "disabled": false,
+          "document": "参数名称",
+          "example": "tickTime",
+          "member": "string",
+          "name": "ConfigName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前运行参数值",
+          "example": "20",
+          "member": "string",
+          "name": "CurrentValue",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "配置的类型说明\t\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "range/option/input",
+          "member": "string",
+          "name": "ConfigType",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "配置类型的限制描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1,10000",
+          "member": "string",
+          "name": "ConfigTypeLimit",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "默认运行参数值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "20",
+          "member": "string",
+          "name": "DefaultValue",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "参数描述说明\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "参数描述说明",
+          "member": "string",
+          "name": "Desc",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "true表示只读，不支持修改\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "ReadOnly",
+          "output_required": true,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "对应的分组:zoo、sasl、env\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ENV_CONF/ZOO_CONF/SASL_CONF",
+          "member": "string",
+          "name": "GroupName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "依赖的配置项，需要同时满足\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "A,B",
+          "member": "string",
+          "name": "DependencyConfigs",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "分组中文显示名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "启动参数",
+          "member": "string",
+          "name": "GroupNameDesc",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"

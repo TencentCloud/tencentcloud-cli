@@ -23,7 +23,8 @@ tccli live CreateLiveTranscodeTemplate --cli-unfold-argument  \
     --AdaptiveChildren.0.FpsToOrig 0 \
     --AdaptiveChildren.0.ShortEdgeAsHeight 0 \
     --AdaptiveChildren.0.HlsContainerFormat ts \
-    --AdaptiveChildren.0.HlsMp4VideoCodecTag hev1
+    --AdaptiveChildren.0.HlsMp4VideoCodecTag hev1 \
+    --SubtitleTemplateId 0
 ```
 
 Output: 

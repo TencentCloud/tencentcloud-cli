@@ -55,3 +55,37 @@ Output:
 }
 ```
 
+**Example 3: 编辑小程序登录身份源**
+
+
+
+Input: 
+
+```
+tccli tcb ModifyProvider --cli-unfold-argument  \
+    --EnvId ***f**i*****************e8 \
+    --Id ****************** \
+    --Name.Message ****** \
+    --ProviderType WX_MICRO_APP \
+    --Config.ClientId ** \
+    --Config.ClientSecret ** \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/jscode2session \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --Config.RequestParametersMap.ClientId appid \
+    --Config.RequestParametersMap.ClientSecret secret \
+    --Config.ResponseParametersMap.Sub openid \
+    --On TRUE \
+    --Description.Message 应用引用此方式后，小程序可以通过微信手机号登录 \
+    --ReuseUserId TRUE \
+    --AutoSignInWhenPhoneNumberMatch TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "3e0fc620-fa7d-4d09-8548-3873726fa502"
+    }
+}
+```
+

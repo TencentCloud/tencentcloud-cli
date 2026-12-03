@@ -590,6 +590,78 @@
       ],
       "usage": "out"
     },
+    "CorsConfig": {
+      "document": "转发规则CORS跨域配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>",
+          "example": "[\"*\"]",
+          "member": "string",
+          "name": "AllowOrigin",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>",
+          "example": "[\"GET\"]",
+          "member": "string",
+          "name": "AllowMethods",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>",
+          "example": "[\"client_ver\"]",
+          "member": "string",
+          "name": "AllowHeaders",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>",
+          "example": "[\"bcchot\"]",
+          "member": "string",
+          "name": "ExposeHeaders",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>",
+          "example": "on",
+          "member": "string",
+          "name": "AllowCredentials",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>",
+          "example": "600",
+          "member": "int64",
+          "name": "MaxAge",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CreateHealthCheckTemplateRequest": {
       "document": "CreateHealthCheckTemplate请求参数结构体",
       "members": [
@@ -5500,7 +5572,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。",
+          "document": "<p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>",
           "example": "1",
           "member": "int64",
           "name": "Order",
@@ -5511,7 +5583,7 @@
         },
         {
           "disabled": false,
-          "document": "转发动作类型。取值：\nTargetGroup：转发至目标组。\nRedirect：重定向。\nFixedResponse：返回固定内容。\nRewrite：重写。\nInsertHeader：写入HTTP Header。\nRemoveHeader：删除HTTP Header。\n转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。",
+          "document": "<p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>",
           "example": "TargetGroup",
           "member": "string",
           "name": "Type",
@@ -5522,7 +5594,7 @@
         },
         {
           "disabled": false,
-          "document": "固定响应内容配置。",
+          "document": "<p>固定响应内容配置。</p>",
           "example": "无",
           "member": "FixedResponseInfo",
           "name": "FixedResponseConfig",
@@ -5533,7 +5605,7 @@
         },
         {
           "disabled": false,
-          "document": "插入HTTP Header配置。",
+          "document": "<p>插入HTTP Header配置。</p>",
           "example": "无",
           "member": "InsertHTTPHeaderInfo",
           "name": "InsertHeaderConfig",
@@ -5544,7 +5616,7 @@
         },
         {
           "disabled": false,
-          "document": "重定向配置。除HttpCode外，其他配置不能都使用默认值。",
+          "document": "<p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>",
           "example": "无",
           "member": "HTTPRedirectInfo",
           "name": "RedirectConfig",
@@ -5555,7 +5627,7 @@
         },
         {
           "disabled": false,
-          "document": "删除HTTP Header配置。",
+          "document": "<p>删除HTTP Header配置。</p>",
           "example": "无",
           "member": "RemoveHTTPHeaderInfo",
           "name": "RemoveHeaderConfig",
@@ -5566,7 +5638,7 @@
         },
         {
           "disabled": false,
-          "document": "重写配置。",
+          "document": "<p>重写配置。</p>",
           "example": "无",
           "member": "HTTPRewriteInfo",
           "name": "RewriteConfig",
@@ -5577,10 +5649,21 @@
         },
         {
           "disabled": false,
-          "document": "转发目标组配置。",
+          "document": "<p>转发目标组配置。</p>",
           "example": "无",
           "member": "TargetGroupConfig",
           "name": "TargetGroupConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CORS跨域配置</p>",
+          "example": "无",
+          "member": "CorsConfig",
+          "name": "CorsConfig",
           "output_required": false,
           "required": false,
           "type": "object",

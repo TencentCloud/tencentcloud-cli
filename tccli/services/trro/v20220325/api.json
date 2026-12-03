@@ -1992,7 +1992,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "每页返回的最大项目数量，不填默认为10",
+          "document": "<p>每页返回的最大项目数量，不填默认为10</p>",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
@@ -2001,8 +2001,8 @@
         },
         {
           "disabled": false,
-          "document": "当前页码，不填默认为1（首页）",
-          "example": "0",
+          "document": "<p>当前页码，不填默认为1（首页）</p>",
+          "example": "1",
           "member": "int64",
           "name": "PageNumber",
           "required": false,
@@ -2016,7 +2016,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "项目信息数组",
+          "document": "<p>项目信息数组</p>",
           "example": "无",
           "member": "ProjectInfo",
           "name": "Projects",
@@ -2026,7 +2026,7 @@
         },
         {
           "disabled": false,
-          "document": "项目总数",
+          "document": "<p>项目总数</p>",
           "example": "16",
           "member": "int64",
           "name": "Total",
@@ -2036,7 +2036,7 @@
         },
         {
           "disabled": false,
-          "document": "本次返回的项目数",
+          "document": "<p>本次返回的项目数</p>",
           "example": "10",
           "member": "int64",
           "name": "Num",
@@ -2968,7 +2968,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "页码",
+          "document": "<p>页码</p>",
           "example": "1",
           "member": "int64",
           "name": "PageNum",
@@ -2977,7 +2977,7 @@
         },
         {
           "disabled": false,
-          "document": "页面数量",
+          "document": "<p>页面数量</p>",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
@@ -2986,7 +2986,7 @@
         },
         {
           "disabled": false,
-          "document": "projectId",
+          "document": "<p>项目id</p>",
           "example": "m82k5408n123phvb",
           "member": "string",
           "name": "ProjectId",
@@ -2995,7 +2995,7 @@
         },
         {
           "disabled": false,
-          "document": "DeviceId",
+          "document": "<p>设备id</p>",
           "example": "trro_dev",
           "member": "string",
           "name": "DeviceId",
@@ -3004,7 +3004,7 @@
         },
         {
           "disabled": false,
-          "document": "license状态：0:未绑定；1:已绑定；2:已停服；3:已退费",
+          "document": "<p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>",
           "example": "1",
           "member": "int64",
           "name": "Status",
@@ -3019,7 +3019,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "license列表",
+          "document": "<p>license列表</p>",
           "example": "无",
           "member": "License",
           "name": "Licenses",
@@ -3029,7 +3029,7 @@
         },
         {
           "disabled": false,
-          "document": "license列表项数量",
+          "document": "<p>license列表项数量</p>",
           "example": "4",
           "member": "int64",
           "name": "TotalCount",
@@ -3051,8 +3051,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "开始时间",
-          "example": "无",
+          "document": "<p>开始时间</p>",
+          "example": "1766531309",
           "member": "int64",
           "name": "StartTime",
           "required": true,
@@ -3060,8 +3060,8 @@
         },
         {
           "disabled": false,
-          "document": "结束时间",
-          "example": "无",
+          "document": "<p>结束时间</p>",
+          "example": "1796140799",
           "member": "int64",
           "name": "EndTime",
           "required": true,
@@ -3069,8 +3069,8 @@
         },
         {
           "disabled": false,
-          "document": "项目id",
-          "example": "无",
+          "document": "<p>项目id</p>",
+          "example": "vqxf54zn84htzxj2",
           "member": "string",
           "name": "ProjectId",
           "required": true,
@@ -3078,8 +3078,8 @@
         },
         {
           "disabled": false,
-          "document": "设备id，不传查全部",
-          "example": "无",
+          "document": "<p>设备id，不传查全部</p>",
+          "example": "dev_01",
           "member": "string",
           "name": "DeviceId",
           "required": false,
@@ -3093,7 +3093,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "语音:min",
+          "document": "<p>语音:min</p>",
           "example": "0",
           "member": "int64",
           "name": "Voice",
@@ -3103,7 +3103,7 @@
         },
         {
           "disabled": false,
-          "document": "标清:min",
+          "document": "<p>标清:min</p>",
           "example": "10",
           "member": "int64",
           "name": "SD",
@@ -3113,7 +3113,7 @@
         },
         {
           "disabled": false,
-          "document": "高清:min",
+          "document": "<p>高清:min</p>",
           "example": "20",
           "member": "int64",
           "name": "HD",
@@ -3123,7 +3123,7 @@
         },
         {
           "disabled": false,
-          "document": "超高清:min",
+          "document": "<p>超高清:min</p>",
           "example": "20",
           "member": "int64",
           "name": "FHD",
@@ -3133,7 +3133,7 @@
         },
         {
           "disabled": false,
-          "document": "2k:min",
+          "document": "<p>2k:min</p>",
           "example": "0",
           "member": "int64",
           "name": "TwoK",
@@ -3143,7 +3143,7 @@
         },
         {
           "disabled": false,
-          "document": "4k:min",
+          "document": "<p>4k:min</p>",
           "example": "0",
           "member": "int64",
           "name": "FourK",
@@ -3153,7 +3153,7 @@
         },
         {
           "disabled": false,
-          "document": "在线时长:min ",
+          "document": "<p>在线时长:min</p>",
           "example": "50",
           "member": "int64",
           "name": "Online",
@@ -3163,7 +3163,7 @@
         },
         {
           "disabled": false,
-          "document": "多网标清:min",
+          "document": "<p>多网标清:min</p>",
           "example": "10",
           "member": "int64",
           "name": "MultiSD",
@@ -3173,7 +3173,7 @@
         },
         {
           "disabled": false,
-          "document": "多网高清:min",
+          "document": "<p>多网高清:min</p>",
           "example": "20",
           "member": "int64",
           "name": "MultiHD",
@@ -3183,7 +3183,7 @@
         },
         {
           "disabled": false,
-          "document": "多网超高清:min",
+          "document": "<p>多网超高清:min</p>",
           "example": "20",
           "member": "int64",
           "name": "MultiFHD",
@@ -3193,7 +3193,7 @@
         },
         {
           "disabled": false,
-          "document": "多网2k:min",
+          "document": "<p>多网2k:min</p>",
           "example": "0",
           "member": "int64",
           "name": "MultiTwoK",
@@ -3203,7 +3203,7 @@
         },
         {
           "disabled": false,
-          "document": "多网4k:min",
+          "document": "<p>多网4k:min</p>",
           "example": "0",
           "member": "int64",
           "name": "MultiFourK",
@@ -3213,7 +3213,7 @@
         },
         {
           "disabled": false,
-          "document": "多网在线时长:min ",
+          "document": "<p>多网在线时长:min</p>",
           "example": "50",
           "member": "int64",
           "name": "MultiOnline",
@@ -3223,7 +3223,7 @@
         },
         {
           "disabled": false,
-          "document": "总抵扣时长:min ",
+          "document": "<p>总抵扣时长:min</p>",
           "example": "500",
           "member": "int64",
           "name": "DeductDuration",
@@ -3536,7 +3536,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "修改权限配置的项目ID",
+          "document": "<p>修改权限配置的项目ID</p>",
           "example": "f3glr49rc96pralw",
           "member": "string",
           "name": "ProjectId",
@@ -3545,7 +3545,7 @@
         },
         {
           "disabled": false,
-          "document": "修改权限配置的远端设备ID",
+          "document": "<p>修改权限配置的远端设备ID</p>",
           "example": "test1",
           "member": "string",
           "name": "RemoteDeviceId",
@@ -3554,7 +3554,7 @@
         },
         {
           "disabled": false,
-          "document": "权限修改涉及的现场设备ID数组",
+          "document": "<p>权限修改涉及的现场设备ID数组</p>",
           "example": "[\"dev1\",\"dev2\"]",
           "member": "string",
           "name": "FieldDeviceIds",
@@ -3563,7 +3563,7 @@
         },
         {
           "disabled": false,
-          "document": "修改的目标权限模式，black为黑名单，white为白名单",
+          "document": "<p>修改的目标权限模式，black为黑名单，white为白名单</p>",
           "example": "black",
           "member": "string",
           "name": "PolicyMode",
@@ -3572,7 +3572,7 @@
         },
         {
           "disabled": false,
-          "document": "修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）",
+          "document": "<p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>",
           "example": "add",
           "member": "string",
           "name": "ModifyMode",
@@ -3587,7 +3587,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "添加关联失败的现场设备ID列表",
+          "document": "<p>添加关联失败的现场设备ID列表</p>",
           "example": "[\"trro_dev1\"]",
           "member": "string",
           "name": "FailedInsertIds",
@@ -3597,7 +3597,7 @@
         },
         {
           "disabled": false,
-          "document": "解除关联失败的现场设备ID列表",
+          "document": "<p>解除关联失败的现场设备ID列表</p>",
           "example": "[\"trro_dev2\"]",
           "member": "string",
           "name": "FailedDeleteIds",
@@ -3619,7 +3619,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "目标修改项目的项目ID",
+          "document": "<p>项目ID</p>",
           "example": "f3glr49rc96pralw",
           "member": "string",
           "name": "ProjectId",
@@ -3628,7 +3628,7 @@
         },
         {
           "disabled": false,
-          "document": "修改后的项目名称，不填则不修改",
+          "document": "<p>修改后的项目名称，不填则不修改</p>",
           "example": "mytest",
           "member": "string",
           "name": "ProjectName",
@@ -3637,7 +3637,7 @@
         },
         {
           "disabled": false,
-          "document": "修改后的项目描述，不填则不修改",
+          "document": "<p>修改后的项目描述，不填则不修改</p>",
           "example": "test project",
           "member": "string",
           "name": "ProjectDescription",
@@ -3646,7 +3646,7 @@
         },
         {
           "disabled": false,
-          "document": "修改后的权限模式，black为黑名单，white为白名单,不填则不修改",
+          "document": "<p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>",
           "example": "black",
           "member": "string",
           "name": "PolicyMode",

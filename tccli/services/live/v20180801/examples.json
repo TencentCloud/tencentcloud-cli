@@ -415,7 +415,7 @@
     "CreateLiveTranscodeTemplate": [
       {
         "document": "CreateLiveTranscodeTemplate 例子。",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLiveTranscodeTemplate\n<公共请求参数>\n\n{\n    \"TemplateName\": \"jiang8\",\n    \"VideoBitrate\": 0,\n    \"Description\": \"\",\n    \"IsAdaptiveBitRate\": 1,\n    \"AdaptiveChildren\": [\n        {\n            \"TemplateName\": \"jiang9\",\n            \"Vcodec\": \"origin\",\n            \"VideoBitrate\": 3000,\n            \"Height\": 2000,\n            \"Fps\": 0,\n            \"Gop\": 2,\n            \"NeedVideo\": 1,\n            \"NeedAudio\": 1,\n            \"BitrateToOrig\": 0,\n            \"HeightToOrig\": 0,\n            \"FpsToOrig\": 0,\n            \"ShortEdgeAsHeight\": 0,\n            \"HlsContainerFormat\": \"ts\",\n            \"HlsMp4VideoCodecTag\": \"hev1\"\n        }\n    ]\n}",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLiveTranscodeTemplate\n<公共请求参数>\n\n{\n    \"TemplateName\": \"jiang8\",\n    \"VideoBitrate\": 0,\n    \"Description\": \"\",\n    \"IsAdaptiveBitRate\": 1,\n    \"AdaptiveChildren\": [\n        {\n            \"TemplateName\": \"jiang9\",\n            \"Vcodec\": \"origin\",\n            \"VideoBitrate\": 3000,\n            \"Height\": 2000,\n            \"Fps\": 0,\n            \"Gop\": 2,\n            \"NeedVideo\": 1,\n            \"NeedAudio\": 1,\n            \"BitrateToOrig\": 0,\n            \"HeightToOrig\": 0,\n            \"FpsToOrig\": 0,\n            \"ShortEdgeAsHeight\": 0,\n            \"HlsContainerFormat\": \"ts\",\n            \"HlsMp4VideoCodecTag\": \"hev1\"\n        }\n    ],\n    \"SubtitleTemplateId\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"TemplateId\": 8453014,\n        \"RequestId\": \"12306f18-9332-412f-bf15-e5b47f6fcaf1\"\n    }\n}",
         "title": "请求示例"
       }
@@ -562,6 +562,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCasterOutputInfo\n<公共请求参数>\n\n{\n    \"OutputIndex\": 1,\n    \"CasterId\": 63501\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
         "title": "请求删除Index为1的推流配置"
+      }
+    ],
+    "DeleteCustomDictTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCustomDictTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 3486\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"83225d7c-1392-4dcf-a9d9-6c3ab2d07661\"\n    }\n}",
+        "title": "示例"
       }
     ],
     "DeleteLiveAvatarCloneFigure": [
@@ -769,6 +777,14 @@
         "document": "",
         "input": "https://live.tencentcloudapi.com/?Action=DeleteScreenshotTask\n&TaskId=UZZUVbQ1FSQFlvKxYSBxUVGzB00UEFTZU5RlNURlhR1FDUVBFUWpCkNbUUBKb\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
+        "title": "请求示例"
+      }
+    ],
+    "DeleteSubtitleTemplate": [
+      {
+        "document": "请求示例。",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSubtitleTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 123\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7b0e82a1-a7b9-48c7-9a1e-c783660ed285\"\n    }\n}",
         "title": "请求示例"
       }
     ],
@@ -2023,7 +2039,7 @@
     "ModifyLiveTranscodeTemplate": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLiveTranscodeTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 8452765,\n    \"Vcodec\": \"origin\",\n    \"Acodec\": \"\",\n    \"Description\": \"\",\n    \"VideoBitrate\": 0,\n    \"Width\": 0,\n    \"NeedVideo\": 1,\n    \"NeedAudio\": 1,\n    \"Height\": 0,\n    \"Fps\": 0,\n    \"Gop\": 0,\n    \"Rotate\": 0,\n    \"Profile\": \"\",\n    \"BitrateToOrig\": 0,\n    \"HeightToOrig\": 0,\n    \"FpsToOrig\": 0,\n    \"AdaptBitratePercent\": 0.12,\n    \"ShortEdgeAsHeight\": 0,\n    \"DRMType\": \"\",\n    \"DRMTracks\": \"\",\n    \"IsAdaptiveBitRate\": 0,\n    \"AudienceDrivenTranscode\": 1,\n    \"AudienceThreshold\": 101\n}",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLiveTranscodeTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": 8452765,\n    \"Vcodec\": \"origin\",\n    \"Acodec\": \"\",\n    \"Description\": \"\",\n    \"VideoBitrate\": 0,\n    \"Width\": 0,\n    \"NeedVideo\": 1,\n    \"NeedAudio\": 1,\n    \"Height\": 0,\n    \"Fps\": 0,\n    \"Gop\": 0,\n    \"Rotate\": 0,\n    \"Profile\": \"\",\n    \"BitrateToOrig\": 0,\n    \"HeightToOrig\": 0,\n    \"FpsToOrig\": 0,\n    \"AdaptBitratePercent\": 0.12,\n    \"ShortEdgeAsHeight\": 0,\n    \"DRMType\": \"\",\n    \"DRMTracks\": \"\",\n    \"IsAdaptiveBitRate\": 0,\n    \"HlsContainerFormat\": \"\",\n    \"HlsMp4VideoCodecTag\": \"\",\n    \"OpenFaceBlur\": 0,\n    \"Loudness\": 0,\n    \"SubtitleTemplateId\": 0,\n    \"AudienceDrivenTranscode\": 1,\n    \"AudienceThreshold\": 101,\n    \"PassthroughSEI\": 1,\n    \"IdleStopTime\": 60,\n    \"MaxVideoBitrate\": 1500\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7a8256df-cd2c-4a23-9516-1b2cd9a31b80\"\n    }\n}",
         "title": "修改吗转码模版"
       }

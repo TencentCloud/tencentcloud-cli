@@ -1939,6 +1939,13 @@
       "output": "DescribeCWPScanIpInfoResponse",
       "status": "online"
     },
+    "DescribeCWPSummary": {
+      "document": "主机数据概览",
+      "input": "DescribeCWPSummaryRequest",
+      "name": "查询主机概览",
+      "output": "DescribeCWPSummaryResponse",
+      "status": "online"
+    },
     "DescribeCWPTaskDuration": {
       "document": "获取任务下发时长",
       "input": "DescribeCWPTaskDurationRequest",
@@ -20392,6 +20399,32 @@
           "name": "AccountInfo",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudMachineInfo": {
+      "document": "多云主机资产统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云服务商枚举</p>",
+          "example": "AWS",
+          "member": "string",
+          "name": "CloudFromEnum",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机数量</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Count",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -44906,6 +44939,113 @@
           "name": "IsBelongTencent",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPSummaryRequest": {
+      "document": "DescribeCWPSummary请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-fsanog\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCWPSummaryResponse": {
+      "document": "DescribeCWPSummary返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>暴露机器数量</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ExposedMachineCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>未安装主机安全Agent的机器数量</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "UninstalledAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent已离线的机器数量</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "OfflineAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>基础版的机器数量</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "UnauthorizedAgentCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>新机器数量（最近15天）</p>",
+          "example": "8",
+          "member": "int64",
+          "name": "NewMachineCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>未防护机器数量</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "NotProtectedCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>多云主机统计</p>",
+          "example": "无",
+          "member": "CloudMachineInfo",
+          "name": "CloudMachineInfo",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>剩余配额</p>",
+          "example": "8",
+          "member": "uint64",
+          "name": "LeftQuota",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {

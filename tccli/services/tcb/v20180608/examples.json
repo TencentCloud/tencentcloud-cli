@@ -6,6 +6,12 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-123\",\n    \"Name\": {\n        \"Message\": \"谷歌\"\n    },\n    \"ProviderType\": \"OAUTH\",\n    \"Id\": \"google\",\n    \"Picture\": \"https://qcloudimg.tencent-cloud.cn/raw/f3c2d4c33223231e42135df51723a59c.svg\",\n    \"Config\": {\n        \"ClientId\": \"example\",\n        \"ClientSecret\": \"example\",\n        \"Scope\": \"openid profile email\",\n        \"AuthorizationEndpoint\": \"https://accounts.google.com/o/oauth2/v2/auth\",\n        \"TokenEndpoint\": \"https://oauth2.googleapis.com/token\",\n        \"UserinfoEndpoint\": \"https://www.googleapis.com/oauth2/v3/userinfo\",\n        \"TokenEndpointAuthMethod\": \"CLIENT_SECRET_BASIC\",\n        \"RequestParametersMap\": {\n            \"RegisterUserType\": \"externalUser\"\n        }\n    },\n    \"TransparentMode\": \"FALSE\",\n    \"Description\": {\n        \"Message\": \"GitHub OAuth身份认证\"\n    },\n    \"On\": \"TRUE\",\n    \"AutoSignInWhenEmailMatch\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7a3a7e6b-7982-4acd-bb52-206d6e57f2b7\"\n    }\n}",
         "title": "添加谷歌认证源"
+      },
+      {
+        "document": "添加小程序类型的身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"****e*******k**a*e***262e8\",\n    \"Name\": {\n        \"Message\": \"******\"\n    },\n    \"ProviderType\": \"WX_MICRO_APP\",\n    \"Id\": \"******************\",\n    \"Config\": {\n        \"ClientId\": \"********\",\n        \"ClientSecret\": \"************\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/jscode2session\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"openid\"\n        }\n    },\n    \"Description\": {\n        \"Message\": \"应用引用此方式后，小程序可以通过微信手机号登录\"\n    },\n    \"ReuseUserId\": \"TRUE\",\n    \"On\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2433a0ed-f623-4dc3-96ef-253131349627\"\n    }\n}",
+        "title": "添加小程序认证方式"
       }
     ],
     "AllocateEnv": [
@@ -1048,6 +1054,12 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"tcb-env-01\",\n    \"Id\": \"email\",\n    \"EmailConfig\": {\n        \"On\": \"FALSE\",\n        \"SmtpConfig\": {\n            \"SenderAddress\": \"123@qq.com\",\n            \"ServerHost\": \"smtp.qq.com\",\n            \"ServerPort\": 465,\n            \"AccountUsername\": \"123@qq.com\",\n            \"AccountPassword\": \"xyzvyu\",\n            \"SecurityMode\": \"SSL\"\n        }\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"74402479-adf8-47aa-9479-0dd0e922d024\"\n    }\n}",
         "title": "修改邮箱认证源"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"***f**i*****************e8\",\n    \"Id\": \"******************\",\n    \"Name\": {\n        \"Message\": \"******\"\n    },\n    \"ProviderType\": \"WX_MICRO_APP\",\n    \"Config\": {\n        \"ClientId\": \"**\",\n        \"ClientSecret\": \"**\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/jscode2session\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"openid\"\n        }\n    },\n    \"On\": \"TRUE\",\n    \"Description\": {\n        \"Message\": \"应用引用此方式后，小程序可以通过微信手机号登录\"\n    },\n    \"ReuseUserId\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3e0fc620-fa7d-4d09-8548-3873726fa502\"\n    }\n}",
+        "title": "编辑小程序登录身份源"
       }
     ],
     "ModifyResourcePermission": [

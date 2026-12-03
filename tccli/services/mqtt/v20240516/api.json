@@ -573,7 +573,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -582,7 +582,7 @@
         },
         {
           "disabled": false,
-          "document": "CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。",
+          "document": "<p>CA证书的ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -609,7 +609,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -618,7 +618,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。",
+          "document": "<p>设备证书的ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeDeviceCertificates</a>接口、控制台、证书文件中获得。</p>",
           "example": "2baf8d7bc23fc4566880d7da08a0c6b7f99d4727",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -1060,7 +1060,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "证书的公用名(Common Name)",
+          "document": "<p>证书的公用名(Common Name)</p>",
           "example": "ca.cloud.tencent.com",
           "member": "string",
           "name": "CaCn",
@@ -1070,7 +1070,7 @@
         },
         {
           "disabled": false,
-          "document": "证书内容",
+          "document": "<p>证书内容</p>",
           "example": "-----BEGIN CERTIFICATE-----\\nMIIEvDCCA6SgAwIBAgIUGx4783AhEBJYh6OnIafmbwVSJRMwDQYJKoZIhvcNAQEL\\n-----END CERTIFICATE-----",
           "member": "string",
           "name": "CaCertificate",
@@ -1080,7 +1080,7 @@
         },
         {
           "disabled": false,
-          "document": "证书序列号",
+          "document": "<p>CA证书ID号</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -1090,7 +1090,7 @@
         },
         {
           "disabled": false,
-          "document": "证书格式，当前仅支持 PEM 格式",
+          "document": "<p>证书格式，当前仅支持 PEM 格式</p>",
           "example": "PEM",
           "member": "string",
           "name": "Format",
@@ -1100,7 +1100,7 @@
         },
         {
           "disabled": false,
-          "document": "验证证书内容",
+          "document": "<p>验证证书内容</p>",
           "example": "-----BEGIN CERTIFICATE-----\\nMIID7TCCAtWgAwIBAgIUDu9opYK5QlQpblTOdU+U1welmRIwDQYJKoZIhvcNAQEL\\n-----END CERTIFICATE-----",
           "member": "string",
           "name": "VerificationCertificate",
@@ -1110,7 +1110,7 @@
         },
         {
           "disabled": false,
-          "document": "CA证书的状态\n    ACTIVE：激活\n    INACTIVE：未激活\n    REVOKED：吊销\n    PENDING_ACTIVATION：注册待激活",
+          "document": "<p>CA证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -1120,7 +1120,7 @@
         },
         {
           "disabled": false,
-          "document": "上次激活时间，毫秒级时间戳 。",
+          "document": "<p>上次激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastActivationTime",
@@ -1130,7 +1130,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，毫秒级时间戳 。",
+          "document": "<p>创建时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "CreatedTime",
@@ -1140,7 +1140,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间，毫秒级时间戳 。",
+          "document": "<p>更新时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "UpdateTime",
@@ -1150,7 +1150,7 @@
         },
         {
           "disabled": false,
-          "document": "上次去激活时间，毫秒级时间戳 。",
+          "document": "<p>上次去激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastInactivationTime",
@@ -1160,7 +1160,7 @@
         },
         {
           "disabled": false,
-          "document": "Ca证书颁发者CN",
+          "document": "<p>Ca证书颁发者CN</p>",
           "example": "issuer",
           "member": "string",
           "name": "CaIssuerCn",
@@ -1170,7 +1170,7 @@
         },
         {
           "disabled": false,
-          "document": "生效时间，毫秒级时间戳 。",
+          "document": "<p>生效时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotBeforeTime",
@@ -1180,7 +1180,7 @@
         },
         {
           "disabled": false,
-          "document": "失效时间，毫秒级时间戳 。",
+          "document": "<p>失效时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotAfterTime",
@@ -2231,7 +2231,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2240,7 +2240,7 @@
         },
         {
           "disabled": false,
-          "document": "证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。",
+          "document": "<p>CA证书ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -2267,7 +2267,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2276,7 +2276,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、设备证书文件中获得。",
+          "document": "<p>设备证书的ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeDeviceCertificates</a>接口、控制台、设备证书文件中获得。</p>",
           "example": "2baf8d7bc23fc4566880d7da08a0c6b7f99d4727",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -2411,7 +2411,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2420,7 +2420,7 @@
         },
         {
           "disabled": false,
-          "document": "CA证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。",
+          "document": "<p>CA证书ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -2492,7 +2492,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群id",
+          "document": "<p>集群id</p>",
           "example": "mqtt-1234567",
           "member": "string",
           "name": "InstanceId",
@@ -2501,7 +2501,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书序列号",
+          "document": "<p>设备证书ID号</p>",
           "example": "37593",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -2856,7 +2856,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。",
+          "document": "<p>CA证书的ID号，可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -2865,7 +2865,7 @@
         },
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2880,7 +2880,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建时间，毫秒级时间戳 。",
+          "document": "<p>创建时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "CreatedTime",
@@ -2890,7 +2890,7 @@
         },
         {
           "disabled": false,
-          "document": "上次更新时间，毫秒级时间戳 。",
+          "document": "<p>上次更新时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "UpdateTime",
@@ -2900,7 +2900,7 @@
         },
         {
           "disabled": false,
-          "document": "失效日期，毫秒级时间戳 。",
+          "document": "<p>失效日期，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotAfterTime",
@@ -2910,7 +2910,7 @@
         },
         {
           "disabled": false,
-          "document": "上次激活时间，毫秒级时间戳 。",
+          "document": "<p>上次激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastActivationTime",
@@ -2920,7 +2920,7 @@
         },
         {
           "disabled": false,
-          "document": "上次吊销时间，毫秒级时间戳 。",
+          "document": "<p>上次吊销时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastInactivationTime",
@@ -2930,7 +2930,7 @@
         },
         {
           "disabled": false,
-          "document": "CA证书状态\n ACTIVE：激活\nINACTIVE：未激活\n",
+          "document": "<p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -2940,7 +2940,7 @@
         },
         {
           "disabled": false,
-          "document": "证书序列号",
+          "document": "<p>CA证书ID号</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -2950,7 +2950,7 @@
         },
         {
           "disabled": false,
-          "document": "证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称",
+          "document": "<p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>",
           "example": "ca.cloud.tencent.com",
           "member": "string",
           "name": "CaCn",
@@ -2960,7 +2960,7 @@
         },
         {
           "disabled": false,
-          "document": "证书内容",
+          "document": "<p>证书内容</p>",
           "example": "-----BEGIN CERTIFICATE-----\\nMIIEvDCCAAUBgNVB\\n-----END CERTIFICATE-----\\n",
           "member": "string",
           "name": "CaCertificate",
@@ -2970,7 +2970,7 @@
         },
         {
           "disabled": false,
-          "document": "证书格式，当仅支持PEM格式",
+          "document": "<p>证书格式，当仅支持PEM格式</p>",
           "example": "PEM",
           "member": "string",
           "name": "Format",
@@ -2980,7 +2980,7 @@
         },
         {
           "disabled": false,
-          "document": "Ca证书颁发者CN",
+          "document": "<p>Ca证书颁发者CN</p>",
           "example": "ca.cloud.tencent.com",
           "member": "string",
           "name": "CaIssuerCn",
@@ -2990,7 +2990,7 @@
         },
         {
           "disabled": false,
-          "document": "生效开始时间，毫秒级时间戳 。",
+          "document": "<p>生效开始时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotBeforeTime",
@@ -3204,7 +3204,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>CA证书的SN</p>",
+          "document": "<p>CA证书的ID号</p>",
           "example": "1b1e3bf*******************a7e66f05",
           "member": "string",
           "name": "CaSn",
@@ -3213,7 +3213,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>设备证书的SN</p>",
+          "document": "<p>设备证书的ID号</p>",
           "example": "eef6**5*******************f94d707a59913",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -3277,7 +3277,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "设备证书的SN序列号，用于唯一标识一个设备证书。",
+          "document": "<p>设备证书的ID号，用于唯一标识一个设备证书。</p>",
           "example": "0eef68a582b94254296e54ce754f94d707a59913",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -3286,7 +3286,7 @@
         },
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -3301,7 +3301,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建时间，毫秒级时间戳 。",
+          "document": "<p>创建时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "CreatedTime",
@@ -3311,7 +3311,7 @@
         },
         {
           "disabled": false,
-          "document": "上次更新时间，毫秒级时间戳 。",
+          "document": "<p>上次更新时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "UpdateTime",
@@ -3321,7 +3321,7 @@
         },
         {
           "disabled": false,
-          "document": "证书失效日期，毫秒级时间戳 。",
+          "document": "<p>证书失效日期，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotAfterTime",
@@ -3331,7 +3331,7 @@
         },
         {
           "disabled": false,
-          "document": "上次激活时间，毫秒级时间戳 。",
+          "document": "<p>上次激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastActivationTime",
@@ -3341,7 +3341,7 @@
         },
         {
           "disabled": false,
-          "document": "上次取消激活时间，毫秒级时间戳 。",
+          "document": "<p>上次取消激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastInactivationTime",
@@ -3351,7 +3351,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书的状态\n    ACTIVE：激活 \n    INACTIVE：未激活\n    REVOKED：吊销\n    PENDING_ACTIVATION：注册待激活",
+          "document": "<p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -3361,7 +3361,7 @@
         },
         {
           "disabled": false,
-          "document": "Ca证书序列号",
+          "document": "<p>Ca证书序列号</p>",
           "example": "1b1e3bf3702110125887a3a721a7e66f05522513",
           "member": "string",
           "name": "CaSn",
@@ -3371,7 +3371,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书序列号",
+          "document": "<p>设备证书序列号</p>",
           "example": "0eef68a582b94254296e54ce754f94d707a59911",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -3381,7 +3381,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书内容",
+          "document": "<p>设备证书内容</p>",
           "example": "-----BEGIN CERTIFICATE-----\\nMIIEQjCCAyqgAwIBAgIUDu9opYK5QlQpblTOdU+U1welmREwDQYJKoZIhvcNAQEL\\n-----END CERTIFICATE-----\\n",
           "member": "string",
           "name": "DeviceCertificate",
@@ -3391,7 +3391,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书common name",
+          "document": "<p>设备证书common name</p>",
           "example": "mqtt-test.xxx.tencent.com",
           "member": "string",
           "name": "DeviceCertificateCn",
@@ -3401,7 +3401,7 @@
         },
         {
           "disabled": false,
-          "document": "证书格式，当前仅支持PEM格式",
+          "document": "<p>证书格式，当前仅支持PEM格式</p>",
           "example": "PEM",
           "member": "string",
           "name": "Format",
@@ -3411,7 +3411,7 @@
         },
         {
           "disabled": false,
-          "document": "客户端id",
+          "document": "<p>客户端id</p>",
           "example": "client1",
           "member": "string",
           "name": "ClientId",
@@ -3421,7 +3421,7 @@
         },
         {
           "disabled": false,
-          "document": "证书来源    \nAPI：手动注册   \nJITP：自动注册",
+          "document": "<p>证书来源<br>API：手动注册<br>JITP：自动注册</p>",
           "example": "API",
           "member": "string",
           "name": "CertificateSource",
@@ -3431,7 +3431,7 @@
         },
         {
           "disabled": false,
-          "document": "证书生效开始时间，毫秒级时间戳 。",
+          "document": "<p>证书生效开始时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotBeforeTime",
@@ -3441,7 +3441,7 @@
         },
         {
           "disabled": false,
-          "document": "组织单位",
+          "document": "<p>组织单位</p>",
           "example": "TencentCloud-1",
           "member": "string",
           "name": "OrganizationalUnit",
@@ -3463,7 +3463,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -3472,8 +3472,8 @@
         },
         {
           "disabled": false,
-          "document": "支持搜索参数\nClientId：客户端id，根据实际业务使用获取\nCaSn：所属的CA证书SN序列号 可以从 [查询集群CA证书列表](https://cloud.tencent.com/document/api/1778/116206) 或者实际业务使用获取\nDeviceCertificateSn：设备证书SN序列号 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取\nDeviceCertificateCn：设备证书CN 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取\nOrganizationalUnit：证书OU\nNotAfterEnd：过期时间小于等于指定时间的证书\nNotAfterStart：过期时间大于等于指定时间的证书\nStatus：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）\n",
-          "example": "[{\"Name\":\"ClientId\",\"Values\":[\"client-1\"]}]",
+          "document": "<p>支持搜索参数<br>ClientId：客户端id，根据实际业务使用获取<br>CaSn：所属的CA证书ID号 可以从 <a href=\"https://cloud.tencent.com/document/api/1778/116206\">查询集群CA证书列表</a> 或者实际业务使用获取<br>DeviceCertificateSn：设备证书ID号 可从<a href=\"https://cloud.tencent.com/document/api/1778/113748\">查询设备证书详情</a> 获取<br>DeviceCertificateCn：设备证书CN 可从<a href=\"https://cloud.tencent.com/document/api/1778/113748\">查询设备证书详情</a> 获取<br>OrganizationalUnit：证书OU<br>NotAfterEnd：过期时间小于等于指定时间的证书<br>NotAfterStart：过期时间大于等于指定时间的证书<br>Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filters",
           "required": false,
@@ -3481,7 +3481,7 @@
         },
         {
           "disabled": false,
-          "document": "分页limit，默认20，最大100",
+          "document": "<p>分页limit，默认20，最大100</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -3490,7 +3490,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量，默认0",
+          "document": "<p>分页偏移量，默认0</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -3499,7 +3499,7 @@
         },
         {
           "disabled": false,
-          "document": "排序规则\n    CREATE_TIME_DESC, 创建时间降序\n    CREATE_TIME_ASC,创建时间升序\n    UPDATE_TIME_DESC,更新时间降序\n    UPDATE_TIME_ASC,更新时间升序",
+          "document": "<p>排序规则<br>    CREATE_TIME_DESC, 创建时间降序<br>    CREATE_TIME_ASC,创建时间升序<br>    UPDATE_TIME_DESC,更新时间降序<br>    UPDATE_TIME_ASC,更新时间升序</p>",
           "example": "CREATE_TIME_DESC",
           "member": "string",
           "name": "OrderBy",
@@ -3514,7 +3514,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "总数",
+          "document": "<p>总数</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -3524,7 +3524,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书列表",
+          "document": "<p>设备证书列表</p>",
           "example": "无",
           "member": "DeviceCertificateItem",
           "name": "Data",
@@ -5528,7 +5528,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>设备证书SN序列号，用于唯一标识一个设备证书</p>",
+          "document": "<p>设备证书ID号，用于唯一标识一个设备证书</p>",
           "example": "30e407dc3e03b942524467752648e516bddab5ea",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -5548,7 +5548,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>签发该证书的CA证书的序列号</p>",
+          "document": "<p>签发该证书的CA证书的ID号</p>",
           "example": "3c67229ecaa7e4ccfadda7a1e072221d0a5722b3",
           "member": "string",
           "name": "CaSn",
@@ -5664,7 +5664,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "客户端id",
+          "document": "<p>客户端id</p>",
           "example": "device1",
           "member": "string",
           "name": "ClientId",
@@ -5674,7 +5674,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书",
+          "document": "<p>设备证书</p>",
           "example": "-----BEGIN CERTIFICATE-----END CERTIFICATE-----\\r\\n",
           "member": "string",
           "name": "DeviceCertificate",
@@ -5684,7 +5684,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书SN序列号，用于唯一标识一个设备证书",
+          "document": "<p>设备证书ID号，用于唯一标识一个设备证书</p>",
           "example": "181cf3245523979e",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -5694,7 +5694,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书Cn",
+          "document": "<p>设备证书Cn</p>",
           "example": "***.cloud.tencent.com",
           "member": "string",
           "name": "DeviceCertificateCn",
@@ -5704,7 +5704,7 @@
         },
         {
           "disabled": false,
-          "document": "签发该证书的CA证书的序列号",
+          "document": "<p>签发该证书的CA证书的ID号</p>",
           "example": "40597e878dc36d4dd13a25da70271f7b4ba6fe63",
           "member": "string",
           "name": "CaSn",
@@ -5714,7 +5714,7 @@
         },
         {
           "disabled": false,
-          "document": "证书格式，当前仅支持PEM",
+          "document": "<p>证书格式，当前仅支持PEM</p>",
           "example": "PEM",
           "member": "string",
           "name": "Format",
@@ -5724,7 +5724,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书状态\n    ACTIVE：激活\n    INACTIVE：未激活\n    REVOKED：吊销\n    PENDING_ACTIVATION：注册待激活",
+          "document": "<p>设备证书状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -5734,7 +5734,7 @@
         },
         {
           "disabled": false,
-          "document": "组织单位",
+          "document": "<p>组织单位</p>",
           "example": "Development-Department",
           "member": "string",
           "name": "OrganizationalUnit",
@@ -5744,7 +5744,7 @@
         },
         {
           "disabled": false,
-          "document": "上次激活时间，毫秒级时间戳 。",
+          "document": "<p>上次激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastActivationTime",
@@ -5754,7 +5754,7 @@
         },
         {
           "disabled": false,
-          "document": "上次取消激活时间，毫秒级时间戳 。",
+          "document": "<p>上次取消激活时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "LastInactivationTime",
@@ -5764,7 +5764,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，毫秒级时间戳 。",
+          "document": "<p>创建时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "CreatedTime",
@@ -5774,7 +5774,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间，毫秒级时间戳 。",
+          "document": "<p>更新时间，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "UpdateTime",
@@ -5784,7 +5784,7 @@
         },
         {
           "disabled": false,
-          "document": "证书来源：\nAPI, 手动注册   \nJITP 自动注册",
+          "document": "<p>证书来源：<br>API, 手动注册<br>JITP 自动注册</p>",
           "example": "JITP",
           "member": "string",
           "name": "CertificateSource",
@@ -5794,7 +5794,7 @@
         },
         {
           "disabled": false,
-          "document": "证书失效日期，毫秒级时间戳 。",
+          "document": "<p>证书失效日期，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotAfterTime",
@@ -5804,7 +5804,7 @@
         },
         {
           "disabled": false,
-          "document": "证书生效开始日期，毫秒级时间戳 。",
+          "document": "<p>证书生效开始日期，毫秒级时间戳 。</p>",
           "example": "1713164969433",
           "member": "int64",
           "name": "NotBeforeTime",
@@ -8534,7 +8534,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>ca 证书的序列号</p>",
+          "document": "<p>CA证书的ID号</p>",
           "example": "f2ed1027c42c66c03a15b06ef39765bc",
           "member": "string",
           "name": "CaSn",
@@ -8556,7 +8556,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-12345",
           "member": "string",
           "name": "InstanceId",
@@ -8565,7 +8565,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书内容，可参考 [使用 CA 证书生成服务端/客户端证书](https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944) 生成",
+          "document": "<p>设备证书内容，可参考 <a href=\"https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944\">使用 CA 证书生成服务端/客户端证书</a> 生成</p>",
           "example": "-----BEGIN CERTIFICATE-----END CERTIFICATE-----",
           "member": "string",
           "name": "DeviceCertificate",
@@ -8574,7 +8574,7 @@
         },
         {
           "disabled": false,
-          "document": "关联的CA证书SN",
+          "document": "<p>关联的CA证书SN</p>",
           "example": "7439e17052ff2edbeda4f5db379a69fd8c5f48a5",
           "member": "string",
           "name": "CaSn",
@@ -8583,7 +8583,7 @@
         },
         {
           "disabled": false,
-          "document": "客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写",
+          "document": "<p>客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写</p>",
           "example": "VIN0001",
           "member": "string",
           "name": "ClientId",
@@ -8592,7 +8592,7 @@
         },
         {
           "disabled": false,
-          "document": "证书格式，默认为PEM，当前仅支持PEM格式",
+          "document": "<p>证书格式，默认为PEM，当前仅支持PEM格式</p>",
           "example": "PEM",
           "member": "string",
           "name": "Format",
@@ -8601,7 +8601,7 @@
         },
         {
           "disabled": false,
-          "document": " 客户端证书状态，默认激活状态（ACTIVE）\nACTIVE：激活     \nINACTIVE：未激活     ",
+          "document": "<p>客户端证书状态，默认激活状态（ACTIVE）<br>ACTIVE：激活<br>INACTIVE：未激活</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -8616,7 +8616,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。",
+          "document": "<p>腾讯云MQTT实例ID，从 <a href=\"https://cloud.tencent.com/document/api/1778/111029\">DescribeInstanceList</a>接口或控制台获得。</p>",
           "example": "mqtt-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -8626,7 +8626,7 @@
         },
         {
           "disabled": false,
-          "document": "关联的CA证书SN",
+          "document": "<p>关联的CA证书ID号</p>",
           "example": "f2ed1027c42c66c03a15b06ef39765bc",
           "member": "string",
           "name": "CaSn",
@@ -8636,7 +8636,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书的SN",
+          "document": "<p>设备证书的ID号</p>",
           "example": "f2ed1027c42c66c03a15b06ef39765bc",
           "member": "string",
           "name": "DeviceCertificateSn",
@@ -8658,7 +8658,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群id",
+          "document": "<p>集群id</p>",
           "example": "mqtt-1234567",
           "member": "string",
           "name": "InstanceId",
@@ -8667,7 +8667,7 @@
         },
         {
           "disabled": false,
-          "document": "设备证书序列号",
+          "document": "<p>设备证书ID号</p>",
           "example": "eef68a582b94254296e54ce754f94d707a59912",
           "member": "string",
           "name": "DeviceCertificateSn",

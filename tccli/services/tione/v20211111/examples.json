@@ -8,6 +8,22 @@
         "title": "与大模型聊天"
       }
     ],
+    "CreateAggregatedMetricConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAggregatedMetricConfig\n<公共请求参数>\n\n{\n    \"AggregatedMetricConfig\": {\n        \"Name\": \"1930\",\n        \"AggregatedMetrics\": [\n            {\n                \"Name\": \"klklkl\",\n                \"Method\": \"AVERAGE\",\n                \"DetailedMetrics\": [\n                    {\n                        \"DatasetName\": \"custom\",\n                        \"MetricNames\": [\n                            \"diy\"\n                        ]\n                    }\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"AggregatedMetricConfigId\": \"eval-garpivyyw0n7k\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "创建聚合指标配置"
+      }
+    ],
+    "CreateBaseline": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBaseline\n<公共请求参数>\n\n{\n    \"Baseline\": {\n        \"BaselineId\": \"eval-mb***3akgqhdvk\",\n        \"Source\": \"SUPPLIER\",\n        \"Name\": \"foo***baz\",\n        \"Category\": \"QUALITY\",\n        \"Creator\": {\n            \"SubUin\": \"1000***37428\",\n            \"SubUinName\": \"**********\"\n        },\n        \"AdministratorList\": [],\n        \"Description\": \"\",\n        \"UpdateTime\": \"2026-04-27T03:07:36Z\",\n        \"ModelName\": \"*\",\n        \"SupplierName\": \"OpenAI\",\n        \"TaskId\": \"\",\n        \"EvaluationSetBaselineList\": [],\n        \"CreateTime\": \"2026-04-27T03:07:14Z\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"BaselineId\": \"eval-**************\",\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "CreateBaseline"
+      }
+    ],
     "CreateDataSource": [
       {
         "document": "",
@@ -22,6 +38,54 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateDataset\n<公共请求参数>\n\n{\n    \"DatasetName\": \"dataset-example\",\n    \"AnnotationStatus\": \"STATUS_NON_ANNOTATED\",\n    \"SchemaInfos\": [\n        {\n            \"Type\": \"\",\n            \"Name\": \"\"\n        }\n    ],\n    \"StorageDataPath\": {\n        \"Paths\": [\n            \"input/\"\n        ],\n        \"Region\": \"ap-guangzhou\",\n        \"Bucket\": \"test-1256580188\"\n    },\n    \"StorageLabelPath\": {\n        \"Paths\": [\n            \"output/\"\n        ],\n        \"Region\": \"ap-guangzhou\",\n        \"Bucket\": \"test-1256580188\"\n    },\n    \"DatasetType\": \"TYPE_DATASET_IMAGE\",\n    \"IsSchemaExisted\": false\n}",
         "output": "{\n    \"Response\": {\n        \"DatasetId\": \"ds-4575dwt7\",\n        \"RequestId\": \"3d033484-30f4-42e7-837e-825f33fdd23b\"\n    }\n}",
         "title": "创建数据集"
+      }
+    ],
+    "CreateEvaluationCustomSpec": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationCustomSpec\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "创建评测任务配置"
+      }
+    ],
+    "CreateEvaluationDatasetMetrics": [
+      {
+        "document": "更新已有的数据集-指标配置",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationDatasetMetrics\n<公共请求参数>\n\n{\n    \"DatasetMetricsId\": \"eval-d1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatasetMetricsId\": \"eval-d2\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "更新评测的数据集指标配置"
+      }
+    ],
+    "CreateEvaluationJudgeTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationJudgeTemplate\n<公共请求参数>\n\n{\n    \"Name\": \"foo\",\n    \"NodeType\": \"PREPROCESS\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bar\"\n    }\n}",
+        "title": "CreateEvaluationJudgeTemplate"
+      }
+    ],
+    "CreateEvaluationModelInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationModelInfo\n<公共请求参数>\n\n{\n    \"Supplier\": {\n        \"Name\": \"OpenAI\",\n        \"URL\": \"http://www.abc.com\",\n        \"PathSuffix\": \"/v1/chat/completions\",\n        \"AuthorizationHTTPHeader\": {\n            \"Key\": \"Authorization\",\n            \"Value\": \"Bearer XXX\"\n        },\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"100042146752\",\n                \"SubUinName\": \"lihua\"\n            }\n        ],\n        \"ModelInfoList\": [\n            {\n                \"Name\": \"my-model\",\n                \"Version\": \"v1\",\n                \"GPUType\": \"H20\",\n                \"Description\": \"备注信息\",\n                \"ModelInfoId\": \"eval-mod1a2b3c4d\",\n                \"SupplierId\": \"eval-sup1a2b3c4d\",\n                \"Creator\": {\n                    \"SubUin\": \"100042146752\",\n                    \"SubUinName\": \"lihua\"\n                },\n                \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n                \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n            }\n        ],\n        \"SupplierId\": \"eval-sup1a2b3c4d\",\n        \"Creator\": {\n            \"SubUin\": \"100042146752\",\n            \"SubUinName\": \"lihua\"\n        },\n        \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n        \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SupplierId\": \"eval-sup1a2b3c4d\",\n        \"ModelInfoIds\": [\n            \"eval-mod1a2b3c4d\"\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "CreateEvaluationModelInfo"
+      }
+    ],
+    "CreateEvaluationSet": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationSet\n<公共请求参数>\n\n{\n    \"EvaluationSet\": {\n        \"Mode\": \"**********************\",\n        \"Name\": \"********\",\n        \"Dataset\": {\n            \"Id\": \"\",\n            \"Path\": \"/\",\n            \"Type\": \"COS\",\n            \"Name\": \"********\",\n            \"InferParam\": \"********************************************************************************************************************\",\n            \"MetricNames\": [],\n            \"CosPathInfo\": {\n                \"Bucket\": \"jiajunyu-1317564324\",\n                \"Region\": \"ap-shanghai\",\n                \"Paths\": [\n                    \"judge-only/level1/level2/\"\n                ]\n            }\n        },\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"************\",\n                \"SubUinName\": \"\"\n            }\n        ],\n        \"Description\": \"********************\",\n        \"KeywordList\": [\n            \"**\"\n        ],\n        \"Source\": \"USER\",\n        \"Category\": \"EFFICIENCY\",\n        \"PerformanceEvaluationMetricNameList\": []\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationSetId\": \"eval-**************\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "CreateEvaluationSet"
+      }
+    ],
+    "CreateEvaluationTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEvaluationTemplate\n<公共请求参数>\n\n{\n    \"EvaluationTemplate\": {\n        \"Category\": \"EFFICIENCY\",\n        \"Name\": \"from-cos\",\n        \"EvaluationSetReferenceList\": [],\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"1***********\",\n                \"SubUinName\": \"*********\"\n            }\n        ],\n        \"Description\": \"\",\n        \"Repetition\": 1,\n        \"PerformanceEvaluationConfigList\": [\n            {\n                \"Name\": \"短文本1k\",\n                \"Mode\": \"CONCURRENCY_TEST\",\n                \"ConcurrencyTestConfig\": {\n                    \"TestMethod\": \"BY_DURATION\",\n                    \"Concurrency\": [\n                        1\n                    ],\n                    \"InputTokenNumber\": 2000,\n                    \"OutputTokenNumber\": 2000,\n                    \"RequestNumber\": [\n                        5\n                    ],\n                    \"WarmupConfig\": {\n                        \"WarmupDurationInSeconds\": 300,\n                        \"WarmupConcurrency\": 4,\n                        \"WarmupDataset\": {\n                            \"Source\": \"INPUT\",\n                            \"Dataset\": {\n                                \"Type\": \"CFS\",\n                                \"Id\": \"cfs-3vrxmpwb\",\n                                \"Path\": \"/data/warmup/short-text.jsonl\"\n                            }\n                        }\n                    },\n                    \"StoppingCondition\": {},\n                    \"SendingStrategy\": \"WAITING\"\n                },\n                \"ObservedMetrics\": [\n                    \"TTFT 平均值\"\n                ],\n                \"DatasetSource\": \"RANDOM\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationTemplateId\": \"eval-mt************\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "CreateEvaluationTemplate"
       }
     ],
     "CreateExport": [
@@ -72,6 +136,30 @@
         "title": "保存镜像示例"
       }
     ],
+    "CreateObjectiveEvaluation": [
+      {
+        "document": "创建客观评测\n",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateObjectiveEvaluation\n<公共请求参数>\n\n{\n    \"Name\": \"to-stop-2\",\n    \"Models\": [\n        {\n            \"PublicAlgo\": {\n                \"GroupName\": \"Llama3 系列模型\",\n                \"PublicAlgoVersionId\": \"llama3_8b-v1\",\n                \"Version\": \"v1\",\n                \"PublicAlgoGroupId\": \"llama3_8b\"\n            }\n        }\n    ],\n    \"ChargeType\": \"PREPAID\",\n    \"ResourceGroupId\": \"rsg-xhxq64tl\",\n    \"Resources\": {\n        \"Cpu\": 8000,\n        \"Memory\": 49152,\n        \"Gpu\": 100,\n        \"GpuType\": \"HCC-A100\"\n    },\n    \"ResourceGroupName\": \"eval\",\n    \"InputDatasets\": [\n        {\n            \"Id\": \"cfs-3vrxmpwb\",\n            \"Path\": \"/data/ceval\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"eval-sad3ts22mfs\",\n        \"RequestId\": \"foobarbaz\"\n    }\n}",
+        "title": "CreateObjectiveEvaluation"
+      }
+    ],
+    "CreateObjectiveEvaluationDraft": [
+      {
+        "document": "新增草稿",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateObjectiveEvaluationDraft\n<公共请求参数>\n\n{\n    \"Name\": \"foo\",\n    \"Content\": \"YOUR_CONTENT\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"eval-o2\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "创建客观评测草稿"
+      }
+    ],
+    "CreatePerformanceEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreatePerformanceEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"PerformanceEvaluation\": {\n        \"Name\": \"perf-test-llama32-1b\",\n        \"Models\": [\n            {\n                \"InferParam\": \"{\\\"temperature\\\":0.7,\\\"top_p\\\":0.9,\\\"max_tokens\\\":1024,\\\"repetition_penalty\\\":1.05}\",\n                \"SystemPrompt\": \"You are a helpful assistant.\",\n                \"Name\": \"llama3.2-1b-chat\",\n                \"ThirdPartyAPIInfo\": {\n                    \"URL\": \"http://ms-47hn7nxv-100030513581.gw.ap-shanghai.test.ti.tencentcs.com/ms-47hn7nxv\",\n                    \"AuthorizationHTTPHeader\": {\n                        \"Key\": \"Authorization\",\n                        \"Value\": \"3f8a9d5421873d5\"\n                    },\n                    \"PathSuffix\": \"/v1/chat/completions\"\n                }\n            }\n        ],\n        \"PerformanceEvaluationConfigList\": [\n            {\n                \"Name\": \"short-text\",\n                \"Mode\": \"CONCURRENCY_TEST\",\n                \"ConcurrencyTestConfig\": {\n                    \"TestMethod\": \"BY_DURATION\",\n                    \"Concurrency\": [\n                        1\n                    ],\n                    \"ContextLength\": 4096,\n                    \"InputTokenNumber\": 1024,\n                    \"OutputTokenNumber\": 1024,\n                    \"DurationInSeconds\": 120,\n                    \"WarmupConfig\": {\n                        \"WarmupDurationInSeconds\": 30,\n                        \"WarmupConcurrency\": 2,\n                        \"WarmupDataset\": {\n                            \"Source\": \"RANDOM\"\n                        }\n                    },\n                    \"StoppingCondition\": {\n                        \"MaxDurationInSeconds\": 600,\n                        \"MaxFailureRate\": 0.1\n                    },\n                    \"SendingStrategy\": \"CONTINUOUS\"\n                },\n                \"ObservedMetrics\": [\n                    \"TTFT 平均值\"\n                ],\n                \"EvaluationSet\": {\n                    \"Mode\": \"PERFORMANCE_EVALUATION\",\n                    \"Name\": \"perf-short-text\",\n                    \"Dataset\": {\n                        \"Type\": \"CFS\",\n                        \"Id\": \"cfs-3vrxmpwb\",\n                        \"Path\": \"/perf/short-text\"\n                    },\n                    \"Category\": \"EFFICIENCY\"\n                },\n                \"DatasetSource\": \"RANDOM\"\n            }\n        ],\n        \"JobResource\": {\n            \"ChargeType\": \"PREPAID\",\n            \"ResourceGroupId\": \"rsg-d5nm2chp\",\n            \"ResourceGroupName\": \"kyanli\",\n            \"Resources\": {\n                \"Cpu\": 4000,\n                \"Memory\": 10240,\n                \"Gpu\": 0,\n                \"GpuType\": \"\",\n                \"RealGpu\": 0,\n                \"RealGpuDetailSet\": [],\n                \"EnableRDMA\": false\n            },\n            \"InstanceType\": \"\",\n            \"InstanceTypeAlias\": \"\",\n            \"InstancePerReplicas\": 0,\n            \"DeployType\": \"\",\n            \"ResourceGroupSWType\": \"SW\"\n        },\n        \"Mode\": \"PLAIN\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"eval-pc22hjwg6nn9c\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "创建性能评测"
+      }
+    ],
     "CreatePresignedNotebookUrl": [
       {
         "document": "生成Notebook访问链接",
@@ -86,6 +174,14 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRole\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"1889353273052233728\",\n    \"RoleName\": \"zoeytest2\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"da6244a0-e50e-4919-9eab-e84e20401325\",\n        \"RoleId\": \"role-1467898336381296896\"\n    }\n}",
         "title": "创建角色"
+      }
+    ],
+    "CreateSubjectiveEvaluation": [
+      {
+        "document": "创建主观评测接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSubjectiveEvaluation\n<公共请求参数>\n\n{\n    \"Name\": \"judge-quality-20261130\",\n    \"Models\": [\n        {\n            \"PublicAlgo\": {\n                \"GroupName\": \"Llama2 系列模型\",\n                \"PublicAlgoVersionId\": \"llama2_7b_chat-v1\",\n                \"Version\": \"v1\",\n                \"PublicAlgoGroupId\": \"llama2_7b_chat\"\n            }\n        }\n    ],\n    \"ChargeType\": \"PREPAID\",\n    \"ResourceGroupId\": \"rsg-cdns4z5s\",\n    \"Resources\": {\n        \"Cpu\": 8000,\n        \"Memory\": 49152,\n        \"Gpu\": 100,\n        \"GpuType\": \"HCC-A100\"\n    },\n    \"ResourceGroupName\": \"A100\",\n    \"InputDatasets\": [\n        {\n            \"Id\": \"cfs-3vrxmpwb\",\n            \"Path\": \"/data/subjective\"\n        }\n    ],\n    \"Output\": {\n        \"Id\": \"cfs-3vrxmpwb\",\n        \"Path\": \"/data/output\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"eval-sad3ts22mfs\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "CreateSubjectiveEvaluation"
       }
     ],
     "CreateTrainingModel": [
@@ -104,6 +200,22 @@
         "title": "创建训练任务"
       }
     ],
+    "DeleteAggregatedMetricConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAggregatedMetricConfig\n<公共请求参数>\n\n{\n    \"AggregatedMetricConfigId\": \"eval-t1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "删除聚合指标配置"
+      }
+    ],
+    "DeleteBaseline": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBaseline\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"BaselineId\": \"eval-**************\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"558d9efc-e2a0-453a-b6c8-2dd82a26090d\"\n    }\n}",
+        "title": "DeleteBaseline"
+      }
+    ],
     "DeleteDataSource": [
       {
         "document": "",
@@ -118,6 +230,46 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDataset\n<公共请求参数>\n\n{\n    \"DatasetId\": \"ds-m95jmpb5\",\n    \"DeleteLabelEnable\": true\n}",
         "output": "{\n    \"Response\": {\n        \"DatasetId\": \"ds-m95jmpb5\",\n        \"RequestId\": \"22225ac6-aadc-4732-be03-0583f26caa3a\"\n    }\n}",
         "title": "删除数据集"
+      }
+    ],
+    "DeleteEvaluationCustomSpec": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEvaluationCustomSpec\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "删除评测任务配置"
+      }
+    ],
+    "DeleteEvaluationJudgeTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEvaluationJudgeTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": \"eval-t1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "删除评测打分模板"
+      }
+    ],
+    "DeleteEvaluationModelInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEvaluationModelInfo\n<公共请求参数>\n\n{\n    \"SupplierId\": \"eval-sup1a2b3c4d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DeleteEvaluationModelInfo"
+      }
+    ],
+    "DeleteEvaluationSet": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEvaluationSet\n<公共请求参数>\n\n{\n    \"EvaluationSetId\": \"eval-**************\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"062ffaad-3177-4f88-ba57-76f64403eb9d\"\n    }\n}",
+        "title": "DeleteEvaluationSet"
+      }
+    ],
+    "DeleteEvaluationTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEvaluationTemplate\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"EvaluationTemplateId\": \"eval-**************\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8bd7b6e8-554e-48fe-a417-4bdff658813b\"\n    }\n}",
+        "title": "DeleteEvaluationTemplate"
       }
     ],
     "DeleteExport": [
@@ -168,12 +320,36 @@
         "title": "删除Notebook"
       }
     ],
+    "DeleteObjectiveEvaluation": [
+      {
+        "document": "删除客观评测接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteObjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-oad4esvdt5s\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"oop\"\n    }\n}",
+        "title": "DeleteObjectiveEvaluation"
+      }
+    ],
+    "DeletePerformanceEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeletePerformanceEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc0po7mym4m0w\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"26288624-e947-4dd4-b5b1-27cc057288af\"\n    }\n}",
+        "title": "删除性能评测"
+      }
+    ],
     "DeleteRole": [
       {
         "document": "权限管理 - 删除权限角色",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteRole\n<公共请求参数>\n\n{\n    \"RoleId\": \"d36815f8-8dad-4e44-89ae-dfd3a0c87c3e\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d36815f8-8dad-4e44-89ae-dfd3a0c87c3e\"\n    }\n}",
         "title": "权限管理 - 删除权限角色"
+      }
+    ],
+    "DeleteSubjectiveEvaluation": [
+      {
+        "document": "删除主观评测接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSubjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s2c9k1m0a3b7\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "DeleteSubjectiveEvaluation"
       }
     ],
     "DeleteTrainingModel": [
@@ -200,6 +376,22 @@
         "title": "删除训练任务"
       }
     ],
+    "DeleteUploadedAggregatedMetricsFile": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteUploadedAggregatedMetricsFile\n<公共请求参数>\n\n{\n    \"File\": {\n        \"Name\": \"foo.yaml\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "删除已上传的聚合指标配置文件"
+      }
+    ],
+    "DeleteUploadedDatasetMetricsFile": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteUploadedDatasetMetricsFile\n<公共请求参数>\n\n{\n    \"File\": {\n        \"Name\": \"foo.yaml\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "删除已上传的指标配置文件"
+      }
+    ],
     "DescribeAccessRules": [
       {
         "document": "",
@@ -208,12 +400,60 @@
         "title": "查询当前用户权限"
       }
     ],
+    "DescribeAggregatedMetricConfigs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAggregatedMetricConfigs\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"1570f547-eb4c-4450-901e-b41a3c9293bd\"\n    }\n}",
+        "title": "获取聚合指标配置"
+      }
+    ],
+    "DescribeAggregatedMetricsFilesCredential": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatasetMetricsFilesCredential\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取聚合指标配置文件上传密钥"
+      }
+    ],
+    "DescribeAggregatedMetricsOutputFile": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeComparisonsOutputs\n<公共请求参数>\n\n{\n    \"CSVContent\": \"foo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取聚合指标对比结果"
+      }
+    ],
     "DescribeAnnotatedTaskList": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAnnotatedTaskList\n<公共请求参数>\n\n{\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"Order\": \"DESC\",\n    \"OrderField\": \"CreateTime\",\n    \"Filters\": []\n}",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"TaskList\": [\n            {\n                \"TaskId\": \"373kxtfvtmv4\",\n                \"TaskName\": \"dwfwf\",\n                \"DatasetId\": \"373kxtfvtmv4\",\n                \"DatasetName\": \"分割检测类\",\n                \"SceneName\": \"Image_Classification\",\n                \"LabelValueList\": [\n                    {\n                        \"LabelName\": \"mockname\",\n                        \"LabelColor\": \"#FF0000\"\n                    }\n                ],\n                \"Status\": 2,\n                \"AbnormalMsg\": \"\",\n                \"IsSubmitting\": false,\n                \"CamTagList\": [\n                    {\n                        \"Key\": \"mockkey\",\n                        \"Value\": \"mockvalue\"\n                    }\n                ],\n                \"TaskNote\": \"\",\n                \"DataSetVersion\": \"v3\",\n                \"NumAnnotated\": 0,\n                \"NumTotal\": 31,\n                \"CreateTime\": 1642504245,\n                \"OcrToolType\": 0,\n                \"OcrTextAttributeAnnotateEnable\": false,\n                \"ExportFormat\": \"ANNOTATION_FORMAT_TI\",\n                \"SubmittingErrorMsg\": \"\",\n                \"OcrAnnotationContentType\": 0,\n                \"EnableAuxiliaryAnnotation\": false\n            }\n        ],\n        \"RequestId\": \"d78711c1-02b1-452e-a447-49e402a014a0\"\n    }\n}",
         "title": "查询标注任务列表"
+      }
+    ],
+    "DescribeBaselineComparisonData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineComparisonData\n<公共请求参数>\n\n{\n    \"BaselineIds\": [\n        \"eval-mb1a2b3c4d\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationSets\": [\n            {\n                \"Key\": {\n                    \"Category\": \"EFFICIENCY\",\n                    \"EvaluationSetId\": \"eval-ms1a2b3c4d\",\n                    \"EvaluationSetName\": \"my-evalset\",\n                    \"ConfigName\": \"并发10-短文本\"\n                },\n                \"IsCommon\": true,\n                \"DefaultSelected\": true,\n                \"MetricOptions\": [\n                    {\n                        \"Name\": \"TTFT(s)\",\n                        \"Unit\": \"不适用\",\n                        \"DefaultSelected\": true\n                    }\n                ]\n            }\n        ],\n        \"MetricPoints\": [\n            {\n                \"BaselineId\": \"eval-mb1a2b3c4d\",\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"EvaluationSet\": {\n                    \"Category\": \"EFFICIENCY\",\n                    \"EvaluationSetId\": \"eval-ms1a2b3c4d\",\n                    \"EvaluationSetName\": \"my-evalset\",\n                    \"ConfigName\": \"并发10-短文本\"\n                },\n                \"MetricName\": \"TTFT(s)\",\n                \"Value\": 0.85,\n                \"Unit\": \"不适用\",\n                \"IsInvalid\": false\n            }\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeBaselineComparisonData"
+      }
+    ],
+    "DescribeBaselineComparisonOverview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineComparisonOverview\n<公共请求参数>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"Name\",\n            \"Values\": [],\n            \"Negative\": false,\n            \"Fuzzy\": false\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelCount\": 1,\n        \"BaselineCount\": 2,\n        \"EvaluationSetCount\": 3,\n        \"MetricCount\": 6,\n        \"Models\": [\n            {\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"Baselines\": [\n                    {\n                        \"BaselineId\": \"eval-mb1a2b3c4d\",\n                        \"Name\": \"my-baseline\",\n                        \"Category\": \"EFFICIENCY\",\n                        \"UpdateTime\": \"2026-07-01T14:28:11+08:00\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeBaselineComparisonOverview"
+      }
+    ],
+    "DescribeBaselineList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBaselineList\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"Offset\": 0,\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"BaselineList\": [\n            {\n                \"AdministratorList\": [],\n                \"BaselineId\": \"eval-**************\",\n                \"Category\": \"QUALITY\",\n                \"CreateTime\": \"2026-04-27T06:36:09Z\",\n                \"Creator\": {\n                    \"SubUin\": \"************\",\n                    \"SubUinName\": \"**********\"\n                },\n                \"Description\": \"\",\n                \"EvaluationSetBaselineList\": [],\n                \"ModelName\": \"*\",\n                \"Name\": \"foobarbaz\",\n                \"Source\": \"SUPPLIER\",\n                \"SupplierName\": \"OpenAI\",\n                \"TaskId\": \"\",\n                \"UpdateTime\": \"2026-04-27T06:36:09Z\"\n            }\n        ],\n        \"ModelNameList\": [\n            \"*\"\n        ],\n        \"SupplierList\": [\n            \"***\"\n        ],\n        \"TotalCount\": 33,\n        \"RequestId\": \"36703a2c-da03-4db6-bf20-194d9ac2669d\"\n    }\n}",
+        "title": "DescribeBaselineList"
       }
     ],
     "DescribeBillingResourceGroup": [
@@ -272,6 +512,54 @@
         "title": "获取内置镜像列表"
       }
     ],
+    "DescribeComparisonResults": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeComparisonResults\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "DescribeComparisonResults"
+      }
+    ],
+    "DescribeComparisonsOutputs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeComparisonsOutputs\n<公共请求参数>\n\n{\n    \"ObjectiveEvaluationIds\": [\n        \"eval-o1\",\n        \"eval-o2\"\n    ],\n    \"SubjectiveEvaluationIds\": [\n        \"eval-s1\",\n        \"eval-s2\"\n    ],\n    \"EvaluationSuites\": [\n        \"mmlu\",\n        \"ceval\"\n    ],\n    \"SubjectiveDatasets\": [\n        {\n            \"Id\": \"cfs-123\",\n            \"Path\": \"/eval/s\"\n        }\n    ],\n    \"ModelsForObjevals\": [\n        {\n            \"TaskId\": \"eval-o1\",\n            \"ModelIndex\": 0\n        },\n        {\n            \"TaskId\": \"eval-o2\",\n            \"ModelIndex\": 1\n        }\n    ],\n    \"ModelsForSubevals\": [\n        {\n            \"TaskId\": \"eval-s1\",\n            \"ModelIndex\": 0\n        },\n        {\n            \"TaskId\": \"eval-s1\",\n            \"ModelIndex\": 1\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"DownloadURL\": \"foo\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "下载对比结果"
+      }
+    ],
+    "DescribeCrossAccountLogHistogram": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCrossAccountLogHistogram\n<公共请求参数>\n\n{\n    \"Config\": {\n        \"PullMode\": \"CROSS_ACCOUNT\",\n        \"CrossAccountConfig\": {\n            \"Uin\": \"100000000001\",\n            \"RoleName\": \"cls-cross-account-role\",\n            \"RoleArn\": \"qcs::cam::uin/100000000001:roleName/cls-cross-account-role\",\n            \"ExternalId\": \"llmeval\"\n        },\n        \"Region\": \"ap-beijing\"\n    },\n    \"From\": 1782896891000,\n    \"To\": 1782983291000,\n    \"Query\": \"model: \\\"glm-5.1\\\" AND input_tokens < 59307\",\n    \"TopicId\": \"38abddba-68a4-4d6f-b2e9-d349bca201be\",\n    \"Interval\": 60000,\n    \"SyntaxRule\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Interval\": 60000,\n        \"TotalCount\": 18,\n        \"HistogramInfos\": [\n            {\n                \"Count\": 18,\n                \"BTime\": 1782896880000\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取跨账号日志数量直方图"
+      }
+    ],
+    "DescribeCrossAccountLogs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCrossAccountLogs\n<公共请求参数>\n\n{\n    \"Config\": {\n        \"PullMode\": \"CROSS_ACCOUNT\",\n        \"CrossAccountConfig\": {\n            \"Uin\": \"100000000001\",\n            \"RoleName\": \"cls-cross-account-role\",\n            \"RoleArn\": \"qcs::cam::uin/100000000001:roleName/cls-cross-account-role\",\n            \"ExternalId\": \"llmeval\"\n        },\n        \"Region\": \"ap-beijing\"\n    },\n    \"From\": 1782896891000,\n    \"To\": 1782983291000,\n    \"QueryString\": \"model: \\\"glm-5.1\\\" AND input_tokens < 59307\",\n    \"QuerySyntax\": 1,\n    \"TopicId\": \"38abddba-68a4-4d6f-b2e9-d349bca201be\",\n    \"Sort\": \"desc\",\n    \"Limit\": 20,\n    \"Offset\": 0,\n    \"SamplingRate\": 1,\n    \"UseNewAnalysis\": true,\n    \"HighLight\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"Context\": \"\",\n        \"ListOver\": true,\n        \"Analysis\": false,\n        \"Results\": [\n            {\n                \"Time\": 1782896891000,\n                \"TopicId\": \"38abddba-68a4-4d6f-b2e9-d349bca201be\",\n                \"TopicName\": \"llmeval-topic\",\n                \"Source\": \"127.0.0.1\",\n                \"LogJson\": \"{\\\"model\\\":\\\"glm-5.1\\\"}\"\n            }\n        ],\n        \"Columns\": [],\n        \"SamplingRate\": 1,\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "跨账号检索分析日志"
+      }
+    ],
+    "DescribeCrossAccountLogsets": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCrossAccountLogsets\n<公共请求参数>\n\n{\n    \"Config\": {\n        \"PullMode\": \"CROSS_ACCOUNT\",\n        \"CrossAccountConfig\": {\n            \"Uin\": \"100000000001\",\n            \"RoleName\": \"cls-cross-account-role\",\n            \"RoleArn\": \"qcs::cam::uin/100000000001:roleName/cls-cross-account-role\",\n            \"ExternalId\": \"llmeval\"\n        },\n        \"Region\": \"ap-beijing\"\n    },\n    \"Filters\": [\n        {\n            \"Key\": \"logsetName\",\n            \"Values\": [\n                \"llmeval-logset\"\n            ]\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Logsets\": [\n            {\n                \"LogsetId\": \"4b324e84-ea47-4dc0-9f96-fa9e41119621\",\n                \"LogsetName\": \"llmeval-logset\",\n                \"CreateTime\": \"2026-07-01 14:28:11\",\n                \"TopicCount\": 1,\n                \"Tags\": []\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取跨账号日志集列表"
+      }
+    ],
+    "DescribeCrossAccountTopics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCrossAccountTopics\n<公共请求参数>\n\n{\n    \"Config\": {\n        \"PullMode\": \"CROSS_ACCOUNT\",\n        \"CrossAccountConfig\": {\n            \"Uin\": \"100000000001\",\n            \"RoleName\": \"cls-cross-account-role\",\n            \"RoleArn\": \"qcs::cam::uin/100000000001:roleName/cls-cross-account-role\",\n            \"ExternalId\": \"llmeval\"\n        },\n        \"Region\": \"ap-beijing\"\n    },\n    \"Filters\": [\n        {\n            \"Key\": \"topicName\",\n            \"Values\": [\n                \"llmeval-topic\"\n            ]\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 20,\n    \"PreciseSearch\": 1,\n    \"BizType\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Topics\": [\n            {\n                \"LogsetId\": \"4b324e84-ea47-4dc0-9f96-fa9e41119621\",\n                \"TopicId\": \"38abddba-68a4-4d6f-b2e9-d349bca201be\",\n                \"TopicName\": \"llmeval-topic\",\n                \"PartitionCount\": 1,\n                \"Index\": true,\n                \"CreateTime\": \"2026-07-01 14:28:11\",\n                \"Status\": true,\n                \"Tags\": []\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取跨账号日志主题列表"
+      }
+    ],
     "DescribeDataSource": [
       {
         "document": "",
@@ -288,12 +576,164 @@
         "title": "成功示例"
       }
     ],
+    "DescribeDatasetMetricsFilesCredential": [
+      {
+        "document": "可以参考在线服务获取临时凭证的接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatasetMetricsFilesCredential\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取上传指标配置COS临时目录凭证"
+      }
+    ],
     "DescribeDatasets": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatasets\n<公共请求参数>\n\n{\n    \"DatasetIds\": [\n        \"ds-c4lbz9gg\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"DatasetIdNums\": 1,\n        \"DatasetGroups\": [\n            {\n                \"DatasetId\": \"ds-c4lbz9gg\",\n                \"DatasetName\": \"mydataset\",\n                \"Creator\": \"100007955047\",\n                \"DatasetVersion\": \"v1\",\n                \"DatasetType\": \"TYPE_DATASET_TEXT\",\n                \"DatasetScope\": \"SCOPE_DATASET_PRIVATE\",\n                \"DatasetTags\": [],\n                \"DatasetAnnotationTaskName\": \"\",\n                \"DatasetAnnotationTaskId\": \"\",\n                \"Process\": 100,\n                \"DatasetStatus\": \"STATUS_DATASET_SUCCESS\",\n                \"ErrorMsg\": \"\",\n                \"CreateTime\": \"2022-01-15 15:01:57\",\n                \"UpdateTime\": \"2022-01-15 15:01:57\",\n                \"ExternalTaskType\": \"\",\n                \"DatasetSize\": \"11.06 M\",\n                \"FileNum\": 4,\n                \"StorageDataPath\": {\n                    \"Bucket\": \"test-gz-1256580188\",\n                    \"Region\": \"ap-guangzhou\",\n                    \"Paths\": [\n                        \"train-dataset/\"\n                    ]\n                },\n                \"StorageLabelPath\": {\n                    \"Bucket\": \"test-gz-1256580188\",\n                    \"Region\": \"ap-guangzhou\",\n                    \"Paths\": [\n                        \"train-output/\"\n                    ]\n                },\n                \"AnnotationStatus\": \"STATUS_NON_ANNOTATED\",\n                \"AnnotationKeyStatus\": \"STATUS_SUCCESS\",\n                \"AnnotationType\": \"\",\n                \"AnnotationFormat\": \"\",\n                \"DatasetVersions\": []\n            }\n        ],\n        \"RequestId\": \"f015eab9-1feb-4b1d-8ea0-85fff5b4ddc7\"\n    }\n}",
         "title": "查询数据集列表"
+      }
+    ],
+    "DescribeEvaluationBuiltInDatasets": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationBuiltInDatasets\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取内置评测集"
+      }
+    ],
+    "DescribeEvaluationComparisonContext": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationComparisonContext\n<公共请求参数>\n\n{\n    \"Models\": [\n        {\n            \"SupplierName\": \"OpenAI\",\n            \"ModelName\": \"my-model\",\n            \"Version\": \"v1\",\n            \"GPUType\": \"H20\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelTemplates\": [\n            {\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"Templates\": [\n                    {\n                        \"EvaluationTemplateId\": \"eval-mt1a2b3c4d\",\n                        \"Name\": \"my-template\",\n                        \"Category\": \"EFFICIENCY\"\n                    }\n                ]\n            }\n        ],\n        \"TaskGroups\": [\n            {\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"Category\": \"EFFICIENCY\",\n                \"Template\": {\n                    \"EvaluationTemplateId\": \"eval-mt1a2b3c4d\",\n                    \"Name\": \"my-template\",\n                    \"Category\": \"EFFICIENCY\"\n                },\n                \"CurrentTask\": {\n                    \"TaskId\": \"eval-p1a2b3c4d\",\n                    \"MainTaskId\": \"eval-p1a2b3c4e\",\n                    \"ModelIndex\": 0,\n                    \"Model\": {\n                        \"SupplierName\": \"OpenAI\",\n                        \"ModelName\": \"my-model\",\n                        \"Version\": \"v1\",\n                        \"GPUType\": \"H20\"\n                    },\n                    \"Category\": \"EFFICIENCY\",\n                    \"EvaluationTemplateId\": \"eval-mt1a2b3c4d\",\n                    \"EvaluationTemplateName\": \"my-template\",\n                    \"TaskName\": \"my-perf-eval\",\n                    \"EndTime\": \"2026-07-01T14:28:11+08:00\",\n                    \"ExecutionSeq\": 1\n                },\n                \"Tasks\": [\n                    {\n                        \"TaskId\": \"eval-p1a2b3c4d\",\n                        \"MainTaskId\": \"eval-p1a2b3c4e\",\n                        \"ModelIndex\": 0,\n                        \"Model\": {\n                            \"SupplierName\": \"OpenAI\",\n                            \"ModelName\": \"my-model\",\n                            \"Version\": \"v1\",\n                            \"GPUType\": \"H20\"\n                        },\n                        \"Category\": \"EFFICIENCY\",\n                        \"EvaluationTemplateId\": \"eval-mt1a2b3c4d\",\n                        \"EvaluationTemplateName\": \"my-template\",\n                        \"TaskName\": \"my-perf-eval\",\n                        \"EndTime\": \"2026-07-01T14:28:11+08:00\",\n                        \"ExecutionSeq\": 1\n                    }\n                ]\n            }\n        ],\n        \"EvaluationSets\": [\n            {\n                \"Key\": {\n                    \"Category\": \"EFFICIENCY\",\n                    \"EvaluationSetId\": \"eval-ms1a2b3c4d\",\n                    \"EvaluationSetName\": \"my-evalset\",\n                    \"ConfigName\": \"并发10-短文本\"\n                },\n                \"MetricOptions\": [\n                    {\n                        \"Name\": \"TTFT(s)\",\n                        \"Unit\": \"\"\n                    }\n                ],\n                \"IsCommon\": true,\n                \"DefaultSelected\": true\n            }\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeEvaluationComparisonContext"
+      }
+    ],
+    "DescribeEvaluationComparisonModelList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationComparisonModelList\n<公共请求参数>\n\n{\n    \"Category\": \"EFFICIENCY\",\n    \"Filters\": [\n        {\n            \"Name\": \"ModelName\",\n            \"Values\": [\n                \"my-model\"\n            ],\n            \"Negative\": false,\n            \"Fuzzy\": false\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"Statistics\": {\n            \"TotalTaskCount\": 10,\n            \"CompletedTaskCount\": 2,\n            \"EvaluatingTaskCount\": 2,\n            \"TemplateTaskCount\": 3\n        },\n        \"TotalCount\": 10,\n        \"Models\": [\n            {\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"Categories\": [\n                    \"QUALITY\",\n                    \"EFFICIENCY\"\n                ],\n                \"TaskCount\": 3,\n                \"CompletedTaskCount\": 2,\n                \"LatestEvaluationTime\": \"2026-07-01T14:28:11+08:00\",\n                \"Templates\": [\n                    {\n                        \"EvaluationTemplateId\": \"eval-mt1a2b3c4d\",\n                        \"Name\": \"my-template\",\n                        \"Category\": \"EFFICIENCY\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeEvaluationComparisonModelList"
+      }
+    ],
+    "DescribeEvaluationComparisonResults": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationComparisonResults\n<公共请求参数>\n\n{\n    \"Selections\": [\n        {\n            \"TaskId\": \"eval-p1a2b3c4d\",\n            \"ModelIndex\": 0,\n            \"EvaluationSetSelections\": [\n                {\n                    \"EvaluationSet\": {\n                        \"Category\": \"EFFICIENCY\",\n                        \"EvaluationSetId\": \"eval-ms1a2b3c4d\",\n                        \"EvaluationSetName\": \"my-evalset\",\n                        \"ConfigName\": \"并发10-短文本\"\n                    },\n                    \"MetricNames\": [\n                        \"TTFT(s)\"\n                    ]\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Results\": [\n            {\n                \"TaskId\": \"eval-p1a2b3c4d\",\n                \"MainTaskId\": \"eval-p1a2b3c4e\",\n                \"ModelIndex\": 0,\n                \"Model\": {\n                    \"SupplierName\": \"OpenAI\",\n                    \"ModelName\": \"my-model\",\n                    \"Version\": \"v1\",\n                    \"GPUType\": \"H20\"\n                },\n                \"EvaluationSetResults\": [\n                    {\n                        \"EvaluationSet\": {\n                            \"Category\": \"EFFICIENCY\",\n                            \"EvaluationSetId\": \"eval-ms1a2b3c4d\",\n                            \"EvaluationSetName\": \"my-evalset\",\n                            \"ConfigName\": \"并发10-短文本\"\n                        },\n                        \"Metrics\": [\n                            {\n                                \"MetricName\": \"TTFT(s)\",\n                                \"Value\": 0.85,\n                                \"Unit\": \"\",\n                                \"IsInvalid\": false\n                            }\n                        ]\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeEvaluationComparisonResults"
+      }
+    ],
+    "DescribeEvaluationCustomSpecList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationCustomSpecList\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取评测任务配置"
+      }
+    ],
+    "DescribeEvaluationDatasetMetrics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationDatasetMetrics\n<公共请求参数>\n\n{\n    \"DatasetMetricsId\": \"eval-d1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取指标配置详情"
+      }
+    ],
+    "DescribeEvaluationJudgeAdjustmentAsyncResponse": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeAdjustmentAsyncResponse\n<公共请求参数>\n\n{\n    \"InferenceId\": \"adjustment-i\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取指标调试待评测服务响应：获取异步结果"
+      }
+    ],
+    "DescribeEvaluationJudgeAdjustmentAsyncScore": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeAdjustmentAsyncScore\n<公共请求参数>\n\n{\n    \"AdjustmentId\": \"adjustment-s\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取指标调试的异步打分：获取异步结果"
+      }
+    ],
+    "DescribeEvaluationJudgeAdjustmentResponse": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeAdjustmentResponse\n<公共请求参数>\n\n{\n    \"Model\": {\n        \"PublicAlgo\": {\n            \"GroupName\": \"Llama3 系列模型\",\n            \"PublicAlgoVersionId\": \"llama3_8b-v1\",\n            \"Version\": \"v1\",\n            \"PublicAlgoGroupId\": \"llama3_8b\"\n        }\n    },\n    \"Data\": [\n        \"{\\\"messages:\\\"[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"hi!\\\"}]}\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo2\"\n    }\n}",
+        "title": "获取指标调试待评测服务响应：创建异步请求"
+      }
+    ],
+    "DescribeEvaluationJudgeAdjustmentScore": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeAdjustmentScore\n<公共请求参数>\n\n{\n    \"UserMetrics\": {},\n    \"ScoringInputs\": [\n        {\n            \"Data\": \"{\\\"messages:\\\"[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"hi!\\\"}]}\",\n            \"Responses\": [\n                \"{\\\"messages:\\\"[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"hi!\\\"}]}\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取指标调试的异步打分：创建异步请求"
+      }
+    ],
+    "DescribeEvaluationJudgeTemplateContent": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeTemplateContent\n<公共请求参数>\n\n{\n    \"TemplateId\": \"eval-t1\",\n    \"Type\": \"USER\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Content\": \"question: {{ question }}\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取评测打分模板内容"
+      }
+    ],
+    "DescribeEvaluationJudgeTemplateList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationJudgeTemplateList\n<公共请求参数>\n\n{\n    \"NodeType\": \"PREPROCESS\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "DescribeEvaluationJudgeTemplateList"
+      }
+    ],
+    "DescribeEvaluationModelInfoList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationModelInfoList\n<公共请求参数>\n\n{\n    \"Mode\": \"BY_SUPPLIER\",\n    \"Filters\": [\n        {\n            \"Name\": \"my-model\",\n            \"Values\": [],\n            \"Negative\": false,\n            \"Fuzzy\": false\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 10,\n        \"SupplierList\": [\n            {\n                \"Name\": \"OpenAI\",\n                \"URL\": \"http://www.abc.com\",\n                \"PathSuffix\": \"/v1/chat/completions\",\n                \"AuthorizationHTTPHeader\": {\n                    \"Key\": \"Authorization\",\n                    \"Value\": \"Bearer XXX\"\n                },\n                \"AdministratorList\": [\n                    {\n                        \"SubUin\": \"100042146752\",\n                        \"SubUinName\": \"lihua\"\n                    }\n                ],\n                \"ModelInfoList\": [\n                    {\n                        \"Name\": \"my-model\",\n                        \"Version\": \"v1\",\n                        \"GPUType\": \"H20\",\n                        \"Description\": \"备注信息\",\n                        \"ModelInfoId\": \"eval-mod1a2b3c4d\",\n                        \"SupplierId\": \"eval-sup1a2b3c4d\",\n                        \"Creator\": {\n                            \"SubUin\": \"100042146752\",\n                            \"SubUinName\": \"lihua\"\n                        },\n                        \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n                        \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n                    }\n                ],\n                \"SupplierId\": \"eval-sup1a2b3c4d\",\n                \"Creator\": {\n                    \"SubUin\": \"100042146752\",\n                    \"SubUinName\": \"lihua\"\n                },\n                \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n                \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n            }\n        ],\n        \"ModelList\": [],\n        \"GPUTypeHistoryList\": [\n            \"H20\",\n            \"A100\"\n        ],\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "DescribeEvaluationModelInfoList"
+      }
+    ],
+    "DescribeEvaluationPathName": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationPathName\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Name\": \"Hello\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "查询评测路径名称"
+      }
+    ],
+    "DescribeEvaluationSetList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationSetList\n<公共请求参数>\n\n{\n    \"Source\": \"BUILT_IN\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationSetList\": [\n            {\n                \"AdministratorList\": [],\n                \"CreateTime\": \"\",\n                \"Dataset\": {\n                    \"DatasetMetricsId\": \"\",\n                    \"FileRelativePaths\": [],\n                    \"Id\": \"gsm8k\",\n                    \"InferParam\": \"\",\n                    \"InferredForModels\": [],\n                    \"JudgingFrameworkEnvs\": [],\n                    \"MetricNames\": [\n                        \"Accuracy\"\n                    ],\n                    \"Name\": \"\",\n                    \"Path\": \"\",\n                    \"Type\": \"BUILT_IN_OBJDS\"\n                },\n                \"Description\": \"小学数学题数据集，测试基础数学推理能力\",\n                \"EvaluationSetId\": \"gsm8k\",\n                \"KeywordList\": [\n                    \"数学\"\n                ],\n                \"Mode\": \"INFER_EVALUATE\",\n                \"Name\": \"GSM8K\",\n                \"Source\": \"BUILT_IN\",\n                \"UpdateTime\": \"\"\n            }\n        ],\n        \"TotalCount\": 0,\n        \"RequestId\": \"6b959c50-d690-41b6-8e56-cddb2a37b1e4\"\n    }\n}",
+        "title": "DescribeEvaluationSetList"
+      }
+    ],
+    "DescribeEvaluationSummaries": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationSummaries\n<公共请求参数>\n\n{\n    \"TrainTaskId\": \"train-106676219096430000\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationSummaries\": [\n            {\n                \"TaskId\": \"foo\",\n                \"EvaluationType\": \"foo\",\n                \"CreateTime\": \"foo\",\n                \"ObjectiveMetrics\": [\n                    {\n                        \"DatasetFilepath\": \"foo\",\n                        \"Name\": \"foo\",\n                        \"Value\": 0\n                    }\n                ],\n                \"SubjectiveMetrics\": [\n                    {\n                        \"Value\": 0\n                    }\n                ],\n                \"TaskName\": \"foo\"\n            }\n        ],\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取评测结果"
+      }
+    ],
+    "DescribeEvaluationTemplateList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationTemplateList\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"Offset\": 0,\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationTemplateList\": [\n            {\n                \"AdministratorList\": [],\n                \"Category\": \"QUALITY\",\n                \"CreateTime\": \"2026-04-27T02:15:13Z\",\n                \"Creator\": {\n                    \"SubUin\": \"************\",\n                    \"SubUinName\": \"*********\"\n                },\n                \"Description\": \"\",\n                \"EvaluationSetList\": [\n                    {\n                        \"AdministratorList\": [],\n                        \"Category\": \"\",\n                        \"CreateTime\": \"\",\n                        \"Dataset\": {\n                            \"DatasetMetricsId\": \"\",\n                            \"FileRelativePaths\": [],\n                            \"GooseFSxClientClusterId\": \"\",\n                            \"Id\": \"aime2024\",\n                            \"InferParam\": \"\",\n                            \"InferredForModels\": [],\n                            \"JudgingFrameworkEnvs\": [\n                                {\n                                    \"Name\": \"TOLERATE_FAILURES\",\n                                    \"Value\": \"1\"\n                                }\n                            ],\n                            \"MetricNames\": [\n                                \"Accuracy\"\n                            ],\n                            \"Name\": \"\",\n                            \"Path\": \"\",\n                            \"Type\": \"BUILT_IN_OBJDS\"\n                        },\n                        \"Description\": \"解答30道高难度数学题，考察代数、几何、数论、组合数学等领域的深度理解和创造性解题能力\",\n                        \"EvaluationSetId\": \"aime2024\",\n                        \"KeywordList\": [\n                            \"数学\"\n                        ],\n                        \"Mode\": \"INFER_EVALUATE\",\n                        \"Name\": \"AIME2024\",\n                        \"PerformanceEvaluationMetricNameList\": [],\n                        \"ResourceRemark\": \"\",\n                        \"Source\": \"BUILT_IN\",\n                        \"UpdateTime\": \"\"\n                    }\n                ],\n                \"EvaluationSetReferenceList\": [\n                    {\n                        \"Dataset\": {\n                            \"DatasetMetricsId\": \"\",\n                            \"FileRelativePaths\": [],\n                            \"GooseFSxClientClusterId\": \"\",\n                            \"Id\": \"aime2024\",\n                            \"InferParam\": \"\",\n                            \"InferredForModels\": [],\n                            \"JudgingFrameworkEnvs\": [\n                                {\n                                    \"Name\": \"TOLERATE_FAILURES\",\n                                    \"Value\": \"1\"\n                                }\n                            ],\n                            \"MetricNames\": [\n                                \"Accuracy\"\n                            ],\n                            \"Name\": \"\",\n                            \"Path\": \"\",\n                            \"Type\": \"BUILT_IN_OBJDS\"\n                        },\n                        \"EvaluationSetId\": \"aime2024\",\n                        \"Source\": \"BUILT_IN\"\n                    }\n                ],\n                \"EvaluationTemplateId\": \"eval-**************\",\n                \"Name\": \"*******\",\n                \"PerformanceEvaluationConfigList\": [],\n                \"Repetition\": 1,\n                \"UpdateTime\": \"2026-04-27T02:15:13Z\"\n            }\n        ],\n        \"TotalCount\": 47,\n        \"RequestId\": \"86473412-7a23-463a-bf36-4f3a511d079d\"\n    }\n}",
+        "title": "DescribeEvaluationTemplateList"
+      }
+    ],
+    "DescribeEvaluationsMetrics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEvaluationsMetrics\n<公共请求参数>\n\n{\n    \"TaskIds\": [\n        \"eval-oaueyozh60jnk\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationModelMetrics\": [\n            {\n                \"ModelMetrics\": [\n                    {\n                        \"DatasetScores\": [\n                            {\n                                \"DatasetIndex\": 1,\n                                \"DatasetName\": \"ARC-c\",\n                                \"DatasetScore\": 0.3073,\n                                \"DatasetType\": \"BUILTIN\",\n                                \"DatasetWeight\": 0.2,\n                                \"FailureCode\": \"\",\n                                \"FailureReason\": \"\",\n                                \"IsScoreInvalid\": false,\n                                \"MetricsAndWeights\": [\n                                    {\n                                        \"Metric\": {\n                                            \"IsInvalid\": false,\n                                            \"Name\": \"准确率\",\n                                            \"Value\": 0.3073\n                                        },\n                                        \"Weight\": 1\n                                    }\n                                ],\n                                \"Status\": \"COMPLETED\"\n                            },\n                            {\n                                \"DatasetIndex\": 2,\n                                \"DatasetName\": \"ARC-e\",\n                                \"DatasetScore\": 0.7937000000000001,\n                                \"DatasetType\": \"BUILTIN\",\n                                \"DatasetWeight\": 0.2,\n                                \"FailureCode\": \"\",\n                                \"FailureReason\": \"\",\n                                \"IsScoreInvalid\": false,\n                                \"MetricsAndWeights\": [\n                                    {\n                                        \"Metric\": {\n                                            \"IsInvalid\": false,\n                                            \"Name\": \"准确率\",\n                                            \"Value\": 0.7937000000000001\n                                        },\n                                        \"Weight\": 1\n                                    }\n                                ],\n                                \"Status\": \"COMPLETED\"\n                            },\n                            {\n                                \"DatasetIndex\": 3,\n                                \"DatasetName\": \"MMLU\",\n                                \"DatasetScore\": 0.5827350877192984,\n                                \"DatasetType\": \"BUILTIN\",\n                                \"DatasetWeight\": 0.2,\n                                \"FailureCode\": \"\",\n                                \"FailureReason\": \"\",\n                                \"IsScoreInvalid\": false,\n                                \"MetricsAndWeights\": [\n                                    {\n                                        \"Metric\": {\n                                            \"IsInvalid\": false,\n                                            \"Name\": \"准确率\",\n                                            \"Value\": 0.5827350877192984\n                                        },\n                                        \"Weight\": 1\n                                    }\n                                ],\n                                \"Status\": \"COMPLETED\"\n                            },\n                            {\n                                \"DatasetIndex\": 4,\n                                \"DatasetName\": \"MMLU-PRO BIOLOGY\",\n                                \"DatasetScore\": 0.6283,\n                                \"DatasetType\": \"BUILTIN\",\n                                \"DatasetWeight\": 0.2,\n                                \"FailureCode\": \"\",\n                                \"FailureReason\": \"\",\n                                \"IsScoreInvalid\": false,\n                                \"MetricsAndWeights\": [\n                                    {\n                                        \"Metric\": {\n                                            \"IsInvalid\": false,\n                                            \"Name\": \"准确率\",\n                                            \"Value\": 0.6283\n                                        },\n                                        \"Weight\": 1\n                                    }\n                                ],\n                                \"Status\": \"COMPLETED\"\n                            },\n                            {\n                                \"DatasetIndex\": 5,\n                                \"DatasetName\": \"MMLU-PRO PHILOSOPHY\",\n                                \"DatasetScore\": 0.51005,\n                                \"DatasetType\": \"BUILTIN\",\n                                \"DatasetWeight\": 0.2,\n                                \"FailureCode\": \"\",\n                                \"FailureReason\": \"\",\n                                \"IsScoreInvalid\": false,\n                                \"MetricsAndWeights\": [\n                                    {\n                                        \"Metric\": {\n                                            \"IsInvalid\": false,\n                                            \"Name\": \"准确率\",\n                                            \"Value\": 0.51005\n                                        },\n                                        \"Weight\": 1\n                                    }\n                                ],\n                                \"Status\": \"COMPLETED\"\n                            }\n                        ],\n                        \"FirstCompletionTime\": \"2025-10-10T11:11:44+08:00\",\n                        \"IsScoreInvalid\": false,\n                        \"ModelIndex\": 1,\n                        \"ModelName\": \"test-Token\",\n                        \"ModelScore\": 0.5644170175438598\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"c0526bdd-32b6-46ba-9c2c-867721e06d3a\"\n    }\n}",
+        "title": "获取评测任务对应的所有评测指标"
       }
     ],
     "DescribeEvents": [
@@ -318,6 +758,46 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInferTemplates\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"FrameworkTemplates\": [\n            {\n                \"Framework\": \"TENSORFLOW\",\n                \"FrameworkVersion\": \"2.4\",\n                \"Groups\": [\n                    \"TENSORFLOW\",\n                    \"LIGHT\"\n                ],\n                \"InferTemplates\": [\n                    {\n                        \"InferTemplateId\": \"tf2.4-py38-cpu\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-tensorflow-cpu:py38-tensorflow2.4-cpu-20211206\"\n                    },\n                    {\n                        \"InferTemplateId\": \"tf2.4-py38-gpu\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-tensorflow-gpu:py38-tensorflow2.4-cu110-20211206\"\n                    }\n                ]\n            },\n            {\n                \"Framework\": \"TENSORFLOW\",\n                \"FrameworkVersion\": \"1.15\",\n                \"Groups\": [\n                    \"TENSORFLOW\",\n                    \"LIGHT\"\n                ],\n                \"InferTemplates\": [\n                    {\n                        \"InferTemplateId\": \"tf1.15-py36-cpu\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-tensorflow-cpu:py36-tensorflow1.15-cpu-20211206\"\n                    },\n                    {\n                        \"InferTemplateId\": \"tf1.15-py36-gpu\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-tensorflow-gpu:py36-tensorflow1.15-cu100-20211206\"\n                    }\n                ]\n            },\n            {\n                \"Framework\": \"PYTORCH\",\n                \"FrameworkVersion\": \"1.9\",\n                \"Groups\": [\n                    \"PYTORCH\",\n                    \"LIGHT\"\n                ],\n                \"InferTemplates\": [\n                    {\n                        \"InferTemplateId\": \"py1.9.0-py36-cpu\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-pytorch-cpu:py36-torch1.9.0-cpu-20211206\"\n                    },\n                    {\n                        \"InferTemplateId\": \"py1.9.0-py36-cu111\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-pytorch-gpu:py36-torch1.9.0-cu111-20211206\"\n                    }\n                ]\n            },\n            {\n                \"Framework\": \"PMML\",\n                \"FrameworkVersion\": \"0.9.12\",\n                \"Groups\": [\n                    \"SPARK\",\n                    \"PYSPARK\"\n                ],\n                \"InferTemplates\": [\n                    {\n                        \"InferTemplateId\": \"pmml-py36\",\n                        \"InferTemplateImage\": \"ccr.ccs.tencentyun.com/qcloud-ti-platform/ti-cloud-infer-pmml:py36-pmml-20211206\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"b53d7b75-e61b-4b0f-9c28-60ed06f5caeb\"\n    }\n}",
         "title": "查询推理镜像模板"
+      }
+    ],
+    "DescribeJudgeTemplateHints": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeJudgeTemplateHints\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\",\n        \"Hints\": [\n            {\n                \"Hint\": \"question\",\n                \"Description\": \"问题\"\n            }\n        ]\n    }\n}",
+        "title": "获取打分模板输入提示"
+      }
+    ],
+    "DescribeJudgedDatum": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeJudgedDatum\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o1\",\n    \"DatasetIndex\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Type\": \"USER\",\n        \"Data\": \"see the protobuf def\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取评测后单条评测数据集内容"
+      }
+    ],
+    "DescribeJudgedDatumScoringDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeJudgedDatumScoringDetail\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o1\",\n    \"ModelNames\": [\n        \"model-1\"\n    ],\n    \"DatasetIndex\": 1,\n    \"DatumIndex\": 1,\n    \"MetricName\": \"准确率\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\",\n        \"Details\": []\n    }\n}",
+        "title": "获取单条评测结果详情"
+      }
+    ],
+    "DescribeLLMAPIConnectivity": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLLMAPIConnectivity\n<公共请求参数>\n\n{\n    \"ThirdPartyAPIInfo\": {\n        \"URL\": \"http://1.1.1.1\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Status\": \"OK\",\n        \"RequestId\": \"foobar\"\n    }\n}",
+        "title": "模型评测第三方API连通性测试"
+      }
+    ],
+    "DescribeLatestComparisonEvaluations": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLatestComparisonEvaluations\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"ObjectiveEvaluations\": [\n            {\n                \"TaskId\": \"foo\",\n                \"Name\": \"foo\",\n                \"Progress\": 0,\n                \"Status\": \"foo\",\n                \"FailureReason\": \"foo\",\n                \"CreateTime\": \"foo\",\n                \"ChargeType\": \"foo\",\n                \"ResourceGroupId\": \"foo\",\n                \"Resources\": {\n                    \"Cpu\": 1,\n                    \"Memory\": 1,\n                    \"Gpu\": 1,\n                    \"GpuType\": \"foo\",\n                    \"RealGpu\": 1,\n                    \"RealGpuDetailSet\": [\n                        {\n                            \"Name\": \"foo\",\n                            \"Value\": 1\n                        }\n                    ]\n                },\n                \"InstanceType\": \"foo\",\n                \"ResourceGroupName\": \"foo\",\n                \"FailureCode\": \"foo\",\n                \"BillingInfo\": \"foo\",\n                \"BusinessStatus\": \"foo\",\n                \"Models\": [\n                    {\n                        \"ModelCFSConfig\": {\n                            \"Id\": \"foo\",\n                            \"Path\": \"foo\"\n                        },\n                        \"InferParam\": \"foo\"\n                    }\n                ],\n                \"Datasets\": [\n                    {\n                        \"Id\": \"foo\",\n                        \"Path\": \"foo\"\n                    }\n                ],\n                \"EvaluationSuites\": [\n                    \"mmlu\"\n                ]\n            }\n        ],\n        \"SubjectiveEvaluations\": [\n            {\n                \"TaskId\": \"xyz\",\n                \"Name\": \"foo\",\n                \"Progress\": 0,\n                \"Status\": \"foo\",\n                \"FailureReason\": \"foo\",\n                \"CreateTime\": \"foo\",\n                \"ChargeType\": \"foo\",\n                \"ResourceGroupId\": \"foo\",\n                \"Resources\": {\n                    \"Cpu\": 1,\n                    \"Memory\": 1,\n                    \"Gpu\": 1,\n                    \"GpuType\": \"foo\",\n                    \"RealGpu\": 1,\n                    \"RealGpuDetailSet\": [\n                        {\n                            \"Name\": \"foo\",\n                            \"Value\": 1\n                        }\n                    ]\n                },\n                \"InstanceType\": \"foo\",\n                \"ResourceGroupName\": \"foo\",\n                \"FailureCode\": \"foo\",\n                \"BillingInfo\": \"foo\",\n                \"BusinessStatus\": \"foo\",\n                \"Models\": [\n                    {\n                        \"ModelCFSConfig\": {\n                            \"Id\": \"foo\",\n                            \"Path\": \"foo\"\n                        },\n                        \"PublicAlgo\": {\n                            \"GroupName\": \"foo\",\n                            \"PublicAlgoVersionId\": \"foo\",\n                            \"Version\": \"foo\",\n                            \"PublicAlgoGroupId\": \"foo\"\n                        },\n                        \"InferParam\": \"foo\"\n                    }\n                ],\n                \"Datasets\": [\n                    {\n                        \"Id\": \"foo\",\n                        \"Path\": \"foo\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "DescribeLatestComparisonEvaluations"
       }
     ],
     "DescribeLogs": [
@@ -424,6 +904,102 @@
         "title": "Notebook列表"
       }
     ],
+    "DescribeObjectiveEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-oabc123x1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"MainTaskId\": \"eval-oabc123\",\n        \"Name\": \"objective-eval\",\n        \"Status\": \"COMPLETED\",\n        \"ExecutionSeq\": 1,\n        \"IsLatest\": true,\n        \"ExecutionRecords\": [],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取客观评测详情接口"
+      }
+    ],
+    "DescribeObjectiveEvaluationDraft": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluationDraft\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Name\": \"foo\",\n        \"Content\": \"YOUR_VALUE\",\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取客观评测草稿"
+      }
+    ],
+    "DescribeObjectiveEvaluationMetrics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluationMetrics\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取自动评测整体指标"
+      }
+    ],
+    "DescribeObjectiveEvaluationOutputs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluationOutputs\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o2f8c1n4d7x\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationCosUrl\": \"foo\",\n        \"Name\": \"foo\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取客观评测模型推理输出"
+      }
+    ],
+    "DescribeObjectiveEvaluationProgress": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluationProgress\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o2f8c1n4d7x\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Progress\": 0,\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取客观评测推理进度"
+      }
+    ],
+    "DescribeObjectiveEvaluationReuseCandidates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluationReuseCandidates\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"Filters\": [\n        {\n            \"Name\": \"Status\",\n            \"Values\": [\n                \"COMPLETED\"\n            ]\n        }\n    ],\n    \"TagFilters\": [],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalTaskCount\": 1,\n        \"CountsByDataset\": [\n            {\n                \"DatasetName\": \"ceval\",\n                \"TotalCount\": 1\n            }\n        ],\n        \"Candidates\": [\n            {\n                \"MainTaskId\": \"eval-oabc123\",\n                \"TaskId\": \"eval-oabc123x1\",\n                \"TaskName\": \"objective-eval\",\n                \"ModelName\": \"glm-5.1\",\n                \"DatasetName\": \"ceval\",\n                \"Status\": \"COMPLETED\",\n                \"CreateTime\": \"2026-07-01T14:28:11+08:00\",\n                \"EndTime\": \"2026-07-01T14:38:11+08:00\",\n                \"ExecutionSeq\": 1,\n                \"IsLatest\": true,\n                \"Attachments\": []\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取自动评测复用已有结果的执行记录候选结果"
+      }
+    ],
+    "DescribeObjectiveEvaluations": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeObjectiveEvaluations\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Evaluations\": [\n            {\n                \"TaskId\": \"foo\",\n                \"Name\": \"foo\",\n                \"Progress\": 0,\n                \"Status\": \"foo\",\n                \"FailureReason\": \"foo\",\n                \"CreateTime\": \"foo\",\n                \"ChargeType\": \"foo\",\n                \"ResourceGroupId\": \"foo\",\n                \"Resources\": {\n                    \"Cpu\": 1,\n                    \"Memory\": 1,\n                    \"Gpu\": 1,\n                    \"GpuType\": \"foo\",\n                    \"RealGpu\": 1,\n                    \"RealGpuDetailSet\": [\n                        {\n                            \"Name\": \"foo\",\n                            \"Value\": 1\n                        }\n                    ]\n                },\n                \"InstanceType\": \"foo\",\n                \"ResourceGroupName\": \"foo\"\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取客观评测任务列表"
+      }
+    ],
+    "DescribePerformanceEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePerformanceEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc11e3odn0tj4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"PerformanceEvaluation\": {\n            \"MainTaskId\": \"eval-pc11e3odn0tj4\",\n            \"TaskId\": \"eval-pc11e3odn0tj4\",\n            \"Name\": \"performance-eval\",\n            \"Status\": \"COMPLETED\",\n            \"ExecutionSeq\": 1,\n            \"IsLatest\": true,\n            \"ExecutionRecords\": []\n        },\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取性能评测详情"
+      }
+    ],
+    "DescribePerformanceEvaluationList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePerformanceEvaluationList\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"-2\",\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"PerformanceEvaluationList\": [],\n        \"TotalCount\": 0,\n        \"RequestId\": \"0be9fe41-0948-4f1c-8e05-0a9d2e5e03cf\"\n    }\n}",
+        "title": "获取性能评测任务列表"
+      }
+    ],
+    "DescribePerformanceEvaluationMetrics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePerformanceEvaluationMetrics\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc11e3odn0tj4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ModelMetricConclusionConfigList\": [\n            {\n                \"ModelName\": \"test-deep\",\n                \"ModelPerfConfigList\": [\n                    {\n                        \"ConfigName\": \"test-cos-多并发\",\n                        \"MetricConcurrencyConfigList\": [\n                            {\n                                \"Concurrency\": 1,\n                                \"Name\": \"Avg TTFT\"\n                            }\n                        ]\n                    }\n                ]\n            }\n        ],\n        \"ModelMetrics\": [\n            {\n                \"ConfigMetrics\": [\n                    {\n                        \"ConfigName\": \"test-cos-多并发\",\n                        \"DurationInSeconds\": 22,\n                        \"FailureCode\": \"\",\n                        \"FailureReason\": \"\",\n                        \"Mode\": \"CONCURRENCY_TEST\",\n                        \"StageMetrics\": [\n                            {\n                                \"Concurrency\": 1,\n                                \"EndTime\": \"2026-05-13T16:03:47.389+08:00\",\n                                \"Load\": 0,\n                                \"Metrics\": [\n                                    {\n                                        \"IsInvalid\": false,\n                                        \"Name\": \"Avg TTFT\",\n                                        \"Unit\": \"s\",\n                                        \"Value\": 0.0418\n                                    }\n                                ],\n                                \"StageIndex\": 0,\n                                \"StartTime\": \"2026-05-13T16:03:35.261+08:00\",\n                                \"Status\": \"COMPLETED\",\n                                \"TimeSeriesMetrics\": [\n                                    {\n                                        \"ElapsedSeconds\": 0,\n                                        \"Metrics\": [\n                                            {\n                                                \"IsInvalid\": false,\n                                                \"Name\": \"Total Requests\",\n                                                \"Unit\": \"\",\n                                                \"Value\": 11\n                                            }\n                                        ],\n                                        \"Timestamp\": \"\"\n                                    }\n                                ]\n                            }\n                        ],\n                        \"Status\": \"COMPLETED\"\n                    }\n                ],\n                \"ModelName\": \"test-deep\"\n            }\n        ],\n        \"RequestId\": \"42d5ad3e-2dcb-4bc7-9848-db1d68a4a349\"\n    }\n}",
+        "title": "获取性能评测整体结果"
+      }
+    ],
+    "DescribePerformanceEvaluationOutputs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePerformanceEvaluationOutputs\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc11e3odn0tj4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationCosUrl\": \"https://ti-llm-evaluation-sh-1256580188.cos.ap-shanghai.myqcloud.com/outputs/perfeval/81/100030513581/4/eval-pc11e3odn0tj4/predictions.zip?x-cos-security-token=F6gHbf54urE82hfs8a7Iqu1jluKOlltace8aaf3e2627f1e5527c75764f1896f1C8TMyCyhM4eb9T2Mc19elez37vONijDFrFFz5BamI0jgcxMTKZff8UTD1iAKH-EJnlTKHoXM7uAyX0CHPd7Kqwvuw1G8MImX41tXDkFJWfiFRyHa88mZwMSSHPMBsBI1hm-mSNXsABG6xQ8gH9DJw2RaF2LyPzVtMrG-xrzbyyqvrOopnH-I4z0y3Ga__Z736rM4gjjmCX4XHsSDSZWMeDvep6Jqi5hV0TO431yhsvsTNmAZtGqHppR7-yFTQHNGliZo2X9z6jiB_rBLFCnCctJiEPJtlvJjt3CNe3ar-ChEPg-rGYTUjH8hbAySoRZp3-NmqYCanD_vNTERvHzF0qEQTmWKEZRDPEjz5uozFmWcq3rbwSWUpkn_DEB3VIjs&q-sign-algorithm=sha1&q-ak=AKIDwkZU_CEpBoxk0tflqKdBRn6McC1aa3M7G_VLWwuNesWBF3b0Q8YOIZD64Q719RRV&q-sign-time=1779090529%3B1779090589&q-key-time=1779090529%3B1779090589&q-header-list=host&q-url-param-list=x-cos-security-token&q-signature=1c54be28b58b7878c7c1e9a1f928ac2f86ebc678\",\n        \"Name\": \"直接-cos_copy-并发_copy\",\n        \"RequestId\": \"1aa6b474-5720-4752-9b1a-88efb6fd26f5\"\n    }\n}",
+        "title": "获取性能评测结果下载链接"
+      }
+    ],
+    "DescribePerformanceEvaluationReuseCandidates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePerformanceEvaluationReuseCandidates\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"Filters\": [\n        {\n            \"Name\": \"Status\",\n            \"Values\": [\n                \"COMPLETED\"\n            ]\n        }\n    ],\n    \"TagFilters\": [],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalTaskCount\": 1,\n        \"CountsByDataset\": [\n            {\n                \"DatasetName\": \"perf-short-text\",\n                \"TotalCount\": 1\n            }\n        ],\n        \"Candidates\": [\n            {\n                \"MainTaskId\": \"eval-pc11e3odn0tj4\",\n                \"TaskId\": \"eval-pc11e3odn0tj4\",\n                \"TaskName\": \"performance-eval\",\n                \"ModelName\": \"glm-5.1\",\n                \"DatasetName\": \"并发10-短文本\",\n                \"Status\": \"COMPLETED\",\n                \"CreateTime\": \"2026-07-01T14:28:11+08:00\",\n                \"EndTime\": \"2026-07-01T14:38:11+08:00\",\n                \"ExecutionSeq\": 1,\n                \"IsLatest\": true,\n                \"Metrics\": []\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取性能评测复用已有结果的执行记录候选结果"
+      }
+    ],
     "DescribePlatformImages": [
       {
         "document": "",
@@ -478,12 +1054,52 @@
         "title": "查询角色列表"
       }
     ],
+    "DescribeScoringDetail": [
+      {
+        "document": "获取打分详情",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeScoringDetail\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-sad4i3gee72\",\n    \"Index\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"DatasetProgress\": [\n            {\n                \"DatasetCFSConfig\": {\n                    \"Id\": \"cfs-mhme8hlj\",\n                    \"Path\": \"/eval2/people-json/test_qa.jsonl\"\n                },\n                \"ScoredCount\": 0,\n                \"TotalCount\": 4\n            },\n            {\n                \"DatasetCFSConfig\": {\n                    \"Id\": \"cfs-mhme8hlj\",\n                    \"Path\": \"/eval2/people-csv/test1_qacsv.csv\"\n                },\n                \"ScoredCount\": 0,\n                \"TotalCount\": 4\n            }\n        ],\n        \"Filters\": [],\n        \"Index\": 1,\n        \"RequestId\": \"requestid\",\n        \"ScoreInfo\": {\n            \"Prompt\": \"752+361+181+933+235+986=\",\n            \"ResponseScores\": [\n                {\n                    \"IsScored\": false,\n                    \"Key\": \"model-2\",\n                    \"Response\": \"3333\",\n                    \"Score\": 0\n                },\n                {\n                    \"IsScored\": false,\n                    \"Key\": \"model-1\",\n                    \"Response\": \"752+361+181+933+235+986=  3522.\",\n                    \"Score\": 0\n                },\n                {\n                    \"IsScored\": false,\n                    \"Key\": \"model-2\",\n                    \"Response\": \"3333\",\n                    \"Score\": 0\n                }\n            ],\n            \"StandardResponse\": \"3448\"\n        },\n        \"TaskId\": \"eval-sad4i3gee72\",\n        \"Tip\": \"NO_PREV\"\n    }\n}",
+        "title": "DescribeScoringDetail"
+      }
+    ],
     "DescribeSubAccountLinuxUserInfos": [
       {
         "document": "批量查询子账号Linux用户信息",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubAccountLinuxUserInfos\n<公共请求参数>\n\n{\n    \"Offset\": 0,\n    \"Limit\": 10,\n    \"Filters\": [\n        {\n            \"Name\": \"SubUinName\",\n            \"Values\": [\n                \"willyao\"\n            ],\n            \"Fuzzy\": true\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"SubAccountList\": [\n            {\n                \"EnableRootLogin\": true,\n                \"LinuxGid\": 20000,\n                \"LinuxUid\": 20002,\n                \"LinuxUserName\": \"willyao\",\n                \"SubUin\": \"100009152467\",\n                \"SubUinName\": \"willyao\",\n                \"Uin\": \"100031385875\",\n                \"UpdateTime\": \"2026-03-26T16:52:34+08:00\"\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"99dcb853-bc96-432e-b0b4-d155688746a2\"\n    }\n}",
         "title": "批量查询子账号Linux用户信息"
+      }
+    ],
+    "DescribeSubjectiveEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-sabc123x1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"MainTaskId\": \"eval-sabc123\",\n        \"Name\": \"subjective-eval\",\n        \"Status\": \"COMPLETED\",\n        \"ExecutionSeq\": 1,\n        \"IsLatest\": true,\n        \"ExecutionRecords\": [],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取主观评测详情接口"
+      }
+    ],
+    "DescribeSubjectiveEvaluationOutputs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubjectiveEvaluationOutputs\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s5h3k9t2p6v\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationCosUrl\": \"foo\",\n        \"Name\": \"foo\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取主观评测模型推理输出"
+      }
+    ],
+    "DescribeSubjectiveEvaluationProgress": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubjectiveEvaluationProgress\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s5h3k9t2p6v\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Progress\": 0,\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取主观评测推理进度接口"
+      }
+    ],
+    "DescribeSubjectiveEvaluations": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSubjectiveEvaluations\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Evaluations\": [\n            {\n                \"TaskId\": \"foo\",\n                \"Name\": \"foo\",\n                \"Progress\": 0,\n                \"Status\": \"foo\",\n                \"FailureReason\": \"foo\",\n                \"CreateTime\": \"foo\",\n                \"ChargeType\": \"foo\",\n                \"ResourceGroupId\": \"foo\",\n                \"Resources\": {\n                    \"Cpu\": 1,\n                    \"Memory\": 1,\n                    \"Gpu\": 1,\n                    \"GpuType\": \"foo\",\n                    \"RealGpu\": 1,\n                    \"RealGpuDetailSet\": [\n                        {\n                            \"Name\": \"foo\",\n                            \"Value\": 1\n                        }\n                    ]\n                },\n                \"InstanceType\": \"foo\",\n                \"ResourceGroupName\": \"foo\"\n            }\n        ],\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "获取主观评测任务列表"
       }
     ],
     "DescribeTrainingModelVersion": [
@@ -534,6 +1150,38 @@
         "title": "训练任务列表"
       }
     ],
+    "DescribeUploadedAggregatedMetricsConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUploadedAggregatedMetricsConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2be7cdfb-2ff2-4e7a-8c11-3016dc9bf516\"\n    }\n}",
+        "title": "获取已上传文件解析后的聚合指标配置"
+      }
+    ],
+    "DescribeUploadedAggregatedMetricsFiles": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUploadedAggregatedMetricsFiles\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取已上传的聚合指标配置文件"
+      }
+    ],
+    "DescribeUploadedDatasetMetricsConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUploadedDatasetMetricsConfig\n<公共请求参数>\n\n{\n    \"DatasetNames\": [\n        \"foo\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\",\n        \"DatasetMetricsIds\": [\n            {\n                \"DatasetName\": \"foo\",\n                \"DatasetMetricsId\": \"eval-d1\"\n            }\n        ]\n    }\n}",
+        "title": "获取已上传文件解析后的指标配置"
+      }
+    ],
+    "DescribeUploadedDatasetMetricsFiles": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUploadedDatasetMetricsFiles\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "获取已上传的指标配置文件"
+      }
+    ],
     "DescribeWorkspace": [
       {
         "document": "",
@@ -582,6 +1230,38 @@
         "title": "开启CLS日志投递请求"
       }
     ],
+    "ModifyBaseline": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBaseline\n<公共请求参数>\n\n{\n    \"Baseline\": {\n        \"BaselineId\": \"eval-mb*******qhdvk\",\n        \"Source\": \"SUPPLIER\",\n        \"Name\": \"ff\",\n        \"Category\": \"QUALITY\",\n        \"Creator\": {\n            \"SubUin\": \"************\",\n            \"SubUinName\": \"**********\"\n        },\n        \"AdministratorList\": [],\n        \"Description\": \"\",\n        \"UpdateTime\": \"2026-04-27T03:07:36Z\",\n        \"ModelName\": \"f\",\n        \"SupplierName\": \"OpenAI\",\n        \"TaskId\": \"\",\n        \"EvaluationSetBaselineList\": [],\n        \"CreateTime\": \"2026-04-27T03:07:14Z\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"BaselineId\": \"eval-**************\",\n        \"RequestId\": \"ab702a4c-80d5-47ca-bbe1-3069ec52bb8c\"\n    }\n}",
+        "title": "ModifyBaseline"
+      }
+    ],
+    "ModifyEvaluationModelInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEvaluationModelInfo\n<公共请求参数>\n\n{\n    \"Supplier\": {\n        \"Name\": \"OpenAI\",\n        \"URL\": \"http://www.abc.com\",\n        \"PathSuffix\": \"/v1/chat/completions\",\n        \"AuthorizationHTTPHeader\": {\n            \"Key\": \"Authorization\",\n            \"Value\": \"Bearer XXX\"\n        },\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"100042146752\",\n                \"SubUinName\": \"lihua\"\n            }\n        ],\n        \"ModelInfoList\": [\n            {\n                \"Name\": \"my-model\",\n                \"Version\": \"v1\",\n                \"GPUType\": \"H20\",\n                \"Description\": \"备注信息\",\n                \"ModelInfoId\": \"eval-mod1a2b3c4d\",\n                \"SupplierId\": \"eval-sup1a2b3c4d\",\n                \"Creator\": {\n                    \"SubUin\": \"100042146752\",\n                    \"SubUinName\": \"lihua\"\n                },\n                \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n                \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n            }\n        ],\n        \"SupplierId\": \"eval-sup1a2b3c4d\",\n        \"Creator\": {\n            \"SubUin\": \"100042146752\",\n            \"SubUinName\": \"lihua\"\n        },\n        \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n        \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n    },\n    \"ModelInfo\": {\n        \"Name\": \"my-model\",\n        \"Version\": \"v1\",\n        \"GPUType\": \"H20\",\n        \"Description\": \"备注信息\",\n        \"ModelInfoId\": \"eval-mod1a2b3c4d\",\n        \"SupplierId\": \"eval-sup1a2b3c4d\",\n        \"Creator\": {\n            \"SubUin\": \"100042146752\",\n            \"SubUinName\": \"lihua\"\n        },\n        \"UpdateTime\": \"2026-07-01T14:28:11+08:00\",\n        \"CreateTime\": \"2026-07-01T14:28:11+08:00\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5acfc768-9d16-4934-bfd1-959ff74a7b6f\"\n    }\n}",
+        "title": "ModifyEvaluationModelInfo"
+      }
+    ],
+    "ModifyEvaluationSet": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEvaluationSet\n<公共请求参数>\n\n{\n    \"EvaluationSet\": {\n        \"EvaluationSetId\": \"eval-**************\",\n        \"Mode\": \"INFER_EVALUATE\",\n        \"Name\": \"MMLU\",\n        \"Dataset\": {\n            \"Id\": \"mmlu\",\n            \"Path\": \"/data/mmlu\",\n            \"Type\": \"BUILT_IN_OBJDS\",\n            \"Name\": \"MMLU\"\n        },\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"***\",\n                \"SubUinName\": \"*****\"\n            }\n        ],\n        \"Description\": \"***********\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationSetId\": \"eval-**************\",\n        \"RequestId\": \"db2f152e-a08d-489b-88be-0b9258dc7ada\"\n    }\n}",
+        "title": "ModifyEvaluationSet"
+      }
+    ],
+    "ModifyEvaluationTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEvaluationTemplate\n<公共请求参数>\n\n{\n    \"EvaluationTemplate\": {\n        \"EvaluationTemplateId\": \"*******************\",\n        \"Category\": \"EFFICIENCY\",\n        \"Name\": \"********\",\n        \"EvaluationSetReferenceList\": [],\n        \"AdministratorList\": [\n            {\n                \"SubUin\": \"************\",\n                \"SubUinName\": \"*********\"\n            }\n        ],\n        \"Description\": \"\",\n        \"Repetition\": 1,\n        \"PerformanceEvaluationConfigList\": [\n            {\n                \"Name\": \"短文本1k\",\n                \"Mode\": \"CONCURRENCY_TEST\",\n                \"ConcurrencyTestConfig\": {\n                    \"TestMethod\": \"BY_DURATION\",\n                    \"Concurrency\": [\n                        1\n                    ],\n                    \"InputTokenNumber\": 2000,\n                    \"OutputTokenNumber\": 2000,\n                    \"RequestNumber\": [\n                        5\n                    ],\n                    \"WarmupConfig\": {\n                        \"WarmupDurationInSeconds\": 300,\n                        \"WarmupConcurrency\": 4,\n                        \"WarmupDataset\": {\n                            \"Source\": \"INPUT\",\n                            \"Dataset\": {\n                                \"Type\": \"CFS\",\n                                \"Id\": \"cfs-3vrxmpwb\",\n                                \"Path\": \"/data/warmup/short-text.jsonl\"\n                            }\n                        }\n                    },\n                    \"StoppingCondition\": {},\n                    \"SendingStrategy\": \"WAITING\"\n                },\n                \"ObservedMetrics\": [\n                    \"TTFT 平均值\"\n                ],\n                \"DatasetSource\": \"RANDOM\"\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"EvaluationTemplateId\": \"*******************\",\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "ModifyEvaluationTemplate"
+      }
+    ],
     "ModifyModelService": [
       {
         "document": "",
@@ -622,6 +1302,54 @@
         "title": "修改Notebook标签"
       }
     ],
+    "ModifyObjectiveEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyObjectiveEvaluation\n<公共请求参数>\n\n{\n    \"Name\": \"to-stop-2\",\n    \"InputDatasets\": [\n        {\n            \"Id\": \"cfs-3vrxmpwb\",\n            \"Path\": \"/data/ceval\"\n        }\n    ],\n    \"Models\": [\n        {\n            \"PublicAlgo\": {\n                \"GroupName\": \"Llama3 系列模型\",\n                \"PublicAlgoVersionId\": \"llama3_8b-v1\",\n                \"Version\": \"v1\",\n                \"PublicAlgoGroupId\": \"llama3_8b\"\n            }\n        }\n    ],\n    \"ChargeType\": \"PREPAID\",\n    \"ResourceGroupId\": \"rsg-xhxq64tl\",\n    \"Resources\": {\n        \"Cpu\": 8000,\n        \"Memory\": 49152,\n        \"Gpu\": 100,\n        \"GpuType\": \"HCC-A100\"\n    },\n    \"ResourceGroupName\": \"eval\",\n    \"TaskId\": \"eval-o123\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foobarbaz\"\n    }\n}",
+        "title": "编辑客观评测"
+      }
+    ],
+    "ModifyObjectiveEvaluationMetricsWeights": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyObjectiveEvaluationMetricsWeights\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o1\",\n    \"DatasetWeights\": []\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "修改评测整体指标权重"
+      }
+    ],
+    "ModifyObjectiveEvaluationName": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyObjectiveEvaluationName\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s1\",\n    \"Name\": \"foo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "修改客观评测名称"
+      }
+    ],
+    "ModifyObjevalTags": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyObjevalTags\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-o12345678\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"evaluation-group\",\n            \"TagValue\": \"llmeval\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "修改客观评测任务标签"
+      }
+    ],
+    "ModifyPerformanceEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPerformanceEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"ModificationField\": {\n        \"TaskId\": \"eval-pc11eu94txdog\",\n        \"Name\": \"test-xt\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"eval-pc11eu94txdog\",\n        \"RequestId\": \"8c75f3db-abf5-4bb9-a62b-cad844a729ed\"\n    }\n}",
+        "title": "修改性能评测"
+      }
+    ],
+    "ModifyPerformanceEvaluationConclusionConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPerformanceEvaluationConclusionConfig\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc11e3odn0tj4\",\n    \"ModelMetricConclusionConfigList\": [\n        {\n            \"ModelName\": \"test-deep\",\n            \"ModelPerfConfigList\": [\n                {\n                    \"ConfigName\": \"test-cos-多并发\",\n                    \"MetricConcurrencyConfigList\": [\n                        {\n                            \"Name\": \"Avg TTFT\",\n                            \"Concurrency\": 1\n                        }\n                    ]\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"dcdf43a3-65d9-47ca-80cb-bc6eabe44a2b\"\n    }\n}",
+        "title": "修改模型性能评测整体结论"
+      }
+    ],
     "ModifyRole": [
       {
         "document": "",
@@ -652,6 +1380,30 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyServiceGroupWeights\n<公共请求参数>\n\n{\n    \"ServiceGroupId\": \"ms-fdsfsd\",\n    \"Weights\": [\n        {\n            \"ServiceId\": \"ms-j7jlxfwk-2\",\n            \"Weight\": 0\n        },\n        {\n            \"ServiceId\": \"ms-j7jlxfwk-1\",\n            \"Weight\": 100\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ServiceGroup\": null,\n        \"RequestId\": \"cccc13d6-b255-48cd-b189-2a17d4b236af\"\n    }\n}",
         "title": "测试"
+      }
+    ],
+    "ModifySubevalTags": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySubevalTags\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s12345678\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"evaluation-group\",\n            \"TagValue\": \"llmeval\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "修改主观评测任务标签"
+      }
+    ],
+    "ModifySubjectiveEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySubjectiveEvaluation\n<公共请求参数>\n\n{\n    \"Name\": \"to-stop-2\",\n    \"InputDatasets\": [\n        {\n            \"Id\": \"cfs-3vrxmpwb\",\n            \"Path\": \"/data/ceval\"\n        }\n    ],\n    \"Output\": {\n        \"Type\": \"COS\",\n        \"Id\": \"1250000001\",\n        \"Path\": \"eval-output/glm-5.1\"\n    },\n    \"Models\": [\n        {\n            \"PublicAlgo\": {\n                \"GroupName\": \"Llama3 系列模型\",\n                \"PublicAlgoVersionId\": \"llama3_8b-v1\",\n                \"Version\": \"v1\",\n                \"PublicAlgoGroupId\": \"llama3_8b\"\n            }\n        }\n    ],\n    \"ChargeType\": \"PREPAID\",\n    \"ResourceGroupId\": \"rsg-xhxq64tl\",\n    \"Resources\": {\n        \"Cpu\": 8000,\n        \"Memory\": 49152,\n        \"Gpu\": 100,\n        \"GpuType\": \"HCC-A100\"\n    },\n    \"ResourceGroupName\": \"eval\",\n    \"TaskId\": \"eval-s123\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestid\"\n    }\n}",
+        "title": "编辑主观评测"
+      }
+    ],
+    "ModifySubjectiveEvaluationName": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySubjectiveEvaluationName\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-s1\",\n    \"Name\": \"foo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "修改主观评测名称"
       }
     ],
     "ModifyTrainingTaskSchedulingPolicy": [
@@ -718,12 +1470,44 @@
         "title": "停止Notebook"
       }
     ],
+    "StopObjectiveEvaluation": [
+      {
+        "document": "停止客观评测接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopObjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-oad3op5ab37\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "StopObjectiveEvaluation"
+      }
+    ],
+    "StopPerformanceEvaluation": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopPerformanceEvaluation\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"0\",\n    \"TaskId\": \"eval-pc0v7bxjzmikg\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6cfc7eba-5e22-4976-89ff-537dc2b7014a\"\n    }\n}",
+        "title": "停止性能评测"
+      }
+    ],
+    "StopSubjectiveEvaluation": [
+      {
+        "document": "停止主观评测接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopSubjectiveEvaluation\n<公共请求参数>\n\n{\n    \"TaskId\": \"train-1071653854510094848\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"foo\"\n    }\n}",
+        "title": "StopSubjectiveEvaluation"
+      }
+    ],
     "StopTrainingTask": [
       {
         "document": "停止训练任务",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopTrainingTask\n<公共请求参数>\n\n{\n    \"Id\": \"train-1243143\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"dfds-fdsafsa\"\n    }\n}",
         "title": "停止训练任务"
+      }
+    ],
+    "SubmitEvaluationScore": [
+      {
+        "document": "对在线服务的回复进行打分接口",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SubmitEvaluationScore\n<公共请求参数>\n\n{\n    \"TaskId\": \"eval-sad3ts22mfs\",\n    \"Index\": 1,\n    \"Scores\": [\n        1,\n        1,\n        4\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Index\": 1,\n        \"RequestId\": \"423f9fb2-5552-42ba-9a8f-7d19818d29b0\",\n        \"Scores\": [\n            1,\n            1,\n            4\n        ],\n        \"TaskId\": \"eval-sad3ts22mfs\"\n    }\n}",
+        "title": "SubmitEvaluationScore"
       }
     ],
     "UpdateDataSource": [

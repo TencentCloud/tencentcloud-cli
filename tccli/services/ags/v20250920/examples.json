@@ -144,6 +144,22 @@
         "title": "创建生产环境会话空间"
       }
     ],
+    "CreateVolume": [
+      {
+        "document": "直接指定真实 COS 存储信息和存储角色创建独立 Volume。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateVolume\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\n\n{\n    \"VolumeName\": \"coding-agent-skills\",\n    \"AccessMode\": \"ReadWriteMany\",\n    \"StorageType\": \"Cos\",\n    \"Storage\": {\n        \"Cos\": {\n            \"Endpoint\": \"agent-assets.cos.ap-guangzhou.myqcloud.com\",\n            \"BucketName\": \"agent-assets\",\n            \"BucketPath\": \"skills/coding-agent\"\n        }\n    },\n    \"StorageRoleArn\": \"qcs::cam::uin/10001:roleName/AGSCOSRole\",\n    \"Tags\": [\n        {\n            \"Key\": \"purpose\",\n            \"Value\": \"skills\"\n        }\n    ],\n    \"ClientToken\": \"create-volume-coding-agent-skills\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-create-volume-example\"\n    }\n}",
+        "title": "创建 COS Volume"
+      }
+    ],
+    "CreateVolumeTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateVolumeTemplate\n<公共请求参数>\n\n{\n    \"VolumeTemplateName\": \"testa\",\n    \"AccessMode\": \"ReadWriteOnce\",\n    \"ReclaimPolicy\": \"Retain\",\n    \"StorageSpec\": {\n        \"Cfs\": {\n            \"FileSystemId\": \"cfs-n2dttaz7\",\n            \"PathPattern\": \"workspaces/${reuse_key}\"\n        }\n    },\n    \"StorageType\": \"Cfs\",\n    \"VolumeNamePattern\": \"agent-workspace-${reuse_key}\",\n    \"DefaultCapacity\": \"100Gi\",\n    \"StorageRoleArn\": \"qcs::cam::uin/10001:roleName/AGSCFSRole\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"490ef74c-674d-491f-bbbf-fd8a94229078\"\n    }\n}",
+        "title": "创建模板示例"
+      }
+    ],
     "DeleteAPIKey": [
       {
         "document": "",
@@ -242,6 +258,22 @@
         "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSessionSpace\n<公共请求参数>\n\n{\n    \"SpaceId\": \"space-22eed49f-e3ae-4b4a-8efa-4cd961bf4764\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"34b2cdc8-973c-4990-a1d9-614113e08f4f\"\n    }\n}",
         "title": "删除空的非默认会话空间"
+      }
+    ],
+    "DeleteVolume": [
+      {
+        "document": "通过 VolumeId 删除指定 Volume 的控制面记录。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteVolume\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\n\n{\n    \"VolumeId\": \"vol-a1b2c3d4\",\n    \"VolumeName\": \"***-vol-9b36c845\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-delete-volume-example\"\n    }\n}",
+        "title": "删除 Volume"
+      }
+    ],
+    "DeleteVolumeTemplate": [
+      {
+        "document": "通过 VolumeTemplateId 删除指定模板；仍被活跃 Volume 引用时会删除失败。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteVolumeTemplate\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\n\n{\n    \"VolumeTemplateId\": \"volt-a1b2c3d4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-delete-template-example\"\n    }\n}",
+        "title": "删除 VolumeTemplate"
       }
     ],
     "DescribeAPIKeyList": [
@@ -542,6 +574,22 @@
         "title": "按 Metadata 过滤 Session"
       }
     ],
+    "DescribeVolumeList": [
+      {
+        "document": "通过稳定 VolumeId 精确查询 Volume 及其真实存储信息。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVolumeList\n<公共请求参数>\n\n{\n    \"VolumeIds\": [\n        \"vol-********-****-****-*****************\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"VolumeSet\": [\n            {\n                \"AccessMode\": \"ReadWriteOnce\",\n                \"CreatedAt\": \"2026-08-11T13:36:18Z\",\n                \"MountedInstanceId\": \"rd*************************************w\",\n                \"ReclaimPolicy\": \"Retain\",\n                \"ReuseKey\": \"one\",\n                \"Status\": \"ACTIVE\",\n                \"Storage\": {\n                    \"Cfs\": {\n                        \"FileSystemId\": \"cfs-********\",\n                        \"Path\": \"/\"\n                    }\n                },\n                \"StorageType\": \"Cfs\",\n                \"Tags\": [\n                    {\n                        \"Key\": \"purpose\",\n                        \"Value\": \"manual-rwo-mounted\"\n                    }\n                ],\n                \"UpdatedAt\": \"2026-08-11T13:36:18Z\",\n                \"VolumeId\": \"vol-********-****-****-****-************\",\n                \"VolumeName\": \"manual-rwo-template-20260811-213607-manual-rwo-20260811-213607-one\",\n                \"VolumeTemplateId\": \"volt-********\"\n            }\n        ],\n        \"RequestId\": \"5488abfb-024d-45e7-8ddb-280da7f7c90c\"\n    }\n}",
+        "title": "按 ID 查询 Volume"
+      }
+    ],
+    "DescribeVolumeTemplateList": [
+      {
+        "document": "通过稳定 VolumeTemplateId 精确查询模板。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVolumeTemplateList\n<公共请求参数>\n\n{\n    \"VolumeTemplateIds\": [\n        \"volt-********\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"VolumeTemplateSet\": [\n            {\n                \"VolumeTemplateId\": \"volt-********\",\n                \"VolumeTemplateName\": \"e2e-vt-tag-other-a7802d47\",\n                \"StorageType\": \"Cos\",\n                \"StorageSpec\": {\n                    \"Cos\": {\n                        \"Endpoint\": \"e****************************cos.ap-chongqing.myqcloud.com\",\n                        \"BucketName\": \"e***************************\",\n                        \"BucketPathPattern\": \"/tag-filter/e2e-vt-tag-other-a7802d47\"\n                    }\n                },\n                \"VolumeNamePattern\": \"volume-${reuse_key}\",\n                \"AccessMode\": \"ReadWriteMany\",\n                \"ReclaimPolicy\": \"Retain\",\n                \"Status\": \"ACTIVE\",\n                \"Tags\": [\n                    {\n                        \"Key\": \"e2e-filter\",\n                        \"Value\": \"other\"\n                    }\n                ],\n                \"CreatedAt\": \"2026-09-08T03:20:08Z\",\n                \"UpdatedAt\": \"2026-09-08T03:20:09Z\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"69367601-7350-4d01-ba66-324efd2e2885\"\n    }\n}",
+        "title": "按 ID 查询 VolumeTemplate"
+      }
+    ],
     "GetSkillPackageDownloadURL": [
       {
         "document": "VersionId 与 Label 互斥；均省略时使用 Stable。",
@@ -714,6 +762,22 @@
         "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateSandboxTool\n<公共请求参数>\n\n{\n    \"ToolId\": \"sdt-mm3241p7\",\n    \"Description\": \"update tool\",\n    \"NetworkConfiguration\": {\n        \"NetworkMode\": \"SANDBOX\"\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"02ceed72-623c-46fe-af01-6ea4a59944b7\"\n    }\n}",
         "title": "update tool"
+      }
+    ],
+    "UpdateVolume": [
+      {
+        "document": "通过 VolumeId 更新独立 Volume 的标签。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateVolume\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\n\n{\n    \"VolumeId\": \"vol-a1b2c3d4\",\n    \"Tags\": [\n        {\n            \"Key\": \"purpose\",\n            \"Value\": \"skills\"\n        },\n        {\n            \"Key\": \"owner\",\n            \"Value\": \"agent-platform\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-update-volume-example\"\n    }\n}",
+        "title": "更新 Volume 标签"
+      }
+    ],
+    "UpdateVolumeTemplate": [
+      {
+        "document": "通过 VolumeTemplateId 更新模板的默认容量和标签。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateVolumeTemplate\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\n\n{\n    \"VolumeTemplateId\": \"volt-a1b2c3d4\",\n    \"DefaultCapacity\": \"100Gi\",\n    \"Tags\": [\n        {\n            \"Key\": \"purpose\",\n            \"Value\": \"workspace\"\n        },\n        {\n            \"Key\": \"env\",\n            \"Value\": \"production\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-update-template-example\"\n    }\n}",
+        "title": "更新 VolumeTemplate"
       }
     ]
   },

@@ -35,3 +35,37 @@ Output:
 }
 ```
 
+**Example 2: 添加小程序认证方式**
+
+添加小程序类型的身份源
+
+Input: 
+
+```
+tccli tcb AddProvider --cli-unfold-argument  \
+    --EnvId ****e*******k**a*e***262e8 \
+    --Name.Message ****** \
+    --ProviderType WX_MICRO_APP \
+    --Id ****************** \
+    --Config.ClientId ******** \
+    --Config.ClientSecret ************ \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/jscode2session \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --Config.RequestParametersMap.ClientId appid \
+    --Config.RequestParametersMap.ClientSecret secret \
+    --Config.ResponseParametersMap.Sub openid \
+    --Description.Message 应用引用此方式后，小程序可以通过微信手机号登录 \
+    --ReuseUserId TRUE \
+    --On TRUE \
+    --AutoSignInWhenPhoneNumberMatch TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "2433a0ed-f623-4dc3-96ef-253131349627"
+    }
+}
+```
+

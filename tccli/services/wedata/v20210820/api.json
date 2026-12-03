@@ -36763,8 +36763,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>任务id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "20260910144357476",
           "member": "string",
           "name": "TaskId",
           "output_required": false,
@@ -36774,7 +36774,7 @@
         },
         {
           "disabled": false,
-          "document": "任务名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>任务名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "task name",
           "member": "string",
           "name": "TaskName",
@@ -36785,8 +36785,8 @@
         },
         {
           "disabled": false,
-          "document": "数据时间\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-09-10 16:20:00",
           "member": "string",
           "name": "CurRunDate",
           "output_required": false,
@@ -36796,8 +36796,8 @@
         },
         {
           "disabled": false,
-          "document": "实例生命次数\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>实例生命次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
           "member": "int64",
           "name": "LifeRound",
           "output_required": false,
@@ -36807,8 +36807,8 @@
         },
         {
           "disabled": false,
-          "document": "运行类型 重跑/补录/周期/非周期\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>运行类型 重跑/补录/周期/非周期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ADDITION",
           "member": "string",
           "name": "RunType",
           "output_required": false,
@@ -36818,8 +36818,8 @@
         },
         {
           "disabled": false,
-          "document": "重跑次数\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>重跑次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
           "member": "int64",
           "name": "Tries",
           "output_required": false,
@@ -36829,7 +36829,7 @@
         },
         {
           "disabled": false,
-          "document": "实例生命周期\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>实例生命周期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "InstanceLifeDetailDto",
           "name": "InstanceLifeDetailDtoList",
@@ -36840,8 +36840,8 @@
         },
         {
           "disabled": false,
-          "document": "Runner运行状态\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>Runner运行状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "RUNNING",
           "member": "string",
           "name": "RunnerState",
           "output_required": false,
@@ -36851,8 +36851,8 @@
         },
         {
           "disabled": false,
-          "document": "错误码\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>错误码</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\\\"ErrorType\\\":\\\"ENGINE\\\",\\\"ErrorOriginator\\\":\\\"EMR\\\",\\\"ErrorCode\\\":51001,\\\"Msg\\\":\\\"腾讯云EMR引擎错误\\\"}",
           "member": "string",
           "name": "ErrorDesc",
           "output_required": false,
@@ -36862,8 +36862,8 @@
         },
         {
           "disabled": false,
-          "document": "错误告警级别\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>错误告警级别</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ERROR",
           "member": "string",
           "name": "ErrorCodeLevel",
           "output_required": false,
@@ -36873,7 +36873,7 @@
         },
         {
           "disabled": false,
-          "document": "实例日志简略信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>实例日志简略信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "InstanceLogInfo",
           "name": "InstanceLogListOpsDto",
@@ -36884,8 +36884,8 @@
         },
         {
           "disabled": false,
-          "document": "实例状态\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>实例状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FAILED",
           "member": "string",
           "name": "InstanceState",
           "output_required": false,
@@ -36895,7 +36895,7 @@
         },
         {
           "disabled": false,
-          "document": "调度运行方式, 0: 周期调度, 1: 空跑调度\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "ScheduleRunType",
@@ -36906,8 +36906,8 @@
         },
         {
           "disabled": false,
-          "document": "统一执行平台，下发执行Id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>统一执行平台，下发执行Id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "682026104205014120",
           "member": "string",
           "name": "ExecutionJobId",
           "output_required": false,
@@ -36917,7 +36917,7 @@
         },
         {
           "disabled": false,
-          "document": "实例运行类型: 0: 普通运行, 1: 空跑运行\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "uint64",
           "name": "InstanceRunType",
@@ -36928,7 +36928,7 @@
         },
         {
           "disabled": false,
-          "document": "实例当前总生命周期数",
+          "document": "<p>实例当前总生命周期数</p>",
           "example": "5",
           "member": "int64",
           "name": "TotalLifeRound",
@@ -36939,7 +36939,7 @@
         },
         {
           "disabled": false,
-          "document": "任务类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>任务类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TaskTypeOpsDto",
           "name": "TaskType",
@@ -36950,10 +36950,43 @@
         },
         {
           "disabled": false,
-          "document": "资源组id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>资源组id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "20260930172524552712",
           "member": "string",
           "name": "ResourceGroup",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 资源规格（CU）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0.5",
+          "member": "string",
+          "name": "ServerlessResourceSpec",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 镜像 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "img-official-311",
+          "member": "string",
+          "name": "ServerlessImageId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "WeData 官方镜像（Python 3.11）",
+          "member": "string",
+          "name": "ServerlessImageName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -66819,6 +66852,7 @@
           "example": "shell任务",
           "member": "string",
           "name": "TypeDesc",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": true
@@ -66829,6 +66863,7 @@
           "example": "35",
           "member": "int64",
           "name": "TypeId",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": true
@@ -66839,6 +66874,7 @@
           "example": "数据计算",
           "member": "string",
           "name": "TypeSort",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": true
