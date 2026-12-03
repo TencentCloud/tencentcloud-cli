@@ -8,7 +8,7 @@
       "status": "online"
     },
     "CreateAgent": {
-      "document": "创建一个新的 Managed Agent，同时自动生成 default 版本。配置采用 Manifest v2.0。",
+      "document": "创建一个新的 Managed Agent，同时自动生成 default 版本。配置采用 Manifest v2.0。\n\nManifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。",
       "input": "CreateAgentRequest",
       "name": "创建 Agent",
       "output": "CreateAgentResponse",
@@ -22,7 +22,7 @@
       "status": "online"
     },
     "CreateAgentVersion": {
-      "document": "完全新建版本：外部准备完整 Manifest 后直接传入，不引用任何已有版本。",
+      "document": "完全新建版本：外部准备完整 Manifest 后直接传入，不引用任何已有版本。\nManifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。",
       "input": "CreateAgentVersionRequest",
       "name": "创建 Agent 版本",
       "output": "CreateAgentVersionResponse",
@@ -232,7 +232,7 @@
       "status": "online"
     },
     "ModifyAgentVersion": {
-      "document": "原地更新 default 或 test 版本的 Manifest / Model / Description / SandboxTemplateId / ConnectorSet（prod 版本冻结不可修改），五个可选字段至少提供一个。ConnectorSet 为全量覆盖语义：缺省表示不改动连接器绑定；空数组表示解绑全部连接器。",
+      "document": "原地更新 default 或 test 版本的 Manifest / Model / Description / SandboxTemplateId / ConnectorSet，五个可选字段至少提供一个。ConnectorSet 为全量覆盖语义：缺省表示不改动连接器绑定；空数组表示解绑全部连接器。\nManifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。",
       "input": "ModifyAgentVersionRequest",
       "name": "修改 Agent 版本",
       "output": "ModifyAgentVersionResponse",
@@ -1277,7 +1277,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Agent 名称",
+          "document": "<p>Agent 名称</p>",
           "example": "数据分析助手",
           "member": "string",
           "name": "AgentName",
@@ -1286,7 +1286,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 描述",
+          "document": "<p>Agent 描述</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -1295,7 +1295,7 @@
         },
         {
           "disabled": false,
-          "document": "头像 URL",
+          "document": "<p>头像 URL</p>",
           "example": "https://example.com/avatar/agent-001.png",
           "member": "string",
           "name": "AvatarUrl",
@@ -1304,7 +1304,7 @@
         },
         {
           "disabled": false,
-          "document": "模型标识",
+          "document": "<p>模型标识</p>",
           "example": "hunyuan-turbos-latest",
           "member": "string",
           "name": "Model",
@@ -1313,7 +1313,7 @@
         },
         {
           "disabled": false,
-          "document": "Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter",
+          "document": "<p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>",
           "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
@@ -1322,7 +1322,7 @@
         },
         {
           "disabled": false,
-          "document": "该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter",
+          "document": "<p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>",
           "example": "无",
           "member": "ConnectorRefInput",
           "name": "ConnectorSet",
@@ -1331,7 +1331,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符",
+          "document": "<p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>",
           "example": "ent-9f8e7d6c",
           "member": "string",
           "name": "AccountId",
@@ -1340,8 +1340,8 @@
         },
         {
           "disabled": false,
-          "document": "",
-          "example": "",
+          "document": "<p>记忆开关</p>",
+          "example": "false",
           "member": "bool",
           "name": "MemoryEnabled",
           "required": false,
@@ -1355,7 +1355,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Agent 业务 ID",
+          "document": "<p>Agent 业务 ID</p>",
           "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
@@ -1365,7 +1365,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 名称",
+          "document": "<p>Agent 名称</p>",
           "example": "数据分析助手",
           "member": "string",
           "name": "AgentName",
@@ -1375,7 +1375,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 描述",
+          "document": "<p>Agent 描述</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -1385,7 +1385,7 @@
         },
         {
           "disabled": false,
-          "document": "头像 URL",
+          "document": "<p>头像 URL</p>",
           "example": "https://example.com/avatar/agent-001.png",
           "member": "string",
           "name": "AvatarUrl",
@@ -1395,7 +1395,7 @@
         },
         {
           "disabled": false,
-          "document": "是否调试 Agent",
+          "document": "<p>是否调试 Agent</p>",
           "example": "true",
           "member": "bool",
           "name": "IsDebug",
@@ -1405,7 +1405,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间（RFC3339）",
+          "document": "<p>创建时间（RFC3339）</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "CreatedTime",
@@ -1415,7 +1415,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间（RFC3339）",
+          "document": "<p>更新时间（RFC3339）</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "ModifiedTime",
@@ -1425,7 +1425,7 @@
         },
         {
           "disabled": false,
-          "document": "流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）",
+          "document": "<p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>",
           "example": "无",
           "member": "RoutingItem",
           "name": "RoutingSet",
@@ -1435,7 +1435,7 @@
         },
         {
           "disabled": false,
-          "document": "A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）",
+          "document": "<p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>",
           "example": "无",
           "member": "A2AConfig",
           "name": "A2AConfig",
@@ -1445,7 +1445,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值",
+          "document": "<p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>",
           "example": "ent-9f8e7d6c",
           "member": "string",
           "name": "AccountId",
@@ -5362,7 +5362,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Agent 业务 ID",
+          "document": "<p>Agent 业务 ID</p>",
           "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
@@ -5371,7 +5371,7 @@
         },
         {
           "disabled": false,
-          "document": "版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）",
+          "document": "<p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>",
           "example": "v12",
           "member": "string",
           "name": "VersionId",
@@ -5380,7 +5380,7 @@
         },
         {
           "disabled": false,
-          "document": "Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）",
+          "document": "<p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>",
           "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
@@ -5389,7 +5389,7 @@
         },
         {
           "disabled": false,
-          "document": "模型标识（可选）",
+          "document": "<p>模型标识（可选）</p>",
           "example": "hunyuan-turbos-latest",
           "member": "string",
           "name": "Model",
@@ -5398,7 +5398,7 @@
         },
         {
           "disabled": false,
-          "document": "版本变更说明（可选）",
+          "document": "<p>版本变更说明（可选）</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -5407,7 +5407,7 @@
         },
         {
           "disabled": false,
-          "document": "沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。",
+          "document": "<p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>",
           "example": "tpl-m1n2o3",
           "member": "string",
           "name": "SandboxTemplateId",
@@ -5416,7 +5416,7 @@
         },
         {
           "disabled": false,
-          "document": "该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）",
+          "document": "<p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>",
           "example": "无",
           "member": "ConnectorRefInput",
           "name": "ConnectorSet",
@@ -5431,7 +5431,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "版本 ID",
+          "document": "<p>版本 ID</p>",
           "example": "v12",
           "member": "string",
           "name": "VersionId",
@@ -5441,7 +5441,7 @@
         },
         {
           "disabled": false,
-          "document": "Agent 业务 ID",
+          "document": "<p>Agent 业务 ID</p>",
           "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
@@ -5451,7 +5451,7 @@
         },
         {
           "disabled": false,
-          "document": "版本名称",
+          "document": "<p>版本名称</p>",
           "example": "v12",
           "member": "string",
           "name": "VersionName",
@@ -5461,7 +5461,7 @@
         },
         {
           "disabled": false,
-          "document": "版本类型：DEFAULT / TEST / PROD",
+          "document": "<p>版本类型：DEFAULT / TEST / PROD</p>",
           "example": "RELEASE",
           "member": "string",
           "name": "VersionType",
@@ -5471,7 +5471,7 @@
         },
         {
           "disabled": false,
-          "document": "版本变更说明",
+          "document": "<p>版本变更说明</p>",
           "example": "示例描述：负责每日数据汇总",
           "member": "string",
           "name": "Description",
@@ -5481,7 +5481,7 @@
         },
         {
           "disabled": false,
-          "document": "模型标识",
+          "document": "<p>模型标识</p>",
           "example": "hunyuan-turbos-latest",
           "member": "string",
           "name": "Model",
@@ -5491,7 +5491,7 @@
         },
         {
           "disabled": false,
-          "document": "Manifest v2.0 精简 manifest 原文（JSON 字符串）",
+          "document": "<p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>",
           "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
@@ -5501,7 +5501,7 @@
         },
         {
           "disabled": false,
-          "document": "版本状态：DRAFT / ENABLED / DISABLED",
+          "document": "<p>版本状态：DRAFT / ENABLED / DISABLED</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -5511,7 +5511,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "CreatedTime",
@@ -5521,7 +5521,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间",
+          "document": "<p>更新时间</p>",
           "example": "2026-09-18 10:00:00",
           "member": "string",
           "name": "ModifiedTime",
@@ -5531,7 +5531,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。",
+          "document": "<p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>",
           "example": "tpl-m1n2o3",
           "member": "string",
           "name": "SandboxTemplateId",

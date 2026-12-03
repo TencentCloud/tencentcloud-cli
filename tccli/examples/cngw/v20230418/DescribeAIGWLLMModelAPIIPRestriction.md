@@ -16,7 +16,7 @@ Output:
     "Response": {
         "Result": {
             "AddressList": [
-                "127.0.0.1/8"
+                "1**.*.*.*/24"
             ],
             "Enable": true,
             "RestrictionType": "whiteList"

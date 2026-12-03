@@ -14,11 +14,25 @@
       "output": "AddCloudNativeAPIGatewayConsumerInGroupResponse",
       "status": "online"
     },
+    "ApplyCloudNativeAPIGatewayLLMCache": {
+      "document": "创建 模型API 缓存策略",
+      "input": "ApplyCloudNativeAPIGatewayLLMCacheRequest",
+      "name": "创建或修改模型API缓存策略",
+      "output": "ApplyCloudNativeAPIGatewayLLMCacheResponse",
+      "status": "online"
+    },
     "BindCloudNativeAPIGatewaySecretKey": {
       "document": "添加密钥与资源的引用关系接口\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。",
       "input": "BindCloudNativeAPIGatewaySecretKeyRequest",
       "name": "绑定AI网关密钥",
       "output": "BindCloudNativeAPIGatewaySecretKeyResponse",
+      "status": "online"
+    },
+    "CheckCloudNativeAPIGatewayAIQuotaConflict": {
+      "document": "检查AI网关配额是否冲突\n\n支持 ConsumerGroup。只检查同网关、同资源、同配额类型和同周期的规则是否已存在，停用规则也占用组合；Result=true 表示冲突，不检查上下级分配预算。",
+      "input": "CheckCloudNativeAPIGatewayAIQuotaConflictRequest",
+      "name": "检查AI网关配额配置是否冲突",
+      "output": "CheckCloudNativeAPIGatewayAIQuotaConflictResponse",
       "status": "online"
     },
     "CheckCloudNativeAPIGatewayMCPRouteMatch": {
@@ -47,6 +61,13 @@
       "input": "CreateAIGWCustomGuardrailPolicyRequest",
       "name": "创建自定义安全护栏策略",
       "output": "CreateAIGWCustomGuardrailPolicyResponse",
+      "status": "online"
+    },
+    "CreateCloudNativeAPIGatewayAIQuota": {
+      "document": "创建AI网关配额\n\n支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。",
+      "input": "CreateCloudNativeAPIGatewayAIQuotaRequest",
+      "name": "创建AI网关配额配置",
+      "output": "CreateCloudNativeAPIGatewayAIQuotaResponse",
       "status": "online"
     },
     "CreateCloudNativeAPIGatewayAIServiceSource": {
@@ -126,6 +147,13 @@
       "output": "DeleteAIGWCustomGuardrailPolicyResponse",
       "status": "online"
     },
+    "DeleteCloudNativeAPIGatewayAIQuota": {
+      "document": "删除AI网关配额\n\n按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。",
+      "input": "DeleteCloudNativeAPIGatewayAIQuotaRequest",
+      "name": "删除AI网关配额配置",
+      "output": "DeleteCloudNativeAPIGatewayAIQuotaResponse",
+      "status": "online"
+    },
     "DeleteCloudNativeAPIGatewayAIServiceSource": {
       "document": "删除云原生网关AI服务来源",
       "input": "DeleteCloudNativeAPIGatewayAIServiceSourceRequest",
@@ -152,6 +180,13 @@
       "input": "DeleteCloudNativeAPIGatewayIPRestrictionRequest",
       "name": "删除云原生网关访问控制",
       "output": "DeleteCloudNativeAPIGatewayIPRestrictionResponse",
+      "status": "online"
+    },
+    "DeleteCloudNativeAPIGatewayLLMCache": {
+      "document": "删除模型API 缓存策略",
+      "input": "DeleteCloudNativeAPIGatewayLLMCacheRequest",
+      "name": "删除模型API缓存策略",
+      "output": "DeleteCloudNativeAPIGatewayLLMCacheResponse",
       "status": "online"
     },
     "DeleteCloudNativeAPIGatewayLLMModelAPI": {
@@ -203,6 +238,20 @@
       "output": "DeleteCloudNativeAPIGatewaySecretKeyResponse",
       "status": "online"
     },
+    "DescribeAIGWConsumerGroupAIQuotaAllocation": {
+      "document": "查询创建或修改消费者组配额时的配置参考。按同配额类型和同周期返回 AllocatedQuota 及可选 SuggestedQuotaLimit，不读取实际用量、不预占额度、不阻止保存。无有效配额祖先时省略 SuggestedQuotaLimit，表示无上级限额约束。要求网关不低于 3.9.8、目标组 active 且非系统未分组节点。",
+      "input": "DescribeAIGWConsumerGroupAIQuotaAllocationRequest",
+      "name": "查询消费者组配额分配建议",
+      "output": "DescribeAIGWConsumerGroupAIQuotaAllocationResponse",
+      "status": "online"
+    },
+    "DescribeAIGWConsumerGroupAIQuotaList": {
+      "document": "按当前组与祖先或下级组与直属成员的关系查询实际配额规则、用量和告警。返回启用及停用规则，不为无规则资源补零，不返回 DefaultPolicy。先筛选再分页，告警统计覆盖完整关系范围。自定义和同步组织均按全部父边及全部成员归属确定范围，不按 IsPrimary 筛选，重复资源去重。网关版本不低于 3.9.8，失效组可读取规则。",
+      "input": "DescribeAIGWConsumerGroupAIQuotaListRequest",
+      "name": "查询消费者组关联配额列表",
+      "output": "DescribeAIGWConsumerGroupAIQuotaListResponse",
+      "status": "online"
+    },
     "DescribeAIGWCustomGuardrailBindableResources": {
       "document": "按一种业务资源类型分页查询绑定候选及 Route 占用情况。编辑策略时传 PolicyId 排除自身占用，选择时同时检查 Supported 和 Occupied。当前屏蔽的 Dify/Custom Agent、Legacy SSE MCP 不进入可绑定列表。创建策略时使用 ResourceId，不使用 RouteIds。\n\n本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。",
       "input": "DescribeAIGWCustomGuardrailBindableResourcesRequest",
@@ -239,9 +288,9 @@
       "status": "online"
     },
     "DescribeAIGWLLMModelAPIIPRestriction": {
-      "document": "查询指定模型 API 的 IP 黑白名单配置。",
+      "document": "查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。",
       "input": "DescribeAIGWLLMModelAPIIPRestrictionRequest",
-      "name": "查询指定模型 API 的 IP 黑白名单配置",
+      "name": "查询模型 API 的 IP 黑白名单",
       "output": "DescribeAIGWLLMModelAPIIPRestrictionResponse",
       "status": "online"
     },
@@ -292,6 +341,27 @@
       "input": "DescribeCloudNativeAPIGatewayIPRestrictionRequest",
       "name": "查询云原生网关访问控制",
       "output": "DescribeCloudNativeAPIGatewayIPRestrictionResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCache": {
+      "document": "查询 模型API 缓存策略",
+      "input": "DescribeCloudNativeAPIGatewayLLMCacheRequest",
+      "name": "查询模型API缓存策略",
+      "output": "DescribeCloudNativeAPIGatewayLLMCacheResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheList": {
+      "document": "分页查询模型API缓存策略列表",
+      "input": "DescribeCloudNativeAPIGatewayLLMCacheListRequest",
+      "name": "查询AI缓存策略配置列表",
+      "output": "DescribeCloudNativeAPIGatewayLLMCacheListResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheOverview": {
+      "document": "查询模型API缓存策略配置汇总信息",
+      "input": "DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest",
+      "name": "查询AI缓存策略汇总配置信息",
+      "output": "DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse",
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewayLLMModelAPI": {
@@ -456,10 +526,17 @@
       "status": "online"
     },
     "ModifyAIGWLLMModelAPIIPRestriction": {
-      "document": "创建或整体覆盖指定模型 API 的 IP 黑白名单配置。PUT 覆盖语义（每次以请求值为最终态）。",
+      "document": "为指定模型 API 启用、更新或关闭 IP 黑白名单。启用时须提供名单类型和 IP 地址列表。每次请求整体覆盖原配置。",
       "input": "ModifyAIGWLLMModelAPIIPRestrictionRequest",
-      "name": "配置（创建或修改）模型 API 的 IP 黑白名单（PUT 覆盖语义）",
+      "name": "配置（创建或修改）模型 API 的 IP 黑白名单",
       "output": "ModifyAIGWLLMModelAPIIPRestrictionResponse",
+      "status": "online"
+    },
+    "ModifyCloudNativeAPIGatewayAIQuota": {
+      "document": "修改AI网关配额\n\n根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。",
+      "input": "ModifyCloudNativeAPIGatewayAIQuotaRequest",
+      "name": "修改AI配额配置",
+      "output": "ModifyCloudNativeAPIGatewayAIQuotaResponse",
       "status": "online"
     },
     "ModifyCloudNativeAPIGatewayAIServiceSource": {
@@ -858,6 +935,95 @@
       ],
       "usage": "out"
     },
+    "AIGWCommonResult": {
+      "document": "通用返回结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否成功</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWConsumerGroupAIQuotaAllocationResult": {
+      "document": "AI 网关消费者组配额配置参考，仅为建议，不阻止保存。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>下级分支有效组织配额及本组全部直属成员的已启用配额配置合计。自定义和同步组织均不按 IsPrimary 筛选；按各分支第一层有效预算边界累计，中间节点无有效配额时继续向下展开，同一资源规则只计一次。不包含本组自身规则，不是实际用量。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AllocatedQuota",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>建议可配置总限额。自定义和同步组织均按全部父路径寻找同类型、同周期的最近有效配额祖先，扣除各祖先其他分支和直属成员的有效分配后，取各路径建议值的最小值。排除当前子树原占用，仍能从其他分支到达的共享资源继续计入并去重。所有父路径均无有效祖先配额时省略，表示无上级限额约束；0 表示建议空间耗尽。不是可追加量，不作为保存校验。</p>",
+          "example": "550",
+          "member": "int64",
+          "name": "SuggestedQuotaLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AIGWConsumerGroupAIQuotaListResult": {
+      "document": "AI 网关消费者组关联配额列表及完整关系范围的告警统计。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>筛选后、分页前的规则总数。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页配额明细，空结果为 []。</p>",
+          "example": "无",
+          "member": "AIGWQuotaRelationListItem",
+          "name": "DataList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>关系范围及 QuotaType / PeriodUnit 筛选后的告警统计，不受 AlarmLevels 或分页影响。</p>",
+          "example": "无",
+          "member": "AIGWQuotaAlarmStatistics",
+          "name": "AlarmStatistics",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前组织目录版本的不透明摘要，仅用于诊断，不是保存参数或并发锁。</p>",
+          "example": "e9fe47e7c2d49aca2d27a9075942d9fcef31b068b76a687e9dbdba78dcdb9b77",
+          "member": "string",
+          "name": "OrganizationRevision",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIGWConsumerGroupBrief": {
       "document": "AI 网关中消费者组简要信息",
       "members": [
@@ -1060,6 +1226,161 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWESConfig": {
+      "document": "ES的配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ip地址</p>",
+          "example": "**.*.**.**",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>端口</p>",
+          "example": "9200",
+          "member": "uint64",
+          "name": "Port",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES用户名</p>",
+          "example": "elastic",
+          "member": "string",
+          "name": "Username",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES密码</p>",
+          "example": "********",
+          "member": "string",
+          "name": "Password",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES推理模型Id</p>",
+          "example": "model-123",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES 配置ID</p>",
+          "example": "5f4df868-0032-4a0a-aa42-5ec33fa5e247",
+          "member": "string",
+          "name": "ESConfigId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES 配置名称</p>",
+          "example": "cache-vdb",
+          "member": "string",
+          "name": "ESConfigName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWExactCacheConfig": {
+      "document": "精确缓存配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>开启精确缓存</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存超时时间</p>",
+          "example": "600",
+          "member": "int64",
+          "name": "TTL",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存策略</p>",
+          "example": "LastMessage",
+          "member": "string",
+          "name": "CacheKeyStrategy",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存维度</p><p>枚举值：</p><ul><li>OnlyMessage： 仅消息</li><li>MessageWithTool： 消息和工具</li></ul>",
+          "example": "MessageWithTool",
+          "member": "string",
+          "name": "CacheKeyDimension",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大对话深度</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "MaxChainDepth",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>redis配置</p>",
+          "example": "无",
+          "member": "AIGWRedisConfig",
+          "name": "RedisConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -1758,6 +2079,238 @@
       ],
       "usage": "both"
     },
+    "AIGWLLMCacheConfig": {
+      "document": "模型API 缓存配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "4896c4fa22b242a4b1ae3839f2698496",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名称</p>",
+          "example": "qwen-chat",
+          "member": "string",
+          "name": "ResourceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确缓存配置</p>",
+          "example": "无",
+          "member": "AIGWExactCacheConfig",
+          "name": "ExactCache",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义缓存配置</p>",
+          "example": "无",
+          "member": "AIGWSemanticCacheConfig",
+          "name": "SemanticCache",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启缓存隔离</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableCacheIsolation",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存隔离维度</p>",
+          "example": "consumer",
+          "member": "string",
+          "name": "CacheIsolationDimension",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅缓存成功请求</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CacheOnlySuccess",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存header标识</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CacheHeaderIndicator",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存类型列表</p>",
+          "example": "[\"ExactCache\"]",
+          "member": "string",
+          "name": "CacheTypes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>",
+          "example": "2026-05-09 15:54:59",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>修改时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>",
+          "example": "2026-05-11 17:14:20",
+          "member": "string",
+          "name": "ModifyTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWLLMCacheConfigList": {
+      "document": "分页返回缓存测试配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据列表</p>",
+          "example": "无",
+          "member": "AIGWLLMCacheConfig",
+          "name": "DataList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AIGWLLMCacheConfigStatistics": {
+      "document": "缓存配置信息汇总",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>启用的总数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "EnabledCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确缓存数量</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "ExactCacheCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义缓存数量</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SemanticCacheCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存配置总数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIGWLLMHealthCheckSetting": {
       "document": "AI网关LLM健康检查配置",
       "members": [
@@ -1845,7 +2398,7 @@
         {
           "disabled": false,
           "document": "<p>IP 或 CIDR 列表，每项须为合法 IP/CIDR（支持 IPv4/IPv6）</p>",
-          "example": "[\"127.0.0.1/8\"]",
+          "example": "[\"192.0.2.0/24\"]",
           "member": "string",
           "name": "AddressList",
           "output_required": false,
@@ -3735,6 +4288,34 @@
       ],
       "usage": "both"
     },
+    "AIGWModifyAIQuotaResult": {
+      "document": "修改配额接口响应结构",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改是否成功</p><p>枚举值：</p><ul><li>true： 修改成功</li><li>false： 修改失败</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Source字段是否发生修改</p><p>枚举值：</p><ul><li>true： Source字段发生修改</li><li>false： Source字段未发生修改</li></ul><p>ConsumerGroup 规则始终返回 false。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SourceChanged",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AIGWOAuthAuthPluginConfig": {
       "document": "资源端 OAuth2 认证插件配置",
       "members": [
@@ -4338,6 +4919,52 @@
       ],
       "usage": "both"
     },
+    "AIGWQuotaAlarmStatistics": {
+      "document": "AI 网关配额告警统计。统计维度支持消费者和消费者组，计数单位为已启用的配额规则条数。 当配额规则的作用域（Scope）为指定子资源（Specified）时，该规则的告警级别取其所有子资源中的最高告警级别，并以此级别计入对应的告警统计。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>超限个数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ExceededCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>临近限制个数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "NearLimitCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预警个数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "WarningCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预警总数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalAlarmCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIGWQuotaDetail": {
       "document": "AI 网关配额详情",
       "members": [
@@ -4614,6 +5241,232 @@
       ],
       "usage": "both"
     },
+    "AIGWQuotaRelationListItem": {
+      "document": "AI 网关关联配额规则明细，含资源信息、实际用量及与当前组的关系。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Id</p>",
+          "example": "698b4122-2498-4132-b800-9658c09bc42c",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型：Consumer（消费者）或 ConsumerGroup（消费者组 / 组织节点）。</p>",
+          "example": "ConsumerGroup",
+          "member": "string",
+          "name": "ResourceType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源 ID。Consumer 传消费者 ID；ConsumerGroup 传组织视图中的消费者组 UUID，与 ConsumerGroupId 相同，不使用旧 cg-* ID、组织外部 ID或 Kong 内部消费者组 UUID。</p>",
+          "example": "bd95e965-a581-46bd-a8aa-883384d485fe",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名字</p><p>如消费者名字</p>",
+          "example": "QuotaST-Root-0926",
+          "member": "string",
+          "name": "ResourceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总 token</li><li>Cost： 成本</li></ul>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "QuotaType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>",
+          "example": "Month",
+          "member": "string",
+          "name": "PeriodUnit",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额</p>",
+          "example": "1000",
+          "member": "uint64",
+          "name": "QuotaLimit",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-09-26 14:30:26",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-09-26 16:05:52",
+          "member": "string",
+          "name": "ModifyTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则来源：Manual（手动）、Default（消费者默认规则）、DefaultPolicy（默认策略模板）。ConsumerGroup 本期仅支持 Manual。</p>",
+          "example": "Manual",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>超限行为：Consumer 支持 Reject（拒绝请求）或 AllowOverage（允许超支）；ConsumerGroup 仅支持 Reject。</p>",
+          "example": "Reject",
+          "member": "string",
+          "name": "ExceedAction",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>",
+          "example": "Full",
+          "member": "string",
+          "name": "CacheHitStat",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>",
+          "example": "自定义组织架构 / QuotaST-Root-0926",
+          "member": "string",
+          "name": "ConsumerGroupPath",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者组是否有效。仅 ResourceType=ConsumerGroup 返回；组不存在或非 active 时为 false。与配额规则 Enabled 区分，字段省略与 false 含义不同。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ConsumerGroupActive",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>兼容用量字段。Cost 为向下取整的整数元；TotalToken 单位为 token；RequestCount 单位为次。精确显示优先使用 UsedExact。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。",
+          "example": "0",
+          "member": "int64",
+          "name": "Used",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "UsedExact",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>使用率</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。",
+          "example": "0",
+          "member": "float",
+          "name": "UsageRate",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预警级别</p><p>枚举值：</p><ul><li>Normal： 正常</li><li>Warning： 预警</li><li>NearLimit： 临近超限</li><li>Exceeded： 超限</li></ul> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。",
+          "example": "Normal",
+          "member": "string",
+          "name": "AlarmLevel",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联消费者密钥数量。ConsumerGroup 规则固定为 0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SecretKeyCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则所属资源与当前组的关系：Self、Ancestor、Descendant、DirectConsumer。</p>",
+          "example": "Self",
+          "member": "string",
+          "name": "RelationType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>确定性组织路径中的目录层级，不是相对当前组的距离。直属消费者取当前组层级。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Depth",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIGWQuotaSubItem": {
       "document": "配额规则中，某资源对象的指定子资源信息。如资源对象“模型服务”的“指定模型服务”的信息。当Scope=Specified 必填（1~50 项，msvc_id 不重复，QuotaLimit>0）；Scope=All 必须为空。",
       "members": [
@@ -4648,7 +5501,7 @@
         {
           "disabled": false,
           "document": "<p>Host</p>",
-          "example": "10.0.2.193",
+          "example": "redis.example.com",
           "member": "string",
           "name": "Host",
           "output_required": false,
@@ -4754,6 +5607,89 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWSemanticCacheConfig": {
+      "document": "语义缓存配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>开启语义缓存</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义相似度</p>",
+          "example": "0",
+          "member": "float",
+          "name": "SimilarityThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大token距离</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "MaxTokenDistance",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存超时时间</p><p>单位：秒</p>",
+          "example": "180",
+          "member": "int64",
+          "name": "TTL",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>vdb 配置</p>",
+          "example": "无",
+          "member": "AIGWVDBConfig",
+          "name": "VDBConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义缓存配置类型</p><p>枚举值：</p><ul><li>ES： ES</li><li>VDB： VDB</li></ul>",
+          "example": "ES",
+          "member": "string",
+          "name": "VectorStoreType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ES 配置信息</p>",
+          "example": "无",
+          "member": "AIGWESConfig",
+          "name": "ESConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -5101,6 +6037,89 @@
       ],
       "usage": "both"
     },
+    "AIGWVDBConfig": {
+      "document": "vdb 配置信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>请求地址</p>",
+          "example": "**.*.*.***",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API key</p>",
+          "example": "Zc8PCYWzMOoQrIimUTAuQzjOvl3X7bxhy0a1lJo5",
+          "member": "string",
+          "name": "ApiKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>vdb 数据库</p>",
+          "example": "aigw",
+          "member": "string",
+          "name": "Database",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>vdb 账号</p>",
+          "example": "root",
+          "member": "string",
+          "name": "Account",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>向量数据库类型</p><p>枚举值：</p><ul><li>ExternalVDB： 固定为外部VDB集群</li></ul>",
+          "example": "ExternalVDB",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>VDB 引用ID</p>",
+          "example": "f3b3fe96-5977-478b-a719-f0dc4fb45fcb",
+          "member": "string",
+          "name": "VDBConfigId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>VDB 引用配置名称</p>",
+          "example": "vdb-test",
+          "member": "string",
+          "name": "VDBConfigName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AddCloudNativeAPIGatewayConsumerGroupAuthRequest": {
       "document": "AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体",
       "members": [
@@ -5199,6 +6218,124 @@
           "name": "Result",
           "output_required": true,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ApplyCloudNativeAPIGatewayLLMCacheRequest": {
+      "document": "ApplyCloudNativeAPIGatewayLLMCache请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "4896c4fa22b242a4b1ae3839f2698496",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确缓存配置</p>",
+          "example": "无",
+          "member": "AIGWExactCacheConfig",
+          "name": "ExactCache",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语义缓存配置</p>",
+          "example": "无",
+          "member": "AIGWSemanticCacheConfig",
+          "name": "SemanticCache",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启缓存隔离</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableCacheIsolation",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存隔离维度</p><p>枚举值：</p><ul><li>Consumer：按消费者隔离</li><li>ConsumerGroup：按消费者组隔离</li></ul>",
+          "example": "Consumer",
+          "member": "string",
+          "name": "CacheIsolationDimension",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>只缓存成功的请求</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CacheOnlySuccess",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存请求头</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CacheHeaderIndicator",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "ApplyCloudNativeAPIGatewayLLMCacheResponse": {
+      "document": "ApplyCloudNativeAPIGatewayLLMCache返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否创建成功</p>",
+          "example": "无",
+          "member": "AIGWCommonResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -5816,7 +6953,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "对应的id 值",
+          "document": "<p>对应的id 值</p>",
           "example": "consumer-xxx",
           "member": "string",
           "name": "ID",
@@ -5827,7 +6964,7 @@
         },
         {
           "disabled": false,
-          "document": "是否成功",
+          "document": "<p>是否成功</p>",
           "example": "true",
           "member": "bool",
           "name": "Success",
@@ -6790,6 +7927,79 @@
         }
       ],
       "usage": "both"
+    },
+    "CheckCloudNativeAPIGatewayAIQuotaConflictRequest": {
+      "document": "CheckCloudNativeAPIGatewayAIQuotaConflict请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "gateway-01f976d0",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>",
+          "example": "Consumer",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总token</li><li>Cost： 成本</li></ul>",
+          "example": "RequestCount",
+          "member": "string",
+          "name": "QuotaType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。",
+          "example": "Day",
+          "member": "string",
+          "name": "PeriodUnit",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源 ID。Consumer 传消费者 ID；ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>",
+          "example": "6353c1c3-296b-4572-8669-6bec7d4273b8",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CheckCloudNativeAPIGatewayAIQuotaConflictResponse": {
+      "document": "CheckCloudNativeAPIGatewayAIQuotaConflict返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否冲突</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CheckCloudNativeAPIGatewayMCPRouteMatchRequest": {
       "document": "CheckCloudNativeAPIGatewayMCPRouteMatch请求参数结构体",
@@ -8257,6 +9467,160 @@
         }
       ],
       "usage": "out"
+    },
+    "CreateCloudNativeAPIGatewayAIQuotaRequest": {
+      "document": "CreateCloudNativeAPIGatewayAIQuota请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例 id</p>",
+          "example": "gateway-a1dbcacf",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>",
+          "example": "Consumer",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token总数</li><li>Cost： 成本</li></ul>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "QuotaType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>",
+          "example": "Day",
+          "member": "string",
+          "name": "PeriodUnit",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者 ID。ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>",
+          "example": "fd2fc7a2-badb-4508-8080-4e416ba42225",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启动</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "QuotaLimit",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul><p>Scope=Specified场景，强制为Reject</p>",
+          "example": "AllowOverage",
+          "member": "string",
+          "name": "ExceedAction",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存是否计入</p>",
+          "example": "Full",
+          "member": "string",
+          "name": "CacheHitStat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度下某配额资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某配额资源的全部子资源</li><li>Specified： 某配额资源的指定子资源</li></ul><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "Scope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度下的配额资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>",
+          "example": "ModelService",
+          "member": "string",
+          "name": "SubResourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度下的配额资源的子资源信息列表</p>",
+          "example": "无",
+          "member": "AIGWQuotaSubItem",
+          "name": "SubResources",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SetExceedPercentage",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "ExceedPercentage",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayAIQuotaResponse": {
+      "document": "CreateCloudNativeAPIGatewayAIQuota返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建结果</p>",
+          "example": "无",
+          "member": "CNAPIGwCreateCommonResult",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateCloudNativeAPIGatewayAIServiceSourceRequest": {
       "document": "CreateCloudNativeAPIGatewayAIServiceSource请求参数结构体",
@@ -11927,6 +13291,42 @@
       ],
       "usage": "out"
     },
+    "DeleteCloudNativeAPIGatewayAIQuotaRequest": {
+      "document": "DeleteCloudNativeAPIGatewayAIQuota请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例Id</p>",
+          "example": "gateway-4a133c03",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额id</p>",
+          "example": "c4db7b5c-6de3-4597-a03f-b3ee9de5be2d",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayAIQuotaResponse": {
+      "document": "DeleteCloudNativeAPIGatewayAIQuota返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteCloudNativeAPIGatewayAIServiceSourceRequest": {
       "document": "DeleteCloudNativeAPIGatewayAIServiceSource请求参数结构体",
       "members": [
@@ -12097,6 +13497,51 @@
     },
     "DeleteCloudNativeAPIGatewayIPRestrictionResponse": {
       "document": "DeleteCloudNativeAPIGatewayIPRestriction返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayLLMCacheRequest": {
+      "document": "DeleteCloudNativeAPIGatewayLLMCache请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "4896c4fa22b242a4b1ae3839f2698496",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayLLMCacheResponse": {
+      "document": "DeleteCloudNativeAPIGatewayLLMCache返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -12416,6 +13861,170 @@
     "DeleteCloudNativeAPIGatewaySecretKeyResponse": {
       "document": "DeleteCloudNativeAPIGatewaySecretKey返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIGWConsumerGroupAIQuotaAllocationRequest": {
+      "document": "DescribeAIGWConsumerGroupAIQuotaAllocation请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例Id</p>",
+          "example": "gateway-example",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>",
+          "example": "00000000-0000-4000-8000-000000000012",
+          "member": "string",
+          "name": "ConsumerGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额类型：RequestCount、TotalToken、Cost。</p>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "QuotaType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>",
+          "example": "Month",
+          "member": "string",
+          "name": "PeriodUnit",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIGWConsumerGroupAIQuotaAllocationResponse": {
+      "document": "DescribeAIGWConsumerGroupAIQuotaAllocation返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>查询消费者组配额分配建议结果</p>",
+          "example": "无",
+          "member": "AIGWConsumerGroupAIQuotaAllocationResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIGWConsumerGroupAIQuotaListRequest": {
+      "document": "DescribeAIGWConsumerGroupAIQuotaList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例Id</p>",
+          "example": "gateway-example",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>",
+          "example": "00000000-0000-4000-8000-000000000012",
+          "member": "string",
+          "name": "ConsumerGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关系范围。CurrentAndAncestors：当前组及沿全部父边可达的祖先；DescendantsAndDirectConsumers：沿全部子边可达的所有后代组，以及本组存在且未软删除的全部直属消费者，不含后代组成员。自定义和同步组织均不按 IsPrimary 筛选，重复资源按类型和 UUID 去重。</p>",
+          "example": "CurrentAndAncestors",
+          "member": "string",
+          "name": "RelationType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页规则数，必填，范围 1～100。</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>可选，RequestCount、TotalToken、Cost；省略查询全部类型。</p>",
+          "example": "TotalToken",
+          "member": "string",
+          "name": "QuotaType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。 可选，省略查询全部周期。</p>",
+          "example": "Day",
+          "member": "string",
+          "name": "PeriodUnit",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警等级过滤，可选 Normal、Warning、NearLimit、Exceeded，最多 4 项。仅过滤列表，不影响全范围 AlarmStatistics。</p>",
+          "example": "[\"Normal\"]",
+          "member": "string",
+          "name": "AlarmLevels",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量，可选，默认 0，不能小于 0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIGWConsumerGroupAIQuotaListResponse": {
+      "document": "DescribeAIGWConsumerGroupAIQuotaList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>查询消费者组关联配额列表结果</p>",
+          "example": "无",
+          "member": "AIGWConsumerGroupAIQuotaListResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -13543,6 +15152,153 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheListRequest": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页大小</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheListResponse": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCacheList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>请求结果</p>",
+          "example": "无",
+          "member": "AIGWLLMCacheConfigList",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCacheOverview请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCacheOverview返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI缓存配置汇总信息</p>",
+          "example": "无",
+          "member": "AIGWLLMCacheConfigStatistics",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheRequest": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCache请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4eeb0d55",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "4896c4fa22b242a4b1ae3839f2698496",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMCacheResponse": {
+      "document": "DescribeCloudNativeAPIGatewayLLMCache返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI缓存配置</p>",
+          "example": "无",
+          "member": "AIGWLLMCacheConfig",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -16309,7 +18065,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否启用 IP 黑白名单</p>",
+          "document": "<p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>",
           "example": "true",
           "member": "bool",
           "name": "Enable",
@@ -16328,7 +18084,7 @@
         {
           "disabled": false,
           "document": "<p>IP 或 CIDR 列表，每项须为合法 IP/CIDR（支持 IPv4/IPv6），长度 [1,400]</p>",
-          "example": "[\"127.0.0.1/8\"]",
+          "example": "[\"1**.*.*.*/24\"]",
           "member": "string",
           "name": "AddressList",
           "required": false,
@@ -16348,6 +18104,151 @@
           "name": "Result",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayAIQuotaRequest": {
+      "document": "ModifyCloudNativeAPIGatewayAIQuota请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例Id</p>",
+          "example": "gateway-4a133c03",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额id</p>",
+          "example": "c4db7b5c-6de3-4597-a03f-b3ee9de5be2d",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token 数</li><li>Cost： 成本</li></ul>",
+          "example": "RequestCount",
+          "member": "string",
+          "name": "QuotaType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额周期单位</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li></ul>",
+          "example": "Day",
+          "member": "string",
+          "name": "PeriodUnit",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "QuotaLimit",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>",
+          "example": "Reject",
+          "member": "string",
+          "name": "ExceedAction",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存是否计入</p>",
+          "example": "Full",
+          "member": "string",
+          "name": "CacheHitStat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>某资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某资源的全部子资源</li><li>Specified： 某资源的指定子资源</li></ul><p>默认值：All</p><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "Scope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名称</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul>",
+          "example": "ModelService",
+          "member": "string",
+          "name": "SubResourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>子资源信息</p>",
+          "example": "无",
+          "member": "AIGWQuotaSubItem",
+          "name": "SubResources",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SetExceedPercentage",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "ExceedPercentage",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayAIQuotaResponse": {
+      "document": "ModifyCloudNativeAPIGatewayAIQuota返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改配额响应结果</p>",
+          "example": "无",
+          "member": "AIGWModifyAIQuotaResult",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {

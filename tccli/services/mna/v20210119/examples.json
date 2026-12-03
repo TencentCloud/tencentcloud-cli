@@ -27,8 +27,8 @@
     "AddDevice": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddDevice\n<公共请求参数>\n\n{\n    \"DeviceName\": \"mna-test1\",\n    \"Remark\": \"mna-test1\",\n    \"DataKey\": \"mna-test1\",\n    \"Encrypted\": \"false\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"527cc5c7-0413-33e9-2adc-632e0f6a9dff\",\n        \"DeviceId\": \"mna-test1\",\n        \"DataKey\": \"dasdfrfwer32e4r\",\n        \"Signature\": \"dasdfrfwer32e4r\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddDevice\n<公共请求参数>\n\n{\n    \"DeviceName\": \"mna-test-1202\",\n    \"Encrypted\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"DataKey\": \"MzMxZTFiYTc0NTc5OTU4Nzg2ODk0MDY5NzZtbmEtdGVzdC******\",\n        \"DeviceId\": \"mna-zf99n2e***\",\n        \"Signature\": \"\",\n        \"RequestId\": \"77cee527-5419-4105-8612-7b5cf410a2dd\"\n    }\n}",
         "title": "新建设备"
       }
     ],
@@ -36,7 +36,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddGateway\n<公共请求参数>\n\n{\n    \"ClusterId\": \"cluster-vpqultrhw6\",\n    \"Username\": \"jacky\",\n    \"Password\": \"Qjlzjl****\",\n    \"GatewayIp\": \"11.***.108.242\",\n    \"RegionId\": \"ap-chengdu\"\n}",
-        "output": "{\n    \"Response\": {\n        \"GatewayId\": \"mpgw-rp6tfdfpqp\",\n        \"RegisterCenterUrl\": \"reg-rest-****.multipath.tencent-cloud.com:9300\",\n        \"TelemetryUrl\": \"21.0.21.***:65002\",\n        \"Token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTdGFuZGFyZENsYWltcyI6eyJpYXQiOjE3ODUxNTY2MDEuNjE3MjM5LCJuYmYiOjE3ODUxNTY2MDEuNjE3MjR9LCJ******joibXBndy1ycDZ0ZmRmcHFwIiwibWdtdElwIjoiMTEuMTQxLjEwOC4yNDIifQ.etq0nOn1x0F59lXl3vBsiHx0b6HO0NtkQrd9Q6nZFbQ\",\n        \"RequestId\": \"fac62d02-a63c-4c67-a528-3cca18ed44c6\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"GatewayId\": \"mpgw-rp6tfdfpqp\",\n        \"RegisterCenterUrl\": \"reg-rest-****.multipath.tencent-cloud.com:9300\",\n        \"TelemetryUrl\": \"21.0.21.***:65002\",\n        \"Token\": \"ey*********************************************************************************************************************************************************************************************************************************************\",\n        \"RequestId\": \"fac62d02-a63c-4c67-a528-3cca18ed44c6\"\n    }\n}",
         "title": "添加网关"
       }
     ],
@@ -146,13 +146,13 @@
       {
         "document": "下载活跃设备数量统计",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DownloadActiveDeviceCount\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"FilePath\": \"https://mpacc-1258344699.cos.ap-shanghai.myqcloud.com/statistics/mna_260126599_0_0_0__0.xlsx?x-cos-security-token=jU68plXgF9W2J2H1S65dWj5M92L4MYMaf02473be536abf52ddcf763a1f79d6ec3NtRhuCR7PprnY_BKjWs7IsQ65PACR3wCtoUlGvOOZGhvB7Oc8qNmSVExV2NkLY3p5x1kjEyZFldksTI9r5yXdW0rSTmlm_s2K4dgR0EWjjtFqNRHLczvIiSXX1K6uDAkiIhEIws-J3Y7VspAMumqJ7mR4L4Jim-zg7Hrrm9vD8zmE7w1k2v4a0fJbRe1NexAxD1sSRMFQnTumyVOliMPePO9p68NchKQjkmTGljZ1W8Epm-XmMR5l-gPlCY_CidmiVf0IrUXcw7mVHToePuaA&q-sign-algorithm=sha1&q-ak=AKID6dc7I7lfGY9lYY2dfzXSI0aO229ZuxrCCHmT55tQUxG2koB2icMWbsGKt9-GtHAV&q-sign-time=1789025741%3B1789029341&q-key-time=1789025741%3B1789029341&q-header-list=host&q-url-param-list=x-cos-security-token&q-signature=645a953502789db6e4a3d2a441d36a92b7139***\",\n        \"RequestId\": \"5f5ada8a-c001-4f4c-a106-2e1b446a482f\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"FilePath\": \"http***/mpacc-***8*****9.cos.ap-s*a****i.myqcloud.c**/statis***s/*n****01********0_0__0.*lsx***********r*ty-**ken=jU68pl**F****2H1S*5dW**M***4**M*f02*****536a*f52********1f79d6e******uCR7P****_BKjW*7Is*65PACR*********O*Z**vB7Oc****SVExV*Nk***p******yZ**dksTI9r5yXd**rSTm**_**K4dgR*****tFqNRHL****iSXX1*6uDAk*Ih*****J3Y7VspAMu**********im-zg7Hrrm9vD8zmE*********************1sSRMF************************jkmTGl************R********_CidmiVf0I**************aA&q-sign-alg***t************=A*******I7l*************I0******uxrCCH*****Q**G2ko****************AV&q-s****time=1789025741%3B17890****1&****y*******789025741**B1789*****1********r-list=hos*****************t*******s************n&q-s***a**************278****************************\",\n        \"RequestId\": \"5f5ada8a-c001-4f4c-a106-2e1b446a482f\"\n    }\n}",
         "title": "下载活跃设备数量统计"
       },
       {
         "document": "下载指定应用活跃设备数量统计",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DownloadActiveDeviceCount\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"app-zdsbik***e\"\n}",
-        "output": "{\n    \"Response\": {\n        \"FilePath\": \"https://mpacc-1258344699.cos.ap-shanghai.myqcloud.com/statistics/mna_260126599_0_0_0_app-zdsbikjxye_0.xlsx?x-cos-security-token=jU68plXgF9W2J2H1S65dWj5M92L4MYMa2cee5338cec43a7fcdf6e26113ca72713NtRhuCR7PprnY_BKjWs7PDAdUqfAt-ZcTRfPzMVUEYLUvwokkq0DLIo4JRwG3xWTDAiIYrN3cn0vIOgCBl6lPh6C32yvnXe7CYZOxYfkN9AwyY7dOCoGo_6gPGhqFDqRkYePczlzAn-T2nw7lLq6jpJwcGqjOg-f848dU0N4MjM9tfwkyMbeqnvjF9FCAPhUmsOAgN5btgq4xjOL6DbKBAOGEEMRYzvCDll0ZbH181PEhefLKwap6R_8b2Rx0iMpfvcyrFpFh_dXXqH4I0uYg&q-sign-algorithm=sha1&q-ak=AKIDE3f-9xNAn3Wr3onltY-A-KDWm55BDEz59qt0v-hXO9rcgb4-VGpzWheGVSK6SpmT&q-sign-time=1789025768%3B1789029368&q-key-time=17890257*****1789029368&q-header-list=host&q-url-param-list=x-cos-security-token&q-signature=6cf33f214ae8c10588415ab8820b17b7765b****\",\n        \"RequestId\": \"d798fe11-7809-4319-a686-79887f932424\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"FilePath\": \"https:/*mpacc-1258344699.cos.ap**ha*g**i**y***o*d**om/statis****/*na_*****659*****_0_ap***d***k*xye***xls*?*****-sec*ri********=j****l*g******H1*6*d*j5*9****YMa2c******c****a7f***6*2****c**2****t*h*C***prn******s7P**************P*MV*E*L*v***kq*DLI**J*****W**A*IYr*3***v******6l******y**X*7CYZO**f**********C*Go_***GhqFDqR***P***z**-******L**j*J*cGqj*********0*4****tfw****eq**jF9FC******O******g***jO*****BA**E*MR**v*Dl*0*b****P***f****p6*_***R****p**cy*Fp****X*q*4I0*************g****h*=****&q-a**********9************Y-A-KD**5**DE*59**0*-hX****gb4-VG*****G*S****m*&*-**g*-**m**1789*******3B*******368*q*k*y-time=17890257**************8&q-he********t*h**t&****l-param-lis****c**-se**ri*********q-sign**ure=**********e8c10588415ab**20b1**776******\",\n        \"RequestId\": \"d798fe11-7809-4319-a686-79887f932424\"\n    }\n}",
         "title": "按应用下载活跃设备数量统计"
       }
     ],
@@ -182,7 +182,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetCustomerGatewayClusterList\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"ClusterList\": [\n            {\n                \"ClusterId\": \"clust********trhw6\",\n                \"ClusterName\": \"jacky-******luster\",\n                \"CreateTime\": 1785132647,\n                \"GatewayList\": [\n                    {\n                        \"CreateTime\": 1785144,\n                        \"GatewayId\": \"mpgw******b4u11\",\n                        \"GatewayIp\": \"21.0.***.246\",\n                        \"GatewayName\": \"multi***********t1-0\",\n                        \"InstanceSize\": 4,\n                        \"RegisterCenterUrl\": \"reg-*********.multipath.tencent-cloud.com:9300\",\n                        \"Status\": 1,\n                        \"TelemetryUrl\": \"21.0.21.***:65002\",\n                        \"Token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTdGFuZGFyZENsYWltcyI6eyJpYX****************************************************************************************************************************************JReE6p4S73tdcs1YFJ2UIc-U6YidE-yk6V-4\",\n                        \"Username\": \"j***y\"\n                    }\n                ],\n                \"InstanceCount\": 1,\n                \"PublicIp\": \"39.156.***.229:443\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"31159f39-3adc-45cb-87ab-d946abe27067\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ClusterList\": [\n            {\n                \"ClusterId\": \"clust********trhw6\",\n                \"ClusterName\": \"jacky-******luster\",\n                \"CreateTime\": 1785132647,\n                \"GatewayList\": [\n                    {\n                        \"CreateTime\": 1785144,\n                        \"GatewayId\": \"mpgw******b4u11\",\n                        \"GatewayIp\": \"21.0.***.246\",\n                        \"GatewayName\": \"multi***********t1-0\",\n                        \"InstanceSize\": 4,\n                        \"RegisterCenterUrl\": \"reg-*********.multipath.tencent-cloud.com:9300\",\n                        \"Status\": 1,\n                        \"TelemetryUrl\": \"21.0.21.***:65002\",\n                        \"Token\": \"ey**************************I*************G*******E******cy****J*******************************************************************************************************************************************J**********************U6***E-*****4\",\n                        \"Username\": \"j***y\"\n                    }\n                ],\n                \"InstanceCount\": 1,\n                \"PublicIp\": \"39.156.***.229:443\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"31159f39-3adc-45cb-87ab-d946abe27067\"\n    }\n}",
         "title": "查询所有集群"
       }
     ],
@@ -279,9 +279,9 @@
     "GetFlowStatisticByRegion": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetFlowStatisticByRegion\n<公共请求参数>\n\n{\n    \"BeginTime\": 0,\n    \"EndTime\": 0,\n    \"Type\": 0,\n    \"TimeGranularity\": 0,\n    \"AccessRegion\": \"MC\",\n    \"GatewayType\": 0\n}",
-        "output": "{\n    \"Response\": {\n        \"NetDetails\": [\n            {\n                \"Current\": 0,\n                \"Time\": \"1735259400\"\n            }\n        ],\n        \"MaxValue\": 0,\n        \"AvgValue\": 0,\n        \"TotalValue\": 0,\n        \"RequestId\": \"bd89e515-20b4-445b-a88d-7355e76f8d22\"\n    }\n}",
-        "title": "正常场景"
+        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetFlowStatisticByRegion\n<公共请求参数>\n\n{\n    \"BeginTime\": 1793862048,\n    \"EndTime\": 1796281479,\n    \"Type\": 1,\n    \"TimeGranularity\": 1,\n    \"GatewayType\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"AvgValue\": 516218546,\n        \"MaxValue\": 585178380,\n        \"NetDetails\": [\n            {\n                \"Current\": 585178380,\n                \"Time\": \"1795766400\"\n            }\n        ],\n        \"TotalValue\": 1032437092,\n        \"RequestId\": \"f81c4a85-9f5f-4870-adab-89ce118f9ede\"\n    }\n}",
+        "title": "查询公有云小时粒度数据"
       }
     ],
     "GetGatewayList": [
@@ -295,8 +295,8 @@
     "GetGroupDetail": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetGroupDetail\n<公共请求参数>\n\n{\n    \"GroupId\": \"cliGrp-xf8rboasb\",\n    \"PageSize\": \"10\",\n    \"PageNumber\": \"1\"\n}",
-        "output": "{\n    \"Response\": {\n        \"GroupInfo\": {\n            \"GroupId\": \"cliGrp-xf8rboasb\",\n            \"GroupName\": \"groupname\",\n            \"CreateTime\": \"1711076263000\",\n            \"UpdateTime\": \"1711076263000\",\n            \"Description\": \"GetGroupDetail描述\",\n            \"DeviceNum\": 0\n        },\n        \"DeviceInfos\": [\n            {\n                \"DeviceId\": \"mna-detr244\",\n                \"DeviceName\": \"name\",\n                \"CreateTime\": \"1711076263000\",\n                \"LastTime\": \"1711076263000\",\n                \"Remark\": \"mark\",\n                \"AccessScope\": 0,\n                \"LicensePayMode\": 0,\n                \"Payer\": 0,\n                \"GroupId\": \"cliGrp-xf8rboasb\",\n                \"GroupName\": \"name2\"\n            }\n        ],\n        \"Length\": 0,\n        \"TotalPage\": 0,\n        \"RequestId\": \"fd429f79-9914-46e7-94c3-c0695ee1c8b9\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetGroupDetail\n<公共请求参数>\n\n{\n    \"GroupId\": \"cliGrp-16kopo5q9o\",\n    \"PageSize\": 10,\n    \"PageNumber\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"DeviceInfos\": [\n            {\n                \"AccessClustersSource\": \"Device\",\n                \"AccessScope\": 0,\n                \"AllowedClusterIds\": [\n                    \"cluster-cqdor7tm2d\"\n                ],\n                \"AllowedRegions\": [],\n                \"CreateTime\": \"1778583375000\",\n                \"DeviceId\": \"mna-5l867k3wb0\",\n                \"DeviceName\": \"test-anqi\",\n                \"FlowTrunc\": 0,\n                \"GroupId\": \"\",\n                \"GroupName\": \"\",\n                \"LastTime\": \"0\",\n                \"LicensePayMode\": 0,\n                \"Payer\": 0,\n                \"Remark\": \"\",\n                \"Sn\": \"\",\n                \"Vendor\": \"\"\n            }\n        ],\n        \"GroupInfo\": {\n            \"AccessClustersConfigured\": 0,\n            \"AllowedClusterIds\": [],\n            \"CreateTime\": \"1795330744000\",\n            \"Description\": \"salmondlu-test-des\",\n            \"DeviceNum\": 3,\n            \"GroupId\": \"cliGrp-16kopo5q9o\",\n            \"GroupName\": \"salmondlu-test\",\n            \"UpdateTime\": \"1795422072000\"\n        },\n        \"Length\": 3,\n        \"TotalPage\": 1,\n        \"RequestId\": \"2a13130c-bad5-4f06-b0a4-36e53aee4ddc\"\n    }\n}",
         "title": "示例1"
       }
     ],
@@ -311,8 +311,8 @@
     "GetHardwareInfo": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetHardwareInfo\n<公共请求参数>\n\n{\n    \"Vendor\": \"kainan\",\n    \"SN\": \"123321\"\n}",
-        "output": "{\n    \"Response\": {\n        \"LicensePayMode\": 0,\n        \"Payer\": 1,\n        \"RequestId\": \"e7c277b9-690f-46a3-910e-09b3aae1ee94\",\n        \"SN\": \"123321\",\n        \"Vendor\": \"kainan\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetHardwareInfo\n<公共请求参数>\n\n{\n    \"Vendor\": \"JACKY\",\n    \"SN\": \"mnatest1203\"\n}",
+        "output": "{\n    \"Response\": {\n        \"LicensePayMode\": 0,\n        \"Payer\": 0,\n        \"SN\": \"mnatest1203\",\n        \"Vendor\": \"JACKY\",\n        \"RequestId\": \"d4c1d852-abcf-4898-9f93-3b7fc6d2a2b5\"\n    }\n}",
         "title": "获取硬件设备信息"
       }
     ],
@@ -336,7 +336,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetMonitorDataByName\n<公共请求参数>\n\n{\n    \"DeviceName\": \"test0916\",\n    \"BeginTime\": 1757865600,\n    \"EndTime\": 1758544927\n}",
-        "output": "{\n    \"Response\": {\n        \"FilePath\": \"https://mpacc-1258344699.cos.ap-shanghai.myqcloud.com/statistics/test0916-2025-09-15%2000%3A00-2025-09-22%2020%3A42.xlsx?x-cos-security-token=jbHT6Au3IyqAzImDJ7OdTkQ4p9KEM7na6ee3e51e8ec37e302783895fd151f13bZ7AsI8iUE1m3lkPZvh4nES34VFP_i5h8Rzc-ktTG4qsVkp4OA2R-eYxnBlRvLSzBFnBXkp-3_AXZPcJVZl9BnR3nmGzyHVuy0pdQXvgFonpYl9R8zg8PmcrKg5xn60WXalm0xkYbEeZYNFFWaUWTI_h0BX4vbm3XxDp-GQ6Q_OADCi_H4kT-uakfDE6fnt8SrP7qlHVLTfLCOTSqvNoaT4sjXmIaR356TIOZQ5D64TN9ifsHu3QFyAHkbZFTwMzmDOHaJEY1OTwDmFO9S3SosA&q-sign-algorithm=sha1&q-ak=AKID-oMDWX77h9wxXqhV_3kJcRLY4WsmvmWtWtvi8wVyjzOZl8sJnnhW0Y77Hra_tbJy&q-sign-time=1758545263%3B1758548863&q-key-time=1758545263%3B1758548863&q-header-list=host&q-url-param-list=x-cos-security-token&q-signature=26276e2bab1c468111b665d2d2a491643dda356e\",\n        \"RequestId\": \"999228ed-2113-4431-8162-de82508419fd\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"FilePath\": \"https:***************6*****s.****ha*g******q*l*u*.****statist***/t*st09*6-**2*********0****A00*2025************3****xl**\",\n        \"RequestId\": \"999228ed-2113-4431-8162-de82508419fd\"\n    }\n}",
         "title": "根据DeviceName（test0916）获取监控数据文件下载链接"
       }
     ],
@@ -376,7 +376,7 @@
       {
         "document": "获取流量统计数据",
         "input": "POST / HTTP/1.1\nHost: mna.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetStatisticData\n<公共请求参数>\n\n{\n    \"EndTime\": 1659514692,\n    \"DeviceId\": \"mna-test1\",\n    \"TimeGranularity\": 1,\n    \"BeginTime\": 1659513692,\n    \"AccessRegion\": \"MC\",\n    \"GatewayType\": 0\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"test-req\",\n        \"FilePath\": \"http://geekyang-cos-1257943044.cos-internal.ap-guangzhou.tencentcos.cn/test/175527768616861696.xlsx\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"test-req\",\n        \"FilePath\": \"http:******************************************************************************************xlsx\"\n    }\n}",
         "title": "获取指定id的设备流量用量统计文件"
       }
     ],

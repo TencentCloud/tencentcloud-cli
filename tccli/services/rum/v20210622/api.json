@@ -17026,7 +17026,7 @@
         {
           "disabled": false,
           "document": "<p>应用 ID</p>",
-          "example": "5",
+          "example": "14",
           "member": "string",
           "name": "AppId",
           "required": true,
@@ -17035,7 +17035,7 @@
         {
           "disabled": false,
           "document": "<p>开始时间，毫秒时间戳</p>",
-          "example": "1788852300000",
+          "example": "1796224200000",
           "member": "int64",
           "name": "StartTime",
           "required": true,
@@ -17044,7 +17044,7 @@
         {
           "disabled": false,
           "document": "<p>结束时间，毫秒时间戳，必须大于 StartTime</p>",
-          "example": "1791858780000",
+          "example": "1796224800000",
           "member": "int64",
           "name": "EndTime",
           "required": true,
@@ -17053,7 +17053,7 @@
         {
           "disabled": false,
           "document": "<p>任务 ID。不传表示不过滤。</p>",
-          "example": "1",
+          "example": "24",
           "member": "string",
           "name": "TaskId",
           "required": true,
@@ -17062,7 +17062,7 @@
         {
           "disabled": false,
           "document": "<p>拨测批次 ID</p>",
-          "example": "6b37f3fe-0b2c-43c5-8bc1-a8cad1a60202",
+          "example": "a695d5f2-08f2-4c8a-d41d-285431a068be",
           "member": "string",
           "name": "TaskSessionId",
           "required": true,
@@ -17149,7 +17149,7 @@
         {
           "disabled": false,
           "document": "<p>任务 ID</p>",
-          "example": "1",
+          "example": "24",
           "member": "string",
           "name": "TaskId",
           "output_required": true,
@@ -17159,7 +17159,7 @@
         {
           "disabled": false,
           "document": "<p>任务名称</p>",
-          "example": "capi-selftest-0930-mod",
+          "example": "中文 TEST Demo TCP · electron",
           "member": "string",
           "name": "TaskName",
           "output_required": true,
@@ -17169,7 +17169,7 @@
         {
           "disabled": false,
           "document": "<p>拨测批次 ID</p>",
-          "example": "6b37f3fe-0b2c-43c5-8bc1-a8cad1a60202",
+          "example": "a695d5f2-08f2-4c8a-d41d-285431a068be",
           "member": "string",
           "name": "TaskSessionId",
           "output_required": true,
@@ -17179,7 +17179,7 @@
         {
           "disabled": false,
           "document": "<p>批次开始时间，毫秒时间戳</p>",
-          "example": "1791444282154",
+          "example": "1796224211839",
           "member": "int64",
           "name": "StartTime",
           "output_required": true,
@@ -17189,7 +17189,7 @@
         {
           "disabled": false,
           "document": "<p>所属用户会话 ID</p>",
-          "example": "bbd4851f-d07b-4de0-ad5a-3d04f68e3f84",
+          "example": "c212dd428195a6c1cb934fa8503b2739",
           "member": "string",
           "name": "SessionId",
           "output_required": true,
@@ -17209,7 +17209,7 @@
         {
           "disabled": false,
           "document": "<p>平均时延，单位毫秒</p>",
-          "example": "132.1",
+          "example": "0.6",
           "member": "float",
           "name": "AvgDuration",
           "output_required": true,
@@ -17219,7 +17219,7 @@
         {
           "disabled": false,
           "document": "<p>客户端平台</p>",
-          "example": "android",
+          "example": "electron",
           "member": "string",
           "name": "Platform",
           "output_required": true,
@@ -17239,7 +17239,7 @@
         {
           "disabled": false,
           "document": "<p>设备机型</p>",
-          "example": "sdk_gphone64_arm64",
+          "example": "Linux",
           "member": "string",
           "name": "Device",
           "output_required": true,
@@ -17279,7 +17279,7 @@
         {
           "disabled": false,
           "document": "<p>本批次目标 IP</p>",
-          "example": "[\"183.2.172.177\"]",
+          "example": "[\"14.22.7.237\"]",
           "member": "string",
           "name": "TargetIps",
           "output_required": true,
@@ -17297,6 +17297,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>",
+          "example": "Mac OS X",
+          "member": "string",
+          "name": "Os",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -17311,7 +17321,7 @@
         {
           "disabled": false,
           "document": "<p>应用 ID</p>",
-          "example": "5",
+          "example": "14",
           "member": "string",
           "name": "AppId",
           "required": true,
@@ -17320,7 +17330,7 @@
         {
           "disabled": false,
           "document": "<p>开始时间，毫秒时间戳</p>",
-          "example": "1788852300000",
+          "example": "1796224200000",
           "member": "int64",
           "name": "StartTime",
           "required": true,
@@ -17329,7 +17339,7 @@
         {
           "disabled": false,
           "document": "<p>结束时间，毫秒时间戳，必须大于 StartTime</p>",
-          "example": "1791444300000",
+          "example": "1796224800000",
           "member": "int64",
           "name": "EndTime",
           "required": true,
@@ -17338,7 +17348,7 @@
         {
           "disabled": false,
           "document": "<p>任务 ID。不传表示不过滤。</p>",
-          "example": "9",
+          "example": "24",
           "member": "string",
           "name": "TaskId",
           "required": false,
@@ -17452,7 +17462,7 @@
         {
           "disabled": false,
           "document": "<p>满足条件的批次数</p>",
-          "example": "516",
+          "example": "1",
           "member": "int64",
           "name": "TotalCount",
           "output_required": true,
@@ -21720,6 +21730,16 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>",
+          "example": "Mac OS X",
+          "member": "string",
+          "name": "Os",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -21854,6 +21874,16 @@
           "member": "string",
           "name": "Operator",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标探测状态。例如，ok 表示探测成功。</p>",
+          "example": "ok",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }

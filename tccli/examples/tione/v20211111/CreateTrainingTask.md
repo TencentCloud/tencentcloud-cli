@@ -35,7 +35,9 @@ tccli tione CreateTrainingTask --cli-unfold-argument  \
     --Output.Paths cos_test/ \
     --LogEnable False \
     --VpcId vpc-a26qv3af \
-    --SubnetId subnet-m7xhqcyc
+    --SubnetId subnet-m7xhqcyc \
+    --SchedulePolicy.PriorityClass  \
+    --SchedulePolicy.BackOffLimit 0
 ```
 
 Output: 

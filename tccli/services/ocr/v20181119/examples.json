@@ -444,6 +444,26 @@
         "title": "企业基本信息查询"
       }
     ],
+    "QuestionAnswerAgent": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: QuestionAnswerAgent\n<公共请求参数>\n\n{\n    \"ImageUrl\": \"https://ocr-demo-1254418846.cos.ap*********************************SubmitQuestionMarkAgentJob/1.jpeg\",\n    \"EnableCropEnhance\": true\n}",
+        "output": "{\n  \"EventType\": \"ImagePreprocess\",\n  \"EventIndex\": 1,\n  \"RequestId\": \"5786c75d-3b15-4afb-a80f-8b7103d22775\",\n  \"Timestamp\": 1796283137005,\n  \"Method\": \"CropEnhance\",\n  \"Width\": 1076,\n  \"Height\": 1973,\n  \"OrgWidth\": 1080,\n  \"OrgHeight\": 1920,\n  \"Angle\": 0,\n  \"DurationMs\": 852,\n  \"Succeeded\": true\n}",
+        "title": "ImagePreprocess示例"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: QuestionAnswerAgent\n<公共请求参数>\n\n{\n    \"ImageUrl\": \"https://ocr-demo1254418846.cos.ap*********************************SubmitQuestionMarkAgentJob/1.jpeg\",\n    \"EnableCropEnhance\": true\n}",
+        "output": "{\n  \"EventType\": \"Progress\",\n  \"EventIndex\": 2,\n  \"RequestId\": \"5786c75d-3b15-4afb-a80f-8b7103d22775\",\n  \"Timestamp\": 1796283137005,\n  \"Stage\": \"ImagePreprocess\",\n  \"Status\": \"End\",\n  \"DurationMs\": 852,\n  \"ImageUrl\": \"https://aiart-1258344699.cos.ap-guangzhou.myqcloud.com/tmp_images/251138050/5786c75d-3b15-4afb-a80f-8b7103d22775-crop-p0-ba573898932af**************************************************************************************************************************************796284937&q-key-time=1796283137%3B1796284937&q-header-list=host&q-url-param-list=&q-signature=0bad51b03c2c4b289cb7d392af5a7148388fd728\"\n}",
+        "title": "Progress示例"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: QuestionAnswerAgent\n<公共请求参数>\n\n{\n    \"ImageUrl\": \"https://ocr-demo-1254418846.cos.ap*********************************SubmitQuestionMarkAgentJob/1.jpeg\",\n    \"EnableCropEnhance\": true\n}",
+        "output": "{\n  \"EventType\": \"QuestionMarking\",\n  \"EventIndex\": 4,\n  \"RequestId\": \"5786c75d-3b15-4afb-a80f-8b7103d22775\",\n  \"Timestamp\": 1796283142484,\n  \"QuestionInfo\": {\n    \"Angle\": 0,\n    \"Height\": 1973,\n    \"Width\": 1076,\n    \"OrgHeight\": 1920,\n    \"OrgWidth\": 1080,\n    \"ReturnImageUrl\": \"https://aiart-1258344699.cos.ap-guangzhou.myqcloud.com/tmp_images/251138050/5786c75d-3b15-4afb-a80f-8b7103d22775-crop-p0-ba573898932af**************************************************************************************************************************************796284937&q-key-time=1796283137%3B1796284937&q-header-list=host&q-url-param-list=&q-signature=0bad51b03c2c4b289cb7d392af5a7148388fd728\",\n    \"ResultList\": [\n      {\n        \"Question\": [\n          {\n            \"Text\": \"\",\n            \"GroupType\": \"解答题\",\n            \"Index\": 0,\n            \"Coord\": {\n              \"LeftTop\": {\n                \"X\": 67,\n                \"Y\": 142\n              },\n              \"RightTop\": {\n                \"X\": 1074,\n                \"Y\": 142\n              },\n              \"RightBottom\": {\n                \"X\": 1074,\n                \"Y\": 512\n              },\n              \"LeftBottom\": {\n                \"X\": 67,\n                \"Y\": 512\n              }\n            },\n            \"PageIndex\": 1,\n            \"ResultList\": null\n          }\n        ],\n        \"Option\": [],\n        \"Figure\": [],\n        \"Table\": [],\n        \"Answer\": [],\n        \"Parse\": [],\n        \"RightAnswer\": \"\",\n        \"Subject\": \"数学\",\n        \"KnowledgePoints\": [],\n        \"Coord\": [\n          {\n            \"LeftTop\": {\n              \"X\": 67,\n              \"Y\": 142\n            },\n            \"RightTop\": {\n              \"X\": 1074,\n              \"Y\": 142\n            },\n            \"RightBottom\": {\n              \"X\": 1074,\n              \"Y\": 512\n            },\n            \"LeftBottom\": {\n              \"X\": 67,\n              \"Y\": 512\n            }\n          }\n        ],\n        \"CoordPageIndex\": [\n          1\n        ],\n        \"AnswerAnalysis\": \"\",\n        \"Grade\": \"小学\"\n      }\n}",
+        "title": "QuestionMarking示例"
+      }
+    ],
     "QuestionOCR": [
       {
         "document": "",

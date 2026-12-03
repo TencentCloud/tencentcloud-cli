@@ -152,3 +152,36 @@ Output:
 }
 ```
 
+**Example 2: 示例二**
+
+示例二
+
+Input: 
+
+```
+tccli dlc AssignMangedTableProperties --cli-unfold-argument  \
+    --TableBaseInfo.DatabaseName DataLakeCatalog \
+    --TableBaseInfo.TableName default \
+    --TableBaseInfo.DatasourceConnectionName tb002 \
+    --TableBaseInfo.TableComment wd test \
+    --TableBaseInfo.Type table \
+    --TableBaseInfo.TableFormat ICEBERG \
+    --Columns.0.Name col \
+    --Columns.0.Type string
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Properties": [
+            {
+                "Key": "write.metadata.delete-after-commit.enabled",
+                "Value": "true"
+            }
+        ],
+        "RequestId": "a64b2ceb-7d39-4ef3-8f55-edf3a86f1825"
+    }
+}
+```
+

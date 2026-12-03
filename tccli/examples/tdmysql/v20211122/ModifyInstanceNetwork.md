@@ -6,17 +6,17 @@ Input:
 
 ```
 tccli tdmysql ModifyInstanceNetwork --cli-unfold-argument  \
-    --InstanceId tdsql-jv8z8fhl \
-    --VpcId vpc-xxxxxx \
-    --SubnetId subnet-xxxxx \
-    --VipReleaseDelay 24
+    --InstanceId tdsql3-4e8bbc9f \
+    --VpcId vpc-qt844cya \
+    --SubnetId subnet-39yf91zb
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "14f6980a-7fe1-11ea-b896-525400542aa6"
+        "FlowId": 4295065151,
+        "RequestId": "5db26ded-63ca-491e-8c50-2cf659f518c8"
     }
 }
 ```

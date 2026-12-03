@@ -1316,6 +1316,13 @@
       "output": "DescribeTableMetasResponse",
       "status": "online"
     },
+    "DescribeTableMetasWithoutColumn": {
+      "document": "获取不带字段信息的表元数据list",
+      "input": "DescribeTableMetasWithoutColumnRequest",
+      "name": "获取不带字段信息的表元数据list",
+      "output": "DescribeTableMetasWithoutColumnResponse",
+      "status": "online"
+    },
     "DescribeTablePartitions": {
       "document": "查询表的分区详情信息",
       "input": "DescribeTablePartitionsRequest",
@@ -27787,6 +27794,80 @@
       ],
       "type": "object"
     },
+    "DescribeTableMetasWithoutColumnRequest": {
+      "document": "DescribeTableMetasWithoutColumn请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>分页页码</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页大小</p>",
+          "example": "11",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序字段</p>",
+          "example": "无",
+          "member": "OrderField",
+          "name": "OrderFields",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTableMetasWithoutColumnResponse": {
+      "document": "DescribeTableMetasWithoutColumn返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>表元数据</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TableMetaNoColumn",
+          "name": "TableMetas",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总条数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "200",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeTablePartitionsRequest": {
       "document": "DescribeTablePartitions请求参数结构体",
       "members": [
@@ -33755,7 +33836,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤字段名称",
+          "document": "<p>过滤字段名称</p>",
           "example": "SearchWord",
           "member": "string",
           "name": "Name",
@@ -33765,8 +33846,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤值列表",
-          "example": "default",
+          "document": "<p>过滤值列表</p>",
+          "example": "[\"9\"]",
           "member": "string",
           "name": "Values",
           "required": false,
@@ -35488,8 +35569,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据源id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据源id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "65298",
           "member": "string",
           "name": "DatasourceId",
           "output_required": false,
@@ -35498,8 +35579,8 @@
         },
         {
           "disabled": false,
-          "document": "数据源名称\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据源名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "dlc_qm53jpqs",
           "member": "string",
           "name": "DatasourceName",
           "output_required": false,
@@ -35508,8 +35589,8 @@
         },
         {
           "disabled": false,
-          "document": "数据源集群ID\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据源集群ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "DLC_nd90waci_development",
           "member": "string",
           "name": "DatasourceClusterId",
           "output_required": false,
@@ -35518,8 +35599,8 @@
         },
         {
           "disabled": false,
-          "document": "数据源urn\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据源urn</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1315051789ap-beijingDataLakeCatalog",
           "member": "string",
           "name": "DatasourceUrn",
           "output_required": false,
@@ -35528,8 +35609,8 @@
         },
         {
           "disabled": false,
-          "document": "数据源环境\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>数据源环境</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "development",
           "member": "string",
           "name": "DatasourceEnv",
           "output_required": false,
@@ -59126,8 +59207,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "表ID\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "12345",
+          "document": "<p>表ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "A0GSfHUror8VvXhWcAskig",
           "member": "string",
           "name": "TableId",
           "output_required": true,
@@ -59136,8 +59217,8 @@
         },
         {
           "disabled": false,
-          "document": "统计日期\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "2004-05-03T17:30:08+08:00",
+          "document": "<p>统计日期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-06-28T00:00:00+08:00",
           "member": "datetime_iso",
           "name": "DayTime",
           "output_required": false,
@@ -59146,7 +59227,7 @@
         },
         {
           "disabled": false,
-          "document": "表热度\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>表热度</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "222.0",
           "member": "float",
           "name": "Heat",
@@ -59156,7 +59237,7 @@
         },
         {
           "disabled": false,
-          "document": "表热度最大值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>表热度最大值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1000.0",
           "member": "float",
           "name": "MaxHeat",
@@ -60670,13 +60751,829 @@
       ],
       "usage": "out"
     },
+    "TableMetaNoColumn": {
+      "document": "表的元数据信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>表的全局唯一ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "fSci2Pdn2cvYhO_Ak9ZXJA",
+          "member": "string",
+          "name": "TableId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "bz_tab_user_pri",
+          "member": "string",
+          "name": "TableName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>责任人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "张伟",
+          "member": "string",
+          "name": "TableOwnerName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源全局唯一ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "65366",
+          "member": "int64",
+          "name": "DatasourceId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属集群名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "emr-prod-bigdata-01",
+          "member": "string",
+          "name": "ClusterName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "tchouse-d_cdwdoris-9d7uwbco",
+          "member": "string",
+          "name": "DatasourceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "teste",
+          "member": "string",
+          "name": "DatabaseName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表路径</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hive_prod_dw/dw_ods/dwd_user_order_detail_di",
+          "member": "string",
+          "name": "TablePath",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表中文名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "用户订单明细日增表",
+          "member": "string",
+          "name": "TableNameCn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>元数据租户ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700123456",
+          "member": "int64",
+          "name": "MetastoreId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TCHOUSE_D",
+          "member": "string",
+          "name": "MetastoreType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "用户订单明细数据，按天分区，记录订单维度的交易明细信息",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>列分隔符</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\\001",
+          "member": "string",
+          "name": "ColumnSeparator",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储格式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ORC",
+          "member": "string",
+          "name": "StorageFormat",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储量，字节数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "6789",
+          "member": "int64",
+          "name": "StorageSize",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MANAGED_TABLE",
+          "member": "string",
+          "name": "TableType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-01-22T14:55:55+08:00",
+          "member": "datetime_iso",
+          "name": "CreateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近数据变更时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-01-22T15:18:59+08:00",
+          "member": "datetime_iso",
+          "name": "ModifyTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近DDL变更时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-05-18T11:02:00+08:00",
+          "member": "datetime_iso",
+          "name": "DdlModifyTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据最后访问时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-06-29T08:47:00+08:00",
+          "member": "datetime_iso",
+          "name": "LastAccessTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属项目英文名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "bigdata_user_growth",
+          "member": "string",
+          "name": "ProjectName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属数据目录id（可能多个）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"cat_8821\"]",
+          "member": "string",
+          "name": "BizCatalogIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属数据目录（可能多个）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"交易域\"]",
+          "member": "string",
+          "name": "BizCatalogNames",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>true已收藏/false表示未收藏状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasFavorite",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储量，已转为适合的单位展示</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "6.63KB",
+          "member": "string",
+          "name": "StorageSizeWithUnit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "emr-mk8s9x2q",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TCHOUSE_D",
+          "member": "string",
+          "name": "TechnologyType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表英文名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "dwd_user_order_detail_di",
+          "member": "string",
+          "name": "TableNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目Id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1573829461028374",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka Topic 分区数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "12",
+          "member": "string",
+          "name": "Partitions",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka Topic 副本数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "string",
+          "name": "ReplicationFactor",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属项目英中文名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无归属",
+          "member": "string",
+          "name": "ProjectDisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据最后修改时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-06-29T03:15:00+08:00",
+          "member": "datetime_iso",
+          "name": "DataModifyTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "emr-mk8s9x2q",
+          "member": "string",
+          "name": "ClusterId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前用户是否有管理员权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasAdminAuthority",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源展示名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "tchouse-d_cdwdoris-9d7uwbco.teste",
+          "member": "string",
+          "name": "DatasourceDisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "95ytN1Vj5UsHXzbEIwmcVA",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户下对表的收藏总次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "FavoriteCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户下对表的点赞总次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "LikeCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>true已点赞/false表示未点赞状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasLike",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表的资产评分</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TablePropertyScore",
+          "name": "TablePropertyScore",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表的热度值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TableHeat",
+          "name": "TableHeat",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源ownerProjectId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3107266562409504768;525406720499712;3127723743247900672;3127955181587177472;3129101594795778048;3129446484929052672;2803351237108269056;3130243158161129472;3130266233663463424;3134620611897884672;3134596935102136320;3145101322294611968;3197263226677186560",
+          "member": "string",
+          "name": "OwnerProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表负责人ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "u_82910347",
+          "member": "string",
+          "name": "TableOwnerId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>系统源-CLUSTER, DB-自定义源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CLUSTER",
+          "member": "string",
+          "name": "DataSourceCategory",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TABLE",
+          "member": "string",
+          "name": "MetaCrawlType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否视图</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "IsView",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储位置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hdfs://emr-prod-bigdata-01/usr/hive/warehouse/dw_ods.db/dwd_user_order_detail_di",
+          "member": "string",
+          "name": "Location",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生命周期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "365",
+          "member": "int64",
+          "name": "LifeCycleTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>判断是否是分区表1 是 0否</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "IsPartitionTable",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>分区字段 key</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"ds\"]",
+          "member": "string",
+          "name": "PartitionColumns",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>分区时间格式：yyyy-MM-dd</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "yyyyMMdd",
+          "member": "string",
+          "name": "DateFormat",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生命周期-分区保留天数【分区保留策略时有效】</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "365",
+          "member": "int64",
+          "name": "PartitionExpireDays",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>表附属信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TableMetaProperty",
+          "name": "TableProperties",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境，取值 prod或者 dev</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "prod",
+          "member": "string",
+          "name": "Environment",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库模式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "default",
+          "member": "string",
+          "name": "Schema",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联数据眼信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "GovDatasourceInfo",
+          "name": "CollectDatasourceList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>采集任务id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "job_collect_88273",
+          "member": "string",
+          "name": "CollectJobId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>采集任务名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Hive生产源元数据采集任务",
+          "member": "string",
+          "name": "CollectJobName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源urn</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "urn:wedata:hive:emr-mk8s9x2q:dw_ods:dwd_user_order_detail_di",
+          "member": "string",
+          "name": "Urn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否有修改业务权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasBizPermission",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>引擎侧创建人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hadoop",
+          "member": "string",
+          "name": "OwnerByEngine",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户无映射账户，请先完成账户映射后再来申请。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "UserMappingError",
+          "member": "string",
+          "name": "ErrorTips",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否支持select or ddl</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CreateAndDDLSupport",
+          "name": "IfSupportCreateAndDDL",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产来源 历史默认值都是CRAWLER</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "COLLECT",
+          "member": "string",
+          "name": "DataFromType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>引擎侧责任人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hadoop",
+          "member": "string",
+          "name": "EngineOwner",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据分层UUID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "layer_dwd_8f2a4c",
+          "member": "string",
+          "name": "DataLayerUuid",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据分层名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "DWD明细层",
+          "member": "string",
+          "name": "DataLayerName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>字段数量</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "18",
+          "member": "int64",
+          "name": "ColumnCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>权限标记</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "TablePermissionFlag",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "AssetStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产等级</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "20",
+          "member": "int64",
+          "name": "AssetLevel",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产code</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "tbl_fSci2Pdn2cvYhO_Ak9ZXJA",
+          "member": "string",
+          "name": "AssetCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>审批状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pass",
+          "member": "string",
+          "name": "AssetAuditStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>发布时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2024-03-15T10:00:00+08:00",
+          "member": "string",
+          "name": "PublishedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "LabelTag",
+          "name": "TagInfoList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签值选择列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "LabelValueSelection",
+          "name": "LabelValueSelections",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>命名空间 - 对应TC-Catalog</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "wedata_dw",
+          "member": "string",
+          "name": "Namespace",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Catalog来源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TC_CATALOG",
+          "member": "string",
+          "name": "MetaFrom",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>引擎侧创建者</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hadoop",
+          "member": "string",
+          "name": "EngineCreator",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "ProjectStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "TableMetaProperty": {
       "document": "表附加信息",
       "members": [
         {
           "disabled": false,
-          "document": "属性的key\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>属性的key</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MAX_DATA_LENGTH",
           "member": "string",
           "name": "Key",
           "output_required": false,
@@ -60685,8 +61582,8 @@
         },
         {
           "disabled": false,
-          "document": "属性的值\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>属性的值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1768894761",
           "member": "string",
           "name": "Value",
           "output_required": false,
@@ -60838,8 +61735,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "表ID",
-          "example": "12345",
+          "document": "<p>表ID</p>",
+          "example": "bgBz4ALUSdN_yi6qQZWKJw",
           "member": "string",
           "name": "TableId",
           "output_required": true,
@@ -60848,8 +61745,8 @@
         },
         {
           "disabled": false,
-          "document": "统计日期",
-          "example": "2004-05-03T17:30:08+08:00",
+          "document": "<p>统计日期</p>",
+          "example": "2026-04-22T15:17:37+08:00",
           "member": "datetime_iso",
           "name": "DayTime",
           "output_required": true,
@@ -60858,7 +61755,7 @@
         },
         {
           "disabled": false,
-          "document": "表完整性评分",
+          "document": "<p>表完整性评分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Integrity",
@@ -60868,7 +61765,7 @@
         },
         {
           "disabled": false,
-          "document": "表保障性评分",
+          "document": "<p>表保障性评分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Safety",
@@ -60878,7 +61775,7 @@
         },
         {
           "disabled": false,
-          "document": "表及时性评分",
+          "document": "<p>表及时性评分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Timeliness",
@@ -60888,7 +61785,7 @@
         },
         {
           "disabled": false,
-          "document": "表稳定性评分",
+          "document": "<p>表稳定性评分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Stability",
@@ -60898,7 +61795,7 @@
         },
         {
           "disabled": false,
-          "document": "表规范性评分",
+          "document": "<p>表规范性评分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Normative",
@@ -60908,7 +61805,7 @@
         },
         {
           "disabled": false,
-          "document": "资产评分平均分",
+          "document": "<p>资产评分平均分</p>",
           "example": "98.15",
           "member": "float",
           "name": "Average",

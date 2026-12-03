@@ -112,6 +112,14 @@
         "title": "取消用户组资源授权"
       }
     ],
+    "DeleteBusinessResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ioa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBusinessResource\n<公共请求参数>\n\n{\n    \"ServiceId\": [\n        2\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3d6c1c8f-eeec-4c23-b699-6cf7adda899c\"\n    }\n}",
+        "title": "示例1-没有资源数据"
+      }
+    ],
     "DeleteDeliveryServer": [
       {
         "document": "",

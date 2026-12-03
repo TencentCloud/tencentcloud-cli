@@ -11,6 +11,9 @@ Output:
 ```
 {
     "Response": {
+        "ForbiddenTableProperties": [
+            "uin"
+        ],
         "RequestId": "********-****-****-****-00419629123c"
     }
 }

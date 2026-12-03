@@ -6,7 +6,7 @@ Input:
 
 ```
 tccli mna GetGroupDetail --cli-unfold-argument  \
-    --GroupId cliGrp-xf8rboasb \
+    --GroupId cliGrp-16kopo5q9o \
     --PageSize 10 \
     --PageNumber 1
 ```
@@ -15,31 +15,41 @@ Output:
 ```
 {
     "Response": {
-        "GroupInfo": {
-            "GroupId": "cliGrp-xf8rboasb",
-            "GroupName": "groupname",
-            "CreateTime": "1711076263000",
-            "UpdateTime": "1711076263000",
-            "Description": "GetGroupDetail描述",
-            "DeviceNum": 0
-        },
         "DeviceInfos": [
             {
-                "DeviceId": "mna-detr244",
-                "DeviceName": "name",
-                "CreateTime": "1711076263000",
-                "LastTime": "1711076263000",
-                "Remark": "mark",
+                "AccessClustersSource": "Device",
                 "AccessScope": 0,
+                "AllowedClusterIds": [
+                    "cluster-cqdor7tm2d"
+                ],
+                "AllowedRegions": [],
+                "CreateTime": "1778583375000",
+                "DeviceId": "mna-5l867k3wb0",
+                "DeviceName": "test-anqi",
+                "FlowTrunc": 0,
+                "GroupId": "",
+                "GroupName": "",
+                "LastTime": "0",
                 "LicensePayMode": 0,
                 "Payer": 0,
-                "GroupId": "cliGrp-xf8rboasb",
-                "GroupName": "name2"
+                "Remark": "",
+                "Sn": "",
+                "Vendor": ""
             }
         ],
-        "Length": 0,
-        "TotalPage": 0,
-        "RequestId": "fd429f79-9914-46e7-94c3-c0695ee1c8b9"
+        "GroupInfo": {
+            "AccessClustersConfigured": 0,
+            "AllowedClusterIds": [],
+            "CreateTime": "1795330744000",
+            "Description": "salmondlu-test-des",
+            "DeviceNum": 3,
+            "GroupId": "cliGrp-16kopo5q9o",
+            "GroupName": "salmondlu-test",
+            "UpdateTime": "1795422072000"
+        },
+        "Length": 3,
+        "TotalPage": 1,
+        "RequestId": "2a13130c-bad5-4f06-b0a4-36e53aee4ddc"
     }
 }
 ```

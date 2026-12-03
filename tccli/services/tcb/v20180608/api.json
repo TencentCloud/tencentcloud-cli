@@ -1146,7 +1146,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li><li>WOA： 办公网请求</li></ul>",
+          "document": "<p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>",
           "example": "PUBLIC",
           "member": "string",
           "name": "SourceType",

@@ -1,61 +1,54 @@
 **Example 1: 查询拨测执行记录**
 
-按时间窗分页查询拨测批次，一批次对应一行。
+按应用、任务和时间范围分页查询拨测执行记录。此示例返回一条 Electron TCP 拨测执行。
 
 Input: 
 
 ```
 tccli rum DescribeTDEMDialExecutionList --cli-unfold-argument  \
-    --AppId 5 \
-    --StartTime 1788852300000 \
-    --EndTime 1791444300000 \
-    --TaskId 9 \
-    --Platform android \
-    --AppVersion 1.0.0 \
-    --Device sdk_gphone64_arm64 \
-    --NetType wifi \
-    --Operator 电信 \
-    --ClientRegion 广东 \
-    --TargetIp 183.2.172.177 \
+    --AppId 14 \
+    --StartTime 1796224200000 \
+    --EndTime 1796224800000 \
+    --TaskId 24 \
     --Limit 20 \
-    --Offset 0 \
-    --Success True
+    --Offset 0
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "TotalCount": 516,
         "ExecutionSet": [
             {
-                "TaskId": "9",
-                "TaskName": "android-audience-user",
-                "TaskSessionId": "6b37f3fe-0b2c-43c5-8bc1-a8cad1a60202",
-                "StartTime": 1791444282154,
-                "Platform": "android",
                 "AppVersion": "1.0.0",
-                "Device": "sdk_gphone64_arm64",
+                "AvgDuration": 0.6,
+                "Device": "Linux",
+                "HasMTR": false,
                 "NetType": "",
                 "Operator": "电信",
+                "Os": "Mac OS X",
+                "Platform": "electron",
                 "Region": "广东",
-                "TargetIps": [
-                    "183.2.172.177"
-                ],
+                "SessionId": "c212dd428195a6c1cb934fa8503b2739",
+                "StartTime": 1796224211839,
+                "Success": true,
                 "TargetIpGeo": [
                     {
-                        "Ip": "183.2.172.177",
-                        "Region": "广东",
-                        "Operator": "电信"
+                        "Ip": "14.22.7.237",
+                        "Operator": "电信",
+                        "Region": "广东"
                     }
                 ],
-                "Success": true,
-                "AvgDuration": 132.1,
-                "HasMTR": false,
-                "SessionId": "bbd4851f-d07b-4de0-ad5a-3d04f68e3f84"
+                "TargetIps": [
+                    "14.22.7.237"
+                ],
+                "TaskId": "24",
+                "TaskName": "中文 TEST Demo TCP · electron",
+                "TaskSessionId": "a695d5f2-08f2-4c8a-d41d-285431a068be"
             }
         ],
-        "RequestId": "4e67667d-7540-4efb-956c-28dcc82b58f1"
+        "TotalCount": 1,
+        "RequestId": "f540fc95-3777-4cf1-8fd9-3c67b951d448"
     }
 }
 ```

@@ -6,8 +6,8 @@ Input:
 
 ```
 tccli mna GetHardwareInfo --cli-unfold-argument  \
-    --Vendor kainan \
-    --SN 123321
+    --Vendor JACKY \
+    --SN mnatest1203
 ```
 
 Output: 
@@ -15,10 +15,10 @@ Output:
 {
     "Response": {
         "LicensePayMode": 0,
-        "Payer": 1,
-        "RequestId": "e7c277b9-690f-46a3-910e-09b3aae1ee94",
-        "SN": "123321",
-        "Vendor": "kainan"
+        "Payer": 0,
+        "SN": "mnatest1203",
+        "Vendor": "JACKY",
+        "RequestId": "d4c1d852-abcf-4898-9f93-3b7fc6d2a2b5"
     }
 }
 ```

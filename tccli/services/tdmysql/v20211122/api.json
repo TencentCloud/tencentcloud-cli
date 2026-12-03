@@ -203,6 +203,13 @@
       "output": "DescribeMaintenanceWindowResponse",
       "status": "online"
     },
+    "DescribePasswordComplexity": {
+      "document": "查询实例的密码复杂度",
+      "input": "DescribePasswordComplexityRequest",
+      "name": "查询密码复杂度",
+      "output": "DescribePasswordComplexityResponse",
+      "status": "online"
+    },
     "DescribeSaleInfo": {
       "document": "本接口（DescribeSaleInfo）提供查询可用售卖地域功能",
       "input": "DescribeSaleInfoRequest",
@@ -348,6 +355,13 @@
       "input": "ModifyMaintenanceWindowRequest",
       "name": "更新维护时间窗口",
       "output": "ModifyMaintenanceWindowResponse",
+      "status": "online"
+    },
+    "ModifyPasswordComplexity": {
+      "document": "修改密码复杂度",
+      "input": "ModifyPasswordComplexityRequest",
+      "name": "修改密码复杂度",
+      "output": "ModifyPasswordComplexityResponse",
       "status": "online"
     },
     "ModifyUserPrivileges": {
@@ -2008,7 +2022,7 @@
           "example": "\"ap-guangzhou-1\"",
           "member": "string",
           "name": "Zone",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -3876,6 +3890,26 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>过期时间</p>",
+          "example": "0000-00-00 00:00:00",
+          "member": "string",
+          "name": "OfflineTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "InstanceTotalDisk",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -5143,6 +5177,93 @@
       ],
       "type": "object"
     },
+    "DescribePasswordComplexityRequest": {
+      "document": "DescribePasswordComplexity请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "tdsql3-lxnnxf7nmhrx",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePasswordComplexityResponse": {
+      "document": "DescribePasswordComplexity返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "tdsql3-lxnnxf7nmhrx",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启密码复杂度</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>大写和小写字符的最小长度</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "MixedCaseCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数字字符的最小长度</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "NumberCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>特殊字符的最小长度</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "SpecialCharCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码的最小长度</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Length",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeSaleInfoRequest": {
       "document": "DescribeSaleInfo请求参数结构体",
       "members": [
@@ -5876,6 +5997,15 @@
           "example": "2",
           "member": "int64",
           "name": "FullReplications",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "WaitSwitch",
           "required": false,
           "type": "int"
         }
@@ -7369,6 +7499,15 @@
           "name": "FullReplications",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "WaitSwitch",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -7771,7 +7910,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "tdsql-jv8z8fhl",
           "member": "string",
           "name": "InstanceId",
@@ -7780,7 +7919,7 @@
         },
         {
           "disabled": false,
-          "document": "希望转到的VPC网络的VpcId",
+          "document": "<p>希望转到的VPC网络的VpcId</p>",
           "example": "vpc-xxxxxx",
           "member": "string",
           "name": "VpcId",
@@ -7789,7 +7928,7 @@
         },
         {
           "disabled": false,
-          "document": "希望转到的VPC网络的子网ID",
+          "document": "<p>希望转到的VPC网络的子网ID</p>",
           "example": "subnet-xxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -7798,7 +7937,7 @@
         },
         {
           "disabled": false,
-          "document": "VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。",
+          "document": "<p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>",
           "example": "168",
           "member": "uint64",
           "name": "VipReleaseDelay",
@@ -7807,7 +7946,7 @@
         },
         {
           "disabled": false,
-          "document": "指定vip变更，不填表示随机vip",
+          "document": "<p>指定vip变更，不填表示随机vip</p>",
           "example": "9.138.100.231",
           "member": "string",
           "name": "Vip",
@@ -7820,6 +7959,16 @@
     "ModifyInstanceNetworkResponse": {
       "document": "ModifyInstanceNetwork返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>异步任务id</p>",
+          "example": "4295065151",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -7938,6 +8087,88 @@
     "ModifyMaintenanceWindowResponse": {
       "document": "ModifyMaintenanceWindow返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPasswordComplexityRequest": {
+      "document": "ModifyPasswordComplexity请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例名</p>",
+          "example": "tdsql3-lxnnxf7nmhrx",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启密码复杂度</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "MixedCaseCount",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数字字符最小长度</p><p>取值范围：[1, 16]</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "NumberCount",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "SpecialCharCount",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码最小长度</p><p>取值范围：[8, 64]</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Length",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPasswordComplexityResponse": {
+      "document": "ModifyPasswordComplexity返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务id</p>",
+          "example": "80039",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -9311,6 +9542,15 @@
           "name": "StorageType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "WaitSwitch",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"

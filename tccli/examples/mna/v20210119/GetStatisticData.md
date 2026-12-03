@@ -19,7 +19,7 @@ Output:
 {
     "Response": {
         "RequestId": "test-req",
-        "FilePath": "http://geekyang-cos-1257943044.cos-internal.ap-guangzhou.tencentcos.cn/test/175527768616861696.xlsx"
+        "FilePath": "http:******************************************************************************************xlsx"
     }
 }
 ```

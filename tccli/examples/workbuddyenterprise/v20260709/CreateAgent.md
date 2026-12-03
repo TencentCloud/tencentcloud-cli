@@ -25,7 +25,7 @@ Output:
         "RoutingSet": [
             {
                 "VersionId": "2087791755109965825",
-                "Weight": 1.0
+                "Weight": 1
             }
         ],
         "CreatedTime": "2026-08-01T10:00:00Z",

@@ -7875,6 +7875,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>配置调度策略</p>",
+          "example": "无",
+          "member": "SchedulePolicy",
+          "name": "SchedulePolicy",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>",
           "example": "无",
           "member": "EncodedStartCmdInfo",
@@ -32146,6 +32155,17 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>异常重启次数</p><p>取值范围：[0, 100]</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "5",
+          "member": "int64",
+          "name": "BackOffLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": true
         }
       ],

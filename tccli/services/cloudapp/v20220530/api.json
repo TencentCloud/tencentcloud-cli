@@ -442,6 +442,17 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用量类型</p>",
+          "example": "dl9xd9h3ojc0_so",
+          "member": "string",
+          "name": "DosageType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -479,7 +490,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "售卖参数标识",
+          "document": "<p>售卖参数标识</p>",
           "example": "user_scale",
           "member": "string",
           "name": "ParamKey",
@@ -490,7 +501,7 @@
         },
         {
           "disabled": false,
-          "document": "售卖参数的展示名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>售卖参数的展示名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "用户规模",
           "member": "string",
           "name": "ParamKeyName",
@@ -501,7 +512,7 @@
         },
         {
           "disabled": false,
-          "document": "参数 Id",
+          "document": "<p>参数 Id</p>",
           "example": "PARAM_BHFHICABHI3452",
           "member": "string",
           "name": "ParamId",
@@ -512,7 +523,7 @@
         },
         {
           "disabled": false,
-          "document": "参数值 Id",
+          "document": "<p>参数值 Id</p>",
           "example": "PARAM_BHFHICABHI0423",
           "member": "string",
           "name": "ParamValueId",
@@ -523,7 +534,7 @@
         },
         {
           "disabled": false,
-          "document": "售卖参数值，当ParamType=Quant时，该值有可能为Null\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "100",
           "member": "string",
           "name": "ParamValue",
@@ -534,7 +545,7 @@
         },
         {
           "disabled": false,
-          "document": "售卖参数值的展示名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>售卖参数值的展示名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "100人",
           "member": "string",
           "name": "ParamValueName",
@@ -545,7 +556,7 @@
         },
         {
           "disabled": false,
-          "document": "售卖参数的类型，目前支持枚举类Enum/数量类Quant\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "Enum",
           "member": "string",
           "name": "ParamType",
@@ -556,7 +567,7 @@
         },
         {
           "disabled": false,
-          "document": "模块ID",
+          "document": "<p>模块ID</p>",
           "example": "PARAM_BHFHICABHI000",
           "member": "string",
           "name": "ModuleId",
@@ -567,7 +578,7 @@
         },
         {
           "disabled": false,
-          "document": "模块key",
+          "document": "<p>模块key</p>",
           "example": "phone",
           "member": "string",
           "name": "ModuleKey",
@@ -578,10 +589,21 @@
         },
         {
           "disabled": false,
-          "document": "模块名称",
+          "document": "<p>模块名称</p>",
           "example": "手机模块",
           "member": "string",
           "name": "ModuleName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规格单位</p>",
+          "example": "GB",
+          "member": "string",
+          "name": "ParamUnit",
           "output_required": false,
           "required": false,
           "type": "string",

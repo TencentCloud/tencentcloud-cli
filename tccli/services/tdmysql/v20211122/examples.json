@@ -250,6 +250,20 @@
         "title": "查询运维时间窗口"
       }
     ],
+    "DescribePasswordComplexity": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePasswordComplexity\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Enable\": true,\n        \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n        \"Length\": 20,\n        \"MixedCaseCount\": 2,\n        \"NumberCount\": 2,\n        \"SpecialCharCount\": 2,\n        \"RequestId\": \"663e6b96-df42-4e4c-bea5-af20be21ee5c\"\n    }\n}",
+        "title": "实例开启密码复杂度"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePasswordComplexity\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Enable\": false,\n        \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n        \"RequestId\": \"7377b125-5db0-43fd-8e0e-f9e111b10860\"\n    }\n}",
+        "title": "实例关闭密码复杂度"
+      }
+    ],
     "DescribeSaleInfo": [
       {
         "document": "",
@@ -427,8 +441,8 @@
     "ModifyInstanceNetwork": [
       {
         "document": "修改实例网络",
-        "input": "https://tdmysql.tencentcloudapi.com/?Action=ModifyInstanceNetwork\n&InstanceId=tdsql-jv8z8fhl\n&VpcId=vpc-xxxxxx\n&SubnetId=subnet-xxxxx\n&VipReleaseDelay=24\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"14f6980a-7fe1-11ea-b896-525400542aa6\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyInstanceNetwork\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-4e8bbc9f\",\n    \"VpcId\": \"vpc-qt844cya\",\n    \"SubnetId\": \"subnet-39yf91zb\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 4295065151,\n        \"RequestId\": \"5db26ded-63ca-491e-8c50-2cf659f518c8\"\n    }\n}",
         "title": "无"
       }
     ],
@@ -446,6 +460,20 @@
         "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyMaintenanceWindow\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-99c63ac1\",\n    \"StartTime\": \"04:33\",\n    \"Duration\": 3,\n    \"WeekDays\": [\n        \"Friday\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"153a2f65-5593-4cc3-9e5c-66d72da44450\"\n    }\n}",
         "title": "修改运维窗口时间"
+      }
+    ],
+    "ModifyPasswordComplexity": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPasswordComplexity\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n    \"Enable\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 80038,\n        \"RequestId\": \"8791ae28-b459-4649-83db-9f1c954eca5d\"\n    }\n}",
+        "title": "关闭密码复杂度"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPasswordComplexity\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsql3-lxnnxf7nmhrx\",\n    \"Enable\": true,\n    \"MixedCaseCount\": 2,\n    \"NumberCount\": 2,\n    \"SpecialCharCount\": 2,\n    \"Length\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 80039,\n        \"RequestId\": \"1b6f5c82-58dc-4bee-97f3-b62d4a0d724d\"\n    }\n}",
+        "title": "开启密码复杂度"
       }
     ],
     "ModifyUserPrivileges": [

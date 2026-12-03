@@ -4229,7 +4229,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "表基本信息",
+          "document": "<p>表基本信息</p>",
           "example": "无",
           "member": "TableBaseInfo",
           "name": "TableBaseInfo",
@@ -4238,7 +4238,7 @@
         },
         {
           "disabled": false,
-          "document": "表字段信息",
+          "document": "<p>表字段信息</p>",
           "example": "无",
           "member": "TColumn",
           "name": "Columns",
@@ -4247,7 +4247,7 @@
         },
         {
           "disabled": false,
-          "document": "表分区信息",
+          "document": "<p>表分区信息</p>",
           "example": "无",
           "member": "TPartition",
           "name": "Partitions",
@@ -4256,7 +4256,7 @@
         },
         {
           "disabled": false,
-          "document": "表属性信息",
+          "document": "<p>表属性信息</p>",
           "example": "无",
           "member": "Property",
           "name": "Properties",
@@ -4265,8 +4265,8 @@
         },
         {
           "disabled": false,
-          "document": "V2 upsert表 upsert键",
-          "example": "[\"col1\",col2\"\"]",
+          "document": "<p>V2 upsert表 upsert键</p>",
+          "example": "[\"col1\",\"col2\"]",
           "member": "string",
           "name": "UpsertKeys",
           "required": false,
@@ -4280,7 +4280,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "分配的原生表表属性",
+          "document": "<p>分配的原生表表属性</p>",
           "example": "无",
           "member": "Property",
           "name": "Properties",
@@ -11126,6 +11126,24 @@
           "name": "WarehouseId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "JobSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务子渠道标签：调用方传入则用，否则为空。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "SourceExtra",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -11162,6 +11180,24 @@
           "member": "string",
           "name": "JobDefinitionId",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "JobSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "SourceExtra",
+          "required": false,
           "type": "string"
         }
       ],
@@ -11243,6 +11279,24 @@
           "example": "string",
           "member": "string",
           "name": "ExecutionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "JobSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务子渠道标签：调用方传入则用，否则为空。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "SourceExtra",
           "required": false,
           "type": "string"
         },
@@ -18285,7 +18339,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "治理规则类型，Customize: 自定义；Intelligence: 智能治理",
+          "document": "<p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>",
           "example": "Customize",
           "member": "string",
           "name": "RuleType",
@@ -18296,7 +18350,7 @@
         },
         {
           "disabled": false,
-          "document": "治理引擎",
+          "document": "<p>治理引擎</p>",
           "example": "DataEngine-",
           "member": "string",
           "name": "GovernEngine",
@@ -24066,6 +24120,16 @@
     "DescribeForbiddenTableProResponse": {
       "document": "DescribeForbiddenTablePro返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>",
+          "example": "[\"1\"]",
+          "member": "string",
+          "name": "ForbiddenTableProperties",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -32054,7 +32118,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "表基本信息",
+          "document": "<p>表基本信息</p>",
           "example": "无",
           "member": "TableBaseInfo",
           "name": "TableBaseInfo",
@@ -32063,7 +32127,7 @@
         },
         {
           "disabled": false,
-          "document": "表字段信息",
+          "document": "<p>表字段信息</p>",
           "example": "无",
           "member": "TColumn",
           "name": "Columns",
@@ -32072,7 +32136,7 @@
         },
         {
           "disabled": false,
-          "document": "表分区信息",
+          "document": "<p>表分区信息</p>",
           "example": "无",
           "member": "TPartition",
           "name": "Partitions",
@@ -32081,7 +32145,7 @@
         },
         {
           "disabled": false,
-          "document": "表属性信息",
+          "document": "<p>表属性信息</p>",
           "example": "无",
           "member": "Property",
           "name": "Properties",
@@ -32090,8 +32154,8 @@
         },
         {
           "disabled": false,
-          "document": "V2 upsert表 upsert键",
-          "example": "[\"col1\",col2\"\"]",
+          "document": "<p>V2 upsert表 upsert键</p>",
+          "example": "[\"col1\",\"col2\"]",
           "member": "string",
           "name": "UpsertKeys",
           "required": false,
@@ -32105,7 +32169,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建托管存储内表sql语句描述",
+          "document": "<p>创建托管存储内表sql语句描述</p>",
           "example": "无",
           "member": "Execution",
           "name": "Execution",
@@ -32127,7 +32191,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "表基本信息",
+          "document": "<p>表基本信息</p>",
           "example": "无",
           "member": "TableBaseInfo",
           "name": "TableBaseInfo",
@@ -32136,7 +32200,7 @@
         },
         {
           "disabled": false,
-          "document": "字段信息",
+          "document": "<p>字段信息</p>",
           "example": "无",
           "member": "TColumn",
           "name": "Columns",
@@ -32145,7 +32209,7 @@
         },
         {
           "disabled": false,
-          "document": "分区信息",
+          "document": "<p>分区信息</p>",
           "example": "无",
           "member": "TPartition",
           "name": "Partitions",
@@ -32154,7 +32218,7 @@
         },
         {
           "disabled": false,
-          "document": "属性",
+          "document": "<p>属性</p>",
           "example": "无",
           "member": "Property",
           "name": "Properties",
@@ -32163,7 +32227,7 @@
         },
         {
           "disabled": false,
-          "document": "V2 upsert表 upsert键",
+          "document": "<p>V2 upsert表 upsert键</p>",
           "example": "[\"id\"]",
           "member": "string",
           "name": "UpsertKeys",
@@ -32178,7 +32242,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回sql",
+          "document": "<p>返回sql</p>",
           "example": "无",
           "member": "Execution",
           "name": "Execution",
@@ -32188,7 +32252,7 @@
         },
         {
           "disabled": false,
-          "document": "是否tciceberg",
+          "document": "<p>是否tciceberg</p>",
           "example": "false",
           "member": "bool",
           "name": "IsTIcebergSql",
@@ -46728,6 +46792,24 @@
           "name": "WarehouseId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "JobSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务子渠道标签：调用方传入则用，否则为空。</p>",
+          "example": "string",
+          "member": "string",
+          "name": "SourceExtra",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -53230,7 +53312,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "当为TCLake优化资源时，优化任务的并行度",
+          "document": "<p>当为TCLake优化资源时，优化任务的并行度</p>",
           "example": "16",
           "member": "int64",
           "name": "Parallelism",
@@ -60924,7 +61006,7 @@
           "value_allowed_null": true
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "智能数据治理配置项\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "SmartPolicy",
@@ -61037,8 +61119,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据表基本信息。",
-          "example": "{\"name\":\"test\"}",
+          "document": "<p>数据表基本信息。</p>",
+          "example": "无",
           "member": "TableBaseInfo",
           "name": "TableBaseInfo",
           "output_required": true,
@@ -61047,8 +61129,8 @@
         },
         {
           "disabled": false,
-          "document": "数据表列信息。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[{\"name\":\"aa\"}]",
+          "document": "<p>数据表列信息。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "Column",
           "name": "Columns",
           "output_required": true,
@@ -61057,8 +61139,8 @@
         },
         {
           "disabled": false,
-          "document": "数据表分块信息。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[{\"day\":\"a\"}]",
+          "document": "<p>数据表分块信息。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "Partition",
           "name": "Partitions",
           "output_required": true,
@@ -61067,7 +61149,7 @@
         },
         {
           "disabled": false,
-          "document": "数据存储路径。",
+          "document": "<p>数据存储路径。</p>",
           "example": "cosn://test-bucket-123242/csvdata/",
           "member": "string",
           "name": "Location",
@@ -61077,8 +61159,8 @@
         },
         {
           "disabled": false,
-          "document": "数据表属性信息。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[{\"day\":\"a\"}]",
+          "document": "<p>数据表属性信息。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "Property",
           "name": "Properties",
           "output_required": true,
@@ -61087,7 +61169,7 @@
         },
         {
           "disabled": false,
-          "document": "数据表更新时间, 单位: ms。",
+          "document": "<p>数据表更新时间, 单位: ms。</p>",
           "example": "1611579344000",
           "member": "string",
           "name": "ModifiedTime",
@@ -61097,7 +61179,7 @@
         },
         {
           "disabled": false,
-          "document": "数据表创建时间,单位: ms。",
+          "document": "<p>数据表创建时间,单位: ms。</p>",
           "example": "1611579344000",
           "member": "string",
           "name": "CreateTime",
@@ -61107,7 +61189,7 @@
         },
         {
           "disabled": false,
-          "document": "数据格式。",
+          "document": "<p>数据格式。</p>",
           "example": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
           "member": "string",
           "name": "InputFormat",
@@ -61117,7 +61199,7 @@
         },
         {
           "disabled": false,
-          "document": "数据表存储大小（单位：Byte）",
+          "document": "<p>数据表存储大小（单位：Byte）</p>",
           "example": "1024",
           "member": "int64",
           "name": "StorageSize",
@@ -61127,7 +61209,7 @@
         },
         {
           "disabled": false,
-          "document": "数据表行数",
+          "document": "<p>数据表行数</p>",
           "example": "10",
           "member": "int64",
           "name": "RecordCount",
@@ -61137,7 +61219,7 @@
         },
         {
           "disabled": false,
-          "document": "xxxx",
+          "document": "<p>xxxx</p>",
           "example": "DataLakeCatalog",
           "member": "string",
           "name": "MapMaterializedViewName",
@@ -61147,7 +61229,7 @@
         },
         {
           "disabled": false,
-          "document": "访问热点",
+          "document": "<p>访问热点</p>",
           "example": "1",
           "member": "int64",
           "name": "HeatValue",
@@ -61157,7 +61239,7 @@
         },
         {
           "disabled": false,
-          "document": "InputFormat的缩写",
+          "document": "<p>InputFormat的缩写</p>",
           "example": "orc",
           "member": "string",
           "name": "InputFormatShort",

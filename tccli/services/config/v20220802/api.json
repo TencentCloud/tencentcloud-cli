@@ -1932,6 +1932,26 @@
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述英文字段</p>",
+          "example": "Account permission and security best practice conducts a comprehensive compliance check on the behaviors of users, user groups, roles, and policies under your account to detect and avoid related risks in advance.",
+          "member": "string",
+          "name": "DescriptionEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则名称英文字段</p>",
+          "example": "Account permission and security best practice",
+          "member": "string",
+          "name": "RuleNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -2076,43 +2096,73 @@
       "members": [
         {
           "disabled": false,
-          "document": "产品\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>产品</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "CAM",
           "member": "string",
           "name": "Product",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "产品名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>产品名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "访问管理",
           "member": "string",
           "name": "ProductName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "资源类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>资源类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "QCS::CAM::Group",
           "member": "string",
           "name": "ResourceType",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "资源类型名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>资源类型名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "访问管理-用户组",
           "member": "string",
           "name": "ResourceTypeName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转链接</p>",
+          "example": "/cls/topic/detail?region=${resourceRegion}&id=${resourceId}",
+          "member": "string",
+          "name": "LinkUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型英文字段</p>",
+          "example": "FlowLog",
+          "member": "string",
+          "name": "ResourceTypeNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>产品名称英文字段</p>",
+          "example": "Virtual Private Cloud",
+          "member": "string",
+          "name": "ProductNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -3896,6 +3946,26 @@
           "name": "ConfigRules",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>合规包名称英文字段</p>",
+          "example": "Account permission and security best practice",
+          "member": "string",
+          "name": "CompliancePackNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述英文字段</p>",
+          "example": "Account permission and security best practice conducts a comprehensive compliance check on the behaviors of users, user groups, roles, and policies under your account to detect and avoid related risks in advance.",
+          "member": "string",
+          "name": "DescriptionEn",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -6252,52 +6322,72 @@
       "members": [
         {
           "disabled": false,
-          "document": "合规包ID",
+          "document": "<p>合规包ID</p>",
           "example": "cp-fc507gbwtks141giu8p2",
           "member": "string",
           "name": "CompliancePackId",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "名称",
+          "document": "<p>名称</p>",
           "example": "网络实践",
           "member": "string",
           "name": "CompliancePackName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "安全合规包描述",
           "member": "string",
           "name": "Description",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "合规包风险等级1：高风险。\n2：中风险。\n3：低风险。",
+          "document": "<p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>",
           "example": "1",
           "member": "uint64",
           "name": "RiskLevel",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "合规包规则信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>合规包规则信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CompliancePackRuleForManage",
           "name": "ConfigRules",
-          "required": true,
+          "output_required": true,
           "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>合规包英文字段</p>",
+          "example": "Account permission and security best practice",
+          "member": "string",
+          "name": "CompliancePackNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述英文字段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Account permission and security best practice conducts a comprehensive compliance check on the behaviors of users, user groups, roles, and policies under your account to detect and avoid related risks in advance.",
+          "member": "string",
+          "name": "DescriptionEn",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],
@@ -6443,6 +6533,36 @@
           "member": "string",
           "name": "IdentifierType",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则名称英文字段</p>",
+          "example": "2",
+          "member": "string",
+          "name": "RuleNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签英文字段</p>",
+          "example": "[\"CAM\"]",
+          "member": "string",
+          "name": "LabelEn",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述英文字段</p>",
+          "example": "A CAM sub-account not granted the AdministratorAccess policy is deemed as \"compliance\"; otherwise, it is deemed as \"non-compliance\".",
+          "member": "string",
+          "name": "DescriptionEn",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -7347,53 +7467,73 @@
       "members": [
         {
           "disabled": false,
-          "document": "产品\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>产品</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "CAM",
           "member": "string",
           "name": "Product",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "产品名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>产品名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "云服务器",
           "member": "string",
           "name": "ProductName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "资源类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>资源类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "QCS::CAM::Group",
           "member": "string",
           "name": "ResourceType",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "资源类型名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>资源类型名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "云服务器-实例",
           "member": "string",
           "name": "ResourceTypeName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "更新时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>更新时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2022-10-10 12:56:37",
           "member": "string",
           "name": "UpdateTime",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型英文字段</p>",
+          "example": "FlowLog",
+          "member": "string",
+          "name": "ResourceTypeNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>产品名称英文字段</p>",
+          "example": "Virtual Private Cloud",
+          "member": "string",
+          "name": "ProductNameEn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

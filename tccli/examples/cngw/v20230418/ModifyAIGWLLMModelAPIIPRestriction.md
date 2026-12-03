@@ -10,7 +10,7 @@ tccli cngw ModifyAIGWLLMModelAPIIPRestriction --cli-unfold-argument  \
     --ModelAPIId 7e01bc3d338148728ab02e9b854b911e \
     --Enable True \
     --RestrictionType whiteList \
-    --AddressList 127.0.0.1/8
+    --AddressList 1**.*.*.*/24
 ```
 
 Output: 

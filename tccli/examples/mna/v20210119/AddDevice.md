@@ -6,20 +6,18 @@ Input:
 
 ```
 tccli mna AddDevice --cli-unfold-argument  \
-    --DeviceName mna-test1 \
-    --Remark mna-test1 \
-    --DataKey mna-test1 \
-    --Encrypted false
+    --DeviceName mna-test-1202 \
+    --Encrypted False
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "527cc5c7-0413-33e9-2adc-632e0f6a9dff",
-        "DeviceId": "mna-test1",
-        "DataKey": "dasdfrfwer32e4r",
-        "Signature": "dasdfrfwer32e4r"
+        "DataKey": "MzMxZTFiYTc0NTc5OTU4Nzg2ODk0MDY5NzZtbmEtdGVzdC******",
+        "DeviceId": "mna-zf99n2e***",
+        "Signature": "",
+        "RequestId": "77cee527-5419-4105-8612-7b5cf410a2dd"
     }
 }
 ```

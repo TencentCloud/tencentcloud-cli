@@ -1,32 +1,32 @@
 {
   "actions": {
     "CorrectMultiImage": {
-      "document": "https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage\n多图像识别批改接口",
+      "document": "产品规划\n\nhttps://ecc.tencentcloudapi.com/?Action=CorrectMultiImage\n多图像识别批改接口",
       "input": "CorrectMultiImageRequest",
       "name": "多图像识别批改",
       "output": "CorrectMultiImageResponse",
-      "status": "online"
+      "status": "deprecated"
     },
     "DescribeTask": {
-      "document": "异步任务结果查询接口",
+      "document": "产品规划\n\n异步任务结果查询接口",
       "input": "DescribeTaskRequest",
       "name": "查询异步任务结果",
       "output": "DescribeTaskResponse",
-      "status": "online"
+      "status": "deprecated"
     },
     "ECC": {
-      "document": "纯文本英语作文批改",
+      "document": "产品规划\n\n纯文本英语作文批改",
       "input": "ECCRequest",
       "name": "纯文本英语作文批改",
       "output": "ECCResponse",
-      "status": "online"
+      "status": "deprecated"
     },
     "EHOCR": {
-      "document": "https://ecc.tencentcloudapi.com/?Action=EHOCR\n图像识别批改接口",
+      "document": "产品规划\n\nhttps://ecc.tencentcloudapi.com/?Action=EHOCR\n图像识别批改接口",
       "input": "EHOCRRequest",
       "name": "图像识别批改",
       "output": "EHOCRResponse",
-      "status": "online"
+      "status": "deprecated"
     }
   },
   "metadata": {
