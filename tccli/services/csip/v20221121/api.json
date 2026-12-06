@@ -38673,7 +38673,7 @@
         {
           "disabled": false,
           "document": "<p>集团账号的成员id</p>",
-          "example": "[\"mem-***c**t*6*57*5*5**66e429\"]",
+          "example": "[\"mem-tencent-*****5******e429\"]",
           "member": "string",
           "name": "MemberId",
           "required": false,

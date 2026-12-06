@@ -1,31 +1,31 @@
-**Example 1: 查询分析指标合计**
+**Example 1: 查询页面不存在的事件总数**
 
-
+单项查询页面不存在的事件数。此示例中计数为 0，MaybeUncollected 为 true，表示该子类型可能尚未接入采集。
 
 Input: 
 
 ```
 tccli rum DescribeTDEMMetricSummary --cli-unfold-argument  \
-    --AppId 7 \
-    --StartTime 1790050740000 \
-    --EndTime 1790054340000 \
-    --EventType api_call \
-    --Filters [{"Key":"environment","Op":"in","Values":["production"]}] \
-    --Metrics avg \
-    --MeasurementKey duration
+    --AppId 14 \
+    --StartTime 1796224200000 \
+    --EndTime 1796224201000 \
+    --EventType js_error \
+    --SubType page_not_found \
+    --Metrics count
 ```
 
 Output: 
 ```
 {
     "Response": {
+        "MaybeUncollected": true,
         "Metrics": [
             {
-                "Name": "Avg",
+                "Name": "Count",
                 "Value": 0
             }
         ],
-        "RequestId": "37858f63-fa66-42f2-86af-52a83f742841"
+        "RequestId": "eedfb573-69b3-4238-b627-6a234748a8b2"
     }
 }
 ```

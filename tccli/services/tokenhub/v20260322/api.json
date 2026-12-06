@@ -5831,7 +5831,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "主账号 UIN。",
+          "document": "<p>主账号 UIN。</p>",
           "example": "700002501094",
           "member": "string",
           "name": "Uin",
@@ -5841,7 +5841,7 @@
         },
         {
           "disabled": false,
-          "document": "模型名称。",
+          "document": "<p>模型名称。</p>",
           "example": "deepseek-v3.2",
           "member": "string",
           "name": "ModelName",
@@ -5851,7 +5851,7 @@
         },
         {
           "disabled": false,
-          "document": "APIKey ID。",
+          "document": "<p>APIKey ID。</p>",
           "example": "ak-test",
           "member": "string",
           "name": "ApiKeyId",
@@ -5861,7 +5861,7 @@
         },
         {
           "disabled": false,
-          "document": "APIKey 名称。",
+          "document": "<p>APIKey 名称。</p>",
           "example": "hello-world",
           "member": "string",
           "name": "ApiKeyName",
@@ -5871,7 +5871,7 @@
         },
         {
           "disabled": false,
-          "document": "请求 ID。",
+          "document": "<p>请求 ID。</p>",
           "example": "test-001",
           "member": "string",
           "name": "RequestId",
@@ -5881,7 +5881,7 @@
         },
         {
           "disabled": false,
-          "document": "请求时间（RFC3339 格式）。",
+          "document": "<p>请求时间（RFC3339 格式）。</p>",
           "example": "2026-04-06T12:00:00Z",
           "member": "string",
           "name": "RequestTime",
@@ -5891,7 +5891,7 @@
         },
         {
           "disabled": false,
-          "document": "输入 token 数。",
+          "document": "<p>输入 token 数。</p>",
           "example": "1200",
           "member": "int64",
           "name": "InputToken",
@@ -5901,7 +5901,7 @@
         },
         {
           "disabled": false,
-          "document": "缓存 token 数。",
+          "document": "<p>缓存 token 数。</p>",
           "example": "100",
           "member": "int64",
           "name": "CacheToken",
@@ -5911,7 +5911,7 @@
         },
         {
           "disabled": false,
-          "document": "输出 token 数。",
+          "document": "<p>输出 token 数。</p>",
           "example": "800",
           "member": "int64",
           "name": "OutputToken",
@@ -5921,7 +5921,7 @@
         },
         {
           "disabled": false,
-          "document": "总 token 数。",
+          "document": "<p>总 token 数。</p>",
           "example": "2100",
           "member": "int64",
           "name": "TotalToken",
@@ -5931,7 +5931,7 @@
         },
         {
           "disabled": false,
-          "document": "未命中缓存输入消耗额度。单位说明如下：\n- 套餐类型为专业套餐（enterprise），单位取值为积分；\n- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。",
+          "document": "<p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>",
           "example": "1000",
           "member": "string",
           "name": "InputQuota",
@@ -5941,7 +5941,7 @@
         },
         {
           "disabled": false,
-          "document": "缓存消耗额度。单位说明如下：\n- 套餐类型为专业套餐（enterprise），单位取值为积分；\n- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。",
+          "document": "<p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>",
           "example": "500",
           "member": "string",
           "name": "CacheQuota",
@@ -5951,7 +5951,7 @@
         },
         {
           "disabled": false,
-          "document": "输出消耗额度。单位说明如下：\n- 套餐类型为专业套餐（enterprise），单位取值为积分；\n- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。",
+          "document": "<p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>",
           "example": "500",
           "member": "string",
           "name": "OutputQuota",
@@ -5961,12 +5961,72 @@
         },
         {
           "disabled": false,
-          "document": "总消耗额度。单位说明如下：\n- 套餐类型为专业套餐（enterprise），单位取值为积分；\n- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。",
+          "document": "<p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>",
           "example": "2000",
           "member": "string",
           "name": "TotalQuota",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议类型，如 /plan/v3/chat/completions</p>",
+          "example": "原始请求路径（协议），例如 /plan/v3/chat/completions。历史日志或数据缺失时为空字符串。",
+          "member": "string",
+          "name": "Protocol",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>",
+          "example": "客户端会话标识，取自请求头 X-Session-ID（或服务端配置的其他会话头）的原值；超过 256 字节按 UTF-8 边界截断。未传或历史日志时为空字符串。",
+          "member": "string",
+          "name": "SessionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写缓存（5 分钟 TTL）积分</p>",
+          "example": "1",
+          "member": "string",
+          "name": "CacheWrite5mQuota",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写缓存（1 小时 TTL）积分</p>",
+          "example": "1",
+          "member": "string",
+          "name": "CacheWrite1hQuota",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写缓存（5 分钟 TTL）token 数。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "CacheWrite5mToken",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写缓存（1 小时 TTL）token 数。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "CacheWrite1hToken",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

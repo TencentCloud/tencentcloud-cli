@@ -1,17 +1,17 @@
-**Example 1: 查询分析指标趋势**
+**Example 1: 查询页面不存在的事件趋势**
 
-
+按 5 分钟粒度查询页面不存在的事件趋势。此示例中 MaybeUncollected 为 true，表示该子类型可能尚未接入采集。
 
 Input: 
 
 ```
 tccli rum DescribeTDEMMetricTrend --cli-unfold-argument  \
-    --AppId 7 \
-    --StartTime 1790050740000 \
-    --EndTime 1790054340000 \
-    --Granularity 1h \
-    --EventType crash \
-    --Filters [{"Key":"environment","Op":"in","Values":["production"]}] \
+    --AppId 14 \
+    --StartTime 1796224200000 \
+    --EndTime 1796224201000 \
+    --Granularity 5m \
+    --EventType js_error \
+    --SubType page_not_found \
     --Metrics count
 ```
 
@@ -19,8 +19,9 @@ Output:
 ```
 {
     "Response": {
-        "Granularity": "1h",
-        "RequestId": "26594b06-cbdb-4844-9b38-d70ae8b88f19"
+        "Granularity": "5m",
+        "MaybeUncollected": true,
+        "RequestId": "604782d1-4f35-4946-89f9-a5fa41ff822e"
     }
 }
 ```

@@ -16308,6 +16308,34 @@
       ],
       "usage": "out"
     },
+    "ModelWatermarks": {
+      "document": "CMR实例对于其绑定生文模型的各优先级分流水位配置。\n\n该配置生效需同时满足：1、实例级别QoS功能开关打开；2、生文BYOK模型的RPM/TPM容量配置不为空。\nBYOK模型容量紧缺状态下，某优先级的请求到达网关后，将根据生文BYOK模型的RPM/TPM容量配置与当前该模型的RPM/TPM统计值计算该生文BYOK模型的利用率。若利用率到达该优先级的水位配置，则将该请求分流至用户配置的Fallback链路上的其他模型，保障更高优先级的请求QoS。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>",
+          "example": "qos-1201-a",
+          "member": "string",
+          "name": "ModelName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>",
+          "example": "无",
+          "member": "Watermarks",
+          "name": "Watermarks",
+          "output_required": false,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ModifyBlockIPListRequest": {
       "document": "ModifyBlockIPList请求参数结构体",
       "members": [
@@ -17612,7 +17640,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>",
+          "document": "<p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>",
           "example": "embedding",
           "member": "string",
           "name": "Capability",
@@ -17690,6 +17718,24 @@
           "name": "Port",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>",
+          "example": "无",
+          "member": "RealtimeConfig",
+          "name": "RealtimeConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>QoS配置</p>",
+          "example": "无",
+          "member": "QoSConfig",
+          "name": "QoSConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -18587,6 +18633,45 @@
         }
       ],
       "usage": "out"
+    },
+    "QoSConfig": {
+      "document": "CMR实例的QoS配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启QoS功能</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": true,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "DefaultPriority",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例绑定生文模型的各优先级水位配置</p>",
+          "example": "无",
+          "member": "ModelWatermarks",
+          "name": "ModelWatermarks",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "Quota": {
       "document": "描述配额信息，所有配额均指当前地域下的配额。",
@@ -22876,6 +22961,34 @@
           "required": false,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "Watermarks": {
+      "document": "生文BYOK模型各优先级的分流水位配置。\n某优先级的请求到达网关后，若当前BYOK模型的水位到达用户为该优先级配置的分流水位，如有Fallback链路配置，则提前Fallback至其他模型组，以保障更高优先级业务的QoS。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Priority",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>",
+          "example": "100",
+          "member": "float",
+          "name": "Watermark",
+          "output_required": true,
+          "required": true,
+          "type": "float",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

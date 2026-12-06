@@ -8,8 +8,7 @@ Input:
 tccli mps SubmitHunyuan3DTask --cli-unfold-argument  \
     --MultiViewImages.0.ViewType front \
     --MultiViewImages.0.ViewImageUrl https://hunyuan-base-test-1258344703.cos.ap-guangzhou.myqcloud.com/public/test/eba3542f-5e19-4862-b95d-c2d28e7ef91e-latent.png \
-    --EnablePBR True \
-    --ModelVersion 3.*
+    --EnablePBR True
 ```
 
 Output: 

@@ -21992,8 +21992,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<li>HostId - string - 是否必填：否 - 主机Id</li>\n<li>RuleId - int64 - 是否必填：否 - 规则Id</li>\n<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>\n<li>ItemName - string - 是否必填：否 - 项名称</li>\n<li>DetectStatus - int - 是否必填：否 - 检测状态</li>\n<li>Level - int - 是否必填：否 - 风险等级</li>\n<li>StartTime - string - 是否必填：否 - 开始时间</li>\n<li>EndTime - string - 是否必填：否 - 结束时间</li>",
-          "example": "[{\"ExactMatch\": true, \"Name\": \"HostId\", \"Values\": [\"38c0cda2-ce4b-462f-8ebe-b6191db7****\"]}]",
+          "document": "<li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>",
+          "example": "无",
           "member": "Filter",
           "name": "Filters",
           "required": false,
@@ -22001,7 +22001,7 @@
         },
         {
           "disabled": false,
-          "document": "限制条数,默认10,最大100",
+          "document": "<p>限制条数,默认10,最大100</p>",
           "example": "10",
           "member": "int64",
           "name": "Limit",
@@ -22010,7 +22010,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量,默认0",
+          "document": "<p>偏移量,默认0</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -22019,7 +22019,7 @@
         },
         {
           "disabled": false,
-          "document": "排序方式: [ASC:升序|DESC:降序]",
+          "document": "<p>排序方式: [ASC:升序|DESC:降序]</p>",
           "example": "DESC",
           "member": "string",
           "name": "Order",
@@ -22028,7 +22028,7 @@
         },
         {
           "disabled": false,
-          "document": "可选排序列: [HostCount|FirstTime|LastTime]",
+          "document": "<p>可选排序列: [HostCount|FirstTime|LastTime]</p>",
           "example": "HostCount",
           "member": "string",
           "name": "By",
@@ -22043,7 +22043,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "总数",
+          "document": "<p>总数</p>",
           "example": "10",
           "member": "int64",
           "name": "Total",
@@ -22053,8 +22053,8 @@
         },
         {
           "disabled": false,
-          "document": "无",
-          "example": "[ {                \"ItemId\": 2162,                \"ItemName\": \"确保配置/etc/shadow的权限\",                \"ItemDesc\": \"/etc/shadow文件用于存储有关用户账户的信息，这些信息对于这些账户的安全性至关重要，例如哈希密码和其他安全信息。\",                \"FixMethod\": \"运行以下命令以设置/etc/shadow的权限：\\n# chown root:root /etc/shadow# chmod 000 /etc/shadow\\n\",                \"RuleId\": 13,                \"RuleName\": \"国际标准-CentOS 7安全基线检查Level1\",                \"HostCount\": 1,                \"FirstTime\": \"2022-07-18 13:33:12\",                \"LastTime\": \"2022-07-21 21:25:01\",                \"DetectStatus\": 3,                \"Level\": 2,                \"DetectResult\": \"success\",                \"PassedHostCount\": 1,                \"NotPassedHostCount\": 0            }]",
+          "document": "<p>无</p>",
+          "example": "无",
           "member": "BaselineItemDetect",
           "name": "List",
           "output_required": true,
@@ -30711,7 +30711,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "分页参数 最大100条",
+          "document": "<p>分页参数 最大100条</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -30720,7 +30720,7 @@
         },
         {
           "disabled": false,
-          "document": "分页参数",
+          "document": "<p>分页参数</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -30729,8 +30729,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件。\n<li>HostName- string- 主机名称</li>\n<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>\n<li>HostIp- String - 主机ip</li>",
-          "example": "[{\"Name\": \"Status\", \"Values\": [null], \"ExactMatch\": false}]",
+          "document": "<p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>",
+          "example": "无",
           "member": "Filters",
           "name": "Filters",
           "required": false,
@@ -30738,7 +30738,7 @@
         },
         {
           "disabled": false,
-          "document": "排序方法 ASC DESC",
+          "document": "<p>排序方法 ASC DESC</p>",
           "example": "ASC",
           "member": "string",
           "name": "Order",
@@ -30747,7 +30747,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段支持CreateTime",
+          "document": "<p>排序字段支持CreateTime</p>",
           "example": "CreateTime",
           "member": "string",
           "name": "By",
@@ -30756,7 +30756,7 @@
         },
         {
           "disabled": false,
-          "document": "事件创建起始时间",
+          "document": "<p>事件创建起始时间</p>",
           "example": "2025-02-10 16:00:01",
           "member": "string",
           "name": "CreateBeginTime",
@@ -30765,7 +30765,7 @@
         },
         {
           "disabled": false,
-          "document": "事件创建结束时间",
+          "document": "<p>事件创建结束时间</p>",
           "example": "2025-02-10 16:00:01",
           "member": "string",
           "name": "CreateEndTime",
@@ -30780,8 +30780,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "事件列表",
-          "example": "[             {                 \"Id\": 10001,                 \"CreateTime\": \"2024-05-14 11:01:02\"            }         ]",
+          "document": "<p>事件列表</p>",
+          "example": "无",
           "member": "RansomDefenseEvent",
           "name": "List",
           "output_required": true,
@@ -30790,7 +30790,7 @@
         },
         {
           "disabled": false,
-          "document": "分页查询记录总数",
+          "document": "<p>分页查询记录总数</p>",
           "example": "10",
           "member": "uint64",
           "name": "TotalCount",
@@ -54789,7 +54789,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "事件id",
+          "document": "<p>事件id</p>",
           "example": "1",
           "member": "uint64",
           "name": "Id",
@@ -54799,7 +54799,7 @@
         },
         {
           "disabled": false,
-          "document": "主机uuid",
+          "document": "<p>主机uuid</p>",
           "example": "e5b4724c-49af-46ab-bd84-cdbae897e7e0",
           "member": "string",
           "name": "Uuid",
@@ -54809,7 +54809,7 @@
         },
         {
           "disabled": false,
-          "document": "cvm uuid",
+          "document": "<p>cvm uuid</p>",
           "example": "e5b4724c-49af-46ab-bd84-cdbae897e7e0",
           "member": "string",
           "name": "Quuid",
@@ -54819,7 +54819,7 @@
         },
         {
           "disabled": false,
-          "document": "主机名称",
+          "document": "<p>主机名称</p>",
           "example": "test-agent",
           "member": "string",
           "name": "HostName",
@@ -54829,7 +54829,7 @@
         },
         {
           "disabled": false,
-          "document": "事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份",
+          "document": "<p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>",
           "example": "1",
           "member": "uint64",
           "name": "Status",
@@ -54839,7 +54839,7 @@
         },
         {
           "disabled": false,
-          "document": "被篡改文件路径",
+          "document": "<p>被篡改文件路径</p>",
           "example": "/var/www/index.html",
           "member": "string",
           "name": "BaitFilePath",
@@ -54849,7 +54849,7 @@
         },
         {
           "disabled": false,
-          "document": "恶意文件路径",
+          "document": "<p>恶意文件路径</p>",
           "example": "/tmp/test",
           "member": "string",
           "name": "FilePath",
@@ -54859,7 +54859,7 @@
         },
         {
           "disabled": false,
-          "document": "恶意进程id",
+          "document": "<p>恶意进程id</p>",
           "example": "1",
           "member": "uint64",
           "name": "Pid",
@@ -54869,8 +54869,8 @@
         },
         {
           "disabled": false,
-          "document": "恶意进程参数",
-          "example": "bash -c echo \"Csip data test\" >> /home/.yjfile/121hcXh.doc  ****",
+          "document": "<p>恶意进程参数</p>",
+          "example": "bash -c echo \"Csip data test\" >> /home/.yjf*l**1******.doc  ****",
           "member": "string",
           "name": "PidParam",
           "output_required": true,
@@ -54879,7 +54879,7 @@
         },
         {
           "disabled": false,
-          "document": "恶意文件大小",
+          "document": "<p>恶意文件大小</p>",
           "example": "1",
           "member": "uint64",
           "name": "FileSize",
@@ -54889,7 +54889,7 @@
         },
         {
           "disabled": false,
-          "document": "恶意文件md5",
+          "document": "<p>恶意文件md5</p>",
           "example": "708cae4cf814c3deda4208da228fad4e",
           "member": "string",
           "name": "FileMd5",
@@ -54899,7 +54899,7 @@
         },
         {
           "disabled": false,
-          "document": "事件类型：0加密勒索，1文件篡改",
+          "document": "<p>事件类型：0加密勒索，1文件篡改</p>",
           "example": "0",
           "member": "uint64",
           "name": "Type",
@@ -54909,7 +54909,7 @@
         },
         {
           "disabled": false,
-          "document": "事件发送时间",
+          "document": "<p>事件发送时间</p>",
           "example": "2024-10-30 09:12:21",
           "member": "string",
           "name": "CreateTime",
@@ -54919,7 +54919,7 @@
         },
         {
           "disabled": false,
-          "document": "cvm 实例id",
+          "document": "<p>cvm 实例id</p>",
           "example": "ins-eubxdt5",
           "member": "string",
           "name": "InstanceId",
@@ -54929,7 +54929,7 @@
         },
         {
           "disabled": false,
-          "document": "事件修改事件",
+          "document": "<p>事件修改事件</p>",
           "example": "2024-10-30 09:12:21",
           "member": "string",
           "name": "ModifyTime",
@@ -54939,7 +54939,7 @@
         },
         {
           "disabled": false,
-          "document": "策略id",
+          "document": "<p>策略id</p>",
           "example": "1",
           "member": "uint64",
           "name": "StrategyId",
@@ -54949,7 +54949,7 @@
         },
         {
           "disabled": false,
-          "document": "策略名称",
+          "document": "<p>策略名称</p>",
           "example": "testname",
           "member": "string",
           "name": "StrategyName",
@@ -54959,7 +54959,7 @@
         },
         {
           "disabled": false,
-          "document": "主机外网ip",
+          "document": "<p>主机外网ip</p>",
           "example": "10.0.0.1",
           "member": "string",
           "name": "HostIp",
@@ -54969,7 +54969,7 @@
         },
         {
           "disabled": false,
-          "document": "主机内网ip",
+          "document": "<p>主机内网ip</p>",
           "example": "10.0.0.1",
           "member": "string",
           "name": "WanIp",
@@ -54979,8 +54979,8 @@
         },
         {
           "disabled": false,
-          "document": "进程树 base64 json",
-          "example": "W3sicGlkIjozMjI1NCwiZXhlIjoiL3Vzci9iaW4vYmFzaCIsImNtZGxpbmUiOiJiYXNoIC1jIGVjaG8gXCJDc2lwIGRhdGEgdGVzdFwiIFx1MDAzZVx1MDAzZSAvaG9tZS8ueWpmaWxlLzEyMWhjWGguZG9jICAxXHUwMDNlXHUwMDI2MiIsImFjY291bnQiOiIwOjAiLCJzdGFydF90aW1lIjoxNzE1NjU1NjYyLCJleGVfcGVybSI6Ii1yd3hyLXhyLXgiLCJleGVfbXRpbWUiOjE1ODU3MDc0NTEsInNlc3Npb25pZCI6MzIyNTQsInNzaF9zb3VyY2UiOiIxMTMuMTA4Ljc3LjUzOjM5NjIyIiwic3NoX3NlcnZpY2UiOiIxNzIuMTYuNDkuMTA0OjIyIn0seyJwaWQiOjMyMjUyLCJleGUiOiIvdXNyL3NiaW4vc3NoZCIsImNtZGxpbmUiOiIvdXNyL3NiaW4vc3NoZCAtRCAtUiIsImFjY291bnQiOiIwOjAiLCJzdGFydF90aW1lIjoxNzE1NjU1NjYxLCJleGVfcGVybSI6Ii1yd3hyLXhyLXgiLCJleGVfbXRpbWUiOjE2OTExNjQ4NTIsInNlc3Npb25pZCI6MzIyNTJ9****",
+          "document": "<p>进程树 base64 json</p>",
+          "example": "W3sic***********ZXhl",
           "member": "string",
           "name": "PsTree",
           "output_required": true,
@@ -54989,7 +54989,7 @@
         },
         {
           "disabled": false,
-          "document": "进程启动时间",
+          "document": "<p>进程启动时间</p>",
           "example": "2024-10-30 09:12:21",
           "member": "string",
           "name": "ProcessStartTime",
@@ -54999,7 +54999,7 @@
         },
         {
           "disabled": false,
-          "document": "主机拥有快照备份数",
+          "document": "<p>主机拥有快照备份数</p>",
           "example": "1",
           "member": "uint64",
           "name": "SnapshotNum",

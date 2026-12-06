@@ -1312,6 +1312,12 @@
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-h2tdbhtz\",\n    \"CertId\": \"SCkPG15A\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"34c0e8fc-1ad7-4599-bcc4-f312f0ec22f1\"\n    }\n}",
         "title": "替换实例的 HTTPS 证书"
+      },
+      {
+        "document": "修改实例的QoS配置",
+        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-2kz060z2\",\n    \"QoSConfig\": {\n        \"Enabled\": true,\n        \"DefaultPriority\": 2,\n        \"ModelWatermarks\": [\n            {\n                \"ModelName\": \"qos-1201-a\",\n                \"Watermarks\": [\n                    {\n                        \"Priority\": 0,\n                        \"Watermark\": 100\n                    }\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"df2b7cce-8159-4b06-83aa-80d5d341a78a\"\n    }\n}",
+        "title": "修改实例的QoS配置"
       }
     ],
     "ModifyModelRouterGuardrails": [

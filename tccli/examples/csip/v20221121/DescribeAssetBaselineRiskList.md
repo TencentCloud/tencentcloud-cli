@@ -9,7 +9,7 @@ tccli csip DescribeAssetBaselineRiskList --cli-unfold-argument  \
     --AssetUniqueID 87cd7655-**2**4******a1-6267cb76707d \
     --AssetType HOST \
     --AssetAppID 260083796 \
-    --MemberId mem-***c**t*6*57*5*5**66e429 \
+    --MemberId mem-tencent-*****5******e429 \
     --Limit 10 \
     --Offset 0
 ```
@@ -34,7 +34,7 @@ Output:
                     "CustomItemID": 0,
                     "DefaultValueList": [],
                     "Description": ".netrc文件包含用于通过FTP登录远程主机进行文件传输的认证数据。",
-                    "FixSuggestion": "以下脚本将从交互式用户的主目录中移除.netrc文件\n#!/bin/bash\n\nawk -F: '($1!~/(halt|sync|shutdown|nfsnobody)/ && $7!~/^(\\/usr)?\\/sbin\\/nologin(\\/)?$/ && $7!~/(\\/usr)?\\/bin\\/false(\\/)?$/) { print $6 }' /etc/passwd | while read -r dir; do\n\tif [ -d \"$dir\" ]; then\n\t\tfile=\"$dir/.netrc\"\n\t\t[ ! -h \"$file\" ] && [ -f \"$file\" ] && rm -f \"$file\"\n\tfi\ndone",
+                    "FixSuggestion": "以下脚本将从交互式用户的主目录中移除********************************************************************************************************************************************************************************************** *********************************************************************************************************************** ************************",
                     "ID": 5593,
                     "IsCustomConf": false,
                     "Name": "确保所有用户均无.netrc文件",

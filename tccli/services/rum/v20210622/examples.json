@@ -991,7 +991,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: rum.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTDEMBusinessSystems\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"BusinessSystemSet\": [\n            {\n                \"CreatedAt\": \"2026-09-15 12:22:07\",\n                \"InstanceId\": \"rum-8keWPF5DgrKP\",\n                \"InstanceName\": \"11\",\n                \"Status\": 2,\n                \"UpdatedAt\": \"2026-09-15 12:26:41\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d5fb62a1-7e58-4bc7-ba7a-686ddb2af191\"\n    }\n}",
-        "title": "删除业务系统"
+        "title": "获取业务系统"
       }
     ],
     "DescribeTDEMDialDimensions": [
@@ -1146,18 +1146,18 @@
     ],
     "DescribeTDEMMetricSummary": [
       {
-        "document": "",
-        "input": "POST / HTTP/1.1\nHost: rum.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTDEMMetricSummary\n<公共请求参数>\n\n{\n    \"AppId\": \"7\",\n    \"StartTime\": 1790050740000,\n    \"EndTime\": 1790054340000,\n    \"EventType\": \"api_call\",\n    \"Filters\": \"[{\\\"Key\\\":\\\"environment\\\",\\\"Op\\\":\\\"in\\\",\\\"Values\\\":[\\\"production\\\"]}]\",\n    \"Metrics\": [\n        \"avg\"\n    ],\n    \"MeasurementKey\": \"duration\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Metrics\": [\n            {\n                \"Name\": \"Avg\",\n                \"Value\": 0\n            }\n        ],\n        \"RequestId\": \"37858f63-fa66-42f2-86af-52a83f742841\"\n    }\n}",
-        "title": "查询分析指标合计"
+        "document": "单项查询页面不存在的事件数。此示例中计数为 0，MaybeUncollected 为 true，表示该子类型可能尚未接入采集。",
+        "input": "POST / HTTP/1.1\nHost: rum.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTDEMMetricSummary\n<公共请求参数>\n\n{\n    \"AppId\": \"14\",\n    \"StartTime\": 1796224200000,\n    \"EndTime\": 1796224201000,\n    \"EventType\": \"js_error\",\n    \"SubType\": \"page_not_found\",\n    \"Metrics\": [\n        \"count\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"MaybeUncollected\": true,\n        \"Metrics\": [\n            {\n                \"Name\": \"Count\",\n                \"Value\": 0\n            }\n        ],\n        \"RequestId\": \"eedfb573-69b3-4238-b627-6a234748a8b2\"\n    }\n}",
+        "title": "查询页面不存在的事件总数"
       }
     ],
     "DescribeTDEMMetricTrend": [
       {
-        "document": "",
-        "input": "POST / HTTP/1.1\nHost: rum.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTDEMMetricTrend\n<公共请求参数>\n\n{\n    \"AppId\": \"7\",\n    \"StartTime\": 1790050740000,\n    \"EndTime\": 1790054340000,\n    \"Granularity\": \"1h\",\n    \"EventType\": \"crash\",\n    \"Filters\": \"[{\\\"Key\\\":\\\"environment\\\",\\\"Op\\\":\\\"in\\\",\\\"Values\\\":[\\\"production\\\"]}]\",\n    \"Metrics\": [\n        \"count\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Granularity\": \"1h\",\n        \"RequestId\": \"26594b06-cbdb-4844-9b38-d70ae8b88f19\"\n    }\n}",
-        "title": "查询分析指标趋势"
+        "document": "按 5 分钟粒度查询页面不存在的事件趋势。此示例中 MaybeUncollected 为 true，表示该子类型可能尚未接入采集。",
+        "input": "POST / HTTP/1.1\nHost: rum.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTDEMMetricTrend\n<公共请求参数>\n\n{\n    \"AppId\": \"14\",\n    \"StartTime\": 1796224200000,\n    \"EndTime\": 1796224201000,\n    \"Granularity\": \"5m\",\n    \"EventType\": \"js_error\",\n    \"SubType\": \"page_not_found\",\n    \"Metrics\": [\n        \"count\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Granularity\": \"5m\",\n        \"MaybeUncollected\": true,\n        \"RequestId\": \"604782d1-4f35-4946-89f9-a5fa41ff822e\"\n    }\n}",
+        "title": "查询页面不存在的事件趋势"
       }
     ],
     "DescribeTDEMOverviewScores": [

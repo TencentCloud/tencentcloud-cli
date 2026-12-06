@@ -84,3 +84,28 @@ Output:
 }
 ```
 
+**Example 5: 修改实例的QoS配置**
+
+修改实例的QoS配置
+
+Input: 
+
+```
+tccli clb ModifyModelRouterAttributes --cli-unfold-argument  \
+    --ModelRouterId cmr-2kz060z2 \
+    --QoSConfig.Enabled True \
+    --QoSConfig.DefaultPriority 2 \
+    --QoSConfig.ModelWatermarks.0.ModelName qos-1201-a \
+    --QoSConfig.ModelWatermarks.0.Watermarks.0.Priority 0 \
+    --QoSConfig.ModelWatermarks.0.Watermarks.0.Watermark 100
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "df2b7cce-8159-4b06-83aa-80d5d341a78a"
+    }
+}
+```
+

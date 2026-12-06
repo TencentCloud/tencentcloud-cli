@@ -9968,7 +9968,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "策略ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>策略ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "ID",
@@ -9978,8 +9978,8 @@
         },
         {
           "disabled": false,
-          "document": "策略名字\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "test",
+          "document": "<p>策略名字</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "test1",
           "member": "string",
           "name": "Name",
           "output_required": false,
@@ -9988,7 +9988,7 @@
         },
         {
           "disabled": false,
-          "document": "策略描述信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>策略描述信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test policy describtion",
           "member": "string",
           "name": "Description",
@@ -9998,7 +9998,7 @@
         },
         {
           "disabled": false,
-          "document": "策略过滤条件\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>策略过滤条件</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PolicyFilter",
           "name": "Filters",
@@ -10008,7 +10008,7 @@
         },
         {
           "disabled": false,
-          "document": "是否覆盖对端同名镜像\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否覆盖对端同名镜像</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "Override",
@@ -10018,7 +10018,17 @@
         },
         {
           "disabled": false,
-          "document": "是否开启\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否删除对端同名镜像</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Deletion",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "Enabled",
@@ -10028,7 +10038,7 @@
         },
         {
           "disabled": false,
-          "document": "源信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>源信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test/event-center/test:v1 ap-chengdu",
           "member": "string",
           "name": "SrcResource",
@@ -10038,7 +10048,7 @@
         },
         {
           "disabled": false,
-          "document": "目的资源\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>目的资源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "tcr-xxx/event-center/test ap-guangzhou",
           "member": "string",
           "name": "DestResource",
@@ -10048,7 +10058,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2023-08-01T03:45:04.038408Z",
           "member": "string",
           "name": "CreationTime",
@@ -10058,7 +10068,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>更新时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2023-08-01T03:45:04.038408Z",
           "member": "string",
           "name": "UpdateTime",

@@ -2594,6 +2594,12 @@
         "input": "POST / HTTP/1.1\nHost: dlc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPartitionQueue\n<公共请求参数>\n\n{\n    \"PartitionCode\": \"partition-mock-001\",\n    \"QueueName\": \"data-etl\",\n    \"ResourceUsages\": [\n        {\n            \"ResourceSpec\": {\n                \"ResourceType\": \"1\",\n                \"InstanceType\": \"2\",\n                \"BillingItem\": \"1\"\n            },\n            \"Min\": 0,\n            \"Max\": 0\n        }\n    ],\n    \"Id\": 12,\n    \"Description\": \"33\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"2d46b441-2315-4381-ae5c-62e64fd3bb10\"\n    }\n}",
         "title": "ModifyPartitionQueue"
+      },
+      {
+        "document": "队列已开通混合弹性时，只传 MaxElasticCu 即可调整弹性上限，无需携带 QueueType / ResourceUsages",
+        "input": "POST / HTTP/1.1\nHost: dlc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPartitionQueue\n<公共请求参数>\n\n{\n    \"PartitionCode\": \"dlc-p-abcd1234\",\n    \"QueueName\": \"exclusive-queue-1\",\n    \"Id\": 12,\n    \"MaxElasticCu\": 128\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2d46b441-2315-4381-ae5c-62e64fd3bb11\"\n    }\n}",
+        "title": "仅修改混合弹性上限"
       }
     ],
     "ModifySparkApp": [

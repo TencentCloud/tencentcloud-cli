@@ -26,3 +26,26 @@ Output:
 }
 ```
 
+**Example 2: 仅修改混合弹性上限**
+
+队列已开通混合弹性时，只传 MaxElasticCu 即可调整弹性上限，无需携带 QueueType / ResourceUsages
+
+Input: 
+
+```
+tccli dlc ModifyPartitionQueue --cli-unfold-argument  \
+    --PartitionCode dlc-p-abcd1234 \
+    --QueueName exclusive-queue-1 \
+    --Id 12 \
+    --MaxElasticCu 128
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "2d46b441-2315-4381-ae5c-62e64fd3bb11"
+    }
+}
+```
+

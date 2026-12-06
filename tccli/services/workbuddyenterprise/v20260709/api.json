@@ -1144,7 +1144,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>",
+          "document": "<p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>",
           "example": "MCP_SERVER",
           "member": "string",
           "name": "Type",
