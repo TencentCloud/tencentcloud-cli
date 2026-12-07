@@ -6,11 +6,11 @@ Input:
 
 ```
 tccli dnspod CreateRecordBatch --cli-unfold-argument  \
-    --DomainIdList 49 53 \
-    --RecordList.0.SubDomain aa,bb \
+    --DomainIdList 48 49 \
+    --RecordList.0.SubDomain www,wap,bbs \
     --RecordList.0.RecordType A \
     --RecordList.0.RecordLine 默认 \
-    --RecordList.0.Value 11.22.33.44 \
+    --RecordList.0.Value 1.2.3.4 \
     --RecordList.0.TTL 600
 ```
 
@@ -76,14 +76,14 @@ Output:
                         "RecordLine": "默认",
                         "TTL": 600,
                         "Id": 0,
-                        "SubDomain": "admin",
+                        "SubDomain": "www",
                         "RecordType": "A",
                         "Value": "1.2.3.4",
                         "MX": 5,
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Weight": "10",
-                        "Operation": "plus"
+                        "Operation": "free"
                     },
                     {
                         "RecordLine": "默认",
@@ -96,7 +96,7 @@ Output:
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Weight": "10",
-                        "Operation": "plus"
+                        "Operation": "free"
                     },
                     {
                         "RecordLine": "默认",
@@ -109,7 +109,7 @@ Output:
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Weight": "10",
-                        "Operation": "plus"
+                        "Operation": "free"
                     }
                 ],
                 "Id": 1,

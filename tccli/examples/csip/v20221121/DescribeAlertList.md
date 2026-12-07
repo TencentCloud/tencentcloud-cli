@@ -81,7 +81,7 @@ Output:
                     "MaliciousProcessStartTime": "0001-01-01T08:05:43+08:05",
                     "NewPermissions": "0777",
                     "ParentProcess": "sh",
-                    "ProcessCommandLine": "sh -c rm -rf /",
+                    "ProcessCommandLine": "sh -c********/",
                     "ProcessName": "(0)",
                     "ProcessNamePID": "(0)",
                     "ProcessPath": "path/to/process",

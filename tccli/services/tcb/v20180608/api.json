@@ -504,6 +504,13 @@
       "output": "DescribePlatformEnvUsageResponse",
       "status": "online"
     },
+    "DescribePlatformHTTPServiceCachePurgeTask": {
+      "document": "本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。",
+      "input": "DescribePlatformHTTPServiceCachePurgeTaskRequest",
+      "name": "查询平台HTTP访问服务缓存清除任务",
+      "output": "DescribePlatformHTTPServiceCachePurgeTaskResponse",
+      "status": "online"
+    },
     "DescribePlatformHTTPServiceRoute": {
       "document": "本接口DescribeHTTPServiceRoute用于查询平台版下HTTP访问服务路由信息。可通过Filters过滤。如果不存在不会返回错误。HTTP访问服务提供了默认域名，通过本接口可直接获取默认域名。前置需已开通 HTTP 访问服务；调用CreateHTTPServiceRoute或者ModifyHTTPServiceRoute后可使用本接口查询创建或者修改结果",
       "input": "DescribePlatformHTTPServiceRouteRequest",
@@ -796,6 +803,13 @@
       "input": "PurgeHTTPServiceCacheRequest",
       "name": "清除HTTP服务域名缓存",
       "output": "PurgeHTTPServiceCacheResponse",
+      "status": "online"
+    },
+    "PurgePlatformHTTPServiceCache": {
+      "document": "本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。",
+      "input": "PurgePlatformHTTPServiceCacheRequest",
+      "name": "清除平台下HTTP服务域名缓存",
+      "output": "PurgePlatformHTTPServiceCacheResponse",
       "status": "online"
     },
     "PushPGUserMigrations": {
@@ -8944,6 +8958,125 @@
       ],
       "type": "object"
     },
+    "DescribePlatformHTTPServiceCachePurgeTaskRequest": {
+      "document": "DescribePlatformHTTPServiceCachePurgeTask请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台id</p>",
+          "example": "pf-**********6m3",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTPService域名</p>",
+          "example": "*.***********************.cn",
+          "member": "string",
+          "name": "Domain",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>",
+          "example": "EO",
+          "member": "string",
+          "name": "CacheType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>",
+          "example": "*******q3cim",
+          "member": "string",
+          "name": "TaskId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>",
+          "example": "PURGE_URL",
+          "member": "string",
+          "name": "PurgeType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>",
+          "example": "2026-12-02T06:24:57Z",
+          "member": "datetime_iso",
+          "name": "StartTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>",
+          "example": "2026-12-02T06:24:57Z",
+          "member": "datetime_iso",
+          "name": "EndTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量。默认 0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页限制。默认20，最大值1000</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformHTTPServiceCachePurgeTaskResponse": {
+      "document": "DescribePlatformHTTPServiceCachePurgeTask返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务列表</p>",
+          "example": "无",
+          "member": "HTTPServiceCachePurgeTask",
+          "name": "Tasks",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribePlatformHTTPServiceRouteRequest": {
       "document": "DescribePlatformHTTPServiceRoute请求参数结构体",
       "members": [
@@ -12466,7 +12599,7 @@
       "usage": "in"
     },
     "HTTPServiceExtension": {
-      "document": "HTTPService 路由扩展字段",
+      "document": "HTTPService 路由扩展字段，支持自定义headers、缓存配置、安全防护配置",
       "members": [
         {
           "disabled": false,
@@ -12485,6 +12618,17 @@
           "example": "无",
           "member": "HTTPServiceCacheSet",
           "name": "Cache",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>",
+          "example": "无",
+          "member": "HTTPServiceSecuritySet",
+          "name": "Security",
           "output_required": false,
           "required": false,
           "type": "object",
@@ -12615,7 +12759,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>限制QPS值，每秒请求次数</p>",
+          "document": "<p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>",
           "example": "10",
           "member": "int64",
           "name": "LimitValue",
@@ -12873,7 +13017,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "QPS值，每秒请求次数",
+          "document": "<p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>",
           "example": "100",
           "member": "int64",
           "name": "QPSTotal",
@@ -12884,7 +13028,7 @@
         },
         {
           "disabled": false,
-          "document": "客户端限频配置",
+          "document": "<p>客户端限频配置</p>",
           "example": "无",
           "member": "HTTPServiceQPSPerClient",
           "name": "QPSPerClient",
@@ -12901,8 +13045,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>",
-          "example": "file_extension",
+          "document": "<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>",
+          "example": "FILE_EXTENSION",
           "member": "string",
           "name": "Target",
           "output_required": false,
@@ -12912,8 +13056,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>",
-          "example": "exact",
+          "document": "<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>",
+          "example": "EXACT",
           "member": "string",
           "name": "MatchType",
           "output_required": false,
@@ -12927,6 +13071,145 @@
           "example": "[\"jpg\"]",
           "member": "string",
           "name": "Values",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "HTTPServiceSecurityRule": {
+      "document": "HTTPServiceSecurityRule 安全规则条目",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>前端自定义描述，最多 128 字节</p>",
+          "example": "referer-eq",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则开关：nil/true 启用，false 禁用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>",
+          "example": "BASIC",
+          "member": "string",
+          "name": "RuleType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>",
+          "example": "DENY",
+          "member": "string",
+          "name": "Action",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "Priority",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>",
+          "example": "无",
+          "member": "HTTPServiceSecurityRuleCondition",
+          "name": "Conditions",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "HTTPServiceSecurityRuleCondition": {
+      "document": "HTTPService安全规则匹配条件（必填）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>",
+          "example": "CLIENT_IP",
+          "member": "string",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>",
+          "example": "X-Client-Tag",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>",
+          "example": "EXACT",
+          "member": "string",
+          "name": "MatchType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>",
+          "example": "[\"1.1.1.1\"]",
+          "member": "string",
+          "name": "Values",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "HTTPServiceSecuritySet": {
+      "document": "HTTPServiceSecuritySet 安全防控配置（域名维度）。\n承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。\n仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>",
+          "example": "无",
+          "member": "HTTPServiceSecurityRule",
+          "name": "Rules",
           "output_required": false,
           "required": false,
           "type": "list",
@@ -17447,6 +17730,89 @@
           "disabled": false,
           "document": "<p>刷新任务ID</p>",
           "example": "3uk1onlg81ab",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "PurgePlatformHTTPServiceCacheRequest": {
+      "document": "PurgePlatformHTTPServiceCache请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台id</p>",
+          "example": "pf-3a**c********",
+          "member": "string",
+          "name": "PlatformId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTPService域名</p>",
+          "example": "*.rgw***e.*o*ao*************",
+          "member": "string",
+          "name": "Domain",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>",
+          "example": "[\"https://a.*g********y*******i***u.cn/cloudbaseenv.json\"]",
+          "member": "string",
+          "name": "Targets",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>",
+          "example": "EO",
+          "member": "string",
+          "name": "CacheType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>",
+          "example": "PURGE_URL",
+          "member": "string",
+          "name": "PurgeType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "PurgePlatformHTTPServiceCacheResponse": {
+      "document": "PurgePlatformHTTPServiceCache返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>",
+          "example": "EO",
+          "member": "string",
+          "name": "CacheType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>刷新任务ID</p>",
+          "example": "*****d7q3cim",
           "member": "string",
           "name": "TaskId",
           "output_required": false,

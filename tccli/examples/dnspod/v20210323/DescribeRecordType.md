@@ -19,10 +19,13 @@ Output:
             "CNAME",
             "MX",
             "TXT",
+            "AAAA",
             "NS",
             "SPF",
             "SRV",
             "CAA",
+            "HTTPS",
+            "SVCB",
             "显性URL",
             "隐性URL"
         ]

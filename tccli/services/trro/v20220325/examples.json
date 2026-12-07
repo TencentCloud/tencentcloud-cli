@@ -108,6 +108,12 @@
         "input": "POST / HTTP/1.1\nHost: trro.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAnnotationJobs\n<公共请求参数>\n\n{\n    \"Offset\": 0,\n    \"Limit\": 10,\n    \"Status\": 1,\n    \"InputPath\": \"ai-annotation-test-input\"\n}",
         "output": "{\n    \"Response\": {\n        \"Jobs\": [\n            {\n                \"AnnotationType\": 3,\n                \"CreateTime\": \"1788184838\",\n                \"FinishTime\": \"0\",\n                \"IngestStatus\": 1,\n                \"InputPath\": \"ai-annotation-test-input-1258344699/batch-test/1qLIfbvfNo_0099.mp4\",\n                \"JobId\": \"3ufulistdemo01\",\n                \"JobType\": 1,\n                \"Status\": 1,\n                \"TotalNumber\": 2\n            }\n        ],\n        \"Limit\": 10,\n        \"Offset\": 0,\n        \"TotalCount\": 4,\n        \"RequestId\": \"c814dcbd-4269-49d6-999f-da2eea7ee42f\"\n    }\n}",
         "title": "调用示例1"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: trro.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAnnotationJobs\n<公共请求参数>\n\n{\n    \"JobIds\": [\n        \"3y4fdzlgm14a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Jobs\": [\n            {\n                \"AnnotationType\": 3,\n                \"CreateTime\": \"1796203330\",\n                \"FinishTime\": \"1796203950\",\n                \"IngestStatus\": 1,\n                \"InputPath\": \"htt**************************p****************************o****************************p*****************************326**hea*********.m****-*mz-*l*o*****=A***********A2****-*********s****o*****AB******Amz***********=A*I***********Bj6*****************Iu*2******202********a***************w*4_r************-Dat**********T092****&X*A****x****s******0****m*******************t***id=G*tO*j**********S****t**e*3***a*****c2e*******d*****9**4******3**85d**6******7ea*f*270ccc9\",\n                \"JobId\": \"3y4fdzlgm14a\",\n                \"JobType\": 1,\n                \"Status\": 3,\n                \"TaskStatusCount\": \"{\\\"6\\\":1}\",\n                \"TotalNumber\": 1\n            }\n        ],\n        \"Limit\": 0,\n        \"Offset\": 0,\n        \"TotalCount\": 1,\n        \"RequestId\": \"11514f2f-c81b-4e58-8a87-5c8a171d6577\"\n    }\n}",
+        "title": "调用示例2"
       }
     ],
     "DescribeAnnotationResults": [

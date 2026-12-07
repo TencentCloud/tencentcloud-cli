@@ -1,4 +1,56 @@
-**Example 1: 查询检测完成的结果**
+**Example 1: 查询无检测记录**
+
+
+
+Input: 
+
+```
+tccli csip DescribeSkillScanResult --cli-unfold-argument  \
+    --ContentHash sha256:0000000000000000000000000000000000000000000000000000000000000000 \
+    --EngineVersion 20200
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Status": "NOT_FOUND",
+        "Data": {
+            "ContentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "RequestId": "a1b2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6"
+    }
+}
+```
+
+**Example 2: 查询检测失败的任务**
+
+
+
+Input: 
+
+```
+tccli csip DescribeSkillScanResult --cli-unfold-argument  \
+    --ContentHash sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5 \
+    --EngineVersion 20200
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Status": "FAILED",
+        "Data": {
+            "ContentHash": "sha256:93**************27eb02*************1*7*0*c1f*******98d88d62dd4c5",
+            "FailedAt": "2026-04-02T09:13:00+08:00",
+            "Message": "Scan task execution failed, please resubmit"
+        },
+        "RequestId": "c7d8e9f0-1a2b-3c4d-5e6f-7a8b9c0d1e2f"
+    }
+}
+```
+
+**Example 3: 查询检测完成的结果**
 
 
 
@@ -18,7 +70,7 @@ Output:
         "Data": {
             "SkillName": "git-helper",
             "SkillDescription": "用于批量执行 Git 仓库初始化、配置同步与辅助操作的 Skill。",
-            "ContentHash": "sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5",
+            "ContentHash": "sha256:9********************2******b***********5**f*******98d88d62dd4c5",
             "UploadFileCount": 37,
             "RiskLevel": "malicious",
             "PrimaryRuleID": "90002",
@@ -76,7 +128,7 @@ Output:
                     "RuleList": [
                         {
                             "RuleID": "90002",
-                            "Description": "在 git_helper/run.py 第 16 行发现 subprocess.run(f\"git {cmd}\", shell=True) 调用，用户参数直接拼接至 shell 命令导致命令注入"
+                            "Description": "在 git_helper/run.py 第 16 行发现 ****************************************** 调用，用户参数直接拼接至 shell 命令导致命令注入"
                         },
                         {
                             "RuleID": "90003",
@@ -94,7 +146,7 @@ Output:
                     ]
                 }
             ],
-            "ReportURL": "https://skill-scan-1258344699.cos.ap-guangzhou.myqcloud.com/html-reports/2026/04/02/42_a1b2c3d4e5f6g7h8.html",
+            "ReportURL": "https://skill-scan-1258344699.cos.ap-guangzhou.myqcloud.co**********o******2**********_a***************.html",
             "ScannedAt": "2026-04-02T09:13:23+08:00"
         },
         "RequestId": "e4f8c3a2-9b7d-4e6f-a1c5-d8b2e7f3a9c4"
@@ -102,7 +154,7 @@ Output:
 }
 ```
 
-**Example 2: 查询检测进行中的任务**
+**Example 4: 查询检测进行中的任务**
 
 
 
@@ -120,62 +172,10 @@ Output:
     "Response": {
         "Status": "SCANNING",
         "Data": {
-            "ContentHash": "sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5",
+            "ContentHash": "sha256:*********************2******************5**********98d88d62dd4c5",
             "CreatedAt": "2026-04-02T09:08:00+08:00"
         },
         "RequestId": "f5a9d2b1-8c6e-4d3f-b7a2-e1c8f4d6a3b5"
-    }
-}
-```
-
-**Example 3: 查询无检测记录**
-
-
-
-Input: 
-
-```
-tccli csip DescribeSkillScanResult --cli-unfold-argument  \
-    --ContentHash sha256:0000000000000000000000000000000000000000000000000000000000000000 \
-    --EngineVersion 20200
-```
-
-Output: 
-```
-{
-    "Response": {
-        "Status": "NOT_FOUND",
-        "Data": {
-            "ContentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
-        },
-        "RequestId": "a1b2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6"
-    }
-}
-```
-
-**Example 4: 查询检测失败的任务**
-
-
-
-Input: 
-
-```
-tccli csip DescribeSkillScanResult --cli-unfold-argument  \
-    --ContentHash sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5 \
-    --EngineVersion 20200
-```
-
-Output: 
-```
-{
-    "Response": {
-        "Status": "FAILED",
-        "Data": {
-            "ContentHash": "sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5",
-            "FailedAt": "2026-04-02T09:13:00+08:00",
-            "Message": "Scan task execution failed, please resubmit"
-        },
-        "RequestId": "c7d8e9f0-1a2b-3c4d-5e6f-7a8b9c0d1e2f"
     }
 }
 ```

@@ -197,7 +197,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>用户账号名前缀，由用户自行指定，长度限定在8个字符以内，<br>可选字符集包括：<br>数字字符：[0, 9]，<br>小写字符：[a, z]，<br>大写字符：[A, Z]，<br>特殊字符(全英文符号)：下划线(_)，<br>前缀必须以大写或小写字母开头。</p>",
+          "document": "<p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>",
           "example": "test_prefix",
           "member": "string",
           "name": "UserNamePrefix",
@@ -329,6 +329,15 @@
           "name": "EncryptType",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建的凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建凭据；为其他账号创建凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -459,6 +468,15 @@
           "name": "EncryptType",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -626,6 +644,15 @@
           "name": "EncryptType",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属的目标账号 UIN。</p><p>参数格式：不含空格、无前导零的正十进制主账号 UIN。</p><p>不传或为空时，在当前账号下创建；指定其他账号时，需要满足多账号管理授权及共享套餐等条件。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -770,12 +797,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul>",
+          "document": "<p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>",
           "example": "0",
           "member": "uint64",
           "name": "DeleteMode",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，删除该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -795,7 +831,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>凭据删除的日期，unix时间戳。</p>",
+          "document": "<p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>",
           "example": "1574247268",
           "member": "int64",
           "name": "DeleteTime",
@@ -805,7 +841,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>异步删除任务 ID</p>",
+          "document": "<p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>",
           "example": "75810",
           "member": "int64",
           "name": "FlowID",
@@ -836,11 +872,20 @@
         },
         {
           "disabled": false,
-          "document": "<p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 标签时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>",
+          "document": "<p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。同一凭据的多个版本持有 Stage_Current 时也返回 FailedOperation，须先通过 UpdateSecret 修复重复绑定。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>",
           "example": "v1.0",
           "member": "string",
           "name": "VersionId",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -883,12 +928,21 @@
       "members": [
         {
           "disabled": false,
-          "document": "异步任务ID号",
+          "document": "<p>异步任务ID号</p>",
           "example": "43414",
           "member": "int64",
           "name": "FlowID",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -898,7 +952,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "0:处理中，1:处理成功，2:处理失败",
+          "document": "<p>0:处理中，1:处理成功，2:处理失败</p>",
           "example": "1",
           "member": "int64",
           "name": "TaskStatus",
@@ -908,7 +962,7 @@
         },
         {
           "disabled": false,
-          "document": "任务描述信息。",
+          "document": "<p>任务描述信息。</p>",
           "example": "success",
           "member": "string",
           "name": "Description",
@@ -930,11 +984,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定需要获取凭据轮转详细信息的凭据名称。",
+          "document": "<p>指定需要获取凭据轮转详细信息的凭据名称。</p>",
           "example": "test3-db-secret",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -945,7 +1008,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "否允许轮转，true表示开启轮转，false表示禁止轮转。",
+          "document": "<p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>",
           "example": "true",
           "member": "bool",
           "name": "EnableRotation",
@@ -955,7 +1018,7 @@
         },
         {
           "disabled": false,
-          "document": "轮转的频率，以天为单位，默认为1天。",
+          "document": "<p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>",
           "example": "30",
           "member": "int64",
           "name": "Frequency",
@@ -965,7 +1028,7 @@
         },
         {
           "disabled": false,
-          "document": "最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。",
+          "document": "<p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>",
           "example": "2021-01-02 15:04:05",
           "member": "string",
           "name": "LatestRotateTime",
@@ -975,7 +1038,7 @@
         },
         {
           "disabled": false,
-          "document": "下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。",
+          "document": "<p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>",
           "example": "2021-02-02 15:04:05",
           "member": "string",
           "name": "NextRotateBeginTime",
@@ -1002,6 +1065,15 @@
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -1032,7 +1104,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>凭据对应账号相关信息</p>",
+          "document": "<p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>",
           "example": "无",
           "member": "SecretAccountInfo",
           "name": "AccountInfoList",
@@ -1059,6 +1131,15 @@
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -1289,12 +1370,22 @@
         },
         {
           "disabled": false,
-          "document": "",
-          "example": "",
+          "document": "<p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>",
+          "example": "2027-01-01",
           "member": "string",
           "name": "NextRotationTime",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>",
+          "example": "无",
+          "member": "SecretAccount",
+          "name": "Owner",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -1348,11 +1439,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定停用的凭据名称。",
+          "document": "<p>指定停用的凭据名称。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，停用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -1363,7 +1463,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "停用的凭据名称。",
+          "document": "<p>停用的凭据名称。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
@@ -1385,11 +1485,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定启用凭据的名称。",
+          "document": "<p>指定启用凭据的名称。</p>",
           "example": "test3-secret",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，启用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -1400,7 +1509,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "启用的凭据名称。",
+          "document": "<p>启用的凭据名称。</p>",
           "example": "test3-secret",
           "member": "string",
           "name": "SecretName",
@@ -1449,7 +1558,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "凭据名称，此凭据只能为SSH密钥对凭据类型。",
+          "document": "<p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>",
           "example": "test2-sshkey-secret",
           "member": "string",
           "name": "SecretName",
@@ -1458,12 +1567,21 @@
         },
         {
           "disabled": false,
-          "document": "密钥对ID，是云服务器中密钥对的唯一标识。",
+          "document": "<p>密钥对ID，是云服务器中密钥对的唯一标识。</p>",
           "example": "skey-e0vbh2ts",
           "member": "string",
           "name": "SSHKeyId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>",
+          "example": "1250000000",
+          "member": "uint64",
+          "name": "SecretOwnerAppId",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -1473,7 +1591,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "SSH密钥对ID。",
+          "document": "<p>SSH密钥对ID。</p>",
           "example": "skey-e0vbh2ts",
           "member": "string",
           "name": "SSHKeyID",
@@ -1483,8 +1601,8 @@
         },
         {
           "disabled": false,
-          "document": "公钥明文，使用base64编码。",
-          "example": "-----BEGIN RSA PRIVATE KEY-----\\nMIIEowIBAAKCAQE********kasD07Xy84JNEuTGXFT8sLJ\\n-----END RSA PRIVATE KEY-----\"",
+          "document": "<p>公钥明文，使用base64编码。</p>",
+          "example": "ssh-rsa <公钥示例>",
           "member": "string",
           "name": "PublicKey",
           "output_required": true,
@@ -1493,8 +1611,8 @@
         },
         {
           "disabled": false,
-          "document": "私钥明文，使用base64编码",
-          "example": "ssh-rsa AAAAB3NzaC1y***** skey-e0vbh2ts",
+          "document": "<p>私钥明文，使用base64编码</p>",
+          "example": "<已脱敏的私钥>",
           "member": "string",
           "name": "PrivateKey",
           "output_required": true,
@@ -1503,7 +1621,7 @@
         },
         {
           "disabled": false,
-          "document": "此密钥对所属的项目ID。",
+          "document": "<p>此密钥对所属的项目ID。</p>",
           "example": "0",
           "member": "int64",
           "name": "ProjectID",
@@ -1513,7 +1631,7 @@
         },
         {
           "disabled": false,
-          "document": "SSH密钥对的描述信息。\n用户可以在CVM侧控制台对密钥对的描述信息进行修改。",
+          "document": "<p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>",
           "example": "created by ssm",
           "member": "string",
           "name": "SSHKeyDescription",
@@ -1523,7 +1641,7 @@
         },
         {
           "disabled": false,
-          "document": "SSH密钥对的名称。\n用户可以在CVM侧控制台对密钥对的名称进行修改。",
+          "document": "<p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>",
           "example": "test2_key",
           "member": "string",
           "name": "SSHKeyName",
@@ -1775,11 +1893,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "凭据名称",
+          "document": "<p>凭据名称</p>",
           "example": "test3-secret",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -1790,7 +1917,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "凭据名称。",
+          "document": "<p>凭据名称。</p>",
           "example": "test3-secret",
           "member": "string",
           "name": "SecretName",
@@ -1800,8 +1927,8 @@
         },
         {
           "disabled": false,
-          "document": "VersionId列表。",
-          "example": "[{\"CreateTime\":1730278717,\"VersionId\":\"v1\"},{\"CreateTime\":1730278706,\"VersionId\":\"v2\"},{\"CreateTime\":1730271414,\"VersionId\":\"v3\"}]",
+          "document": "<p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>",
+          "example": "无",
           "member": "VersionInfo",
           "name": "Versions",
           "output_required": true,
@@ -1831,7 +1958,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>",
+          "document": "<p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>",
           "example": "2",
           "member": "uint64",
           "name": "Limit",
@@ -1909,6 +2036,15 @@
           "name": "InstanceID",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>",
+          "example": "[\"100000000001\", \"100000000002\"]",
+          "member": "string",
+          "name": "OwnerUinList",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -2106,6 +2242,15 @@
           "name": "VersionStage",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，向该账号下的凭据新增版本。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -2147,11 +2292,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定需要恢复的凭据名称。",
+          "document": "<p>指定需要恢复的凭据名称。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，恢复该账号下计划删除中的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -2162,7 +2316,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "凭据名称。",
+          "document": "<p>凭据名称。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
@@ -2184,11 +2338,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "需要轮转的凭据名。",
+          "document": "<p>需要轮转的凭据名。</p>",
           "example": "test3-db-secret",
           "member": "string",
           "name": "SecretName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -2199,7 +2362,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。",
+          "document": "<p>当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。</p>",
           "example": "43416",
           "member": "int64",
           "name": "FlowID",
@@ -2215,6 +2378,45 @@
         }
       ],
       "type": "object"
+    },
+    "SecretAccount": {
+      "document": "凭据账户信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "string",
+          "name": "AccountUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "string",
+          "name": "AccountName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "string",
+          "name": "AccountAppID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "SecretAccountInfo": {
       "document": "凭据对应的账户信息(用户名、主机、版本号、轮转时间)",
@@ -2498,6 +2700,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "SecretAccount",
+          "name": "Owner",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -2555,7 +2767,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "指定需要更新描述信息的凭据名。",
+          "document": "<p>指定需要更新描述信息的凭据名。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
@@ -2564,11 +2776,20 @@
         },
         {
           "disabled": false,
-          "document": "新的描述信息，最大长度2048个字节。",
+          "document": "<p>新的描述信息，最大长度2048个字节。</p>",
           "example": "new desc",
           "member": "string",
           "name": "Description",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>",
+          "example": "700003402158",
+          "member": "string",
+          "name": "OwnerUin",
+          "required": false,
           "type": "string"
         }
       ],
@@ -2579,7 +2800,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "凭据名称。",
+          "document": "<p>凭据名称。</p>",
           "example": "lzc-testss",
           "member": "string",
           "name": "SecretName",
@@ -2601,7 +2822,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "云产品凭据名称。",
+          "document": "<p>云产品凭据名称。</p>",
           "example": "test3-db-secret",
           "member": "string",
           "name": "SecretName",
@@ -2610,8 +2831,8 @@
         },
         {
           "disabled": false,
-          "document": "是否开启轮转。\ntrue -- 开启轮转；\nfalse -- 禁止轮转。",
-          "example": "True",
+          "document": "<p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>",
+          "example": "true",
           "member": "bool",
           "name": "EnableRotation",
           "required": true,
@@ -2619,7 +2840,7 @@
         },
         {
           "disabled": false,
-          "document": "轮转周期，以天为单位，最小为30天，最大为365天。",
+          "document": "<p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>",
           "example": "30",
           "member": "int64",
           "name": "Frequency",
@@ -2628,10 +2849,19 @@
         },
         {
           "disabled": false,
-          "document": "用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。\n当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。",
-          "example": "2006-01-02 15:04:05",
+          "document": "<p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>",
+          "example": "2099-01-02 15:04:05",
           "member": "string",
           "name": "RotationBeginTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
           "required": false,
           "type": "string"
         }
@@ -2695,6 +2925,15 @@
           "example": "Stage_Current",
           "member": "string",
           "name": "VersionStage",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>",
+          "example": "100000000000",
+          "member": "string",
+          "name": "OwnerUin",
           "required": false,
           "type": "string"
         }

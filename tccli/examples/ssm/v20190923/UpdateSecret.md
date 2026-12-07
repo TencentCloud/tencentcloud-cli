@@ -1,6 +1,6 @@
 **Example 1: 更新凭据内容**
 
-
+更新自定义凭据指定版本的内容。
 
 Input: 
 
@@ -17,7 +17,7 @@ Output:
     "Response": {
         "RequestId": "e6993612-6922-4f2d-bb36-37348f36eba5",
         "SecretName": "lzctestss",
-        "VersionId": "v2.0"
+        "VersionId": "v1.0"
     }
 }
 ```

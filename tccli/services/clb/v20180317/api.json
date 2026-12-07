@@ -6334,6 +6334,45 @@
       ],
       "usage": "out"
     },
+    "Credential": {
+      "document": "Key信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>",
+          "example": "Current",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭证明文</p>",
+          "example": "sk-Hz-Nx7Dj2o3nRxuHBo9LvYuCGRgrytWjNDMk496kJ5sE81ruGZ-5lGmxV6yQhrUcqnb_5Qkqh-RWIIfxXvjSiTTUQPU_TMrLL3i1cBqlPw",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>",
+          "example": "2026-12-07T00:00:00+08:00",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CreditUsage": {
       "document": "Credit使用情况。该结构用于 CreditUsageSet 数组中的逐周期用量。",
       "members": [
@@ -12491,7 +12530,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>",
+          "document": "<p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>",
           "example": "Active",
           "member": "string",
           "name": "Status",
@@ -12525,6 +12564,56 @@
           "example": "ungrouped",
           "member": "string",
           "name": "UserGroupName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Key信息</p>",
+          "example": "无",
+          "member": "Credential",
+          "name": "Credentials",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否为导入的Key，导入的Key不支持轮换</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsExternal",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上次轮换时间</p>",
+          "example": "2026-12-07T00:00:00+08:00",
+          "member": "string",
+          "name": "LastRotationTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上次轮换结果</p>",
+          "example": "2026-12-07T00:00:00+08:00",
+          "member": "string",
+          "name": "LastRotationResult",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>下次轮换时间</p>",
+          "example": "2026-12-07T00:00:00+08:00",
+          "member": "string",
+          "name": "NextRotationTime",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -18956,6 +19045,15 @@
           "name": "KeyIds",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>",
+          "example": "24",
+          "member": "uint64",
+          "name": "OldKeyRetentionPeriod",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -18979,6 +19077,16 @@
           "example": "无",
           "member": "RegeneratedKey",
           "name": "RegeneratedKeys",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过的Key</p>",
+          "example": "[\"vkey-daw2dad2\"]",
+          "member": "string",
+          "name": "SkippedKeyIds",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -19011,6 +19119,16 @@
           "example": "vkey-g2kyvhih",
           "member": "string",
           "name": "KeyId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>旧Key过期时间</p>",
+          "example": "2026-12-09T02:54:12+08:00",
+          "member": "string",
+          "name": "OldKeyExpireTime",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

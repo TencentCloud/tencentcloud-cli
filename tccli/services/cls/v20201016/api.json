@@ -84,6 +84,13 @@
       "output": "CreateAlarmShieldResponse",
       "status": "online"
     },
+    "CreateApiKey": {
+      "document": "本接口用于创建API Key",
+      "input": "CreateApiKeyRequest",
+      "name": "创建API Key",
+      "output": "CreateApiKeyResponse",
+      "status": "online"
+    },
     "CreateCLSDeliverTask": {
       "document": "新建CLS投递任务",
       "input": "CreateCLSDeliverTaskRequest",
@@ -376,6 +383,13 @@
       "input": "DeleteAlarmShieldRequest",
       "name": "删除告警屏蔽规则",
       "output": "DeleteAlarmShieldResponse",
+      "status": "online"
+    },
+    "DeleteApiKey": {
+      "document": "本接口用于删除API Key",
+      "input": "DeleteApiKeyRequest",
+      "name": "删除API Key",
+      "output": "DeleteApiKeyResponse",
       "status": "online"
     },
     "DeleteCLSDeliverTask": {
@@ -691,6 +705,20 @@
       "input": "DescribeAlertRecordHistoryRequest",
       "name": "获取告警历史",
       "output": "DescribeAlertRecordHistoryResponse",
+      "status": "online"
+    },
+    "DescribeApiKey": {
+      "document": "本接口用于查询API Key信息",
+      "input": "DescribeApiKeyRequest",
+      "name": "获取API Key信息",
+      "output": "DescribeApiKeyResponse",
+      "status": "online"
+    },
+    "DescribeApiKeys": {
+      "document": "本接口用于查询API Key信息列表",
+      "input": "DescribeApiKeysRequest",
+      "name": "获取API Key信息列表",
+      "output": "DescribeApiKeysResponse",
       "status": "online"
     },
     "DescribeCLSDeliverTasks": {
@@ -1230,6 +1258,13 @@
       "input": "ModifyAlarmShieldRequest",
       "name": "修改告警屏蔽规则",
       "output": "ModifyAlarmShieldResponse",
+      "status": "online"
+    },
+    "ModifyApiKeyStatus": {
+      "document": "本接口用于修改API Key状态",
+      "input": "ModifyApiKeyStatusRequest",
+      "name": "修改API Key状态",
+      "output": "ModifyApiKeyStatusResponse",
       "status": "online"
     },
     "ModifyCLSDeliverTask": {
@@ -3235,6 +3270,112 @@
         }
       ],
       "usage": "both"
+    },
+    "ApiKeyListItem": {
+      "document": "Api Key信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key ID</p>",
+          "example": "10ad9553-0367-4dc4-a5f9-9bbe18cd37bd",
+          "member": "string",
+          "name": "ApiKeyId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key名称</p>",
+          "example": "demo-key",
+          "member": "string",
+          "name": "ApiKeyName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态：1启用，0禁用</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key掩码</p>",
+          "example": "cls_ik_0ji0eqlu***",
+          "member": "string",
+          "name": "ApiKey",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建者子账号Uin</p>",
+          "example": "100026423096",
+          "member": "uint64",
+          "name": "SubUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近使用时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "LastUsedTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "ApplyConfigToMachineGroupRequest": {
       "document": "ApplyConfigToMachineGroup请求参数结构体",
@@ -6609,6 +6750,52 @@
           "example": "cb37f589-6232-431a-xxxx-e2b61fb375d1",
           "member": "string",
           "name": "TaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateApiKeyRequest": {
+      "document": "CreateApiKey请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key名称，可选，最长128字符</p>",
+          "example": "demo-key",
+          "member": "string",
+          "name": "ApiKeyName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateApiKeyResponse": {
+      "document": "CreateApiKey返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建的API Key值</p>",
+          "example": "cls_ik_**i************uwqX70Qv4KS9j****************MZN1i5wo-N4TL******1D*******0dQp3J8vn4KX0f",
+          "member": "string",
+          "name": "ApiKey",
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
@@ -11908,6 +12095,42 @@
       ],
       "type": "object"
     },
+    "DeleteApiKeyRequest": {
+      "document": "DeleteApiKey请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key ID</p>",
+          "example": "10ad9553-0367-4dc4-a5f9-9bbe18cd37bd",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteApiKeyResponse": {
+      "document": "DeleteApiKey返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteCLSDeliverTaskRequest": {
       "document": "DeleteCLSDeliverTask请求参数结构体",
       "members": [
@@ -13802,6 +14025,207 @@
           "name": "Records",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeApiKeyRequest": {
+      "document": "DescribeApiKey请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key ID</p>",
+          "example": "10ad9553-0367-4dc4-a5f9-9bbe18cd37bd",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeApiKeyResponse": {
+      "document": "DescribeApiKey返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key ID</p>",
+          "example": "10ad9553-0367-4dc4-a5f9-9bbe18cd37bd",
+          "member": "string",
+          "name": "ApiKeyId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用id</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key名称</p>",
+          "example": "demo-key",
+          "member": "string",
+          "name": "ApiKeyName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态：1启用，0禁用</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key值</p>",
+          "example": "cls_ik_********u***E*****X70Qv4KS9jffz***********-**ZN1i5wo-********************dQp3J8vn4KX0f",
+          "member": "string",
+          "name": "ApiKey",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建者子账号Uin</p>",
+          "example": "100026423096",
+          "member": "uint64",
+          "name": "SubUin",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近使用时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "LastUsedTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间（Unix时间戳）</p>",
+          "example": "1710000000",
+          "member": "uint64",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeApiKeysRequest": {
+      "document": "DescribeApiKeys请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页偏移量，默认0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页大小，默认20，最大100</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeApiKeysResponse": {
+      "document": "DescribeApiKeys返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>API Key列表，其中ApiKey为掩码</p>",
+          "example": "无",
+          "member": "ApiKeyListItem",
+          "name": "ApiKeys",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key总数</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -23846,6 +24270,51 @@
     },
     "ModifyAlarmShieldResponse": {
       "document": "ModifyAlarmShield返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyApiKeyStatusRequest": {
+      "document": "ModifyApiKeyStatus请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用ID</p>",
+          "example": "agent-app-3ca04119-f707-49c9-9d93-b79114c18042",
+          "member": "string",
+          "name": "ApplicationId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>API Key ID</p>",
+          "example": "10ad9553-0367-4dc4-a5f9-9bbe18cd37bd",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标状态：1启用，0禁用</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Status",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyApiKeyStatusResponse": {
+      "document": "ModifyApiKeyStatus返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

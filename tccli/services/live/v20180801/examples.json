@@ -152,10 +152,16 @@
     ],
     "CreateAvatarEditingLive": [
       {
-        "document": "创建实时编辑数字人",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\"\n}",
-        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"0c104bce-d2f4-4363-b463-cf46fab5519e\"\n    }\n}",
-        "title": "创建实时编辑数字人"
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\",\n    \"PublishCdnUrl\": \"rtmp://*************.myqcloud.com/live/*******_editing_test1?txSecret=********************************&txTime=********\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_editing_test\",\n        \"LiveId\": \"1027369565031514112\",\n        \"RelayTaskId\": \"****r***s*********9EpAkYLSOgJm4f********************FOpOYkgdM****kI********************CulnMbgA.\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"e2a6f4a7-9b78-43f6-b341-68eb9e365422\"\n    }\n}",
+        "title": "带有PublishCdnUrl测试用例"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test_2\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"0c104bce-d2f4-4363-b463-cf46fab5519e\"\n    }\n}",
+        "title": "不带PublishCdnUrl测试用例"
       }
     ],
     "CreateAvatarRealtimeSession": [

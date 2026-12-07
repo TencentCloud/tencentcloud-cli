@@ -190,6 +190,32 @@
         "title": "查看CHC物理服务器实例"
       }
     ],
+    "DescribeChcImportTask": [
+      {
+        "document": "一般调用 ImportChcHosts 接口导入后，立即查询会返回此状态",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeChcImportTask\n<公共请求参数>\n\n{\n    \"TaskId\": \"18\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskResultSet\": [],\n        \"TaskStatus\": \"RUNNING\",\n        \"RequestId\": \"f5bc1743-a647-48d5-a50f-986f71755afa\"\n    }\n}",
+        "title": "导入任务运行中的场景"
+      },
+      {
+        "document": "重复导入设备会报错",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeChcImportTask\n<公共请求参数>\n\n{\n    \"TaskId\": \"580\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskResultSet\": [\n            {\n                \"ChcId\": \"\",\n                \"ErrorCode\": \"SN_ALREADY_EXISTS\",\n                \"ErrorMsg\": \"该设备 SN 已导入，请勿重复操作\",\n                \"Result\": \"FAILED\",\n                \"SerialNumber\": \"2102************002R\"\n            }\n        ],\n        \"TaskStatus\": \"FAILED\",\n        \"RequestId\": \"b1a4c997-3439-45be-b2fc-5a546cd0d725\"\n    }\n}",
+        "title": "导入失败的场景"
+      },
+      {
+        "document": "导入成功的 SN 会展示其对应的 chcId",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeChcImportTask\n<公共请求参数>\n\n{\n    \"TaskId\": \"19\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskResultSet\": [\n            {\n                \"ChcId\": \"chc-peomr3nl\",\n                \"ErrorCode\": \"\",\n                \"ErrorMsg\": \"\",\n                \"Result\": \"SUCCESS\",\n                \"SerialNumber\": \"2102************002Q\"\n            }\n        ],\n        \"TaskStatus\": \"SUCCESS\",\n        \"RequestId\": \"8cb21748-6720-45d2-8d79-790261c37946\"\n    }\n}",
+        "title": "导入成功的场景"
+      },
+      {
+        "document": "部分设备导入成功，部分设备导入失败",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeChcImportTask\n<公共请求参数>\n\n{\n    \"TaskId\": \"150\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskResultSet\": [\n            {\n                \"ChcId\": \"chc-dgk7iovf\",\n                \"ErrorCode\": \"\",\n                \"ErrorMsg\": \"\",\n                \"Result\": \"SUCCESS\",\n                \"SerialNumber\": \"2102************002Q\"\n            },\n            {\n                \"ChcId\": \"\",\n                \"ErrorCode\": \"SN_ALREADY_EXISTS\",\n                \"ErrorMsg\": \"该设备 SN 已导入，请勿重复操作\",\n                \"Result\": \"FAILED\",\n                \"SerialNumber\": \"2102************002R\"\n            }\n        ],\n        \"TaskStatus\": \"PARTIALLY_FAILED\",\n        \"RequestId\": \"81caaa60-d9ed-429a-915c-c8995fa64543\"\n    }\n}",
+        "title": "导入部分失败的场景"
+      }
+    ],
     "DescribeDisasterRecoverGroupQuota": [
       {
         "document": "查询用户置放群组配额",
@@ -498,6 +524,20 @@
         "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExportImages\n<公共请求参数>\n\n{\n    \"ImageIds\": [\n        \"img-72n9mi0y\"\n    ],\n    \"BucketName\": \"test-bucket-AppId\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7995cb6f-0018-4286-a4d4-b6301b962d9e\",\n        \"TaskId\": 105591590,\n        \"CosPaths\": [\n            \"/img-pq5pau1w_system_snap-fiux4bof.raw\"\n        ]\n    }\n}",
         "title": "导出自定义镜像"
+      }
+    ],
+    "ImportChcHosts": [
+      {
+        "document": "导入单台设备，ChcHosts 仍需使用数组形式",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ImportChcHosts\n<公共请求参数>\n\n{\n    \"ChcHosts\": [\n        {\n            \"SerialNumber\": \"2102************002Q\",\n            \"Cpu\": 20,\n            \"Memory\": 256,\n            \"Disk\": \"600GB 12G SAS 10K 2.5in HDD*6\",\n            \"NetworkCardBandwidth\": \"10G\",\n            \"Architecture\": \"X86\",\n            \"BootMode\": \"LEGACY\",\n            \"DeviceType\": \"M02\",\n            \"BmcUser\": \"ZZidcAdmin\",\n            \"Password\": \"Te*****34\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"148\",\n        \"RequestId\": \"0adccb44-b1e2-4179-aec2-47816616a709\"\n    }\n}",
+        "title": "导入单台设备"
+      },
+      {
+        "document": "批量导入多台设备，单次最多 100 台",
+        "input": "POST / HTTP/1.1\nHost: cvm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ImportChcHosts\n<公共请求参数>\n\n{\n    \"ChcHosts\": [\n        {\n            \"SerialNumber\": \"2102************002Q\",\n            \"Cpu\": 20,\n            \"Memory\": 256,\n            \"Disk\": \"600GB 12G SAS 10K 2.5in HDD*6\",\n            \"NetworkCardBandwidth\": \"10G\",\n            \"Architecture\": \"X86\",\n            \"BootMode\": \"LEGACY\",\n            \"DeviceType\": \"M02\",\n            \"BmcUser\": \"ZZidcAdmin\",\n            \"Password\": \"Te*****34\"\n        },\n        {\n            \"SerialNumber\": \"2102************002R\",\n            \"Cpu\": 20,\n            \"Memory\": 256,\n            \"Disk\": \"600GB 12G SAS 10K 2.5in HDD*6\",\n            \"NetworkCardBandwidth\": \"10G\",\n            \"Architecture\": \"X86\",\n            \"BootMode\": \"LEGACY\",\n            \"DeviceType\": \"M02\",\n            \"BmcUser\": \"ZZidcAdmin\",\n            \"Password\": \"Te*****34\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"150\",\n        \"RequestId\": \"eaf5c7f2-6826-458f-bc74-1a44567e2994\"\n    }\n}",
+        "title": "导入多台设备"
       }
     ],
     "ImportImage": [

@@ -10150,7 +10150,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "同步规则名称",
+          "document": "<p>同步规则名称</p>",
           "example": "rule1",
           "member": "string",
           "name": "Name",
@@ -10159,7 +10159,7 @@
         },
         {
           "disabled": false,
-          "document": "目标命名空间",
+          "document": "<p>目标命名空间</p>",
           "example": "ns",
           "member": "string",
           "name": "DestNamespace",
@@ -10168,7 +10168,7 @@
         },
         {
           "disabled": false,
-          "document": "是否覆盖",
+          "document": "<p>是否覆盖</p>",
           "example": "false",
           "member": "bool",
           "name": "Override",
@@ -10177,8 +10177,8 @@
         },
         {
           "disabled": false,
-          "document": "同步过滤条件",
-          "example": "[{\"Type\":\"name\",\"Value\":\"ns/**\"}]",
+          "document": "<p>同步过滤条件</p>",
+          "example": "无",
           "member": "ReplicationFilter",
           "name": "Filters",
           "required": true,
@@ -10186,10 +10186,19 @@
         },
         {
           "disabled": false,
-          "document": "是否同步删除事件",
+          "document": "<p>是否同步删除事件</p>",
           "example": "false",
           "member": "bool",
           "name": "Deletion",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启配置</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
           "required": false,
           "type": "bool"
         }

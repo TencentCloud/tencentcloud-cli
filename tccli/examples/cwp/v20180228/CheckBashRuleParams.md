@@ -6,7 +6,7 @@ Input:
 
 ```
 tccli cwp CheckBashRuleParams --cli-unfold-argument  \
-    --Rule rm -rf /tmp/tmp\.ERYbwgd8e9 \
+    --Rule **************************** \
     --Name mapleaa \
     --EventId 1098230 \
     --CheckField Name,Rule

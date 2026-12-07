@@ -20,7 +20,7 @@
       {
         "document": "创建自定义凭据。",
         "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSecret\n<公共请求参数>\n\n{\n    \"SecretName\": \"test3_secret\",\n    \"VersionId\": \"v2.0\",\n    \"Description\": \"测试自定义凭据创建\",\n    \"KmsKeyId\": \"6abd1fdb-86d4-11ef-b72d-52540089bc41\",\n    \"SecretType\": 0,\n    \"SecretString\": \"凭据value2\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"be7d863d-8d8d-4d28-97b7-3dad7236bb33\",\n        \"SecretName\": \"test2_secret\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"ok\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"be7d863d-8d8d-4d28-97b7-3dad7236bb33\",\n        \"SecretName\": \"test3_secret\",\n        \"TagCode\": 0,\n        \"TagMsg\": \"ok\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
         "title": "创建新的凭据信息"
       }
     ],
@@ -34,7 +34,7 @@
     ],
     "DeleteSecret": [
       {
-        "document": "",
+        "document": "对支持删除云产品账号的凭据发起立即删除，返回异步任务 ID 后可查询 SSM 删除任务状态。",
         "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSecret\n<公共请求参数>\n\n{\n    \"SecretName\": \"test-vab-206615\",\n    \"RecoveryWindowInDays\": 0,\n    \"DeleteMode\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"DeleteTime\": 1784001025,\n        \"FlowID\": 75810,\n        \"SecretName\": \"test-vab-206615\",\n        \"RequestId\": \"dff868ed-194f-496a-8bf3-3f04ea4a8050\"\n    }\n}",
         "title": "删除凭据"
@@ -42,7 +42,7 @@
     ],
     "DeleteSecretVersion": [
       {
-        "document": "",
+        "document": "删除指定自定义凭据的一个非当前版本。",
         "input": "https://ssm.tencentcloudapi.com/?Action=DeleteSecretVersion\n&SecretName=lzctest\n&VersionId=v1.0\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"c701cf6d-4199-4822-8630-d48ee953f485\",\n        \"SecretName\": \"lzctest\",\n        \"VersionId\": \"v1.0\"\n    }\n}",
         "title": "删除指定版本的凭据"
@@ -50,7 +50,7 @@
     ],
     "DescribeAsyncRequestInfo": [
       {
-        "document": "",
+        "document": "使用异步任务 ID 查询当前账号下任务的执行状态。",
         "input": "https://ssm.tencentcloudapi.com/?Action=DescribeAsyncRequestInfo\n&FlowID=43414\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"Description\": \"success\",\n        \"RequestId\": \"a624794f-4fd3-4e92-b00e-ee46eeb51a0c\",\n        \"TaskStatus\": 1\n    }\n}",
         "title": "查询异步任务的执行结果"
@@ -58,7 +58,7 @@
     ],
     "DescribeRotationDetail": [
       {
-        "document": "",
+        "document": "查询指定凭据的轮转配置及最近和下次轮转时间。",
         "input": "https://ssm.tencentcloudapi.com/?Action=DescribeRotationDetail\n&SecretName=test3-db-secret\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"EnableRotation\": true,\n        \"Frequency\": 30,\n        \"LatestRotateTime\": \"2024-10-30 16:24:48\",\n        \"NextRotateBeginTime\": \"2024-10-31 11:11:00\",\n        \"RequestId\": \"d44e1c39-1e87-4ebe-ac8f-e06d0885971d\"\n    }\n}",
         "title": "查询凭据轮转详情"
@@ -66,7 +66,7 @@
     ],
     "DescribeRotationHistory": [
       {
-        "document": "",
+        "document": "查询当前账号下指定凭据的轮转历史和对应账号信息。",
         "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRotationHistory\n<公共请求参数>\n\n{\n    \"SecretName\": \"PGSQL_remark_0714\"\n}",
         "output": "{\n    \"Response\": {\n        \"AccountInfoList\": [\n            {\n                \"AccountName\": \"remm_SSM_hQ4\",\n                \"Host\": [\n                    \"%\"\n                ],\n                \"RotatedTime\": \"2026-07-14 14:21:52\",\n                \"Version\": \"SSM_Current\"\n            }\n        ],\n        \"TotalCount\": 0,\n        \"VersionIDs\": [],\n        \"RequestId\": \"a3ffde0c-192a-47be-8d7d-53d99fca6ebf\"\n    }\n}",
         "title": "展示凭据轮转账号的相关信息"
@@ -74,7 +74,7 @@
     ],
     "DescribeSecret": [
       {
-        "document": "",
+        "document": "查询指定凭据的详细信息。",
         "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecret\n<公共请求参数>\n\n{\n    \"SecretName\": \"prepaid-quota-gz-1779881924-003\"\n}",
         "output": "{\n    \"Response\": {\n        \"AdditionalConfig\": \"\",\n        \"AssociatedInstanceIDs\": [],\n        \"CreateTime\": 1779881929,\n        \"CreateUin\": 700002670817,\n        \"CreateUinString\": \"700002670817\",\n        \"DeleteTime\": 0,\n        \"Description\": \"\",\n        \"EncryptSwitching\": false,\n        \"EncryptType\": 1,\n        \"KmsKeyId\": \"\",\n        \"ProductName\": \"default\",\n        \"ProjectID\": 0,\n        \"ResourceID\": \"260201473_700002670817_customize_1779881929918436370_W4H\",\n        \"ResourceName\": \"\",\n        \"RotationFrequency\": 0,\n        \"RotationStatus\": false,\n        \"SecretName\": \"prepaid-quota-gz-1779881924-003\",\n        \"SecretType\": 0,\n        \"Status\": \"Enabled\",\n        \"TargetUin\": 0,\n        \"TargetUinString\": \"0\",\n        \"RequestId\": \"cd63cc40-4d71-4b1d-b571-bcd38be27787\"\n    }\n}",
         "title": "获取凭据详细信息"
@@ -90,7 +90,7 @@
     ],
     "DisableSecret": [
       {
-        "document": "",
+        "document": "停用当前账号下的指定凭据。",
         "input": "https://ssm.tencentcloudapi.com/?Action=DisableSecret\n&SecretName=lzctest\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"SecretName\": \"lzctest\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
         "title": "停用指定凭据"
@@ -98,7 +98,7 @@
     ],
     "EnableSecret": [
       {
-        "document": "",
+        "document": "启用当前账号下的指定凭据。",
         "input": "https://ssm.tencentcloudapi.com/?Action=EnableSecret\n&SecretName=test3-secret\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"SecretName\": \"test3-secret\",\n        \"RequestId\": \"1b580852-1e38-11e9-b129-5cb9019b4b00\"\n    }\n}",
         "title": "启用凭据"
@@ -138,7 +138,7 @@
     ],
     "ListSecretVersionIds": [
       {
-        "document": "",
+        "document": "查询指定凭据的版本列表。",
         "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListSecretVersionIds\n<公共请求参数>\n\n{\n    \"SecretName\": \"test3-secret\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"9877a5cc-208d-4ec0-b4bb-4e62990de2aa\",\n        \"SecretName\": \"test3-secret\",\n        \"Versions\": [\n            {\n                \"CreateTime\": 1730278717,\n                \"VersionId\": \"v1\"\n            },\n            {\n                \"CreateTime\": 1730278706,\n                \"VersionId\": \"v2\"\n            },\n            {\n                \"CreateTime\": 1730271414,\n                \"VersionId\": \"v3\"\n            }\n        ]\n    }\n}",
         "title": "获取指定凭据下的版本列表信息"
@@ -154,7 +154,7 @@
     ],
     "PutSecretValue": [
       {
-        "document": "",
+        "document": "为当前账号下的自定义凭据新增一个文本类型的凭据版本。",
         "input": "https://ssm.tencentcloudapi.com/?Action=PutSecretValue\n&SecretName=lzctest\n&VersionId=v2.0\n&SecretString=lzctestv2\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6764f1f5-8229-4033-a831-46180aee30cf\",\n        \"SecretName\": \"lzctest\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
         "title": "增加新版本凭据"
@@ -162,7 +162,7 @@
     ],
     "RestoreSecret": [
       {
-        "document": "",
+        "document": "恢复当前账号下计划删除中的指定凭据。",
         "input": "https://ssm.tencentcloudapi.com/?Action=RestoreSecret\n&SecretName=lzctestss\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"bf199317-0d31-4dba-a5e7-217dc37df2d4\",\n        \"SecretName\": \"lzctestss\"\n    }\n}",
         "title": "恢复计划删除中的凭据"
@@ -170,7 +170,7 @@
     ],
     "RotateProductSecret": [
       {
-        "document": "",
+        "document": "对指定的云产品凭据发起轮转，并返回异步任务 ID。",
         "input": "https://ssm.tencentcloudapi.com/?Action=RotateProductSecret\n&SecretName=test3-db-secret\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\",\n        \"FlowID\": 43416\n    }\n}",
         "title": "轮转云产品凭据"
@@ -178,7 +178,7 @@
     ],
     "UpdateDescription": [
       {
-        "document": "",
+        "document": "更新当前账号下指定凭据的描述信息。",
         "input": "https://ssm.tencentcloudapi.com/?Action=UpdateDescription\n&SecretName=lzctests\n&Description=new desc\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"dfa4908b-a586-4d44-8f76-3fad156c1be2\",\n        \"SecretName\": \"lzctests\"\n    }\n}",
         "title": "更新凭据描述信息"
@@ -186,17 +186,17 @@
     ],
     "UpdateRotationStatus": [
       {
-        "document": "",
-        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateRotationStatus\n&SecretName=lzctests\n&EnableRotation=true\n&Frequency=35\n&RotationBeginTime=2006-01-02 15:04:05\n&<公共请求参数>",
+        "document": "开启指定凭据的自动轮转并设置轮转周期。",
+        "input": "https://ssm.tencentcloudapi.com/?Action=UpdateRotationStatus\n&SecretName=lzctests\n&EnableRotation=true\n&Frequency=35\n&RotationBeginTime=2099-01-02 15:04:05\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"2609a8fd-4584-4f89-98be-8c7ae1b81ef4\"\n    }\n}",
         "title": "设置云产品凭据轮转策略"
       }
     ],
     "UpdateSecret": [
       {
-        "document": "",
+        "document": "更新自定义凭据指定版本的内容。",
         "input": "https://ssm.tencentcloudapi.com/?Action=UpdateSecret\n&SecretName=lzctestss\n&VersionId=v1.0\n&SecretString=new value\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e6993612-6922-4f2d-bb36-37348f36eba5\",\n        \"SecretName\": \"lzctestss\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e6993612-6922-4f2d-bb36-37348f36eba5\",\n        \"SecretName\": \"lzctestss\",\n        \"VersionId\": \"v1.0\"\n    }\n}",
         "title": "更新凭据内容"
       }
     ]

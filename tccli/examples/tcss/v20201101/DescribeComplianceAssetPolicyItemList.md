@@ -25,7 +25,7 @@ Output:
                 "CheckResult": "RESULT_PASSED",
                 "CheckStatus": "CHECK_FINISHED",
                 "CustomerPolicyItemId": 2809,
-                "FixSuggestion": "使用--health-cmd和其他参数运行容器。 例如，docker run -d --health-cmd ='stat /etc/passwd || exit1'nginx。",
+                "FixSuggestion": "使用--health-cmd和其他参数运行容器。 例如，docker *********health-cmd =*********************************",
                 "LastCheckTime": "2024-07-24 11:12:16",
                 "Name": "检查容器运行时的健康状态",
                 "RiskLevel": "1",

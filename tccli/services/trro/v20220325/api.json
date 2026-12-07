@@ -1168,6 +1168,15 @@
           "name": "InputPath",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务 ID 列表</p>",
+          "example": "[\"3y4fdzlgm14a\"]",
+          "member": "string",
+          "name": "JobIds",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -1284,8 +1293,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>标注结果 JSON 原文，非成功状态为空</p>",
-          "example": "{schema,overview:{video_id,task_goal,duration_s,fps,key_objects,injected_context{task_goal,key_objects,atomic_verbs},scenes[]},subtasks[{idx,title,actions[{verb,object_labels,desc_hand_centric,desc_object_centric,atomic_actions[{verb,relations[]}]}]}]}",
+          "document": "<p>标注结果文件访问清单，非成功状态为空</p>",
+          "example": "{\"output_files\":[{\"type\":\"joints\",\"url\":\"<预签名URL>\",\"expire_time\":1796648964}]}",
           "member": "string",
           "name": "Result",
           "output_required": true,
@@ -3967,6 +3976,17 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>产出类型清单，取值由标注模式定义</p>",
+          "example": "[\"joints\", \"mano\"]",
+          "member": "string",
+          "name": "OutputList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {

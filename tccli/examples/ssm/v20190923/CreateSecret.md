@@ -19,7 +19,7 @@ Output:
 {
     "Response": {
         "RequestId": "be7d863d-8d8d-4d28-97b7-3dad7236bb33",
-        "SecretName": "test2_secret",
+        "SecretName": "test3_secret",
         "TagCode": 0,
         "TagMsg": "ok",
         "VersionId": "v2.0"

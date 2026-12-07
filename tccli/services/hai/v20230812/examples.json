@@ -152,6 +152,14 @@
         "title": "InquirePriceUpdateServiceConfigs"
       }
     ],
+    "RenewInferService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: hai.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RenewInferService\n<公共请求参数>\n\n{\n    \"ServiceId\": \"svc-6cd003da-d24d-487c-92dc-d31d0b8bc43a6cd003da-d24d-487c-92dc-d31d0b8bc43a\",\n    \"ServiceChargePrepaid\": {\n        \"Period\": 1,\n        \"TimeUnit\": \"MONTH\",\n        \"RenewFlag\": \"NOTIFY_AND_MANUAL_RENEW\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ServiceId\": \"svc-6cd003da-d24d-487c-92dc-d31d0b8bc43a6cd003da-d24d-487c-92dc-d31d0b8bc43a\",\n        \"DealName\": \"202601016cd003da-d24d-487c-92dc-d31d0b8bc43axx\",\n        \"RequestId\": \"6cd003da-d24d-487c-92dc-d31d0b8bc43a\"\n    }\n}",
+        "title": "RenewInferService"
+      }
+    ],
     "ResetInstancesPassword": [
       {
         "document": "实例重置密码",

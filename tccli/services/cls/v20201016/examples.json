@@ -114,6 +114,14 @@
         "title": "创建告警屏蔽"
       }
     ],
+    "CreateApiKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateApiKey\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n    \"ApiKeyName\": \"demo-key\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ApiKey\": \"cls_ik_**i************uwqX70Qv4KS9j****************MZN1i5wo-N4TL******1D*******0dQp3J8vn4KX0f\",\n        \"RequestId\": \"92de2157-5971-4d19-b561-9b2587067d0b\"\n    }\n}",
+        "title": "创建API Key"
+      }
+    ],
     "CreateCLSDeliverTask": [
       {
         "document": "",
@@ -480,6 +488,14 @@
         "title": "删除告警屏蔽"
       }
     ],
+    "DeleteApiKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteApiKey\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n    \"ApiKeyId\": \"10ad9553-0367-4dc4-a5f9-9bbe18cd37bd\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"92de2157-5971-4d19-b561-9b2587067d0b\"\n    }\n}",
+        "title": "删除API Key"
+      }
+    ],
     "DeleteCLSDeliverTask": [
       {
         "document": "",
@@ -838,6 +854,22 @@
         "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAlertRecordHistory\n<公共请求参数>\n\n{\n    \"Offset\": 0,\n    \"Limit\": 20,\n    \"From\": 1681401600000,\n    \"To\": 1681487999999,\n    \"Filters\": [\n        {\n            \"Key\": \"status\",\n            \"Values\": [\n                \"0\"\n            ]\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"Records\": [\n            {\n                \"RecordId\": \"977c26df-d47f-404c-b0d2-c9ccd73f1407\",\n                \"AlarmId\": \"alarm-98ba728c-3888-4049-b510-20e26de53894\",\n                \"AlarmName\": \"TKE Demo事件日志告警策略_100001001014\",\n                \"TopicId\": \"0337bf0c-7a38-456a-bd59-ba2feaa55195\",\n                \"TopicName\": \"TKE Demo事件日志日志主题_100001001014\",\n                \"Region\": \"ap-chongqing\",\n                \"Trigger\": \"$1.Warning事件数 > 0\",\n                \"TriggerCount\": 1,\n                \"AlarmPeriod\": 15,\n                \"Notices\": [\n                    {\n                        \"Name\": \"TKE Demo事件日志通知渠道组_100001001014\",\n                        \"AlarmNoticeId\": \"notice-117dbad3-cc1b-4455-b112-76b0658dddc2\"\n                    }\n                ],\n                \"Duration\": 90,\n                \"Status\": 0,\n                \"CreateTime\": 1681439122000,\n                \"AlarmLevel\": 0,\n                \"MonitorObjectType\": 0,\n                \"GroupTriggerCondition\": [],\n                \"SendType\": 1\n            },\n            {\n                \"RecordId\": \"1be40239-505f-4f1a-a6aa-4b71a9757d8a\",\n                \"AlarmId\": \"alarm-7be9386d-01e9-4b8b-a54e-fe00f6b15b1d\",\n                \"AlarmName\": \"TKE Demo审计日志告警策略_100001001014\",\n                \"TopicId\": \"6a4adc63-d145-4da4-a0e7-72bb1a9f8fcd\",\n                \"TopicName\": \"TKE Demo审计日志日志主题_100001001014\",\n                \"Region\": \"ap-chongqing\",\n                \"Trigger\": \"$1.操作次数 >10\",\n                \"TriggerCount\": 1,\n                \"AlarmPeriod\": 15,\n                \"Notices\": [\n                    {\n                        \"Name\": \"TKE Demo审计日志通知渠道组_100001001014\",\n                        \"AlarmNoticeId\": \"notice-f7d09113-b870-4f98-b99d-38d8ecf5393b\"\n                    }\n                ],\n                \"Duration\": 90,\n                \"Status\": 0,\n                \"CreateTime\": 1681438941000,\n                \"AlarmLevel\": 0,\n                \"MonitorObjectType\": 0,\n                \"GroupTriggerCondition\": [],\n                \"SendType\": 1\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"431449a5-95ab-4168-9a0e-7db48692d917\"\n    }\n}",
         "title": "查询未恢复告警"
+      }
+    ],
+    "DescribeApiKey": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApiKey\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n    \"ApiKeyId\": \"10ad9553-0367-4dc4-a5f9-9bbe18cd37bd\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ApiKeyId\": \"10ad9553-0367-4dc4-a5f9-9bbe18cd37bd\",\n        \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n        \"ApiKeyName\": \"demo-key\",\n        \"Status\": 1,\n        \"ApiKey\": \"cls_ik_********u***E*****X70Qv4KS9jffz***********-**ZN1i5wo-********************dQp3J8vn4KX0f\",\n        \"SubUin\": 100026423096,\n        \"Region\": \"ap-guangzhou\",\n        \"LastUsedTime\": 1710000000,\n        \"CreateTime\": 1710000000,\n        \"UpdateTime\": 1710000000,\n        \"RequestId\": \"92de2157-5971-4d19-b561-9b2587067d0b\"\n    }\n}",
+        "title": "查询API Key信息"
+      }
+    ],
+    "DescribeApiKeys": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApiKeys\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"ApiKeys\": [\n            {\n                \"ApiKeyId\": \"10ad9553-0367-4dc4-a5f9-9bbe18cd37bd\",\n                \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n                \"ApiKeyName\": \"demo-key\",\n                \"Status\": 1,\n                \"ApiKey\": \"cls_ik_0ji0eqlu***\",\n                \"SubUin\": 100026423096,\n                \"Region\": \"ap-guangzhou\",\n                \"LastUsedTime\": 1710000000,\n                \"CreateTime\": 1710000000,\n                \"UpdateTime\": 1710000000\n            }\n        ],\n        \"RequestId\": \"92de2157-5971-4d19-b561-9b2587067d0b\"\n    }\n}",
+        "title": "查询API Key信息列表"
       }
     ],
     "DescribeCLSDeliverTasks": [
@@ -1472,6 +1504,14 @@
         "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAlarmShield\n<公共请求参数>\n\n{\n    \"TaskId\": \"bb42f112-a74d-456e-b3c4-ff5472911b42\",\n    \"AlarmNoticeId\": \"notice-bb42f112-a74d-456e-b3c4-ff5472911b42\",\n    \"StartTime\": 1701872657,\n    \"EndTime\": 1701892657,\n    \"Type\": 1,\n    \"Rule\": \"\",\n    \"Reason\": \"修改原因\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"1142f112-a74d-456e-b3c4-ff5472911b11\"\n    }\n}",
         "title": "修改告警屏蔽"
+      }
+    ],
+    "ModifyApiKeyStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cls.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApiKeyStatus\n<公共请求参数>\n\n{\n    \"ApplicationId\": \"agent-app-3ca04119-f707-49c9-9d93-b79114c18042\",\n    \"ApiKeyId\": \"10ad9553-0367-4dc4-a5f9-9bbe18cd37bd\",\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"92de2157-5971-4d19-b561-9b2587067d0b\"\n    }\n}",
+        "title": "修改API Key状态"
       }
     ],
     "ModifyCLSDeliverTask": [

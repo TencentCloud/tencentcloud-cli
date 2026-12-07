@@ -15471,7 +15471,7 @@
         {
           "disabled": false,
           "document": "<p>工作空间ID</p>",
-          "example": "ws-mock-001",
+          "example": "17623497097012366",
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
@@ -15488,10 +15488,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>关键词</p>",
+          "document": "<p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>",
           "example": "order",
           "member": "string",
           "name": "KeyWord",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>",
+          "example": "order",
+          "member": "string",
+          "name": "Keyword",
           "required": false,
           "type": "string"
         },
@@ -15611,6 +15620,15 @@
           "name": "DomainIdList",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>",
+          "example": "无",
+          "member": "OrderBy",
+          "name": "OrderBys",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -15715,6 +15733,17 @@
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "模型列表，与 Models 字段内容相同\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SemanticModelVO",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": true
         }
       ],

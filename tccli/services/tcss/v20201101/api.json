@@ -20316,7 +20316,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "客户资产的ID。",
+          "document": "<p>客户资产的ID。</p>",
           "example": "16485",
           "member": "uint64",
           "name": "CustomerAssetId",
@@ -20325,7 +20325,7 @@
         },
         {
           "disabled": false,
-          "document": "起始偏移量，默认为0。",
+          "document": "<p>起始偏移量，默认为0。</p>",
           "example": "10",
           "member": "uint64",
           "name": "Offset",
@@ -20334,7 +20334,7 @@
         },
         {
           "disabled": false,
-          "document": "要获取的数据量，默认为10，最大为100。",
+          "document": "<p>要获取的数据量，默认为10，最大为100。</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -20343,8 +20343,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤器列表。Name字段支持\nRiskLevel， AppId",
-          "example": "[{\"ExactMatch\": true, \"Name\": \"CheckRe****\", \"Values\": [\"RESULT_PA****\", \"RESULT_FA****\"]}]",
+          "document": "<p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>",
+          "example": "无",
           "member": "ComplianceFilters",
           "name": "Filters",
           "required": false,
@@ -20352,7 +20352,7 @@
         },
         {
           "disabled": false,
-          "document": "资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>",
+          "document": "<p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>",
           "example": "ASSET_CONTAINER",
           "member": "string",
           "name": "AssetType",
@@ -20367,7 +20367,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回检测项的总数。如果用户未启用基线检查，此处返回0。",
+          "document": "<p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>",
           "example": "10",
           "member": "uint64",
           "name": "TotalCount",
@@ -20377,8 +20377,8 @@
         },
         {
           "disabled": false,
-          "document": "返回某个资产下的检测项的列表。",
-          "example": "[             {                 \"BasePolicyItemId\": 142,                 \"BenchmarkStandardId\": 1,                 \"BenchmarkStandardName\": \"CIS Docker\",                 \"Category\": \"CATEGORY_DOCKER_RUNTIME\",                 \"CheckResult\": \"RESULT_PASSED\",                 \"CheckStatus\": \"CHECK_FINISHED\",                 \"CustomerPolicyItemId\": 2809,                 \"FixSuggestion\": \"使用--health-cmd和其他参数运行容器。 例如，docker run -d --health-cmd ='stat /etc/passwd || exit1'nginx。\",                 \"LastCheckTime\": \"2024-07-24 11:12:16\",                 \"Name\": \"检查容器运行时的健康状态\",                 \"RiskLevel\": \"1\",                 \"VerifyInfo\": \"e822238a07e0d193a12c0608f2d821812664d3d9cf5871cc9bedc9eab562e602:Healthcheck=null\\n\",                 \"WhitelistId\": 0             }]",
+          "document": "<p>返回某个资产下的检测项的列表。</p>",
+          "example": "无",
           "member": "ComplianceAssetPolicyItem",
           "name": "AssetPolicyItemList",
           "output_required": true,

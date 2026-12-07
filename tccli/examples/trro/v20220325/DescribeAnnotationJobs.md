@@ -37,3 +37,40 @@ Output:
 }
 ```
 
+**Example 2: 调用示例2**
+
+
+
+Input: 
+
+```
+tccli trro DescribeAnnotationJobs --cli-unfold-argument  \
+    --JobIds 3y4fdzlgm14a
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Jobs": [
+            {
+                "AnnotationType": 3,
+                "CreateTime": "1796203330",
+                "FinishTime": "1796203950",
+                "IngestStatus": 1,
+                "InputPath": "htt**************************p****************************o****************************p*****************************326**hea*********.m****-*mz-*l*o*****=A***********A2****-*********s****o*****AB******Amz***********=A*I***********Bj6*****************Iu*2******202********a***************w*4_r************-Dat**********T092****&X*A****x****s******0****m*******************t***id=G*tO*j**********S****t**e*3***a*****c2e*******d*****9**4******3**85d**6******7ea*f*270ccc9",
+                "JobId": "3y4fdzlgm14a",
+                "JobType": 1,
+                "Status": 3,
+                "TaskStatusCount": "{\"6\":1}",
+                "TotalNumber": 1
+            }
+        ],
+        "Limit": 0,
+        "Offset": 0,
+        "TotalCount": 1,
+        "RequestId": "11514f2f-c81b-4e58-8a87-5c8a171d6577"
+    }
+}
+```
+

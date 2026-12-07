@@ -24,7 +24,7 @@ Output:
                         "Id": 0,
                         "SubDomain": "www",
                         "RecordType": "A",
-                        "Value": "11.22.33.45",
+                        "Value": "11.22.33.44",
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Operation": "plus"
@@ -35,15 +35,15 @@ Output:
                         "Id": 1,
                         "SubDomain": "@",
                         "RecordType": "A",
-                        "Value": "11.22.33.45",
+                        "Value": "11.22.33.44",
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Operation": "plus"
                     }
                 ],
                 "Id": 0,
-                "Domain": "tencent12.com",
-                "DomainGrade": "DP_FREE",
+                "Domain": "tencent1.com",
+                "DomainGrade": "DP_PLUS",
                 "ErrMsg": null,
                 "Status": "waiting",
                 "Operation": "plus"
@@ -56,7 +56,7 @@ Output:
                         "Id": 0,
                         "SubDomain": "www",
                         "RecordType": "A",
-                        "Value": "11.22.33.45",
+                        "Value": "11.22.33.44",
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Operation": "plus"
@@ -67,15 +67,15 @@ Output:
                         "Id": 1,
                         "SubDomain": "@",
                         "RecordType": "A",
-                        "Value": "11.22.33.45",
+                        "Value": "11.22.33.44",
                         "ErrMsg": null,
                         "Status": "waiting",
                         "Operation": "plus"
                     }
                 ],
                 "Id": 1,
-                "Domain": "tencent13.com",
-                "DomainGrade": "DP_FREE",
+                "Domain": "tencent2.com",
+                "DomainGrade": "DP_PLUS",
                 "ErrMsg": null,
                 "Status": "waiting",
                 "Operation": "plus"

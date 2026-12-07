@@ -1391,6 +1391,16 @@
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的apm实例列表</p>",
+          "example": "无",
+          "member": "TDEMApmBinding",
+          "name": "ApmBindings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -25030,6 +25040,15 @@
           "name": "ApmInstanceIds",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>apm实例绑定，传空数组则认为解绑</p>",
+          "example": "无",
+          "member": "TDEMApmBinding",
+          "name": "ApmBindings",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -27292,6 +27311,67 @@
         }
       ],
       "usage": "out"
+    },
+    "TDEMApmBinding": {
+      "document": "APM绑定参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>序号</p>",
+          "example": "28",
+          "member": "int64",
+          "name": "Id",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apm实例所在的地域ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ApmRegionId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apm实例所在的地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "ApmRegion",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apm实例ID</p>",
+          "example": "apm-******WcU",
+          "member": "string",
+          "name": "ApmInstanceId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apm实例名称</p>",
+          "example": "test-*******wang",
+          "member": "string",
+          "name": "ApmInstanceName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "TDEMSSEDimensionRow": {
       "document": "大模型对话多维分析行",

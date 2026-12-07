@@ -141,7 +141,7 @@ Output:
         "Info": {
             "DNSFormat": "HOUR",
             "DNSTotal": 8358,
-            "Domain": "zhaodapian.com",
+            "Domain": "example.com",
             "EndDate": "2022-06-14",
             "StartDate": "2022-06-14"
         },

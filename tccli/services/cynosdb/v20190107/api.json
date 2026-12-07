@@ -8145,6 +8145,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>",
+          "example": "2.0",
+          "member": "string",
+          "name": "StorageVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>",
           "example": "P0",
           "member": "string",

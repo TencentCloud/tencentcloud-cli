@@ -22,7 +22,7 @@ Output:
             "DstPort": 0,
             "ProcessName": "mkfifo",
             "FullPath": "/usr/bin/mkfifo",
-            "CmdLine": "mkfifo /tmp/pipe nc 1.1.1.1 1234",
+            "CmdLine": "********************************",
             "UserName": "0",
             "UserGroup": "0",
             "ParentProcName": "nginx",

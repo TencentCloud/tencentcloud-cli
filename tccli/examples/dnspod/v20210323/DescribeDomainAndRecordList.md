@@ -8,8 +8,8 @@ Input:
 tccli dnspod DescribeDomainAndRecordList --cli-unfold-argument  \
     --AllDomain yes \
     --RecordType A \
-    --SubKeyword www \
-    --ValueKeyword 192 \
+    --SubKeyword create-with-remark \
+    --ValueKeyword 127.0.0.1 \
     --Area 
 ```
 
@@ -35,19 +35,6 @@ Output:
                         "GroupId": 0,
                         "SubDomain": "create-with-remark",
                         "Value": "127.0.0.1",
-                        "MX": 0
-                    },
-                    {
-                        "RecordId": 15934041,
-                        "Area": "默认",
-                        "Remark": "yyyy",
-                        "TTL": 600,
-                        "RecordType": "A",
-                        "Enabled": 1,
-                        "Weight": 0,
-                        "GroupId": 0,
-                        "SubDomain": "create-with-remark",
-                        "Value": "127.0.0.3",
                         "MX": 0
                     }
                 ]

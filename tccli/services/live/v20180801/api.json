@@ -6601,7 +6601,7 @@
         {
           "disabled": false,
           "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
-          "example": "vidu_s2_editing_test_2",
+          "example": "*******_editing_test",
           "member": "string",
           "name": "ChannelId",
           "required": true,
@@ -6610,7 +6610,7 @@
         {
           "disabled": false,
           "document": "<p>各种编辑场景的参考图</p>",
-          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png",
+          "example": "https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png",
           "member": "string",
           "name": "ImageUrl",
           "required": true,
@@ -6624,6 +6624,15 @@
           "name": "EditingType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>转推给cdn的url地址</p>",
+          "example": "rtmp://*************.myqcloud.com/live/*******_editing_test1?txSecret=********************************&txTime=********",
+          "member": "string",
+          "name": "PublishCdnUrl",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -6634,7 +6643,7 @@
         {
           "disabled": false,
           "document": "<p>实时编辑会话ID</p>",
-          "example": "1008224608114978816",
+          "example": "1027369565031514112",
           "member": "string",
           "name": "LiveId",
           "output_required": false,
@@ -6654,9 +6663,19 @@
         {
           "disabled": false,
           "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
-          "example": "vidu_s2_editing_test_2",
+          "example": "*******_editing_test",
           "member": "string",
           "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>转推任务ID</p>",
+          "example": "****r***s*********9EpAkYLSOgJm4f********************FOpOYkgdM****kI********************CulnMbgA.",
+          "member": "string",
+          "name": "RelayTaskId",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

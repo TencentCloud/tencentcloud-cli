@@ -914,6 +914,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>1=存在或无法判定，0=按策略库查不到</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PolicyExists",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

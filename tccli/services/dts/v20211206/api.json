@@ -161,6 +161,13 @@
       "output": "DescribeConsumerGroupsResponse",
       "status": "online"
     },
+    "DescribeMigrateAccountList": {
+      "document": "查询实例所有的账号以及权限",
+      "input": "DescribeMigrateAccountListRequest",
+      "name": "查询源端账号及权限列表",
+      "output": "DescribeMigrateAccountListResponse",
+      "status": "online"
+    },
     "DescribeMigrateDBInstances": {
       "document": "本接口用于查询支持迁移的云数据库实例",
       "input": "DescribeMigrateDBInstancesRequest",
@@ -596,6 +603,56 @@
     "serviceShortName": "dts"
   },
   "objects": {
+    "AccountOption": {
+      "document": "账号详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>源端账号</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "'account'@'%'",
+          "member": "string",
+          "name": "SrcAccount",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端账号对应的权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "GRANT SELECT ON *.* TO `dts`@`% GRANT `role1`@`%`,`role2`@`%` TO `dts`@`%`",
+          "member": "string",
+          "name": "SrcGrants",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标端账号</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "'account'@'%'",
+          "member": "string",
+          "name": "DstAccount",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标端账号对应的权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "GRANT SELECT ON *.* TO `dts`@`%`\nGRANT `role1`@`%`,`role2`@`%` TO `dts`@`%`",
+          "member": "string",
+          "name": "DstGrants",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "AdvancedObjectsItem": {
       "document": "数据库不一致的详情，mongodb业务用到",
       "members": [
@@ -1047,6 +1104,16 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量阶段同步中表的信息</p>",
+          "example": "无",
+          "member": "CompareTableInfo",
+          "name": "InFlight",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -1178,7 +1245,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck",
+          "document": "<p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>",
           "example": "dataCheck",
           "member": "string",
           "name": "Method",
@@ -1189,7 +1256,7 @@
         },
         {
           "disabled": false,
-          "document": "抽样比例;范围0,100。默认为100",
+          "document": "<p>抽样比例;范围0,100。默认为100</p>",
           "example": "100",
           "member": "int64",
           "name": "SampleRate",
@@ -1200,7 +1267,7 @@
         },
         {
           "disabled": false,
-          "document": "线程数，取值1-8，默认为1",
+          "document": "<p>线程数，取值1-8，默认为1</p>",
           "example": "1",
           "member": "int64",
           "name": "ThreadCount",
@@ -1211,7 +1278,7 @@
         },
         {
           "disabled": false,
-          "document": "对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。",
+          "document": "<p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>",
           "example": "builtin",
           "member": "string",
           "name": "Type",
@@ -1222,7 +1289,7 @@
         },
         {
           "disabled": false,
-          "document": "校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) \n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"full\",\"increment\"]",
           "member": "string",
           "name": "CompareMode",
@@ -1233,7 +1300,7 @@
         },
         {
           "disabled": false,
-          "document": "复检次数",
+          "document": "<p>复检次数</p>",
           "example": "3",
           "member": "int64",
           "name": "ReCheckTime",
@@ -1244,7 +1311,7 @@
         },
         {
           "disabled": false,
-          "document": "复检时间间隔，单位为分钟，取值 1-60",
+          "document": "<p>复检时间间隔，单位为分钟，取值 1-60</p>",
           "example": "5",
           "member": "int64",
           "name": "ReCheckInterval",
@@ -1816,7 +1883,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href=\"https://cloud.tencent.com/document/product/571/82103\">DescribeSyncJobs</a>接口获取。</p>",
+          "document": "<p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href=\"https://cloud.tencent.com/document/product/571/82103\">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>",
           "example": "sync-werwfs23",
           "member": "string",
           "name": "JobId",
@@ -1852,7 +1919,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>同步任务名称</p>",
+          "document": "<p>同步任务名称，长度限制为[1,128]</p>",
           "example": "sync-werwfs23",
           "member": "string",
           "name": "JobName",
@@ -1960,12 +2027,30 @@
         },
         {
           "disabled": false,
+          "document": "<p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>",
+          "example": "无",
+          "member": "Options",
+          "name": "ReverseOptions",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>",
           "example": "5",
           "member": "int64",
           "name": "AutoRetryTimeRangeMinutes",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>",
+          "example": "oneWay",
+          "member": "string",
+          "name": "SyncTopology",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -2360,7 +2445,7 @@
           "example": "large",
           "member": "string",
           "name": "InstanceClass",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -2389,6 +2474,24 @@
           "name": "Tags",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2487,7 +2590,7 @@
           "example": "0",
           "member": "int64",
           "name": "PayType",
-          "required": true,
+          "required": false,
           "type": "int"
         },
         {
@@ -2528,7 +2631,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务名，自定义</p>",
+          "document": "<p>任务名，自定义，长度限制为[1,128]</p>",
           "example": "binlog订阅",
           "member": "string",
           "name": "Name",
@@ -2552,6 +2655,24 @@
           "name": "InstanceClass",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>",
+          "example": "buyFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2656,16 +2777,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)",
-          "example": "PrePay",
-          "member": "string",
-          "name": "PayMode",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。",
+          "document": "<p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>",
           "example": "mysql",
           "member": "string",
           "name": "SrcDatabaseType",
@@ -2674,7 +2786,7 @@
         },
         {
           "disabled": false,
-          "document": "源端数据库所在地域,如ap-guangzhou",
+          "document": "<p>源端数据库所在地域,如ap-guangzhou</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "SrcRegion",
@@ -2683,7 +2795,7 @@
         },
         {
           "disabled": false,
-          "document": "目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。",
+          "document": "<p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>",
           "example": "mysql",
           "member": "string",
           "name": "DstDatabaseType",
@@ -2692,7 +2804,7 @@
         },
         {
           "disabled": false,
-          "document": "目标端数据库所在地域,如ap-guangzhou",
+          "document": "<p>目标端数据库所在地域,如ap-guangzhou</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "DstRegion",
@@ -2701,7 +2813,16 @@
         },
         {
           "disabled": false,
-          "document": "同步任务规格，Standard:标准版，目前仅支持Standard规格。",
+          "document": "<p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>",
+          "example": "PrePay",
+          "member": "string",
+          "name": "PayMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>",
           "example": "Standard",
           "member": "string",
           "name": "Specification",
@@ -2710,7 +2831,7 @@
         },
         {
           "disabled": false,
-          "document": "购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]",
+          "document": "<p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>",
           "example": "1",
           "member": "uint64",
           "name": "TimeSpan",
@@ -2719,7 +2840,7 @@
         },
         {
           "disabled": false,
-          "document": "标签信息",
+          "document": "<p>标签信息</p>",
           "example": "无",
           "member": "TagItem",
           "name": "Tags",
@@ -2728,7 +2849,7 @@
         },
         {
           "disabled": false,
-          "document": "一次购买的同步任务数量，取值范围为[1, 10]，默认为1",
+          "document": "<p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>",
           "example": "1",
           "member": "uint64",
           "name": "Count",
@@ -2737,7 +2858,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）",
+          "document": "<p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>",
           "example": "1",
           "member": "uint64",
           "name": "AutoRenew",
@@ -2746,7 +2867,7 @@
         },
         {
           "disabled": false,
-          "document": "同步链路规格，如micro,small,medium,large，默认为medium",
+          "document": "<p>同步链路规格，如micro,small,medium,large，默认为medium</p>",
           "example": "large",
           "member": "string",
           "name": "InstanceClass",
@@ -2755,7 +2876,7 @@
         },
         {
           "disabled": false,
-          "document": "同步任务名称",
+          "document": "<p>同步任务名称，长度限制为[1,128]</p>",
           "example": "test_job",
           "member": "string",
           "name": "JobName",
@@ -2764,12 +2885,39 @@
         },
         {
           "disabled": false,
-          "document": "创建类似任务的现有任务Id",
+          "document": "<p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>",
+          "example": "oneWay",
+          "member": "string",
+          "name": "SyncTopology",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建类似任务的现有任务Id</p>",
           "example": "sync-1dd3rjvt",
           "member": "string",
           "name": "ExistedJobId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>",
+          "example": "buyFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2779,7 +2927,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "同步任务ids",
+          "document": "<p>同步任务ids</p>",
           "example": "[\"sync-btso140\"]",
           "member": "string",
           "name": "JobIds",
@@ -4014,6 +4162,26 @@
         },
         {
           "disabled": false,
+          "document": "<p>完整不一致行数</p>",
+          "example": "1500",
+          "member": "int64",
+          "name": "FullCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整不一致详情下载URL，仅前端下载使用。</p>",
+          "example": "https://xxx/xx",
+          "member": "string",
+          "name": "DownloadUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>查询结果详情</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DiffChunkItem",
@@ -4295,6 +4463,80 @@
           "member": "GroupInfo",
           "name": "Items",
           "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeMigrateAccountListRequest": {
+      "document": "DescribeMigrateAccountList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务ID</p>",
+          "example": "dts-f3vlk96q",
+          "member": "string",
+          "name": "JobId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号</p>",
+          "example": "'dts'@",
+          "member": "string",
+          "name": "Account",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页大小</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeMigrateAccountListResponse": {
+      "document": "DescribeMigrateAccountList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号数量</p>",
+          "example": "14",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号详情</p>",
+          "example": "无",
+          "member": "SourceAccountItem",
+          "name": "Items",
+          "output_required": false,
           "type": "list",
           "value_allowed_null": false
         },
@@ -4826,6 +5068,56 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前生效的计费分片数，返回条件同SrcShardCount</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "BilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-26 16:20:49",
+          "member": "string",
+          "name": "PendingPaymentExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否存在有效期内的未支付订单</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HasUnpaidOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -5306,7 +5598,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>",
+          "document": "<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>",
           "example": "normal",
           "member": "string",
           "name": "Status",
@@ -5575,6 +5867,76 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前生效的计费分片数，返回条件同SrcShardCount</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "BilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8",
+          "member": "uint64",
+          "name": "NextBilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01 00:00:00",
+          "member": "string",
+          "name": "NextBilledShardTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-26 16:20:49",
+          "member": "string",
+          "name": "PendingPaymentExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否存在有效期内的未支付订单</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HasUnpaidOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -5651,7 +6013,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>",
+          "document": "<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>",
           "example": "[\"normal\"]",
           "member": "string",
           "name": "Status",
@@ -5885,6 +6247,26 @@
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整不一致详情下载URL，仅前端下载使用。</p>",
+          "example": "https://xxx/xx",
+          "member": "string",
+          "name": "DownloadUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整不一致行数</p>",
+          "example": "1500",
+          "member": "int64",
+          "name": "FullCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -7274,7 +7656,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>",
+          "document": "<p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>",
           "example": "mariadb",
           "member": "string",
           "name": "DbKernel",
@@ -8314,6 +8696,56 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前生效的计费分片数，返回条件同SrcShardCount</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "BilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-26 16:20:49",
+          "member": "string",
+          "name": "PendingPaymentExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否存在有效期内的未支付订单</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HasUnpaidOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -8676,6 +9108,17 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号列表</p>",
+          "example": "无",
+          "member": "AccountOption",
+          "name": "AccountList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -10164,7 +10607,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等",
+          "document": "<p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>",
           "example": "success",
           "member": "string",
           "name": "Status",
@@ -10174,7 +10617,7 @@
         },
         {
           "disabled": false,
-          "document": "进度信息",
+          "document": "<p>进度信息</p>",
           "example": "0",
           "member": "uint64",
           "name": "Percent",
@@ -10184,7 +10627,7 @@
         },
         {
           "disabled": false,
-          "document": "总的步骤数",
+          "document": "<p>总的步骤数</p>",
           "example": "10",
           "member": "uint64",
           "name": "StepAll",
@@ -10194,7 +10637,7 @@
         },
         {
           "disabled": false,
-          "document": "当前进行的步骤",
+          "document": "<p>当前进行的步骤</p>",
           "example": "3",
           "member": "uint64",
           "name": "StepNow",
@@ -10204,7 +10647,7 @@
         },
         {
           "disabled": false,
-          "document": "当前步骤输出提示信息",
+          "document": "<p>当前步骤输出提示信息</p>",
           "example": "ok",
           "member": "string",
           "name": "Message",
@@ -10214,7 +10657,7 @@
         },
         {
           "disabled": false,
-          "document": "步骤信息",
+          "document": "<p>步骤信息</p>",
           "example": "无",
           "member": "StepDetailInfo",
           "name": "Steps",
@@ -11219,6 +11662,32 @@
       ],
       "usage": "out"
     },
+    "SourceAccountItem": {
+      "document": "账号信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号</p>",
+          "example": "'dts1'@'%'",
+          "member": "string",
+          "name": "Account",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>权限</p>",
+          "example": "GRANT USAGE ON *.* TO `dts`@`%`",
+          "member": "string",
+          "name": "Grants",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "StartCompareRequest": {
       "document": "StartCompare请求参数结构体",
       "members": [
@@ -11941,8 +12410,18 @@
       "members": [
         {
           "disabled": false,
-          "document": "错误或告警的详细信息",
-          "example": "kafka: Failed to produce message to topic",
+          "document": "<p>错误码</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Warning: SrcPrivilegeCheck",
+          "member": "string",
+          "name": "Code",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误或告警的详细信息</p>",
+          "example": "我们不需要能修改您源端数据的权限，请取消他们。例如，您的授权情况：GRANT SELECT, INSERT, UPDATE, DELETE ON *.* TO `root`@`%` WITH GRANT OPTION，请参考帮助文档。",
           "member": "string",
           "name": "Message",
           "output_required": true,
@@ -11951,8 +12430,18 @@
         },
         {
           "disabled": false,
-          "document": "帮助文档",
-          "example": "https://cloud.tencent.com/document/product/571/92710",
+          "document": "<p>解决方式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://cloud.tencent.com/document/product/571/52412",
+          "member": "string",
+          "name": "Solution",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>帮助文档</p>",
+          "example": "https://cloud.tencent.com/document/product/571/52412",
           "member": "string",
           "name": "HelpDoc",
           "output_required": true,
@@ -12027,7 +12516,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>",
+          "document": "<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>",
           "example": "normal",
           "member": "string",
           "name": "Status",
@@ -12194,6 +12683,76 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前生效的计费分片数，返回条件同SrcShardCount</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "BilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8",
+          "member": "uint64",
+          "name": "NextBilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01 00:00:00",
+          "member": "string",
+          "name": "NextBilledShardTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-26 16:20:49",
+          "member": "string",
+          "name": "PendingPaymentExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否存在有效期内的未支付订单</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HasUnpaidOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -12428,6 +12987,16 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>",
+          "example": "正、反向链路需同为运行中或同为已暂停才可调反",
+          "member": "string",
+          "name": "CauseOfSwapDisable",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -12487,7 +13056,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>支持的所有操作</p>",
+          "document": "<p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>",
           "example": "[\"pause（暂停）\",\"stop（终止）\",\"limitRate（限速）\",\"view（查看）\",\"resize（调整规格）\",\"isolate（隔离）\",\"postPay2prePay（按量转包年包月）\",\"configureOptObj（修改同步对象）\"]",
           "member": "string",
           "name": "AllActions",
@@ -12497,7 +13066,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>当前状态能进行的操作</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"pause（暂停）\",\"stop（终止）\",\"limitRate（限速）\",\"view（查看）\",\"resize（调整规格）\",\"isolate（隔离）\",\"postPay2prePay（按量转包年包月）\",\"configureOptObj（修改同步对象）\"]",
           "member": "string",
           "name": "Actions",
@@ -12687,7 +13256,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>",
+          "document": "<p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>",
           "example": "CheckPass",
           "member": "string",
           "name": "Status",
@@ -12727,7 +13296,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>",
+          "document": "<p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>",
           "example": "Normal",
           "member": "string",
           "name": "TradeStatus",
@@ -12794,6 +13363,116 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>",
+          "example": "twoWay",
+          "member": "string",
+          "name": "SyncTopology",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>",
+          "example": "sync-werwfs23",
+          "member": "string",
+          "name": "GroupId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>",
+          "example": "无",
+          "member": "SyncJobInfo",
+          "name": "GroupMembers",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>",
+          "example": "forward",
+          "member": "string",
+          "name": "GroupMemberType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "SrcShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前生效的计费分片数，返回条件同SrcShardCount</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "uint64",
+          "name": "BilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8",
+          "member": "uint64",
+          "name": "NextBilledShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01 00:00:00",
+          "member": "string",
+          "name": "NextBilledShardTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "configFirst",
+          "member": "string",
+          "name": "PurchaseMode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-26 16:20:49",
+          "member": "string",
+          "name": "PendingPaymentExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否存在有效期内的未支付订单</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HasUnpaidOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -12969,18 +13648,16 @@
           "member": "string",
           "name": "TagKey",
           "required": true,
-          "type": "string",
-          "value_allowed_null": false
+          "type": "string"
         },
         {
           "disabled": false,
           "document": "标签值",
-          "example": "[value1, value2]",
+          "example": "[\"value1\",\"value2\"]",
           "member": "string",
           "name": "TagValue",
           "required": false,
-          "type": "list",
-          "value_allowed_null": false
+          "type": "list"
         }
       ],
       "usage": "in"
@@ -13131,7 +13808,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>",
+          "document": "<p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>",
           "example": "normal",
           "member": "string",
           "name": "TradeStatus",

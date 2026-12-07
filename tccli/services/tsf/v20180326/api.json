@@ -5666,7 +5666,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "部署组id",
+          "document": "<p>部署组id</p>",
           "example": "group-6a79x94v",
           "member": "string",
           "name": "GroupId",
@@ -5676,7 +5676,7 @@
         },
         {
           "disabled": false,
-          "document": "分组名称",
+          "document": "<p>分组名称</p>",
           "example": "user-group",
           "member": "string",
           "name": "GroupName",
@@ -5686,7 +5686,7 @@
         },
         {
           "disabled": false,
-          "document": "实例总数",
+          "document": "<p>实例总数</p>",
           "example": "2",
           "member": "int64",
           "name": "InstanceNum",
@@ -5696,7 +5696,7 @@
         },
         {
           "disabled": false,
-          "document": "已启动实例总数",
+          "document": "<p>已启动实例总数</p>",
           "example": "2",
           "member": "int64",
           "name": "CurrentNum",
@@ -5706,7 +5706,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像server\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>镜像server</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "ccr.tencent.com",
           "member": "string",
           "name": "Server",
@@ -5715,8 +5715,8 @@
           "value_allowed_null": true
         },
         {
-          "disabled": false,
-          "document": "镜像名，如/tsf/nginx\n注意：此字段可能返回 null，表示取不到有效值。",
+          "disabled": true,
+          "document": "<p>无</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "/tsf/nginx",
           "member": "string",
           "name": "Reponame",
@@ -5726,7 +5726,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像版本名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>镜像版本名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "latest",
           "member": "string",
           "name": "TagName",
@@ -5736,7 +5736,7 @@
         },
         {
           "disabled": false,
-          "document": "业务容器初始分配的 CPU 核数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>业务容器初始分配的 CPU 核数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.5",
           "member": "string",
           "name": "CpuRequest",
@@ -5746,7 +5746,7 @@
         },
         {
           "disabled": false,
-          "document": "业务容器最大分配的 CPU 核数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2",
           "member": "string",
           "name": "CpuLimit",
@@ -5756,7 +5756,7 @@
         },
         {
           "disabled": false,
-          "document": "业务容器初始分配的内存 MiB 数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "32",
           "member": "string",
           "name": "MemRequest",
@@ -5766,7 +5766,7 @@
         },
         {
           "disabled": false,
-          "document": "业务容器最大分配的内存 MiB 数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "64",
           "member": "string",
           "name": "MemLimit",
@@ -5776,7 +5776,7 @@
         },
         {
           "disabled": false,
-          "document": "0:公网 1:集群内访问 2：NodePort\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>0:公网 1:集群内访问 2：NodePort</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "AccessType",
@@ -5786,7 +5786,7 @@
         },
         {
           "disabled": false,
-          "document": "端口映射",
+          "document": "<p>端口映射</p>",
           "example": "无",
           "member": "ProtocolPort",
           "name": "ProtocolPorts",
@@ -5796,7 +5796,7 @@
         },
         {
           "disabled": false,
-          "document": "更新方式：0:快速更新 1:滚动更新\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>更新方式：0:快速更新 1:滚动更新</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "UpdateType",
@@ -5806,7 +5806,7 @@
         },
         {
           "disabled": false,
-          "document": "更新间隔,单位秒\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>更新间隔,单位秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "30",
           "member": "int64",
           "name": "UpdateIvl",
@@ -5816,7 +5816,7 @@
         },
         {
           "disabled": false,
-          "document": "jvm参数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>jvm参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "-Xms32m",
           "member": "string",
           "name": "JvmOpts",
@@ -5826,7 +5826,7 @@
         },
         {
           "disabled": false,
-          "document": "子网id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>子网id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "subnet-6a79x94v",
           "member": "string",
           "name": "SubnetId",
@@ -5836,7 +5836,7 @@
         },
         {
           "disabled": false,
-          "document": "agent容器初始分配的 CPU 核数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>agent容器初始分配的 CPU 核数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.1",
           "member": "string",
           "name": "AgentCpuRequest",
@@ -5846,7 +5846,7 @@
         },
         {
           "disabled": false,
-          "document": "agent容器最大分配的 CPU 核数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.2",
           "member": "string",
           "name": "AgentCpuLimit",
@@ -5856,7 +5856,7 @@
         },
         {
           "disabled": false,
-          "document": "agent容器初始分配的内存 MiB 数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "32",
           "member": "string",
           "name": "AgentMemRequest",
@@ -5866,7 +5866,7 @@
         },
         {
           "disabled": false,
-          "document": "agent容器最大分配的内存 MiB 数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "32",
           "member": "string",
           "name": "AgentMemLimit",
@@ -5876,7 +5876,7 @@
         },
         {
           "disabled": false,
-          "document": "istioproxy容器初始分配的 CPU 核数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.1",
           "member": "string",
           "name": "IstioCpuRequest",
@@ -5886,7 +5886,7 @@
         },
         {
           "disabled": false,
-          "document": "istioproxy容器最大分配的 CPU 核数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.2",
           "member": "string",
           "name": "IstioCpuLimit",
@@ -5896,7 +5896,7 @@
         },
         {
           "disabled": false,
-          "document": "istioproxy容器初始分配的内存 MiB 数，对应 K8S request\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "32",
           "member": "string",
           "name": "IstioMemRequest",
@@ -5906,7 +5906,7 @@
         },
         {
           "disabled": false,
-          "document": "istioproxy容器最大分配的内存 MiB 数，对应 K8S limit\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "32",
           "member": "string",
           "name": "IstioMemLimit",
@@ -5916,7 +5916,7 @@
         },
         {
           "disabled": false,
-          "document": "部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Env",
           "name": "Envs",
@@ -5926,7 +5926,7 @@
         },
         {
           "disabled": false,
-          "document": "健康检查配置信息，若不指定该参数，则默认不设置健康检查。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "HealthCheckSettings",
           "name": "HealthCheckSettings",
@@ -5936,7 +5936,7 @@
         },
         {
           "disabled": false,
-          "document": "是否部署Agent容器",
+          "document": "<p>是否部署Agent容器</p>",
           "example": "true",
           "member": "bool",
           "name": "DeployAgent",
@@ -5946,7 +5946,7 @@
         },
         {
           "disabled": false,
-          "document": "部署组备注\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>部署组备注</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "group-alias",
           "member": "string",
           "name": "Alias",
@@ -5956,7 +5956,7 @@
         },
         {
           "disabled": false,
-          "document": "是否创建 k8s service",
+          "document": "<p>是否创建 k8s service</p>",
           "example": "false",
           "member": "bool",
           "name": "DisableService",
@@ -5966,7 +5966,7 @@
         },
         {
           "disabled": false,
-          "document": "service 是否为 headless 类型",
+          "document": "<p>service 是否为 headless 类型</p>",
           "example": "false",
           "member": "bool",
           "name": "HeadlessService",
@@ -5976,7 +5976,7 @@
         },
         {
           "disabled": false,
-          "document": "TcrRepoInfo值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>TcrRepoInfo值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TcrRepoInfo",
           "name": "TcrRepoInfo",
@@ -5986,7 +5986,7 @@
         },
         {
           "disabled": false,
-          "document": "数据卷信息，数组结构\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据卷信息，数组结构</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "VolumeInfo",
           "name": "VolumeInfos",
@@ -5996,7 +5996,7 @@
         },
         {
           "disabled": false,
-          "document": "数据卷挂载信息，list\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据卷挂载信息，list</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "VolumeMountInfo",
           "name": "VolumeMountInfos",
@@ -6006,7 +6006,7 @@
         },
         {
           "disabled": false,
-          "document": "KubeInjectEnable值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>KubeInjectEnable值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "KubeInjectEnable",
@@ -6016,7 +6016,7 @@
         },
         {
           "disabled": false,
-          "document": "仓库类型 (person, tcr)",
+          "document": "<p>仓库类型 (person, tcr)</p>",
           "example": "personal",
           "member": "string",
           "name": "RepoType",
@@ -6026,7 +6026,7 @@
         },
         {
           "disabled": false,
-          "document": "预热配置设置",
+          "document": "<p>预热配置设置</p>",
           "example": "无",
           "member": "WarmupSetting",
           "name": "WarmupSetting",
@@ -6036,7 +6036,7 @@
         },
         {
           "disabled": false,
-          "document": "Envoy网关服务配置\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>Envoy网关服务配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "GatewayConfig",
           "name": "GatewayConfig",
@@ -6046,7 +6046,7 @@
         },
         {
           "disabled": false,
-          "document": "容器名称",
+          "document": "<p>容器名称</p>",
           "example": "java-service-xn28103-92sjx8",
           "member": "string",
           "name": "ContainerName",
@@ -6056,7 +6056,7 @@
         },
         {
           "disabled": false,
-          "document": "附加容器列表",
+          "document": "<p>附加容器列表</p>",
           "example": "无",
           "member": "GroupContainerInfo",
           "name": "AdditionalContainerList",
@@ -6066,7 +6066,7 @@
         },
         {
           "disabled": false,
-          "document": "内部容器列表",
+          "document": "<p>内部容器列表</p>",
           "example": "无",
           "member": "GroupContainerInfo",
           "name": "InternalContainerList",
@@ -6076,13 +6076,233 @@
         },
         {
           "disabled": false,
-          "document": "service列表",
+          "document": "<p>service列表</p>",
           "example": "无",
           "member": "ServiceSetting",
           "name": "ServiceSettingList",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>mesh版本选择</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "stable",
+          "member": "string",
+          "name": "MeshSidecarVersion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作负载类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Deployment",
+          "member": "string",
+          "name": "ContainerKind",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器平台集群 ID；空则回落为 ClusterId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cls-xxxxxxxx",
+          "member": "string",
+          "name": "CpClusterId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "demo deploy",
+          "member": "string",
+          "name": "DeployDesc",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像拉取 Secret 名称列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"qcloudregistrykey\"]",
+          "member": "string",
+          "name": "ImagePullSecretList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际使用的 K8s 命名空间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "default",
+          "member": "string",
+          "name": "K8sNamespaceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>可观测配置（agent 资源、业务日志配置等）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ObservabilityConfig",
+          "name": "ObservabilityConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>StatefulSet 滚动更新 partition</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Partition",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>StatefulSet Pod 管理策略</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "OrderedReady",
+          "member": "string",
+          "name": "PodManagementPolicyType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>DB 中镜像仓库名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "demo",
+          "member": "string",
+          "name": "RepoNameFromDB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Pod 重启策略</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Always",
+          "member": "string",
+          "name": "RestartPolicy",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器启动参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "-jar app.jar",
+          "member": "string",
+          "name": "RunArg",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器启动命令</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/bin/sh",
+          "member": "string",
+          "name": "RunCommand",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务治理配置（开关、类型、Mesh/Istio 等）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ServiceGovernanceConfig",
+          "name": "ServiceGovernanceConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启静态 IP</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "StaticIpEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>DB 中镜像 tag</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "v1.0.0",
+          "member": "string",
+          "name": "TagNameFromDB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>TSF 内置环境变量名列表（展示用）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"tsf_app_id\",\"tsf_group_id\",\"tsf_namespace_id\"]",
+          "member": "string",
+          "name": "TsfDefaultEnvs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>已更新实例数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "UpdatedNum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷定义列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "VolumeInfo",
+          "name": "VolumeInfoList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据卷挂载列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "VolumeMountInfo",
+          "name": "VolumeMountInfoList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生命周期钩子</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "LifeCycleHook",
+          "name": "LifeCycleHookList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否特权容器</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "PrivilegeContainerEnable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -6151,7 +6371,7 @@
           "value_allowed_null": true
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "镜像名，如/tsf/nginx\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "/tsf/nginx",
           "member": "string",
@@ -21419,7 +21639,7 @@
       "document": "镜像仓库",
       "members": [
         {
-          "disabled": false,
+          "disabled": true,
           "document": "仓库名,含命名空间,如tsf/nginx",
           "example": "/tsf/nginx",
           "member": "string",
@@ -21429,7 +21649,7 @@
           "value_allowed_null": false
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "仓库类型",
           "example": "perosonal",
           "member": "string",
@@ -25330,6 +25550,122 @@
           "output_required": true,
           "type": "bool",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ObservabilityConfig": {
+      "document": "可观测配置（agent 资源、业务日志配置等）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>业务日志配置 ID 列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"config-n2is83j\"]",
+          "member": "string",
+          "name": "BusinessLogConfigIdList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务日志投递配置 ID 列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"config-n2is83j\"]",
+          "member": "string",
+          "name": "BusinessLogDeliveryConfigIdList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 容器 CPU request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100",
+          "member": "string",
+          "name": "AgentCpuRequest",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 容器 CPU limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100",
+          "member": "string",
+          "name": "AgentCpuLimit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 容器内存 request</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100",
+          "member": "string",
+          "name": "AgentMemRequest",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 容器内存 limit</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100",
+          "member": "string",
+          "name": "AgentMemLimit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 完整镜像地址（CDI/部署侧填充）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ccr.ccs.xxxxx.com/nginx:latest",
+          "member": "string",
+          "name": "FullImagePath",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 容器名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "app",
+          "member": "string",
+          "name": "ContainerName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 全量环境变量（含平台内置）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Env",
+          "name": "AllEnvs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 全量挂载</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "VolumeMountInfo",
+          "name": "AllVolumeMountInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启可观测</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableTelemetry",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"

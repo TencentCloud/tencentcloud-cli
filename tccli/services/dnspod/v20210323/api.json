@@ -1704,7 +1704,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名数组",
+          "document": "<p>域名数组</p>",
           "example": "[\"dnspod1.cn\",\"dnspod2.cn\"]",
           "member": "string",
           "name": "DomainList",
@@ -1713,7 +1713,7 @@
         },
         {
           "disabled": false,
-          "document": "每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。",
+          "document": "<p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>",
           "example": "11.22.33.44",
           "member": "string",
           "name": "RecordValue",
@@ -1728,7 +1728,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "批量添加域名信息",
+          "document": "<p>批量添加域名信息</p>",
           "example": "无",
           "member": "CreateDomainBatchDetail",
           "name": "DetailList",
@@ -1738,7 +1738,7 @@
         },
         {
           "disabled": false,
-          "document": "批量任务的ID",
+          "document": "<p>批量任务的ID</p>",
           "example": "10",
           "member": "uint64",
           "name": "JobId",
@@ -2299,7 +2299,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId",
+          "document": "<p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>",
           "example": "[\"49\",\"53\"]",
           "member": "string",
           "name": "DomainIdList",
@@ -2308,7 +2308,7 @@
         },
         {
           "disabled": false,
-          "document": "记录数组",
+          "document": "<p>记录数组</p>",
           "example": "无",
           "member": "AddRecordBatch",
           "name": "RecordList",
@@ -2323,7 +2323,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "批量添加域名信息",
+          "document": "<p>批量添加域名信息</p>",
           "example": "无",
           "member": "CreateRecordBatchDetail",
           "name": "DetailList",
@@ -2333,7 +2333,7 @@
         },
         {
           "disabled": false,
-          "document": "批量任务的ID",
+          "document": "<p>批量任务的ID</p>",
           "example": "101",
           "member": "uint64",
           "name": "JobId",
@@ -2446,7 +2446,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>",
+          "document": "<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/56173\">DescribeDomain</a></p>",
           "example": "1923",
           "member": "uint64",
           "name": "DomainId",
@@ -2464,7 +2464,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>",
+          "document": "<p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>",
           "example": "10=1",
           "member": "string",
           "name": "RecordLineId",
@@ -2482,7 +2482,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>TTL，范围1-604800，不同套餐域名最小值不同。</p>",
+          "document": "<p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>",
           "example": "600",
           "member": "uint64",
           "name": "TTL",
@@ -2770,7 +2770,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名",
+          "document": "<p>域名</p>",
           "example": "dnspod.cn",
           "member": "string",
           "name": "Domain",
@@ -2779,7 +2779,7 @@
         },
         {
           "disabled": false,
-          "document": "记录线路",
+          "document": "<p>记录线路</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/56167\">DescribeRecordLineList</a></p>",
           "example": "默认",
           "member": "string",
           "name": "RecordLine",
@@ -2788,7 +2788,7 @@
         },
         {
           "disabled": false,
-          "document": "记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。",
+          "document": "<p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>",
           "example": "200.200.200.200",
           "member": "string",
           "name": "Value",
@@ -2797,7 +2797,7 @@
         },
         {
           "disabled": false,
-          "document": "域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。",
+          "document": "<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/56172\">DescribeDomainList</a></p>",
           "example": "1923",
           "member": "uint64",
           "name": "DomainId",
@@ -2806,8 +2806,8 @@
         },
         {
           "disabled": false,
-          "document": "主机记录，如 www，如果不传，默认为 @。",
-          "example": "www",
+          "document": "<p>主机记录，如 www，如果不传，默认为 @。</p>",
+          "example": "@",
           "member": "string",
           "name": "SubDomain",
           "required": false,
@@ -2815,7 +2815,7 @@
         },
         {
           "disabled": false,
-          "document": "线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。",
+          "document": "<p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/56167\">DescribeRecordLineList</a></p>",
           "example": "10=1",
           "member": "string",
           "name": "RecordLineId",
@@ -2824,7 +2824,7 @@
         },
         {
           "disabled": false,
-          "document": "TTL，范围1-604800，不同套餐域名最小值不同。",
+          "document": "<p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>",
           "example": "600",
           "member": "uint64",
           "name": "TTL",
@@ -2833,7 +2833,7 @@
         },
         {
           "disabled": false,
-          "document": "记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。",
+          "document": "<p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>",
           "example": "ENABLE",
           "member": "string",
           "name": "Status",
@@ -2842,7 +2842,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "官网主页",
           "member": "string",
           "name": "Remark",
@@ -2851,7 +2851,7 @@
         },
         {
           "disabled": false,
-          "document": "记录分组 Id。",
+          "document": "<p>记录分组 Id。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/83225\">DescribeRecordGroupList</a></p>",
           "example": "3430",
           "member": "uint64",
           "name": "GroupId",
@@ -2866,7 +2866,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "记录ID",
+          "document": "<p>记录ID</p>",
           "example": "162",
           "member": "uint64",
           "name": "RecordId",
@@ -3790,7 +3790,7 @@
         },
         {
           "disabled": true,
-          "document": "<p>DATE:按天维度统计 HOUR:按小时维度统计</p>",
+          "document": "<p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>",
           "example": "DATE",
           "member": "string",
           "name": "DnsFormat",
@@ -3865,7 +3865,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。",
+          "document": "<p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>",
           "example": "yes",
           "member": "string",
           "name": "AllDomain",
@@ -3874,7 +3874,7 @@
         },
         {
           "disabled": false,
-          "document": "要搜索的域名列表。",
+          "document": "<p>要搜索的域名列表。</p>",
           "example": "[\"dnspod.cn\",\"dnspod.com\"]",
           "member": "string",
           "name": "DomainList",
@@ -3883,7 +3883,7 @@
         },
         {
           "disabled": false,
-          "document": "要搜索的域名 ID 列表。",
+          "document": "<p>要搜索的域名 ID 列表。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/56173\">DescribeDomain</a></p>",
           "example": "[72203,72204]",
           "member": "uint64",
           "name": "DomainIdList",
@@ -3892,7 +3892,7 @@
         },
         {
           "disabled": false,
-          "document": "要搜索的域名分组 ID 列表。",
+          "document": "<p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/1427/80523\">DescribeDomainGroupList</a></p>",
           "example": "[9,10]",
           "member": "uint64",
           "name": "GroupIdList",
@@ -3901,7 +3901,7 @@
         },
         {
           "disabled": false,
-          "document": "记录类型筛选",
+          "document": "<p>记录类型筛选</p>",
           "example": "A",
           "member": "string",
           "name": "RecordType",
@@ -3910,8 +3910,8 @@
         },
         {
           "disabled": false,
-          "document": "子域名筛选",
-          "example": "www",
+          "document": "<p>子域名筛选</p>",
+          "example": "create-with-remark",
           "member": "string",
           "name": "SubKeyword",
           "required": false,
@@ -3919,8 +3919,8 @@
         },
         {
           "disabled": false,
-          "document": "记录值筛选",
-          "example": "192",
+          "document": "<p>记录值筛选</p>",
+          "example": "127.0.0.1",
           "member": "string",
           "name": "ValueKeyword",
           "required": false,
@@ -3928,7 +3928,7 @@
         },
         {
           "disabled": false,
-          "document": "线路筛选",
+          "document": "<p>线路筛选</p>",
           "example": "默认",
           "member": "string",
           "name": "Area",
@@ -3937,7 +3937,7 @@
         },
         {
           "disabled": false,
-          "document": "备注筛选",
+          "document": "<p>备注筛选</p>",
           "example": "备注",
           "member": "string",
           "name": "Remark",
@@ -3946,7 +3946,7 @@
         },
         {
           "disabled": false,
-          "document": "记录状态筛选\n1：正常\n0：暂停\n",
+          "document": "<p>记录状态筛选<br>1：正常<br>0：暂停</p>",
           "example": "1",
           "member": "string",
           "name": "Enabled",
@@ -3961,7 +3961,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名列表",
+          "document": "<p>域名列表</p>",
           "example": "无",
           "member": "BatchSearchDomainInfo",
           "name": "DetailList",
@@ -5346,7 +5346,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名",
+          "document": "<p>域名</p>",
           "example": "dnspod.cn",
           "member": "string",
           "name": "Domain",
@@ -5355,7 +5355,7 @@
         },
         {
           "disabled": false,
-          "document": "域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId",
+          "document": "<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>",
           "example": "3123",
           "member": "uint64",
           "name": "DomainId",
@@ -5364,7 +5364,7 @@
         },
         {
           "disabled": false,
-          "document": "分页开始位置",
+          "document": "<p>分页开始位置</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -5373,7 +5373,7 @@
         },
         {
           "disabled": false,
-          "document": "分页每页数",
+          "document": "<p>分页每页数</p><p>默认值：10</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -5388,7 +5388,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "分组列表",
+          "document": "<p>分组列表</p>",
           "example": "无",
           "member": "RecordGroupInfo",
           "name": "GroupList",
@@ -5885,8 +5885,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名等级。\n+ 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。\n+ 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。",
-          "example": "DP_Plus",
+          "document": "<p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>",
+          "example": "DP_PLUS",
           "member": "string",
           "name": "DomainGrade",
           "required": true,
@@ -5900,8 +5900,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "记录类型列表",
-          "example": "[\"A\",\"CNAME\",\"MX\",\"TXT\",\"AAAA\",\"NS\",\"CAA\",\"SRV\",\"HTTPS\",\"SVCB\",\"SPF\",\"显性URL\",\"隐性URL\"]",
+          "document": "<p>记录类型列表</p>",
+          "example": "[\"A\",\"CNAME\",\"MX\"]",
           "member": "string",
           "name": "TypeList",
           "output_required": true,
@@ -9576,7 +9576,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>TTL，范围1-604800，不同等级域名最小值不同。</p>",
+          "document": "<p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>",
           "example": "600",
           "member": "uint64",
           "name": "TTL",

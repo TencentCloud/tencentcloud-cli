@@ -702,6 +702,14 @@
         "title": "查询环境资源用量"
       }
     ],
+    "DescribePlatformHTTPServiceCachePurgeTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePlatformHTTPServiceCachePurgeTask\n<公共请求参数>\n\n{\n    \"PlatformId\": \"pf-**********6m3\",\n    \"Domain\": \"*.***********************.cn\",\n    \"CacheType\": \"EO\",\n    \"TaskId\": \"*******q3cim\",\n    \"PurgeType\": \"PURGE_URL\",\n    \"StartTime\": \"2026-12-02T06:24:57Z\",\n    \"EndTime\": \"2026-12-02T06:24:57Z\",\n    \"Offset\": 0,\n    \"Limit\": 100\n}",
+        "output": "{\n    \"Response\": {\n        \"Tasks\": [\n            {\n                \"CacheType\": \"EO\",\n                \"CreateTime\": \"2026-12-02T06:24:57Z\",\n                \"Method\": \"DELETE\",\n                \"PurgeType\": \"PURGE_URL\",\n                \"Status\": \"SUCCESS\",\n                \"Targets\": [\n                    \"https://a.**********************u.cn/cloudbaseenv.json\"\n                ],\n                \"TaskId\": \"*******q3cim\",\n                \"UpdateTime\": \"2026-12-02T06:25:12Z\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"36519024-5cfa-471d-8318-181941b21503\"\n    }\n}",
+        "title": "查询域名清除缓存任务信息"
+      }
+    ],
     "DescribePlatformHTTPServiceRoute": [
       {
         "document": "",
@@ -1126,6 +1134,14 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PurgeHTTPServiceCache\n<公共请求参数>\n\n{\n    \"EnvId\": \"**********-1gz1k5qkc06a0da4\",\n    \"Domain\": \"*********************.cn\",\n    \"Targets\": [\n        \"https://*********************.cn/cloudbaseenv.json\"\n    ],\n    \"PurgeType\": \"PURGE_URL\",\n    \"CacheType\": \"EO\"\n}",
         "output": "{\n    \"Response\": {\n        \"CacheType\": \"EO\",\n        \"TaskId\": \"3uk1onlg81ab\",\n        \"RequestId\": \"f6f50b8b-6ada-42cb-9ae4-fa35d37c5cf0\"\n    }\n}",
         "title": "清除EO缓存"
+      }
+    ],
+    "PurgePlatformHTTPServiceCache": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PurgePlatformHTTPServiceCache\n<公共请求参数>\n\n{\n    \"PlatformId\": \"pf-3a**c********\",\n    \"Domain\": \"*.rgw***e.*o*ao*************\",\n    \"Targets\": [\n        \"https://a.*g********y*******i***u.cn/cloudbaseenv.json\"\n    ],\n    \"CacheType\": \"EO\",\n    \"PurgeType\": \"PURGE_URL\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CacheType\": \"EO\",\n        \"TaskId\": \"*****d7q3cim\",\n        \"RequestId\": \"8ac85a81-78d6-49e2-8a0e-a87836eb6928\"\n    }\n}",
+        "title": "清除域名下url缓存"
       }
     ],
     "PushPGUserMigrations": [

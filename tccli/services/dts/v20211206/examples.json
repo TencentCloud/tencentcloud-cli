@@ -120,6 +120,12 @@
     ],
     "CreateSyncJob": [
       {
+        "document": "创建一个双向同步任务，返回正向、反向两条链路的任务id",
+        "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSyncJob\n<公共请求参数>\n\n{\n    \"Count\": 2,\n    \"TimeSpan\": \"1\",\n    \"PayMode\": \"PrePay\",\n    \"SrcDatabaseType\": \"mysql\",\n    \"SrcRegion\": \"ap-guangzhou\",\n    \"DstDatabaseType\": \"cynosdbmysql\",\n    \"DstRegion\": \"ap-guangzhou\",\n    \"InstanceClass\": \"medium\",\n    \"SyncTopology\": \"twoWay\"\n}",
+        "output": "{\n    \"Response\": {\n        \"JobIds\": [\n            \"sync-eivc87yk\",\n            \"sync-m2p9xqb3\"\n        ],\n        \"RequestId\": \"03a378be-372a-478b-beb7-19e4dd5027e2\"\n    }\n}",
+        "title": "创建一个双向同步任务"
+      },
+      {
         "document": "创建一个同步任务",
         "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSyncJob\n<公共请求参数>\n\n{\n    \"Count\": 1,\n    \"TimeSpan\": \"1\",\n    \"Specification\": \"Standard\",\n    \"PayMode\": \"PrePay\",\n    \"DstDatabaseType\": \"mysql\",\n    \"DstRegion\": \"ap-guangzhou\",\n    \"SrcDatabaseType\": \"mysql\",\n    \"SrcRegion\": \"ap-guangzhou\",\n    \"ExistedJobId\": \"sync-xascasas\"\n}",
         "output": "{\n    \"Response\": {\n        \"JobIds\": [\n            \"sync-eivc87yk\"\n        ],\n        \"RequestId\": \"03a378be-372a-478b-beb7-19e4dd5027e2\"\n    }\n}",
@@ -188,6 +194,14 @@
         "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeConsumerGroups\n<公共请求参数>\n\n{\n    \"SubscribeId\": \"subs-p383pfn0\"\n}",
         "output": "{\n    \"Response\": {\n        \"Items\": [\n            {\n                \"Account\": \"account-subs-p383pfn0-order-system-distributer\",\n                \"ConsumerGroupLag\": 0,\n                \"ConsumerGroupName\": \"consumer-grp-subs-p383pfn0-order-system-distributer\",\n                \"ConsumerGroupOffset\": 626960429,\n                \"ConsumerGroupState\": \"Stable\",\n                \"CreatedAt\": \"2026-07-31 11:12:50\",\n                \"Description\": \"order-system-distributer\",\n                \"Latency\": 0,\n                \"PartitionAssignment\": [\n                    {\n                        \"ClientId\": \"consumer-consumer-grp-subs-p383pfn0-order-system-distributer-2\",\n                        \"PartitionNo\": []\n                    },\n                    {\n                        \"ClientId\": \"consumer-consumer-grp-subs-p383pfn0-order-system-distributer-1\",\n                        \"PartitionNo\": [\n                            0\n                        ]\n                    }\n                ],\n                \"StateOfPartition\": [\n                    {\n                        \"ConsumerGroupLag\": 0,\n                        \"ConsumerGroupOffset\": 626960429,\n                        \"Latency\": 0,\n                        \"PartitionNo\": 0\n                    }\n                ],\n                \"UpdatedAt\": \"2026-07-31 11:12:50\"\n            }\n        ],\n        \"RequestId\": \"4d0c123d-11a3-4b7b-b4d5-861bd763038e\",\n        \"TotalCount\": 1\n    }\n}",
         "title": "查询某个订阅任务的消费组"
+      }
+    ],
+    "DescribeMigrateAccountList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeMigrateAccountList\n<公共请求参数>\n\n{\n    \"JobId\": \"dts-40joak4i\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Items\": [\n            {\n                \"Account\": \"'dts'@'%'\",\n                \"Grants\": \"GRANT SELECT ON *.* TO `dts`@`%`\\nGRANT `role1`@`%`,`role2`@`%` TO `dts`@`%`\"\n            }\n        ],\n        \"TotalCount\": 6,\n        \"RequestId\": \"d85181d3-290c-4f24-a4db-777eb9dfcdb0\"\n    }\n}",
+        "title": "查询源端存在的可迁移的账号"
       }
     ],
     "DescribeMigrateDBInstances": [

@@ -9431,6 +9431,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "告警名称英文（临时支持中国站英文版）",
+          "example": "Reverse shell",
+          "member": "string",
+          "name": "NameEn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -11661,7 +11672,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险状态</p>",
+          "document": "<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "RiskStatus",
@@ -11681,7 +11692,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检查类型</p>",
+          "document": "<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>",
           "example": "data_security",
           "member": "string",
           "name": "CheckType",
@@ -11691,7 +11702,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险等级</p>",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -11711,7 +11722,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>处置分类</p>",
+          "document": "<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "Classify",
@@ -19467,7 +19478,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险ID",
+          "document": "<p>风险ID</p>",
           "example": "1",
           "member": "uint64",
           "name": "RiskDetailId",
@@ -19491,7 +19502,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险操作返回信息",
+          "document": "<p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>",
           "example": "操作成功",
           "member": "string",
           "name": "Message",
@@ -19533,7 +19544,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>检查类型</p>",
+          "document": "<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>",
           "example": "网络安全",
           "member": "string",
           "name": "CheckType",
@@ -19543,7 +19554,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险等级</p>",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -19593,7 +19604,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险状态</p>",
+          "document": "<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>",
           "example": "0",
           "member": "uint64",
           "name": "RiskStatus",
@@ -19643,7 +19654,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>处置分类</p>",
+          "document": "<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "Classify",
@@ -21992,7 +22003,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>检查类型</p>",
+          "document": "<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>",
           "example": "basic_security",
           "member": "string",
           "name": "CheckType",
@@ -33592,7 +33603,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则开启状态",
+          "document": "<p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -33602,7 +33613,7 @@
         },
         {
           "disabled": false,
-          "document": "租户ID",
+          "document": "<p>租户ID</p>",
           "example": "1324734",
           "member": "uint64",
           "name": "AppID",
@@ -33752,6 +33763,16 @@
           "example": "1",
           "member": "uint64",
           "name": "EnableDefault",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SupportParams",
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
@@ -38541,8 +38562,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "标签搜索筛选",
-          "example": "{     \"Filters\": [       {         \"Name\": \"Status\",         \"Values\": [           \"0\"         ],         \"OperatorType\": 7       },       {         \"Name\": \"Uin\",         \"Values\": [           \"100065\"         ],         \"OperatorType\": 7       }     ],     \"Limit\": 10,     \"Offset\": 0,     \"StartTime\": \"2024-10-26 00:00:00\",     \"EndTime\": \"2024-11-01 23:59:59\"   }",
+          "document": "<p>标签搜索筛选</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filter",
           "required": true,
@@ -38550,7 +38571,7 @@
         },
         {
           "disabled": false,
-          "document": "集团账号的成员id",
+          "document": "<p>集团账号的成员id</p>",
           "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
           "member": "string",
           "name": "MemberId",
@@ -38568,7 +38589,7 @@
         },
         {
           "disabled": false,
-          "document": "0:默认全部 1:资产ID 2:域名",
+          "document": "<p>0:默认全部 1:资产ID 2:域名</p>",
           "example": "1",
           "member": "int64",
           "name": "AssetType",
@@ -38583,8 +38604,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "全量告警列表",
-          "example": "[                     {                         \"Action\": 0,                         \"AppID\": \"18346\",                         \"Attacker\": {                             \"Account\": \"\",                             \"Address\": \"\",                             \"AssetType\": 0,                             \"City\": \"\",                             \"ContainerID\": \"\",                             \"ContainerName\": \"\",                             \"Country\": \"\",                             \"Domain\": \"\",                             \"Family\": \"\",                             \"FileName\": \"\",                             \"FromLogAnalysisData\": [                                 {                                     \"Key\": \"appid\",                                     \"Value\": \"18346\"                                 },                                 {                                     \"Key\": \"appid\",                                     \"Value\": \"18346\"                                 }                             ],                             \"HostIP\": \"\",                             \"IP\": \"\",                             \"Info\": \"\",                             \"InstanceID\": \"\",                             \"Latitude\": \"\",                             \"Longitude\": \"\",                             \"MD5\": \"\",                             \"Name\": \"\",                             \"OriginIP\": \"\",                             \"Port\": 0,                             \"Province\": \"\",                             \"VirusName\": \"\"                         },                         \"Count\": 174,                         \"CreateTime\": \"2024-11-01T00:00:00+08:00\",                         \"Date\": \"2024-11-01T00:00:00+08:00\",                         \"EvidenceData\": \"[{\\\"Key\\\":\\\"address_en\\\",\\\"Value\\\":\\\"Amsteam,Noord-Holland,Netherlands\\\"}]\",                         \"EvidenceLocation\": \"\",                         \"EvidencePath\": \"\",                         \"ExtraInfo\": {                             \"AttackIPProfile\": \"\",                             \"AttackIPTags\": \"\",                             \"RelateEvent\": {                                 \"Description\": \"\",                                 \"EventID\": \"-\",                                 \"RelatedCount\": 0                             },                             \"Rule\": \"1148413 | test命中\"                         },                         \"ID\": \"alert-f1cb849f1559772d\",                         \"Key\": \"16bb765ad367a48f382f49b4864e4f66f7d9c081\",                         \"Level\": 5,                         \"LogSearch\": \"\",                         \"LogType\": \"\",                         \"Name\": \"命中\",                         \"NickName\": \"幽兰拿铁\",                         \"ProcessType\": \"NormalProcess\",                         \"RemediationSuggestion\": \"进行安全体检的云资源配置检查，发现云账号和用户的权限配置风险\",                         \"RiskInvestigation\": \"\",                         \"RiskTreatment\": \"\",                         \"Source\": \"UserBehaviorManagement\",                         \"Status\": 0,                         \"SubType\": \"AbnormalUserBehavior\",                         \"Type\": \"AbnormalUserBehavior\",                         \"Uin\": \"17135\",                         \"UpdateTime\": \"2024-11-01T14:20:00+08:00\",                         \"UrgentSuggestion\": \"收敛操作者权限，或限制操作对象的访问权限\",                         \"Victim\": {                             \"Account\": \"\",                             \"Address\": \"\",                             \"AssetType\": 0,                             \"City\": \"\",                             \"ContainerID\": \"\",                             \"ContainerName\": \"\",                             \"Country\": \"\",                             \"Domain\": \"\",                             \"Family\": \"\",                             \"FileName\": \"\",                             \"FromLogAnalysisData\": [                                 {                                     \"Key\": \"action\",                                     \"Value\": \"\"                                 }                             ],                             \"HostIP\": \"\",                             \"IP\": \"\",                             \"Info\": \"\",                             \"InstanceID\": \"\",                             \"Latitude\": \"\",                             \"Longitude\": \"\",                             \"MD5\": \"\",                             \"Name\": \"\",                             \"OriginIP\": \"\",                             \"Port\": 0,                             \"Province\": \"\",                             \"VirusName\": \"\"                         }                     }]",
+          "document": "<p>全量告警列表</p>",
+          "example": "无",
           "member": "AlertInfo",
           "name": "AlertList",
           "output_required": true,
@@ -38593,8 +38614,8 @@
         },
         {
           "disabled": false,
-          "document": "告警大类数量",
-          "example": "[                     {                         \"Count\": 138,                         \"Name\": \"SuspectIntrusion\"                     },                     {                         \"Count\": 221,                         \"Name\": \"InfoGathering\"                     },                     {                         \"Count\": 72,                         \"Name\": \"ActiveOutbound\"                     },                     {                         \"Count\": 134,                         \"Name\": \"ScanDetect\"                     },                     {                         \"Count\": 110,                         \"Name\": \"HostAbnormality\"                     },                     {                         \"Count\": 7,                         \"Name\": \"AbnormalUserBehavior\"                     },                     {                         \"Count\": 7,                         \"Name\": \"ContainerAbnormality\"                     },                     {                         \"Count\": 12835,                         \"Name\": \"AttackAttempts\"                     }                 ]",
+          "document": "<p>告警大类数量</p>",
+          "example": "无",
           "member": "TagCount",
           "name": "AlertTypeCount",
           "output_required": false,
@@ -38603,7 +38624,7 @@
         },
         {
           "disabled": false,
-          "document": "告警总数",
+          "document": "<p>告警总数</p>",
           "example": "13524",
           "member": "uint64",
           "name": "TotalCount",
@@ -38613,7 +38634,7 @@
         },
         {
           "disabled": false,
-          "document": "0：succeed 1：timeout",
+          "document": "<p>0：succeed 1：timeout</p>",
           "example": "0",
           "member": "int64",
           "name": "ReturnCode",
@@ -38623,7 +38644,7 @@
         },
         {
           "disabled": false,
-          "document": "返回状态信息",
+          "document": "<p>返回状态信息</p>",
           "example": "success",
           "member": "string",
           "name": "ReturnMsg",
@@ -39322,7 +39343,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤内容",
+          "document": "<p>过滤内容</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -39331,7 +39352,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -39340,7 +39361,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -39349,7 +39370,7 @@
         },
         {
           "disabled": false,
-          "document": "排序类型",
+          "document": "<p>排序类型</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -39358,7 +39379,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段",
+          "document": "<p>排序字段</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -39373,7 +39394,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资产视角下风险数量",
+          "document": "<p>资产视角下风险数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -39383,7 +39404,7 @@
         },
         {
           "disabled": false,
-          "document": "资产视角下风险列表",
+          "document": "<p>资产视角下风险列表</p>",
           "example": "无",
           "member": "AssetRiskItem",
           "name": "AssetRiskList",
@@ -39393,7 +39414,7 @@
         },
         {
           "disabled": false,
-          "document": "等保规范名称集合",
+          "document": "<p>等保规范名称集合</p>",
           "example": "无",
           "member": "StandardItem",
           "name": "StandardNameList",
@@ -39403,7 +39424,7 @@
         },
         {
           "disabled": false,
-          "document": "资产类型集合",
+          "document": "<p>资产类型集合</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "AssetTypeList",
@@ -39425,7 +39446,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "[\"csip-xsjdjss\"]",
+          "document": "<p>[&quot;csip-xsjdjss&quot;]</p>",
           "example": "[\"csip-2g7sp2mj\"]",
           "member": "string",
           "name": "TaskIDs",
@@ -39449,7 +39470,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资产同步任务状态",
+          "document": "<p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>",
           "example": "completed",
           "member": "string",
           "name": "TaskStatus",
@@ -48802,7 +48823,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤内容",
+          "document": "<p>过滤内容</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -48811,7 +48832,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -48820,7 +48841,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -48829,7 +48850,7 @@
         },
         {
           "disabled": false,
-          "document": "排序类型",
+          "document": "<p>排序类型</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -48838,7 +48859,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段",
+          "document": "<p>排序字段</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -48853,7 +48874,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险规则数量",
+          "document": "<p>风险规则数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -48863,7 +48884,7 @@
         },
         {
           "disabled": false,
-          "document": "风险规则列表",
+          "document": "<p>风险规则列表</p>",
           "example": "无",
           "member": "RiskRuleInfo",
           "name": "RuleList",
@@ -48873,7 +48894,7 @@
         },
         {
           "disabled": false,
-          "document": "云厂商类型选项",
+          "document": "<p>云厂商类型选项</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "ProviderList",
@@ -48883,7 +48904,7 @@
         },
         {
           "disabled": false,
-          "document": "风险等级类型选项",
+          "document": "<p>风险等级类型选项</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "RiskLevelList",
@@ -48893,7 +48914,7 @@
         },
         {
           "disabled": false,
-          "document": "处置分类选项",
+          "document": "<p>处置分类选项</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "DispositionTypeList",
@@ -48903,7 +48924,7 @@
         },
         {
           "disabled": false,
-          "document": "检查类型选项",
+          "document": "<p>检查类型选项</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "CheckTypeList",
@@ -57750,7 +57771,7 @@
         },
         {
           "disabled": false,
-          "document": "边界资产ID",
+          "document": "<p>边界资产ID</p>",
           "example": "3896",
           "member": "uint64",
           "name": "ExposureID",
@@ -57759,7 +57780,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件",
+          "document": "<p>过滤条件</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -57774,7 +57795,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "边界待处理风险列表",
+          "document": "<p>边界待处理风险列表</p>",
           "example": "无",
           "member": "ExposeRiskItem",
           "name": "ExposeRiskList",
@@ -57796,7 +57817,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤项",
+          "document": "<p>过滤项</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -57811,7 +57832,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "边界规则列表",
+          "document": "<p>边界规则列表</p>",
           "example": "无",
           "member": "ExposeRuleItem",
           "name": "ExposeRuleList",
@@ -57982,7 +58003,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险标题",
+          "document": "<p>风险标题</p>",
           "example": "全端口对外开放",
           "member": "string",
           "name": "Title",
@@ -57992,7 +58013,7 @@
         },
         {
           "disabled": false,
-          "document": "风险等级",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -58002,7 +58023,7 @@
         },
         {
           "disabled": false,
-          "document": "风险类型",
+          "document": "<p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>",
           "example": "all_port_open",
           "member": "string",
           "name": "RuleType",
@@ -58012,7 +58033,7 @@
         },
         {
           "disabled": false,
-          "document": "关联风险数量",
+          "document": "<p>关联风险数量</p>",
           "example": "1",
           "member": "uint64",
           "name": "RiskCount",
@@ -58134,7 +58155,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤内容",
+          "document": "<p>过滤内容</p>",
           "example": "无",
           "member": "Filters",
           "name": "Filters",
@@ -58143,7 +58164,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -58152,7 +58173,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -58161,7 +58182,7 @@
         },
         {
           "disabled": false,
-          "document": "排序类型",
+          "document": "<p>排序类型</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -58170,7 +58191,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段",
+          "document": "<p>排序字段</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -58185,7 +58206,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "云边界分析资产数量",
+          "document": "<p>云边界分析资产数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -58195,7 +58216,7 @@
         },
         {
           "disabled": false,
-          "document": "云边界分析资产列表",
+          "document": "<p>云边界分析资产列表</p>",
           "example": "无",
           "member": "ExposesItem",
           "name": "ExposeList",
@@ -63667,7 +63688,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "边界分析ID",
+          "document": "<p>边界分析ID</p>",
           "example": "1",
           "member": "uint64",
           "name": "ExposureID",
@@ -63685,7 +63706,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -63694,7 +63715,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -63709,7 +63730,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "端口探测数量",
+          "document": "<p>端口探测数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -63719,7 +63740,7 @@
         },
         {
           "disabled": false,
-          "document": "端口探测列表",
+          "document": "<p>端口探测列表</p>",
           "example": "无",
           "member": "PortDetectInfo",
           "name": "PortDetectList",
@@ -65925,7 +65946,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险规则ID",
+          "document": "<p>风险规则ID</p>",
           "example": "tc_001",
           "member": "string",
           "name": "RiskRuleId",
@@ -65943,8 +65964,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤内容",
-          "example": "{\"Filters\":[{\"Name\":\"Status\",\"Values\":[\"0\"],\"OperatorType\":7}]}",
+          "document": "<p>过滤内容</p>",
+          "example": "无",
           "member": "Filters",
           "name": "Filters",
           "required": false,
@@ -65952,7 +65973,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -65961,7 +65982,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -65970,7 +65991,7 @@
         },
         {
           "disabled": false,
-          "document": "排序类型",
+          "document": "<p>排序类型</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -65979,7 +66000,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段",
+          "document": "<p>排序字段</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -65988,7 +66009,7 @@
         },
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "ins-cdb0183",
           "member": "string",
           "name": "InstanceId",
@@ -66003,7 +66024,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资产视角下风险详情数量",
+          "document": "<p>资产视角下风险详情数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -66013,7 +66034,7 @@
         },
         {
           "disabled": false,
-          "document": "资产视角下风险详情列表",
+          "document": "<p>资产视角下风险详情列表</p>",
           "example": "无",
           "member": "RiskDetailItem",
           "name": "AssetRiskDetailList",
@@ -66187,8 +66208,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤内容",
-          "example": "{\"Filters\":[{\"Name\":\"Status\",\"Values\":[\"0\"],\"OperatorType\":7}]}",
+          "document": "<p>过滤内容</p>",
+          "example": "无",
           "member": "Filters",
           "name": "Filters",
           "required": false,
@@ -66196,7 +66217,7 @@
         },
         {
           "disabled": false,
-          "document": "分页大小",
+          "document": "<p>分页大小</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -66205,7 +66226,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -66214,7 +66235,7 @@
         },
         {
           "disabled": false,
-          "document": "排序类型",
+          "document": "<p>排序类型</p>",
           "example": "desc",
           "member": "string",
           "name": "Order",
@@ -66223,7 +66244,7 @@
         },
         {
           "disabled": false,
-          "document": "排序字段",
+          "document": "<p>排序字段</p>",
           "example": "update_time",
           "member": "string",
           "name": "By",
@@ -66238,7 +66259,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险规则数量",
+          "document": "<p>风险规则数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -66248,7 +66269,7 @@
         },
         {
           "disabled": false,
-          "document": "风险规则列表",
+          "document": "<p>风险规则列表</p>",
           "example": "无",
           "member": "RiskRuleItem",
           "name": "RiskRuleList",
@@ -66258,7 +66279,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型选项",
+          "document": "<p>实例类型选项</p>",
           "example": "无",
           "member": "AttributeOptionSet",
           "name": "InstanceTypeList",
@@ -68677,7 +68698,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "ZIP 文件的 SHA256 Hash\n参数格式：sha256:<64位hex>",
+          "document": "<p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>",
           "example": "sha256:93329ab36e34abf927eb029bc27db54e0041d7905c1f80a222998d88d62dd4c5",
           "member": "string",
           "name": "ContentHash",
@@ -68686,7 +68707,7 @@
         },
         {
           "disabled": false,
-          "document": "指定引擎版本号\n取值参考：由 CreateSkillScan 接口返回",
+          "document": "<p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>",
           "example": "20200",
           "member": "int64",
           "name": "EngineVersion",
@@ -68695,7 +68716,7 @@
         },
         {
           "disabled": false,
-          "document": "报告签名地址有效期\n单位：小时\n默认值：8760（1年）\n补充说明：对返回的 ReportURL 生效",
+          "document": "<p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>",
           "example": "24",
           "member": "int64",
           "name": "ReportURLExpireHours",
@@ -68710,7 +68731,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "检测状态\n枚举值：\nSUCCESS：检测完成，有结果\nSCANNING：检测进行中\nNOT_FOUND：无检测记录\nFAILED：检测失败",
+          "document": "<p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>",
           "example": "SUCCESS",
           "member": "string",
           "name": "Status",
@@ -68720,7 +68741,7 @@
         },
         {
           "disabled": false,
-          "document": "检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash",
+          "document": "<p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>",
           "example": "无",
           "member": "SkillScanItem",
           "name": "Data",
@@ -82164,8 +82185,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则类型",
-          "example": "",
+          "document": "<p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>",
+          "example": "use_high_risk_port",
           "member": "string",
           "name": "RuleType",
           "output_required": true,
@@ -82174,8 +82195,8 @@
         },
         {
           "disabled": false,
-          "document": "风险等级",
-          "example": "",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
+          "example": "medium",
           "member": "string",
           "name": "Severity",
           "output_required": true,
@@ -82184,8 +82205,8 @@
         },
         {
           "disabled": false,
-          "document": "规则名称",
-          "example": "",
+          "document": "<p>规则名称</p>",
+          "example": "全端口对公网开放",
           "member": "string",
           "name": "Title",
           "output_required": true,
@@ -82200,8 +82221,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则类型",
-          "example": "",
+          "document": "<p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>",
+          "example": "backendhost_high_baseline_risk",
           "member": "string",
           "name": "RuleType",
           "output_required": true,
@@ -82210,8 +82231,8 @@
         },
         {
           "disabled": false,
-          "document": "风险等级",
-          "example": "",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
+          "example": "medium",
           "member": "string",
           "name": "Severity",
           "output_required": true,
@@ -82220,8 +82241,8 @@
         },
         {
           "disabled": false,
-          "document": "规则名称",
-          "example": "",
+          "document": "<p>规则名称</p>",
+          "example": "边界后端主机存在弱口令或未授权访问",
           "member": "string",
           "name": "Title",
           "output_required": true,
@@ -82230,8 +82251,8 @@
         },
         {
           "disabled": false,
-          "document": "修复建议",
-          "example": "",
+          "document": "<p>修复建议</p>",
+          "example": "点击“详情”，查看存在高危风险的主机，并进行修复。",
           "member": "string",
           "name": "FixAdvice",
           "output_required": true,
@@ -82352,7 +82373,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>开放</p>",
+          "document": "<p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>",
           "example": "open",
           "member": "string",
           "name": "Status",
@@ -82362,7 +82383,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险类型</p>",
+          "document": "<p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>",
           "example": "high_risk_port",
           "member": "string",
           "name": "RiskType",
@@ -82532,7 +82553,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>扫描任务状态</p>",
+          "document": "<p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>",
           "example": "running",
           "member": "string",
           "name": "ScanTaskStatus",
@@ -82612,7 +82633,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>标签</p>",
+          "document": "<p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>",
           "example": "legit_business",
           "member": "string",
           "name": "Tag",
@@ -99780,7 +99801,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>操作结果</p>",
+          "document": "<p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>",
           "example": "success",
           "member": "string",
           "name": "Message",
@@ -99867,7 +99888,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "云边界分析ID集合",
+          "document": "<p>云边界分析ID集合</p>",
           "example": "[2017]",
           "member": "uint64",
           "name": "ExposureIDs",
@@ -99876,7 +99897,7 @@
         },
         {
           "disabled": false,
-          "document": "标签",
+          "document": "<p>标签</p>",
           "example": "legit_business",
           "member": "string",
           "name": "Tag",
@@ -99894,7 +99915,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "合理业务",
           "member": "string",
           "name": "Comment",
@@ -99909,7 +99930,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "更新标签操作返回信息",
+          "document": "<p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>",
           "example": "Success",
           "member": "string",
           "name": "Message",
@@ -102723,7 +102744,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>操作返回</p>",
+          "document": "<p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>",
           "example": "Success",
           "member": "string",
           "name": "Message",
@@ -106006,7 +106027,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "主机地址(ip或者域名)",
+          "document": "<p>主机地址(ip或者域名)</p>",
           "example": "11.2.191.2",
           "member": "string",
           "name": "Host",
@@ -106016,7 +106037,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "80",
           "member": "uint64",
           "name": "Port",
@@ -106026,7 +106047,7 @@
         },
         {
           "disabled": false,
-          "document": "协议",
+          "document": "<p>协议</p>",
           "example": "http",
           "member": "string",
           "name": "Protocol",
@@ -106036,7 +106057,7 @@
         },
         {
           "disabled": false,
-          "document": "状态",
+          "document": "<p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>",
           "example": "open",
           "member": "string",
           "name": "Status",
@@ -106046,7 +106067,7 @@
         },
         {
           "disabled": false,
-          "document": "最近发现时间",
+          "document": "<p>最近发现时间</p>",
           "example": "2025-07-18 12:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -108008,7 +108029,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>周期扫描开启状态</p>",
+          "document": "<p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>",
           "example": "0",
           "member": "uint64",
           "name": "CronStatus",
@@ -108074,7 +108095,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险状态</p>",
+          "document": "<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>",
           "example": "0",
           "member": "int64",
           "name": "RiskStatus",
@@ -108174,7 +108195,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>风险验证状态</p>",
+          "document": "<p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>",
           "example": "running",
           "member": "string",
           "name": "CheckStatus",
@@ -108220,7 +108241,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险检查项ID",
+          "document": "<p>风险检查项ID</p>",
           "example": "tc_001",
           "member": "string",
           "name": "RuleID",
@@ -108230,7 +108251,7 @@
         },
         {
           "disabled": false,
-          "document": "云厂商名称",
+          "document": "<p>云厂商名称</p>",
           "example": "腾讯云",
           "member": "string",
           "name": "Provider",
@@ -108240,7 +108261,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "cvm_instance",
           "member": "string",
           "name": "InstanceType",
@@ -108250,7 +108271,7 @@
         },
         {
           "disabled": false,
-          "document": "风险名称",
+          "document": "<p>风险名称</p>",
           "example": "子账号未开启登录保护",
           "member": "string",
           "name": "RiskTitle",
@@ -108260,7 +108281,7 @@
         },
         {
           "disabled": false,
-          "document": "检查类型",
+          "document": "<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>",
           "example": "数据安全",
           "member": "string",
           "name": "CheckType",
@@ -108270,7 +108291,7 @@
         },
         {
           "disabled": false,
-          "document": "风险等级",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
           "example": "high",
           "member": "string",
           "name": "RiskLevel",
@@ -108280,7 +108301,7 @@
         },
         {
           "disabled": false,
-          "document": "风险危害",
+          "document": "<p>风险危害</p>",
           "example": "风险危害描述",
           "member": "string",
           "name": "RiskInfluence",
@@ -108290,7 +108311,7 @@
         },
         {
           "disabled": false,
-          "document": "风险修复指引报告链接",
+          "document": "<p>风险修复指引报告链接</p>",
           "example": "https://cos.tencent.com",
           "member": "string",
           "name": "RiskFixAdvance",
@@ -108300,7 +108321,7 @@
         },
         {
           "disabled": false,
-          "document": "边界管控",
+          "document": "<p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "DispositionType",
@@ -108316,7 +108337,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "风险检查项ID",
+          "document": "<p>风险检查项ID</p>",
           "example": "tc_001",
           "member": "string",
           "name": "ItemId",
@@ -108326,7 +108347,7 @@
         },
         {
           "disabled": false,
-          "document": "云厂商名称",
+          "document": "<p>云厂商名称</p>",
           "example": "腾讯云",
           "member": "string",
           "name": "Provider",
@@ -108336,7 +108357,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "cvm_instance",
           "member": "string",
           "name": "InstanceType",
@@ -108346,7 +108367,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型名称",
+          "document": "<p>实例类型名称</p>",
           "example": "cvm",
           "member": "string",
           "name": "InstanceName",
@@ -108356,7 +108377,7 @@
         },
         {
           "disabled": false,
-          "document": "风险名称",
+          "document": "<p>风险名称</p>",
           "example": "子账号未开启登录保护",
           "member": "string",
           "name": "RiskTitle",
@@ -108366,7 +108387,7 @@
         },
         {
           "disabled": false,
-          "document": "检查类型",
+          "document": "<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>",
           "example": "数据安全",
           "member": "string",
           "name": "CheckType",
@@ -108376,7 +108397,7 @@
         },
         {
           "disabled": false,
-          "document": "风险等级",
+          "document": "<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>",
           "example": "high",
           "member": "string",
           "name": "Severity",
@@ -108386,7 +108407,7 @@
         },
         {
           "disabled": false,
-          "document": "风险危害",
+          "document": "<p>风险危害</p>",
           "example": "风险危害描述",
           "member": "string",
           "name": "RiskInfluence",
@@ -110367,7 +110388,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务状态</p>",
+          "document": "<p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>",
           "example": "completed",
           "member": "string",
           "name": "Status",
@@ -110417,7 +110438,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务来源</p>",
+          "document": "<p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>",
           "example": "asset_cron",
           "member": "string",
           "name": "TaskSource",
@@ -113605,7 +113626,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "检测时间",
+          "document": "<p>检测时间</p>",
           "example": "2025-05-21 00:00:00",
           "member": "string",
           "name": "ScanTime",
@@ -113615,7 +113636,7 @@
         },
         {
           "disabled": false,
-          "document": "任务ID",
+          "document": "<p>任务ID</p>",
           "example": "csip-xss2",
           "member": "string",
           "name": "TaskID",
@@ -113625,7 +113646,7 @@
         },
         {
           "disabled": false,
-          "document": "任务状态",
+          "document": "<p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>",
           "example": "running",
           "member": "string",
           "name": "Status",
@@ -113635,11 +113656,31 @@
         },
         {
           "disabled": false,
-          "document": "任务进度",
+          "document": "<p>任务进度</p>",
           "example": "0",
           "member": "uint64",
           "name": "Progress",
           "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子任务总数量</p>",
+          "example": "2326",
+          "member": "uint64",
+          "name": "SubTaskTotal",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已完成的子任务数量</p>",
+          "example": "2326",
+          "member": "uint64",
+          "name": "SubTaskFinished",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         }

@@ -16254,7 +16254,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>主题名</p>",
+          "document": "<p>主题名</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/597/40847\">DescribeTopic</a></p>",
           "example": "topic-test",
           "member": "string",
           "name": "TopicName",
@@ -16362,8 +16362,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>默认值：-1</p><p>特殊值：-1表示无限制</p>",
-          "example": "-1",
+          "document": "<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>",
+          "example": "1073741824",
           "member": "int64",
           "name": "RetentionBytes",
           "required": false,
