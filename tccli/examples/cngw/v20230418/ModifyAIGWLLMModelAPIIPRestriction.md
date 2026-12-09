@@ -1,6 +1,6 @@
 **Example 1: 修改**
 
-
+为指定模型 API 配置 IP 黑白名单。通过 RestrictionType 选择名单类型，并在 AddressList 中填写地址。
 
 Input: 
 

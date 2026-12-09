@@ -32,3 +32,25 @@ Output:
 }
 ```
 
+**Example 2: 修改模型服务的上游压缩协商**
+
+将指定模型服务的 DisableUpstreamCompression 设为 false，恢复原有上游请求头。不传该字段则保持原值。
+
+Input: 
+
+```
+tccli tse ModifyCloudNativeAPIGatewayLLMModelService --cli-unfold-argument  \
+    --GatewayId gateway-aeb0be15 \
+    --ModelServiceId model-service-123
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Result": true,
+        "RequestId": "req-124"
+    }
+}
+```
+

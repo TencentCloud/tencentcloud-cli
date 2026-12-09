@@ -15,7 +15,7 @@ Output:
     "Response": {
         "DetailList": [
             {
-                "Domain": "yyds999.com",
+                "Domain": "sdfsdfsdf.com",
                 "DomainId": 12620607,
                 "Error": null,
                 "Operation": "remove",

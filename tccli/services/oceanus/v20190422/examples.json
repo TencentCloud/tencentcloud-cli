@@ -109,7 +109,7 @@
     "CreateResourceConfig": [
       {
         "document": "创建依赖版本",
-        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateResourceConfig\n<公共请求参数>\n\n{\n    \"ResourceId\": \"resource-qreuon9y\",\n    \"ResourceLoc\": {\n        \"StorageType\": 1,\n        \"Param\": {\n            \"Bucket\": \"oceanus-online-resource01-gz-1257058918\",\n            \"Path\": \"1257058945/100006386216/upload/20231120150319/flink-hello-world-1.0.0.jar\",\n            \"Region\": \"ap-guangzhou\"\n        }\n    },\n    \"Remark\": \"test\",\n    \"WorkSpaceId\": \"space-53rqk422\"\n}",
+        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateResourceConfig\n<公共请求参数>\n\n{\n    \"ResourceId\": \"resource-qreuon9y\",\n    \"ResourceLoc\": {\n        \"StorageType\": 1,\n        \"Param\": {\n            \"Bucket\": \"oceanus-online-resource01-gz-1257058918\",\n            \"Path\": \"1257058945/100006386216/upload/20231120150319/flink-hello-world-1.0.0.jar\",\n            \"Region\": \"ap-guangzhou\"\n        }\n    },\n    \"Remark\": \"***\",\n    \"WorkSpaceId\": \"space-53rqk422\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"65812cf1-22bb-4ecd-89bb-01fe5a12ffb2\",\n        \"Version\": 3\n    }\n}",
         "title": "创建依赖版本"
       }
@@ -125,8 +125,8 @@
     "CreateWorkSpace": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateWorkSpace\n<公共请求参数>\n\n{\n    \"WorkSpaceName\": \"abc\",\n    \"Description\": \"abc\"\n}",
-        "output": "{\n    \"Response\": {\n        \"WorkSpaceId\": \"space-xxxxx\",\n        \"RequestId\": \"xxx\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateWorkSpace\n<公共请求参数>\n\n{\n    \"WorkSpaceName\": \"a**\",\n    \"Description\": \"a**\"\n}",
+        "output": "{\n    \"Response\": {\n        \"WorkSpaceId\": \"space-*****\",\n        \"RequestId\": \"RequestId\"\n    }\n}",
         "title": "创建项目空间"
       }
     ],
@@ -353,8 +353,8 @@
     "FetchSqlGatewayStatementResult": [
       {
         "document": "查询Statement执行结果",
-        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: FetchSqlGatewayStatementResult\n<公共请求参数>\n\n{\n    \"ClusterId\": \"abc\",\n    \"SessionId\": \"abc\",\n    \"OperationHandleId\": \"abc\",\n    \"ResultUri\": \"abc\"\n}",
-        "output": "{\n    \"Response\": {\n        \"ErrorMessage\": [\n            \"abc\"\n        ],\n        \"ResultType\": \"abc\",\n        \"IsQueryResult\": true,\n        \"ResultKind\": \"abc\",\n        \"Results\": {\n            \"Columns\": [\n                {\n                    \"Name\": \"abc\",\n                    \"LogicalType\": {\n                        \"Type\": \"abc\",\n                        \"NullAble\": true,\n                        \"Length\": 0\n                    },\n                    \"Comment\": \"abc\"\n                }\n            ],\n            \"RowFormat\": \"abc\",\n            \"Data\": [\n                {\n                    \"Kind\": \"abc\",\n                    \"Fields\": [\n                        \"abc\"\n                    ]\n                }\n            ]\n        },\n        \"NextResultUri\": \"abc\",\n        \"RequestId\": \"abc\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: FetchSqlGatewayStatementResult\n<公共请求参数>\n\n{\n    \"ClusterId\": \"cluster-x1\",\n    \"SessionId\": \"session-1\",\n    \"OperationHandleId\": \"o1\",\n    \"ResultUri\": \"r1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ErrorMessage\": [\n            \"error1\"\n        ],\n        \"ResultType\": \"r1\",\n        \"IsQueryResult\": true,\n        \"ResultKind\": \"rr2\",\n        \"Results\": {\n            \"Columns\": [\n                {\n                    \"Name\": \"na1\",\n                    \"LogicalType\": {\n                        \"Type\": \"type1\",\n                        \"NullAble\": true,\n                        \"Length\": 0\n                    },\n                    \"Comment\": \"comment1\"\n                }\n            ],\n            \"RowFormat\": \"rf1\",\n            \"Data\": [\n                {\n                    \"Kind\": \"string\",\n                    \"Fields\": [\n                        \"name\"\n                    ]\n                }\n            ]\n        },\n        \"NextResultUri\": \"n1\",\n        \"RequestId\": \"r1\"\n    }\n}",
         "title": "查询Statement执行结果"
       }
     ],
@@ -407,9 +407,9 @@
     "ModifyWorkSpace": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyWorkSpace\n<公共请求参数>\n\n{\n    \"WorkSpaceId\": \"workspace-xxx\",\n    \"WorkSpaceName\": \"MySpace0\",\n    \"Description\": \"default0\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"xx\"\n    }\n}",
-        "title": "修改项目空间"
+        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyWorkSpace\n<公共请求参数>\n\n{\n    \"WorkSpaceId\": \"space-kn74xhhr\",\n    \"WorkSpaceName\": \"旧版ui-tag\",\n    \"Description\": \"\",\n    \"ReplaceTags\": [],\n    \"DeleteTags\": [\n        {\n            \"TagKey\": \"jimmy\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9d96070f-02bf-4610-a78d-8fc717e3e04e\"\n    }\n}",
+        "title": "test"
       }
     ],
     "ParseConnector": [
@@ -431,7 +431,7 @@
     "RunJobs": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RunJobs\n<公共请求参数>\n\n{\n    \"RunJobDescriptions\": [\n        {\n            \"RunType\": 0,\n            \"JobConfigVersion\": 1,\n            \"StartMode\": \"xx\",\n            \"JobId\": \"xx\",\n            \"SavepointId\": \"cql-asdf5678\",\n            \"SavepointPath\": \"cosn://xxxx\"\n        }\n    ]\n}",
+        "input": "POST / HTTP/1.1\nHost: oceanus.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RunJobs\n<公共请求参数>\n\n{\n    \"RunJobDescriptions\": [\n        {\n            \"RunType\": 0,\n            \"JobConfigVersion\": 1,\n            \"JobId\": \"cql-123\",\n            \"SavepointId\": \"cql-asdf5678\",\n            \"SavepointPath\": \"cosn://xxxx\"\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"18e0bde4-3922-42ca-8bfd-a36eaa035da4\"\n    }\n}",
         "title": "运行作业示例"
       }

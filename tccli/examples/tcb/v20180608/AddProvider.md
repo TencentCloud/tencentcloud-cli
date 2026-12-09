@@ -1,4 +1,38 @@
-**Example 1: 添加谷歌认证源**
+**Example 1: 添加小程序认证方式**
+
+添加小程序类型的身份源
+
+Input: 
+
+```
+tccli tcb AddProvider --cli-unfold-argument  \
+    --EnvId ****e*******k**a*e***262e8 \
+    --Name.Message ****** \
+    --ProviderType WX_MICRO_APP \
+    --Id ****************** \
+    --Config.ClientId ******** \
+    --Config.ClientSecret ************ \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/jscode2session \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --Config.RequestParametersMap.ClientId appid \
+    --Config.RequestParametersMap.ClientSecret secret \
+    --Config.ResponseParametersMap.Sub openid \
+    --Description.Message 应用引用此方式后，小程序可以通过微信手机号登录 \
+    --ReuseUserId TRUE \
+    --On TRUE \
+    --AutoSignInWhenPhoneNumberMatch TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "2433a0ed-f623-4dc3-96ef-253131349627"
+    }
+}
+```
+
+**Example 2: 添加谷歌认证源**
 
 添加谷歌认证源
 
@@ -35,36 +69,70 @@ Output:
 }
 ```
 
-**Example 2: 添加小程序认证方式**
+**Example 3: 添加微信开放平台身份源**
 
-添加小程序类型的身份源
+添加微信开放平台身份源
 
 Input: 
 
 ```
 tccli tcb AddProvider --cli-unfold-argument  \
-    --EnvId ****e*******k**a*e***262e8 \
-    --Name.Message ****** \
-    --ProviderType WX_MICRO_APP \
-    --Id ****************** \
-    --Config.ClientId ******** \
-    --Config.ClientSecret ************ \
-    --Config.TokenEndpoint https://api.weixin.qq.com/sns/jscode2session \
+    --EnvId ****e*i*-***************** \
+    --Name.Message 微信开放平台 \
+    --ProviderType OAUTH \
+    --Id wx_open \
+    --Picture  \
+    --Homepage  \
+    --Config.ClientId **** \
+    --Config.ClientSecret *** \
+    --Config.Scope snsapi_login \
+    --Config.AuthorizationEndpoint https://open.weixin.qq.com/connect/qrconnect \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/oauth2/access_token \
     --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --Config.TokenEndpointAuthMethod CLIENT_SECRET_POST \
     --Config.RequestParametersMap.ClientId appid \
     --Config.RequestParametersMap.ClientSecret secret \
-    --Config.ResponseParametersMap.Sub openid \
-    --Description.Message 应用引用此方式后，小程序可以通过微信手机号登录 \
-    --ReuseUserId TRUE \
-    --On TRUE \
-    --AutoSignInWhenPhoneNumberMatch TRUE
+    --Config.ResponseParametersMap.Sub unionid \
+    --Config.ResponseParametersMap.Name nickname \
+    --Config.ResponseParametersMap.Picture headimgurl \
+    --On TRUE
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "2433a0ed-f623-4dc3-96ef-253131349627"
+        "RequestId": "54626441-a826-433e-b3ea-75210e1770f5"
+    }
+}
+```
+
+**Example 4: 添加微信公众号身份源**
+
+添加微信公众号登录身份源
+
+Input: 
+
+```
+tccli tcb AddProvider --cli-unfold-argument  \
+    --EnvId **-*********************** \
+    --Name.Message 微信公众号 \
+    --ProviderType WX_MP \
+    --Id wx_mp \
+    --Config.ClientId **** \
+    --Config.ClientSecret ******* \
+    --Config.Scope snsapi_userinfo \
+    --Config.AuthorizationEndpoint https://open.weixin.qq.com/connect/oauth2/authorize \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/oauth2/access_token \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --On TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "4ee44273-ce79-4df9-a3f4-98c7ddb5ed3d"
     }
 }
 ```

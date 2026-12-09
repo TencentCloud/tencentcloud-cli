@@ -119,6 +119,13 @@
       "output": "GetServicePodLogsResponse",
       "status": "online"
     },
+    "InquirePriceDeleteService": {
+      "document": "销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。",
+      "input": "InquirePriceDeleteServiceRequest",
+      "name": "销毁服务询价",
+      "output": "InquirePriceDeleteServiceResponse",
+      "status": "online"
+    },
     "InquirePriceRunInstances": {
       "document": "本接口 (InquirePriceRunInstances) 用于实例询价。",
       "input": "InquirePriceRunInstancesRequest",
@@ -1819,6 +1826,43 @@
         }
       ],
       "usage": "both"
+    },
+    "InquirePriceDeleteServiceRequest": {
+      "document": "InquirePriceDeleteService请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>服务ID</p>",
+          "example": "svc-fnay2k0u",
+          "member": "string",
+          "name": "ServiceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InquirePriceDeleteServiceResponse": {
+      "document": "InquirePriceDeleteService返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>退款信息</p>",
+          "example": "无",
+          "member": "ServiceRefundDetail",
+          "name": "ServiceRefund",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "InquirePriceRunInstancesRequest": {
       "document": "InquirePriceRunInstances请求参数结构体",
@@ -3525,6 +3569,42 @@
           "name": "ServicePrice",
           "output_required": true,
           "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ServiceRefundDetail": {
+      "document": "销毁服务退款信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>服务ID</p>",
+          "example": "svc-fnay2k0u",
+          "member": "string",
+          "name": "ServiceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>退款金额（元）</p>",
+          "example": "100.0",
+          "member": "float",
+          "name": "Refunds",
+          "output_required": true,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>价格计算详情（计费公式）</p>",
+          "example": "退款：11678.31元，现金券： 0元，代金券： 0元, 折扣券不退（订单号20260708509023144865881：部件sp_hai_inference_cluster:现金支付12016.8元-已使用按量:338.49元=剩余11678.31元;",
+          "member": "string",
+          "name": "PriceDetail",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

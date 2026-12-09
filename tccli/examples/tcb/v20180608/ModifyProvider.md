@@ -89,3 +89,71 @@ Output:
 }
 ```
 
+**Example 4: 修改微信开放平台身份源**
+
+修改微信开放平台登录身份源
+
+Input: 
+
+```
+tccli tcb ModifyProvider --cli-unfold-argument  \
+    --EnvId ******ix********v*8******* \
+    --Id wx_open \
+    --Name.Message 微信开放平台 \
+    --Picture  \
+    --Homepage  \
+    --ProviderType OAUTH \
+    --Config.ClientId *** \
+    --Config.ClientSecret *** \
+    --Config.Scope snsapi_login \
+    --Config.AuthorizationEndpoint https://open.weixin.qq.com/connect/qrconnect \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/oauth2/access_token \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --Config.TokenEndpointAuthMethod CLIENT_SECRET_POST \
+    --Config.RequestParametersMap.ClientId appid \
+    --Config.RequestParametersMap.ClientSecret secret \
+    --Config.ResponseParametersMap.Sub unionid \
+    --Config.ResponseParametersMap.Name nickname \
+    --Config.ResponseParametersMap.Picture headimgurl \
+    --On TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "ed78cd33-2f57-4622-917f-eefbca21a842"
+    }
+}
+```
+
+**Example 5: 修改微信公众号身份源**
+
+修改微信公众号登录身份源
+
+Input: 
+
+```
+tccli tcb ModifyProvider --cli-unfold-argument  \
+    --EnvId ************************** \
+    --Id wx_mp \
+    --Name.Message 微信公众号 \
+    --ProviderType WX_MP \
+    --Config.ClientId **** \
+    --Config.ClientSecret ******* \
+    --Config.Scope snsapi_userinfo \
+    --Config.AuthorizationEndpoint https://open.weixin.qq.com/connect/oauth2/authorize \
+    --Config.TokenEndpoint https://api.weixin.qq.com/sns/oauth2/access_token \
+    --Config.UserinfoEndpoint https://api.weixin.qq.com/sns/userinfo \
+    --On TRUE
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "5dfc76c7-6b33-430a-9b2d-4358b8a949dd"
+    }
+}
+```
+

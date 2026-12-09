@@ -9,7 +9,7 @@ tccli ciam CreateUser --cli-unfold-argument  \
     --UserStoreId d733b65803284091a998ab707d820726 \
     --PhoneNumber +86-19877755556 \
     --Email testuser006@test.com \
-    --Password @ppServer123 \
+    --Password ******** \
     --UserName testuser006 \
     --UserOrg 8bee9039509c4c3c80b26fbb8cacedb9
 ```
@@ -52,6 +52,7 @@ Output:
             "Status": "NOT_ENABLED",
             "TenantId": "100000090126",
             "UserDataSourceEnum": "管理员添加",
+            "UserGroupNames": [],
             "UserGroups": [],
             "UserId": "b8c22a1e34e94b7899626b1f5ed1a33b",
             "UserName": "testuser006",
@@ -61,6 +62,7 @@ Output:
             "UserStoreId": "d733b65803284091a998ab707d820726",
             "Version": null,
             "WeComUserId": null,
+            "WeComUserOrgs": [],
             "WechatOpenId": null,
             "WechatUnionId": null,
             "Zone": null

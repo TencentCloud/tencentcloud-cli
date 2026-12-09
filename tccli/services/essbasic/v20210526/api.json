@@ -12683,7 +12683,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "授权企业openid，",
+          "document": "<p>授权企业openid，</p>",
           "example": "org_zhangsan",
           "member": "string",
           "name": "OrganizationOpenId",
@@ -12694,7 +12694,7 @@
         },
         {
           "disabled": false,
-          "document": "授权企业名称\t",
+          "document": "<p>授权企业名称</p>",
           "example": "张三示例企业",
           "member": "string",
           "name": "OrganizationName",
@@ -12705,7 +12705,7 @@
         },
         {
           "disabled": false,
-          "document": "被授权企业openid，",
+          "document": "<p>被授权企业openid，</p>",
           "example": "org_lisi",
           "member": "string",
           "name": "AuthorizedOrganizationOpenId",
@@ -12716,7 +12716,7 @@
         },
         {
           "disabled": false,
-          "document": "被授权企业名称\t",
+          "document": "<p>被授权企业名称</p>",
           "example": "李四示例企业",
           "member": "string",
           "name": "AuthorizedOrganizationName",
@@ -12727,13 +12727,35 @@
         },
         {
           "disabled": false,
-          "document": "授权时间，格式为时间戳，单位s\t",
+          "document": "<p>授权时间，格式为时间戳，单位s</p>",
           "example": "1736751627",
           "member": "int64",
           "name": "AuthorizeTime",
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>授权印章id（仅当授权方式为印章授权时有值）</p>",
+          "example": "[\"yDR19UU****************19jIEaqdp\"]",
+          "member": "string",
+          "name": "SealIds",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>",
+          "example": "[\"OFFICIAL,CONTRACT\"]",
+          "member": "string",
+          "name": "SealTypes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],

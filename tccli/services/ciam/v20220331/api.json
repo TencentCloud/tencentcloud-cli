@@ -603,7 +603,7 @@
         {
           "disabled": false,
           "document": "用户组ID数组",
-          "example": "[6cd22e51****************f6f7cb81]",
+          "example": "[\"6cd22e51****************f6f7cb81\"]",
           "member": "string",
           "name": "UserGroupIds",
           "required": true,
@@ -685,7 +685,7 @@
         {
           "disabled": false,
           "document": "用户ID数组",
-          "example": "[53e25c3****************e4eb5bd1]",
+          "example": "[\"53e25c3****************e4eb5bd1\"]",
           "member": "string",
           "name": "UserIds",
           "required": true,
@@ -949,7 +949,7 @@
         {
           "disabled": false,
           "document": "value值",
-          "example": "[value1, value2]",
+          "example": "[\"2\"]",
           "member": "string",
           "name": "Values",
           "required": false,
@@ -1027,7 +1027,7 @@
         {
           "disabled": false,
           "document": "用户组ID",
-          "example": "[6cd22e51****************f6f7cb81]",
+          "example": "[\"6cd22e51****************f6f7cb81\"]",
           "member": "string",
           "name": "UserGroup",
           "required": false,
@@ -1099,7 +1099,7 @@
         {
           "disabled": false,
           "document": "生日",
-          "example": "1722420973329",
+          "example": "1990-01-01",
           "member": "date",
           "name": "Birthdate",
           "required": false,
@@ -1126,7 +1126,7 @@
         {
           "disabled": false,
           "document": "性别（MALE;FEMALE;UNKNOWN）",
-          "example": "男",
+          "example": "MALE",
           "member": "string",
           "name": "Gender",
           "required": false,
@@ -1416,7 +1416,7 @@
         {
           "disabled": false,
           "document": "任务ID列表，为空时返回全部任务",
-          "example": "[c29f2c0f****************405ec698]",
+          "example": "[\"c29f2c0f****************405ec698\"]",
           "member": "string",
           "name": "JobIds",
           "required": false,
@@ -1972,7 +1972,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "健",
+          "document": "<p>键</p>",
           "example": "name",
           "member": "string",
           "name": "Name",

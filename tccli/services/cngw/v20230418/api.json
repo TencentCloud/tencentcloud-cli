@@ -22,7 +22,7 @@
       "status": "online"
     },
     "BindCloudNativeAPIGatewaySecretKey": {
-      "document": "添加密钥与资源的引用关系接口\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。",
+      "document": "添加密钥与资源的引用关系接口\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。\n【消费者 API Key 有效期 v1.0.7】禁止绑定已过期的私有消费者 ApiKey；锁内重读并校验最新期限与权限，凭证创建/重建携带最新截止时间。绑定不重置明文展示机会；KMS 期限支持受服务端同步能力限制。",
       "input": "BindCloudNativeAPIGatewaySecretKeyRequest",
       "name": "绑定AI网关密钥",
       "output": "BindCloudNativeAPIGatewaySecretKeyResponse",
@@ -57,7 +57,7 @@
       "status": "online"
     },
     "CreateAIGWCustomGuardrailPolicy": {
-      "document": "创建自定义外部审核策略，并把资源绑定配置同步到 Kong Route。建议先调用 DescribeAIGWCustomGuardrailCapabilities、DescribeAIGWCustomGuardrailBindableResources 和 TestAIGWCustomGuardrailPolicy。支持模型 API、MCP Streamable HTTP、A2A Agent API；当前不开放 Dify、Custom Agent、Legacy SSE MCP。请检查 Result.Success、SyncStatus、FailedResources；部分同步失败不等于策略未创建，应按返回 PolicyId 查询并处理，避免重复创建。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。\n\n本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。\n\n输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。",
+      "document": "创建自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。",
       "input": "CreateAIGWCustomGuardrailPolicyRequest",
       "name": "创建自定义安全护栏策略",
       "output": "CreateAIGWCustomGuardrailPolicyResponse",
@@ -78,7 +78,7 @@
       "status": "online"
     },
     "CreateCloudNativeAPIGatewayConsumer": {
-      "document": "创建AI网关消费者。",
+      "document": "创建AI网关消费者。\n【消费者 API Key 有效期 v1.0.7】SecretBindType=AutoGenerate 时 AutoSecretKey 支持可选 Validity，期限规则与单条创建一致。Explicit Existing/None 禁止传 AutoSecretKey；省略 SecretBindType 沿用旧绑定推断，不处理 AutoSecretKey。返回 ID 为消费者 ID，不是密钥 ID。",
       "input": "CreateCloudNativeAPIGatewayConsumerRequest",
       "name": "创建AI网关消费者",
       "output": "CreateCloudNativeAPIGatewayConsumerResponse",
@@ -92,7 +92,7 @@
       "status": "online"
     },
     "CreateCloudNativeAPIGatewayLLMModelAPI": {
-      "document": "创建 LLM 模型 API。",
+      "document": "创建 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。",
       "input": "CreateCloudNativeAPIGatewayLLMModelAPIRequest",
       "name": "创建 AI 网关模型 API",
       "output": "CreateCloudNativeAPIGatewayLLMModelAPIResponse",
@@ -127,7 +127,7 @@
       "status": "online"
     },
     "CreateCloudNativeAPIGatewaySecretKey": {
-      "document": "创建消费者密钥。\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】消费者密钥单条创建在事务中使用与批量预留相同的实例写锁，配额检查使用当前锁定读，避免单条与批量并发绕过配额。仍是单条创建；原 GenerateType、请求字段、既有配额错误语义及 Result.Success/ID 不变，不增加 ConsumerIds/ClientToken。",
+      "document": "创建消费者密钥。\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】消费者密钥单条创建在事务中使用与批量预留相同的实例写锁，配额检查使用当前锁定读，避免单条与批量并发绕过配额。仍是单条创建；原 GenerateType、请求字段、既有配额错误语义及 Result.Success/ID 不变，不增加 ConsumerIds/ClientToken。\n【消费者 API Key 有效期 v1.0.7】私有消费者 ApiKey 新增可选 Validity。网关版本 >=3.9.9 省略时默认 90 个自然日、Asia/Shanghai；显式 Permanent 表示永久，旧版本省略保持永久、显式传入拒绝。System 新 Key 初始化一次性明文展示机会；Custom/KMS 不授予展示机会。有限期 KMS 依赖服务端同步能力。",
       "input": "CreateCloudNativeAPIGatewaySecretKeyRequest",
       "name": "创建AI网关密钥",
       "output": "CreateCloudNativeAPIGatewaySecretKeyResponse",
@@ -232,7 +232,7 @@
       "status": "online"
     },
     "DeleteCloudNativeAPIGatewaySecretKey": {
-      "document": "删除消费者密钥（被绑定时需先解绑）。\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，后续批次明文读取返回逐项 ResourceNotFound.SecretKey。",
+      "document": "删除消费者密钥（被绑定时需先解绑）。\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，删除返回 OperationDenied.BatchKeyPending。完成后仍执行原绑定/依赖删除检查；原 GatewayId/SecretKeyId 不变，成功不新增业务 Result。删除已生成密钥不改写批次历史成功，\n【消费者 API Key 有效期 v1.0.7】删除私有消费者 ApiKey 后取消尚未发布的临期提醒；不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。",
       "input": "DeleteCloudNativeAPIGatewaySecretKeyRequest",
       "name": "删除AI网关密钥",
       "output": "DeleteCloudNativeAPIGatewaySecretKeyResponse",
@@ -288,7 +288,7 @@
       "status": "online"
     },
     "DescribeAIGWLLMModelAPIIPRestriction": {
-      "document": "查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。",
+      "document": "查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。\n\n在支持空名单回包的管控版本中，未配置 IP 黑白名单或网关不支持该能力时，返回 Enable=false、AddressList=[]，并省略 RestrictionType。",
       "input": "DescribeAIGWLLMModelAPIIPRestrictionRequest",
       "name": "查询模型 API 的 IP 黑白名单",
       "output": "DescribeAIGWLLMModelAPIIPRestrictionResponse",
@@ -491,21 +491,21 @@
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewaySecretKey": {
-      "document": "查询密钥详情（SecretValue 字段会被掩码）。\n普通版批量新建密钥的生成来源扩展：新页面按需 IncludeCreationInfo=true，省略/false 保持原响应字段。原 GenerateType 不新增 Batch；批量记录仍为 System。\n【消费者批量自动分配 API Key｜修改：可选参数及可选出参】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；省略/false 保持旧响应。原字段、SecretValue 脱敏和单条详情结构不变。",
+      "document": "查询密钥详情（SecretValue 字段会被掩码）。\n普通版批量新建密钥的生成来源扩展：新页面按需 IncludeCreationInfo=true，省略/false 保持原响应字段。原 GenerateType 不新增 Batch；批量记录仍为 System。\n【消费者批量自动分配 API Key｜修改：可选参数及可选出参】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；省略/false 保持旧响应。原字段、SecretValue 脱敏和单条详情结构不变。\n【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 返回 ExpireTime、ExpireDate、ExpireTimeZone、ReminderDays、ExpireVersion、ExpirationStatus、ExpirationSyncStatus、DisableReason、RecoveryTime，以及 CanRevealSecretValue。ExpireTime 为 UTC RFC3339 最后有效秒；原 Status 仍为 Enable/Disable，过期由 ExpirationStatus 表示。非适用类型不启用有效期能力。CanRevealSecretValue 仅为提示，明文读取时原子复核。",
       "input": "DescribeCloudNativeAPIGatewaySecretKeyRequest",
       "name": "查询AI网关密钥详情",
       "output": "DescribeCloudNativeAPIGatewaySecretKeyResponse",
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewaySecretKeyList": {
-      "document": "查询密钥列表。\n普通版批量新建密钥的生成来源扩展：新页面按需 IncludeCreationInfo=true，省略/false 保持原响应字段。原 GenerateType 不新增 Batch；批量记录仍为 System。\n【消费者批量自动分配 API Key｜修改：可选参数、可选出参及筛选】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result.SecretKeys[] 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；Result.TotalCount/SecretKeys 结构不变。Filters 新增 CredentialGenerateType、CreationSource，先过滤后计数分页，与是否返回来源字段独立；保留原 GenerateType 枚举和原分页上限。",
+      "document": "查询密钥列表。\n普通版批量新建密钥的生成来源扩展：新页面按需 IncludeCreationInfo=true，省略/false 保持原响应字段。原 GenerateType 不新增 Batch；批量记录仍为 System。\n【消费者批量自动分配 API Key｜修改：可选参数、可选出参及筛选】增加可选 IncludeCreationInfo（默认 false）。仅 true 且 ResourceType=Consumer 时在原 Result.SecretKeys[] 增加 CredentialGenerateType、CreationSource、BatchId 三个非必返字段；Result.TotalCount/SecretKeys 结构不变。Filters 新增 CredentialGenerateType、CreationSource，先过滤后计数分页，与是否返回来源字段独立；保留原 GenerateType 枚举和原分页上限。\n【消费者 API Key 有效期 v1.0.7】消费者私有 ApiKey 支持 ExpirationStatus=Permanent/Valid/ExpiringSoon/Expired 筛选；与其它筛选 AND，同字段多值 OR。Result.ExpiringSoonCount 统计可见、启用、未过期且 7 天内到期的 Key，应用其它筛选但忽略 ExpirationStatus 和分页；TotalCount 应用全部筛选。UseToBind=true 排除已过期 Key。新增详情同源的有效期及一次性展示提示字段。",
       "input": "DescribeCloudNativeAPIGatewaySecretKeyListRequest",
       "name": "查询AI网关密钥列表",
       "output": "DescribeCloudNativeAPIGatewaySecretKeyListResponse",
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewaySecretKeyValue": {
-      "document": "查询密钥明文值（KMS 类型密钥不可获取）。",
+      "document": "查询密钥明文值（KMS 类型密钥不可获取）。\n【消费者 API Key 有效期 v1.0.7】消费者 ApiKey 明文仅一次性读取：本期新建的私有 System/AutoWithConsumer（含批量 System）可由有权用户原子消费一次；Custom、KMS、升级前存量、Public/SourceDeleted 副本或已展示的 Key 拒绝。解密失败不消费，响应丢失不恢复机会。响应仍为 Result:string，禁止持久化、日志记录及自动重试。其它类型沿用原契约。",
       "input": "DescribeCloudNativeAPIGatewaySecretKeyValueRequest",
       "name": "查询AI网关密钥值",
       "output": "DescribeCloudNativeAPIGatewaySecretKeyValueResponse",
@@ -519,7 +519,7 @@
       "status": "online"
     },
     "ModifyAIGWCustomGuardrailPolicy": {
-      "document": "局部修改已有策略并重新同步。省略字段保留原值，显式 false/0/[] 与省略不同；数组按整体替换，Scope 传入时替换完整范围。切换 AddressMode 时会自动清除未显式传入的另一模式地址字段；AuthType=none 会清除已有密钥并默认清空 HeaderName。请检查 Result.Success 和 FailedResources。网关需满足最低版本 3.9.6，且已安装、启用并加载 cngw-ai-custom-guardrail。创建、修改、删除要求网关处于稳定 Running 状态，升级/回滚/撤销升级期间不能修改策略。\n\n本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。\n\n输入约束：新配置只接受 field_mapping，不再默认为 standard_v2。创建时鉴权和检测行为必须完整填写；修改为 PATCH，省略保留，显式空值不补默认值。存量 standard_v2 策略仍可查询、删除或直接停用；修改其判定配置或重新启用前需迁移到 field_mapping。条件必填由后端按完整配置校验，非法配置不写库、不下发。",
+      "document": "修改自定义安全服务策略。支持按方向审核、外部鉴权、送审窗口与优先级。3.9.9 起每个资源每项能力合计最多绑定 50 条策略，PII 按日志和转发分别计数。相同资源与策略重复绑定不重复占用。超过上限返回 LimitExceeded.LimitExceeded。",
       "input": "ModifyAIGWCustomGuardrailPolicyRequest",
       "name": "修改自定义安全护栏策略",
       "output": "ModifyAIGWCustomGuardrailPolicyResponse",
@@ -561,7 +561,7 @@
       "status": "online"
     },
     "ModifyCloudNativeAPIGatewayLLMModelAPI": {
-      "document": "修改 LLM 模型 API。",
+      "document": "修改 LLM 模型 API。AUTO 智能路由可通过 ModelServiceRoute.AutoRouteConfig.CompressionEnabled 开启智能压缩，要求 Chat 场景、网关不低于 3.9.9 且具备上下文压缩能力。CompressionStatus、CompressionError 为只读查询字段，提交时忽略。敏感信息路由可通过 SensitiveWordRoute.PolicyIds 引用已启用且覆盖该模型 API 的内容安全策略。",
       "input": "ModifyCloudNativeAPIGatewayLLMModelAPIRequest",
       "name": "修改 LLM 模型 API",
       "output": "ModifyCloudNativeAPIGatewayLLMModelAPIResponse",
@@ -638,7 +638,7 @@
       "status": "online"
     },
     "ModifyCloudNativeAPIGatewaySecretKey": {
-      "document": "修改AI网关密钥\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，编辑返回 OperationDenied.BatchKeyPending，提示等待批次完成。其他情况继续原编辑校验和行为；原 GatewayId/SecretKeyId/Name/Description 不变，成功不新增业务 Result。",
+      "document": "修改AI网关密钥\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，编辑返回 OperationDenied.BatchKeyPending，提示等待批次完成。其他情况继续原编辑校验和行为；原 GatewayId/SecretKeyId/Name/Description 不变，成功不新增业务 Result。\n【消费者 API Key 有效期 v1.0.7】本接口仅修改名称/描述，Name 仍必填；不接受任意 Validity 字段（含 null），修改有效期请调用 ModifyAIGWConsumerSecretKeyValidity。",
       "input": "ModifyCloudNativeAPIGatewaySecretKeyRequest",
       "name": "修改AI网关密钥",
       "output": "ModifyCloudNativeAPIGatewaySecretKeyResponse",
@@ -666,7 +666,7 @@
       "status": "online"
     },
     "UnbindCloudNativeAPIGatewaySecretKey": {
-      "document": "解绑密钥\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，后续批次明文读取返回逐项 OperationDenied.BindingChanged。",
+      "document": "解绑密钥\n【消费者批量自动分配 API Key｜修改：新增未完成批次保护，字段不变】目标密钥属于批次且对应项处于 Pending/Running/Reconciling 时，解绑返回 OperationDenied.BatchKeyPending。完成后继续原解绑；原 GatewayId/SecretKeyId/ResourceType/ResourceIds 不变，成功不新增业务 Result。解绑不改写批次历史成功，\n【消费者 API Key 有效期 v1.0.7】解绑保留 Key 的有效期和提醒配置，不重置一次性明文展示状态。批次历史成功不改写；批次查询仅脱敏，IncludeSecretValues=true 已停用。",
       "input": "UnbindCloudNativeAPIGatewaySecretKeyRequest",
       "name": "解绑AI网关密钥",
       "output": "UnbindCloudNativeAPIGatewaySecretKeyResponse",
@@ -713,6 +713,34 @@
       ],
       "usage": "out"
     },
+    "AIGWAISourceProbeInfo": {
+      "document": "数据库探测信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>探测到的数据库服务端版本</p>",
+          "example": "5.7.18-txrocks-log",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次探测的连接耗时（毫秒）</p>",
+          "example": "7",
+          "member": "int64",
+          "name": "LatencyMs",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AIGWAKSKCredentialConfig": {
       "document": "aksk类型密钥",
       "members": [
@@ -733,6 +761,34 @@
           "example": "fak****ake",
           "member": "string",
           "name": "SecretAccessKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWAllowedModel": {
+      "document": "模型和供应商明细",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模型名称。</p>",
+          "example": "deepseek-v3",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>",
+          "example": "deepseek",
+          "member": "string",
+          "name": "Provider",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -786,6 +842,205 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最终生效的模型与供应商明细。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "AIGWAllowedModel",
+          "name": "EffectiveAllowedModels",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWAutoRouteConfig": {
+      "document": "AI 网关 AUTO 智能路由配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>",
+          "example": "ms-default-example",
+          "member": "string",
+          "name": "DefaultModelServiceId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>",
+          "example": "ms-intent-example",
+          "member": "string",
+          "name": "IntentModelServiceId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>",
+          "example": "无",
+          "member": "AIGWAutoRouteRule",
+          "name": "Rules",
+          "output_required": false,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建和修改必填，0～1。</p>",
+          "example": "0.8",
+          "member": "float",
+          "name": "ConfidenceThreshold",
+          "output_required": false,
+          "required": true,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认模型服务名称。仅查询返回，保存时忽略。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "default-model-service",
+          "member": "string",
+          "name": "DefaultModelServiceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "intent-model-service",
+          "member": "string",
+          "name": "IntentModelServiceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CompressionEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>",
+          "example": "Enabled",
+          "member": "string",
+          "name": "CompressionStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>",
+          "example": "意图识别服务请求超时",
+          "member": "string",
+          "name": "CompressionError",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWAutoRouteRule": {
+      "document": "AI 网关 AUTO 智能路由规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>",
+          "example": "ms-model-example",
+          "member": "string",
+          "name": "ModelServiceId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>",
+          "example": "Coder",
+          "member": "string",
+          "name": "IntentCode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义意图 ID，与 IntentCode 二选一。</p>",
+          "example": "intent-example",
+          "member": "string",
+          "name": "IntentId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>意图展示名。仅查询返回，保存时忽略。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "代码编写",
+          "member": "string",
+          "name": "IntentName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标模型服务名称。仅查询返回，保存时忽略。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "code-model-service",
+          "member": "string",
+          "name": "ModelServiceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "deepseek-v3",
+          "member": "string",
+          "name": "ModelName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>",
+          "example": "Manual",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -1084,6 +1339,17 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型和供应商明细</p>",
+          "example": "无",
+          "member": "AIGWAllowedModel",
+          "name": "AllowedModels",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -1223,6 +1489,56 @@
           "example": "my-custom-****************",
           "member": "string",
           "name": "HeaderValue",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWDBMappingConfig": {
+      "document": "数据库映射配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>映射模式</p><p>枚举值：</p><ul><li>table： 表级</li><li>database： 库级</li></ul>",
+          "example": "database",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库服务来源 ID</p>",
+          "example": "cb12a9d0-38f6-469b-84c0-8b769fd649eb",
+          "member": "string",
+          "name": "SourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的库名</p>",
+          "example": "raywchen_mcp_demo",
+          "member": "string",
+          "name": "Database",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源显示名</p>",
+          "example": "aigwdbt-v6032-2fe6ab-shared-src",
+          "member": "string",
+          "name": "SourceName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -1759,6 +2075,39 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>健康检查自定义范围状态码，每项格式 ^\\d{3}-\\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>",
+          "example": "[\"200-399\"]",
+          "member": "string",
+          "name": "HealthyHttpStatusRanges",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>",
+          "example": "[418]",
+          "member": "int64",
+          "name": "HealthyHttpStatuses",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "HealthyStatusMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -1891,6 +2240,56 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>意图路由的二级路由配置</p>",
+          "example": "无",
+          "member": "AIGWIntentRouteTarget",
+          "name": "Target",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWIntentRouteTarget": {
+      "document": "AI网关意图二级路由配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>二级路由的策略</p>",
+          "example": "[\"LatencyPriority\"]",
+          "member": "string",
+          "name": "SelectedTypes",
+          "output_required": true,
+          "required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>权重路由配置</p>",
+          "example": "无",
+          "member": "CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy",
+          "name": "WeightedConfig",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>延迟路由配置</p>",
+          "example": "无",
+          "member": "AIGWLatencyPriorityConfig",
+          "name": "LatencyPriorityConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -2676,13 +3075,23 @@
         },
         {
           "disabled": false,
-          "document": "<p>按 Dimension 聚合的维度键值；未传 Dimension 的二维列表不使用此字段。</p><p>Key 顺序：</p><ul><li>SecretKey：SecretKeyId、SecretKeyName</li><li>Model：ModelName</li><li>ModelAPI：ModelAPIId、ModelAPIName</li><li>ModelService：ModelServiceId、ModelServiceName</li><li>Consumer：ConsumerId、ConsumerName、ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath</li><li>ConsumerGroup 组行：ConsumerGroupId、ConsumerGroupName、MemberCount、ConsumerGroupPath</li></ul><p>3.9.8 起，消费者行的 ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath 数组按同一下标对应，表示当前全部直接所属组，不按 IsPrimary 筛选；无所属组为 []。组行的 MemberCount 是当前节点及下属存在且未软删消费者的去重人数，不是历史活跃人数；人数已知为零时为 [\"0\"]，未知为 []。路径来自 Kong CP 当前目录，多父节点使用确定性展示路径；元数据缺失时名称回退 ID，路径为 []。更早版本保留原字段，省略 ConsumerGroupPath。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>按 Dimension 聚合的维度键值；未指定 Dimension 时不返回此字段。</p><p>Key 顺序：</p><ul><li>SecretKey：SecretKeyId、SecretKeyName</li><li>Model：ModelName</li><li>ModelAPI：ModelAPIId、ModelAPIName</li><li>ModelService：ModelServiceId、ModelServiceName</li><li>Consumer：ConsumerId、ConsumerName、ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath</li><li>ConsumerGroup 组行：ConsumerGroupId、ConsumerGroupName、MemberCount、ConsumerGroupPath</li></ul><p>3.9.8 起，消费者行的 ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath 数组按同一下标对应，表示当前全部直接所属组，不按 IsPrimary 筛选；无所属组为 []。组行的 MemberCount 是当前节点及下属存在且未软删消费者的去重人数，不是历史活跃人数；人数已知为零时为 [\"0\"]，未知为 []。路径来自 Kong CP 当前目录，多父节点使用确定性展示路径；元数据缺失时名称回退 ID，路径为 []。更早版本保留原字段，省略 ConsumerGroupPath。</p><p>User 维度通过 UserId 返回终端用户 ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AIGWLLMResourceDimension",
           "name": "DimensionList",
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>终端用户 ID，未识别时返回 Unknown。</p>",
+          "example": "user-001",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -3186,6 +3595,16 @@
           "output_required": false,
           "type": "bool",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路由描述</p>",
+          "example": "default route",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -3518,6 +3937,28 @@
           "required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>",
+          "example": "application/json",
+          "member": "string",
+          "name": "ResponseContentType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库映射配置</p>",
+          "example": "无",
+          "member": "AIGWDBMappingConfig",
+          "name": "MappingConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -3845,6 +4286,117 @@
         }
       ],
       "usage": "out"
+    },
+    "AIGWMCPToolDBConfig": {
+      "document": "数据库工具配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>参数化 SQL 模板</p>",
+          "example": "SELECT `id`, `order_no`, CAST(`amount` AS CHAR) AS `amount`, `status`, `order`, `created_at` FROM `mcp_demo`.`orders` LIMIT ? OFFSET ?",
+          "member": "string",
+          "name": "SqlTemplate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行器参数定义</p>",
+          "example": "无",
+          "member": "AIGWMCPToolDBParam",
+          "name": "Params",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>从模板反解出的库名</p>",
+          "example": "mcp_demo",
+          "member": "string",
+          "name": "Database",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>从模板反解出的表名</p>",
+          "example": "orders",
+          "member": "string",
+          "name": "Table",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWMCPToolDBParam": {
+      "document": "AI网关数据库 MCP 工具执行参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>参数名</p>",
+          "example": "limit",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数数据类型</p>",
+          "example": "int",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数槽位类型</p>",
+          "example": "limit",
+          "member": "string",
+          "name": "Slot",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>占位符顺序</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Ordinal",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>limit 槽位的默认值</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Default",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "AIGWMCPToolVersion": {
       "document": "mcp tool版本信息",
@@ -4284,6 +4836,89 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>",
+          "example": "无",
+          "member": "AIGWAllowedModel",
+          "name": "AllowedModels",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>",
+          "example": "无",
+          "member": "AIGWTimeWindowConfig",
+          "name": "TimeWindow",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>",
+          "example": "无",
+          "member": "AIGWModelTimeWindow",
+          "name": "ModelTimeWindows",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWModelTimeWindow": {
+      "document": "单个模型所配置的时间窗",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模型名称。</p>",
+          "example": "deepseek-v3",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>",
+          "example": "deepseek",
+          "member": "string",
+          "name": "Provider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用时间窗；false 表示不限制时间。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>",
+          "example": "无",
+          "member": "AIGWTimeWindowRule",
+          "name": "Rules",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -4311,6 +4946,23 @@
           "output_required": false,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWModifyAIServiceSourceResult": {
+      "document": "修改服务来源返回结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据库探测信息</p>",
+          "example": "无",
+          "member": "AIGWAISourceProbeInfo",
+          "name": "Probe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -4764,7 +5416,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>",
+          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>",
           "example": "Reject",
           "member": "string",
           "name": "ExceedAction",
@@ -4786,7 +5438,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>",
+          "document": "<p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>",
           "example": "20",
           "member": "uint64",
           "name": "ExceedPercentage",
@@ -4797,7 +5449,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>",
+          "document": "<p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>",
           "example": "false",
           "member": "bool",
           "name": "SetExceedPercentage",
@@ -4914,6 +5566,83 @@
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "QuotaCarryOverEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryOverLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryInAmount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>",
+          "example": "1100",
+          "member": "uint64",
+          "name": "EffectiveLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>",
+          "example": "Available",
+          "member": "string",
+          "name": "UsageStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "UserScope",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>",
+          "example": "u_88231a",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -5102,7 +5831,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>",
+          "document": "<p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>",
           "example": "AllowOverage",
           "member": "string",
           "name": "ExceedAction",
@@ -5146,7 +5875,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>",
+          "document": "<p>是否超限</p>",
           "example": "false",
           "member": "bool",
           "name": "SetExceedPercentage",
@@ -5157,7 +5886,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>",
+          "document": "<p>超限比例</p>",
           "example": "0",
           "member": "uint64",
           "name": "ExceedPercentage",
@@ -5208,6 +5937,116 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "QuotaCarryOverEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryOverLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryInAmount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>",
+          "example": "8",
+          "member": "uint64",
+          "name": "EffectiveLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定</li></ul><p>默认值：All</p><p>用户配额中，Scope 表示模型范围，UserScope 表示用户范围。</p>",
+          "example": "All",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度配额的资源类型，如“模型服务”</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>",
+          "example": "ModelService",
+          "member": "string",
+          "name": "SubResourceType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "SubResourceCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>",
+          "example": "Available",
+          "member": "string",
+          "name": "UsageStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "UserScope",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>",
+          "example": "u_88231a",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -5326,6 +6165,36 @@
         },
         {
           "disabled": false,
+          "document": "<p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>",
+          "example": "ModelService",
+          "member": "string",
+          "name": "SubResourceType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "SubResourceCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
           "example": "2026-09-26 14:30:26",
           "member": "string",
@@ -5376,6 +6245,26 @@
         },
         {
           "disabled": false,
+          "document": "<p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "ExceedPercentage",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SetExceedPercentage",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>",
           "example": "自定义组织架构 / QuotaST-Root-0926",
           "member": "string",
@@ -5406,7 +6295,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "float",
           "name": "UsedExact",
@@ -5461,6 +6350,46 @@
           "member": "int64",
           "name": "Depth",
           "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "QuotaCarryOverEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryOverLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "QuotaCarryInAmount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "EffectiveLimit",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         }
@@ -5604,6 +6533,56 @@
           "example": "th-gz",
           "member": "string",
           "name": "ModelServiceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWRouteSessionAffinityConfig": {
+      "document": "模型路由会话亲和配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启会话亲和</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>",
+          "example": "header",
+          "member": "string",
+          "name": "SessionKeySource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>亲和有效时间</p><p>单位：秒（s）</p>",
+          "example": "1800",
+          "member": "int64",
+          "name": "TTLSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求头参数名</p>",
+          "example": "x-session-id",
+          "member": "string",
+          "name": "HeaderName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -5884,6 +6863,106 @@
       ],
       "usage": "both"
     },
+    "AIGWTimeWindowConfig": {
+      "document": "对于ScopeType为ALL/MAG时的时间窗",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否启用时间窗；false 表示不限制时间。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>",
+          "example": "无",
+          "member": "AIGWTimeWindowRule",
+          "name": "Rules",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWTimeWindowRule": {
+      "document": "单个时间窗规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>时间窗规则名称。</p>",
+          "example": "工作日办公时间",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间窗规则优先级，未指定时按 100 处理。</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Priority",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效星期列表，1 表示周一，7 表示周日。</p>",
+          "example": "[1, 2]",
+          "member": "int64",
+          "name": "Weekdays",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则开始时间，格式 HH:mm。</p>",
+          "example": "09:00",
+          "member": "string",
+          "name": "StartTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则结束时间，格式 HH:mm。</p>",
+          "example": "18:00",
+          "member": "string",
+          "name": "EndTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CurrentHit",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AIGWTokenLengthRoute": {
       "document": "AI 网关token长度路由配置",
       "members": [
@@ -6120,6 +7199,89 @@
       ],
       "usage": "both"
     },
+    "APIKeyValidity": {
+      "document": "消费者私有 API Key 有效期配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>",
+          "example": "Duration",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>",
+          "example": "2026-11-30",
+          "member": "string",
+          "name": "Date",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>",
+          "example": "90",
+          "member": "int64",
+          "name": "Amount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>",
+          "example": "Day",
+          "member": "string",
+          "name": "Unit",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[30,7,1]",
+          "member": "int64",
+          "name": "ReminderDays",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "DisableReminder",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AddCloudNativeAPIGatewayConsumerGroupAuthRequest": {
       "document": "AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体",
       "members": [
@@ -6134,7 +7296,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>授权资源类型。</p><p>枚举值：</p><ul><li>ModelAPI：模型 API</li><li>MCPServer：MCP Server</li></ul>",
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
           "example": "ModelAPI",
           "member": "string",
           "name": "ResourceType",
@@ -6157,6 +7319,15 @@
           "member": "string",
           "name": "ConsumerGroupIds",
           "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>AI网关模型可用范围</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScopes",
+          "required": false,
           "type": "list"
         }
       ],
@@ -6371,6 +7542,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>",
+          "example": "无",
+          "member": "APIKeyValidity",
+          "name": "Validity",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -6529,6 +7711,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>连接探测版本号</p>",
+          "example": "5.7.18-txrocks-log",
+          "member": "string",
+          "name": "ProbeVersion",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -6606,6 +7799,17 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -6817,6 +8021,39 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型可用范围</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScope",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效的模型 + 供应商明细</p>",
+          "example": "无",
+          "member": "AIGWAllowedModel",
+          "name": "EffectiveAllowedModels",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>从消费者组继承的模型范围</p>",
+          "example": "无",
+          "member": "AIGWConsumerModelScope",
+          "name": "ConsumerInheritModelScope",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -6944,6 +8181,28 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组的模型可用范围</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScope",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效的模型 + 供应商明细</p>",
+          "example": "无",
+          "member": "AIGWAllowedModel",
+          "name": "EffectiveAllowedModels",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -6971,6 +8230,17 @@
           "output_required": true,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库来源创建/修改时的连通性复测结果</p>",
+          "example": "无",
+          "member": "AIGWAISourceProbeInfo",
+          "name": "Probe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -7102,7 +8372,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>",
+          "document": "<p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>",
           "example": "Enable",
           "member": "string",
           "name": "Status",
@@ -7120,6 +8390,28 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>工具类型</p>",
+          "example": "HTTP",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库配置</p>",
+          "example": "无",
+          "member": "AIGWMCPToolDBConfig",
+          "name": "DatabaseConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -7896,6 +9188,116 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>",
+          "example": "2027-02-16 23:59:59",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>",
+          "example": "2027-02-16",
+          "member": "string",
+          "name": "ExpireDate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "ExpireTimeZone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>",
+          "example": "[30]",
+          "member": "int64",
+          "name": "ReminderDays",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ExpireVersion",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>",
+          "example": "Valid",
+          "member": "string",
+          "name": "ExpirationStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>",
+          "example": "CPApplied",
+          "member": "string",
+          "name": "ExpirationSyncStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>禁用原因：空字符串、Manual、Expired、Unknown。</p>",
+          "example": "Manual",
+          "member": "string",
+          "name": "DisableReason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>",
+          "example": "2026-12-08 16:52:29",
+          "member": "string",
+          "name": "RecoveryTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CanRevealSecretValue",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -7905,7 +9307,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "密钥列表",
+          "document": "<p>密钥列表</p>",
           "example": "无",
           "member": "CNAPIGwSecretKey",
           "name": "SecretKeys",
@@ -7916,10 +9318,21 @@
         },
         {
           "disabled": false,
-          "document": "总数",
+          "document": "<p>总数</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ExpiringSoonCount",
           "output_required": false,
           "required": false,
           "type": "int",
@@ -7960,7 +9373,7 @@
         },
         {
           "disabled": false,
-          "document": "配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。",
+          "document": "<p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>",
           "example": "Day",
           "member": "string",
           "name": "PeriodUnit",
@@ -7973,7 +9386,34 @@
           "example": "6353c1c3-296b-4572-8669-6bec7d4273b8",
           "member": "string",
           "name": "ResourceId",
-          "required": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>配额子资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>MCPServer： MCP服务</li><li>MCPTool： MCP工具</li></ul><p>默认值：ModelService</p>",
+          "example": "MCPServer",
+          "member": "string",
+          "name": "SubResourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>",
+          "example": "Each",
+          "member": "string",
+          "name": "UserScope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>",
+          "example": "qa-uid-1118-1331-C",
+          "member": "string",
+          "name": "UserId",
+          "required": false,
           "type": "string"
         }
       ],
@@ -9045,6 +10485,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型自定义供应商 ID</p>",
+          "example": "provider-a1b2c3d4",
+          "member": "string",
+          "name": "CustomProviderId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -9054,7 +10505,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>",
+          "document": "<p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>",
           "example": "[\"ModelName\"]",
           "member": "string",
           "name": "SelectedTypes",
@@ -9128,6 +10579,39 @@
           "required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路由会话亲和配置</p>",
+          "example": "无",
+          "member": "AIGWRouteSessionAffinityConfig",
+          "name": "RouteSessionAffinityConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>",
+          "example": "无",
+          "member": "AIGWAutoRouteConfig",
+          "name": "AutoRouteConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "CaseInsensitive",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -9513,7 +10997,7 @@
           "example": "fd2fc7a2-badb-4508-8080-4e416ba42225",
           "member": "string",
           "name": "ResourceId",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -9522,7 +11006,7 @@
           "example": "true",
           "member": "bool",
           "name": "Enabled",
-          "required": true,
+          "required": false,
           "type": "bool"
         },
         {
@@ -9531,7 +11015,7 @@
           "example": "100",
           "member": "uint64",
           "name": "QuotaLimit",
-          "required": true,
+          "required": false,
           "type": "int"
         },
         {
@@ -9596,6 +11080,42 @@
           "name": "ExceedPercentage",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "QuotaCarryOverEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>",
+          "example": "500",
+          "member": "uint64",
+          "name": "QuotaCarryOverLimit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>",
+          "example": "Specified",
+          "member": "string",
+          "name": "UserScope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>",
+          "example": "uidqa-1118-F",
+          "member": "string",
+          "name": "UserId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -9636,7 +11156,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>",
+          "document": "<p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>",
           "example": "Registry",
           "member": "string",
           "name": "SourceType",
@@ -9963,7 +11483,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>",
+          "document": "多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。",
           "example": "无",
           "member": "CloudNativeAPIGatewayLLMModelServiceRoute",
           "name": "ModelServiceRoute",
@@ -10026,7 +11546,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>敏感词路由配置</p>",
+          "document": "敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。",
           "example": "无",
           "member": "AIGWSensitiveWordRoute",
           "name": "SensitiveWordRoute",
@@ -10118,7 +11638,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>",
+          "document": "<p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>",
           "example": "LLMService",
           "member": "string",
           "name": "ServiceType",
@@ -10226,7 +11746,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>",
+          "document": "<p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>",
           "example": "10000",
           "member": "int64",
           "name": "ConnectTimeout",
@@ -10235,7 +11755,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>",
+          "document": "<p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>",
           "example": "60000",
           "member": "int64",
           "name": "WriteTimeout",
@@ -10244,7 +11764,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>",
+          "document": "<p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>",
           "example": "60000",
           "member": "int64",
           "name": "ReadTimeout",
@@ -10253,7 +11773,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>",
+          "document": "<p>重试次数取值范围：[0, 5]单位：次默认值：0</p>",
           "example": "0",
           "member": "int64",
           "name": "Retries",
@@ -10262,7 +11782,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>",
+          "document": "<p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>",
           "example": "FixedPath",
           "member": "string",
           "name": "UpstreamUrlMode",
@@ -10316,6 +11836,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>模型自定义供应商 ID</p>",
+          "example": "provider-a1b2c3d4",
+          "member": "string",
+          "name": "CustomProviderId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>外部服务来源ID</p>",
           "example": "ins-test2",
           "member": "string",
@@ -10343,7 +11872,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>密钥轮转周期</p><p>单位：天数</p>",
+          "document": "<p>密钥轮转周期单位：天数</p>",
           "example": "3",
           "member": "uint64",
           "name": "KeyRotationPeriodDays",
@@ -10589,7 +12118,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>",
+          "document": "<p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>",
           "example": "Rest2MCP",
           "member": "string",
           "name": "ServerType",
@@ -10607,7 +12136,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>",
+          "document": "<p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>",
           "example": "VirtualMCPServer",
           "member": "string",
           "name": "UpstreamType",
@@ -10701,6 +12230,24 @@
           "example": "无",
           "member": "AIGWMCPServerParamRewriteConfig",
           "name": "ParamRewriteConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>",
+          "example": "application/json",
+          "member": "string",
+          "name": "ResponseContentType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库映射配置</p>",
+          "example": "无",
+          "member": "AIGWDBMappingConfig",
+          "name": "MappingConfig",
           "required": false,
           "type": "object"
         }
@@ -11020,6 +12567,15 @@
           "name": "BasicCredentialConfig",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>",
+          "example": "无",
+          "member": "APIKeyValidity",
+          "name": "Validity",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -11123,7 +12679,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>",
+          "document": "<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>",
           "example": "api_key",
           "member": "string",
           "name": "AuthType",
@@ -11159,7 +12715,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>",
+          "document": "<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>",
           "example": "api_key",
           "member": "string",
           "name": "AuthType",
@@ -11198,7 +12754,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>",
+          "document": "<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>",
           "example": "api_key",
           "member": "string",
           "name": "AuthType",
@@ -11248,7 +12804,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>",
+          "document": "<p>检测方向支持 input、output 和 both。</p>",
           "example": "input",
           "member": "string",
           "name": "Direction",
@@ -11278,7 +12834,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>",
+          "document": "<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>",
           "example": "closed",
           "member": "string",
           "name": "FailureMode",
@@ -11294,7 +12850,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>",
+          "document": "<p>检测方向支持 input、output 和 both。</p>",
           "example": "input",
           "member": "string",
           "name": "Direction",
@@ -11327,7 +12883,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>",
+          "document": "<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>",
           "example": "closed",
           "member": "string",
           "name": "FailureMode",
@@ -11344,7 +12900,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>",
+          "document": "<p>检测方向支持 input、output 和 both。</p>",
           "example": "input",
           "member": "string",
           "name": "Direction",
@@ -11377,7 +12933,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>",
+          "document": "<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>",
           "example": "closed",
           "member": "string",
           "name": "FailureMode",
@@ -14828,15 +16384,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>开始位置</p>",
-          "example": "0",
-          "member": "uint64",
-          "name": "Offset",
-          "required": true,
-          "type": "int"
-        },
-        {
-          "disabled": false,
           "document": "<p>每页数量</p>",
           "example": "10",
           "member": "uint64",
@@ -14846,7 +16393,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>关键字</p>",
+          "document": "<p>开始位置</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ResourceType=User 时按用户 ID 区分大小写地进行字面子串匹配，最多 128 字节，仅命中指定用户规则；空串不筛选。其他主体沿用原关键字搜索，最长 60 个字符。</p>",
           "example": "name",
           "member": "string",
           "name": "Keyword",
@@ -14855,7 +16411,7 @@
         },
         {
           "disabled": false,
-          "document": "可选过滤条件，不同 Name 为 AND，同一 Values 为 OR。支持 ResourceType（单值 Consumer 或 ConsumerGroup，省略默认 Consumer）、ResourceId（资源 ID，1～100 项）、ConsumerId（仅 Consumer 可用）、Source（Manual / Default / DefaultPolicy）、QuotaId、QuotaType（RequestCount / TotalToken / Cost）、PeriodUnit（Day / Week / Month / Year / Unlimit）。Values 不得为空，QuotaId、QuotaType、PeriodUnit 各为 1～100 项。ConsumerGroup 使用 ResourceId，不使用 ConsumerId；不自动展开上下级。Source 省略时排除 DefaultPolicy。",
+          "document": "可选过滤条件，不同 Name 为 AND，同一 Values 为 OR。支持 ResourceType（单值 Consumer、ConsumerGroup、ModelService 或 User，省略默认 Consumer）、ResourceId（资源 ID，1～100 项）、ConsumerId（仅 Consumer 可用）、Source（Manual / Default / DefaultPolicy）、QuotaId、QuotaType（RequestCount / TotalToken / Cost）、PeriodUnit（Day / Week / Month / Year / Unlimit）。Values 不得为空，QuotaId、QuotaType、PeriodUnit 各为 1～100 项。ConsumerGroup 使用 ResourceId，不使用 ConsumerId；不自动展开上下级。Source 省略时排除 DefaultPolicy。<p>User 页签显式传 ResourceType=[User]。User 支持 UserId、UserScope（Each 或 Specified）、QuotaId、QuotaType、PeriodUnit、ResourceId 和 Source。每个筛选项除 ResourceType 单值外可带 1～100 个值。各条件间为 AND，同一 Values 内为 OR。</p>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -16188,6 +17744,15 @@
           "name": "Offset",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>",
+          "example": "DB",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -16492,7 +18057,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>",
+          "document": "<p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -16859,7 +18424,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤参数名",
+          "document": "<p>过滤参数名</p>",
           "example": "filter-name",
           "member": "string",
           "name": "Name",
@@ -16868,8 +18433,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤参数值",
-          "example": "[]",
+          "document": "<p>过滤参数值</p>",
+          "example": "[\"ConsumerGroup\"]",
           "member": "string",
           "name": "Values",
           "required": true,
@@ -18142,7 +19707,7 @@
           "example": "RequestCount",
           "member": "string",
           "name": "QuotaType",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -18151,7 +19716,7 @@
           "example": "Day",
           "member": "string",
           "name": "PeriodUnit",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -18160,7 +19725,7 @@
           "example": "10",
           "member": "uint64",
           "name": "QuotaLimit",
-          "required": true,
+          "required": false,
           "type": "int"
         },
         {
@@ -18169,7 +19734,7 @@
           "example": "true",
           "member": "bool",
           "name": "Enabled",
-          "required": true,
+          "required": false,
           "type": "bool"
         },
         {
@@ -18232,6 +19797,24 @@
           "example": "20",
           "member": "uint64",
           "name": "ExceedPercentage",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "QuotaCarryOverEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>",
+          "example": "200",
+          "member": "uint64",
+          "name": "QuotaCarryOverLimit",
           "required": false,
           "type": "int"
         }
@@ -18323,6 +19906,16 @@
     "ModifyCloudNativeAPIGatewayAIServiceSourceResponse": {
       "document": "ModifyCloudNativeAPIGatewayAIServiceSource返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改服务来源返回结果</p>",
+          "example": "无",
+          "member": "AIGWModifyAIServiceSourceResult",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -18508,7 +20101,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>关联的模型服务 ID 列表，长度 1-10。</p>",
+          "document": "<p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>",
           "example": "[\"c6549138344a463a87ae091127471bbe\"]",
           "member": "string",
           "name": "ListModelServiceId",
@@ -18517,7 +20110,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>",
+          "document": "<p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>",
           "example": "无",
           "member": "CloudNativeAPIGatewayLLMModelServiceRoute",
           "name": "ModelServiceRoute",
@@ -18589,7 +20182,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>敏感词路由配置</p>",
+          "document": "敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。",
           "example": "无",
           "member": "AIGWSensitiveWordRoute",
           "name": "SensitiveWordRoute",
@@ -18743,7 +20336,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>",
+          "document": "<p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>",
           "example": "10000",
           "member": "int64",
           "name": "ConnectTimeout",
@@ -18752,7 +20345,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>",
+          "document": "<p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>",
           "example": "60000",
           "member": "int64",
           "name": "WriteTimeout",
@@ -18761,7 +20354,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>",
+          "document": "<p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>",
           "example": "60000",
           "member": "int64",
           "name": "ReadTimeout",
@@ -18770,7 +20363,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>",
+          "document": "<p>重试次数取值范围：[0, 5]单位：次默认值：0</p>",
           "example": "0",
           "member": "int64",
           "name": "Retries",
@@ -18779,7 +20372,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定路径</li><li>AutoConcat： 自动拼接</li></ul>",
+          "document": "<p>路径拼接模式枚举值：FixedPath： 固定路径AutoConcat： 自动拼接</p>",
           "example": "FixedPath",
           "member": "string",
           "name": "UpstreamUrlMode",
@@ -18851,7 +20444,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>密钥轮转周期</p><p>单位：天数</p>",
+          "document": "<p>密钥轮转周期单位：天数</p>",
           "example": "4",
           "member": "uint64",
           "name": "KeyRotationPeriodDays",
@@ -18900,6 +20493,15 @@
           "example": "新名称A",
           "member": "string",
           "name": "CustomProviderName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型自定义供应商 ID</p>",
+          "example": "provider-a1b2c3d4",
+          "member": "string",
+          "name": "CustomProviderId",
           "required": false,
           "type": "string"
         },
@@ -19285,7 +20887,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>",
+          "document": "<p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>",
           "example": "HostIP",
           "member": "string",
           "name": "UpstreamType",
@@ -19379,6 +20981,24 @@
           "example": "无",
           "member": "AIGWMCPServerParamRewriteConfig",
           "name": "ParamRewriteConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Rest2MCP类型服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>",
+          "example": "text/event-stream",
+          "member": "string",
+          "name": "ResponseContentType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库映射配置</p>",
+          "example": "无",
+          "member": "AIGWDBMappingConfig",
+          "name": "MappingConfig",
           "required": false,
           "type": "object"
         }

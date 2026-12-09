@@ -4949,6 +4949,13 @@
       "output": "ModifyImageVulWhitelistResponse",
       "status": "online"
     },
+    "ModifyLogAnalysisCLSDeliveryDetail": {
+      "document": "保存CLS投递规则",
+      "input": "ModifyLogAnalysisCLSDeliveryDetailRequest",
+      "name": "保存CLS投递规则",
+      "output": "ModifyLogAnalysisCLSDeliveryDetailResponse",
+      "status": "online"
+    },
     "ModifyLoginWhiteCustomEDR": {
       "document": "修改 CSC 异常登录自定义白名单，全量覆盖保存（未传字段视为清空）。本接口不触发历史告警回扫；查重时排除自身；规则不存在返回 ResourceNotFound。",
       "input": "ModifyLoginWhiteCustomEDRRequest",
@@ -11722,7 +11729,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>",
+          "document": "<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>",
           "example": "expose",
           "member": "string",
           "name": "Classify",
@@ -90368,6 +90375,194 @@
       ],
       "usage": "out"
     },
+    "LogAnalysisDeliveryCategory": {
+      "document": "一个日志分类的投递配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>产品名称</p>",
+          "example": "cwp",
+          "member": "string",
+          "name": "Product",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志分类</p>",
+          "example": "process_log",
+          "member": "string",
+          "name": "LogCategory",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分类级投递开关 0关闭 1开启</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Switch",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "DeliveryStatus",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryRuleGroup",
+          "name": "RuleGroups",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LogAnalysisDeliveryRuleGroup": {
+      "document": "单个投递规则组：一批日志子类型投递到一个目标。规则组没有ID，数组下标即编号",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>该组投递的日志子分类</p>",
+          "example": "[\"process_launch\"]",
+          "member": "string",
+          "name": "LogSubCategory",
+          "output_required": true,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否投递该分类下全部子分类 0否 1是</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAllSubCategory",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志集ID</p>",
+          "example": "0400bdc1-92dc-43d8-a780-980ed3177556",
+          "member": "string",
+          "name": "LogsetId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志集名称</p>",
+          "example": "gulu5",
+          "member": "string",
+          "name": "LogsetName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka TopicId / CLS TopicId</p>",
+          "example": "topic-6ie4dshc",
+          "member": "string",
+          "name": "TopicId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Kafka TopicName</p>",
+          "example": "cfw_7",
+          "member": "string",
+          "name": "TopicName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CLS投递任务ID，只读字段，写入时忽略</p>",
+          "example": "csip_e3473b80bdf08a8797d4891944bf9ec9",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本规则组的投递状态，只读字段，写入时忽略</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DeliveryStatus",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本规则组的错误信息，只读字段，写入时忽略</p>",
+          "example": "UnknownTopicOrPartition",
+          "member": "string",
+          "name": "ErrorInfo",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近更新时间，只读字段，写入时忽略</p>",
+          "example": "2026-09-02T12:12:34+08:00",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "LogAppCollectPath": {
       "document": "应用日志采集路径",
       "members": [
@@ -100496,6 +100691,42 @@
     },
     "ModifyImageVulWhitelistResponse": {
       "document": "ModifyImageVulWhitelist返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisCLSDeliveryDetailRequest": {
+      "document": "ModifyLogAnalysisCLSDeliveryDetail请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-*********************a1a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按日志分类聚合的投递配置</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryCategory",
+          "name": "DeliveryCategories",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisCLSDeliveryDetailResponse": {
+      "document": "ModifyLogAnalysisCLSDeliveryDetail返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

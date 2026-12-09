@@ -20,3 +20,25 @@ Output:
 }
 ```
 
+**Example 2: 修改用户组的业务优先级**
+
+修改用户组的业务优先级
+
+Input: 
+
+```
+tccli clb ModifyUserGroupAttributes --cli-unfold-argument  \
+    --ModelRouterId cmr-2kz060z2 \
+    --UserGroupId ugrp-2e34fbe3 \
+    --QoSPriority 0
+```
+
+Output: 
+```
+{
+    "Response": {
+        "RequestId": "d66d9c47-dada-4273-ada5-513fc816e5b3"
+    }
+}
+```
+

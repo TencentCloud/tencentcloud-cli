@@ -7743,6 +7743,45 @@
       ],
       "usage": "both"
     },
+    "InitScript": {
+      "document": "WAA初始化脚本配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>",
+          "example": "python",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>",
+          "example": "Write-Output 'Sandbox ready'",
+          "member": "string",
+          "name": "Content",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "TimeoutSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "InlineDataInfo": {
       "document": "文件内容数据信息",
       "members": [
@@ -8862,6 +8901,34 @@
       ],
       "type": "object"
     },
+    "Resolution": {
+      "document": "分辨率配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>",
+          "example": "1920",
+          "member": "uint64",
+          "name": "Width",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>",
+          "example": "1080",
+          "member": "uint64",
+          "name": "Height",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ResourceConfiguration": {
       "document": "资源配置",
       "members": [
@@ -9815,6 +9882,15 @@
           "name": "StartMode",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>桌面电脑环境类沙箱配置</p>",
+          "example": "无",
+          "member": "ComputerConfiguration",
+          "name": "ComputerConfiguration",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -11183,6 +11259,28 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>",
+          "example": "无",
+          "member": "Resolution",
+          "name": "Resolution",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>",
+          "example": "无",
+          "member": "InitScript",
+          "name": "InitScript",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],

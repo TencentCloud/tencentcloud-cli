@@ -5758,6 +5758,14 @@
         "title": "修改容器镜像漏洞白名单"
       }
     ],
+    "ModifyLogAnalysisCLSDeliveryDetail": [
+      {
+        "document": "只保存CLS投递规则",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryDetail\n<公共请求参数>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"Region\": \"ap-guangzhou\",\n                    \"LogsetId\": \"78-12-64578\",\n                    \"LogsetName\": \"waf日志\",\n                    \"TopicId\": \"topic-b352hym6\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisCLSDeliveryDetail"
+      }
+    ],
     "ModifyLoginWhiteCustomEDR": [
       {
         "document": "修改异常登录自定义白名单（全量覆盖，不回扫）",

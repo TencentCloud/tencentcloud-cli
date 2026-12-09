@@ -6,16 +6,16 @@ Input:
 
 ```
 tccli oceanus CreateWorkSpace --cli-unfold-argument  \
-    --WorkSpaceName abc \
-    --Description abc
+    --WorkSpaceName a** \
+    --Description a**
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "WorkSpaceId": "space-xxxxx",
-        "RequestId": "xxx"
+        "WorkSpaceId": "space-*****",
+        "RequestId": "RequestId"
     }
 }
 ```

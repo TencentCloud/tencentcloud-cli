@@ -334,6 +334,12 @@
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateUserGroup\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-pm53f9c3\",\n    \"UserGroupName\": \"核心业务组\",\n    \"Models\": [\n        \"deepseek-v3\"\n    ],\n    \"IntentRouters\": [\n        \"ir-chat\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"UserGroupId\": \"ugrp-9f8e7d6c\",\n        \"RequestId\": \"d81e7b1f-3587-491b-8556-9e47222fecfd\"\n    }\n}",
         "title": "创建用户组"
+      },
+      {
+        "document": "创建用户组时配置用户组业务优先级",
+        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateUserGroup\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-2kz060z2\",\n    \"UserGroupName\": \"qos-1201-other\",\n    \"Models\": [\n        \"qos-1201-a\"\n    ],\n    \"Tags\": [\n        {\n            \"TagKey\": \"huihui_test\",\n            \"TagValue\": \"huihui_test\"\n        }\n    ],\n    \"QoSPriority\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"UserGroupId\": \"ugrp-acab17e1\",\n        \"RequestId\": \"5d2da5ae-50b2-4a8d-9807-f3c1bf7632e6\"\n    }\n}",
+        "title": "创建用户组时配置用户组业务优先级"
       }
     ],
     "DeleteBudgets": [
@@ -1302,6 +1308,12 @@
         "title": "修改CMR实例级别请求的模型组内重试次数"
       },
       {
+        "document": "修改实例的QoS配置",
+        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-2kz060z2\",\n    \"QoSConfig\": {\n        \"Enabled\": true,\n        \"DefaultPriority\": 2,\n        \"ModelWatermarks\": [\n            {\n                \"ModelName\": \"qos-1201-a\",\n                \"Watermarks\": [\n                    {\n                        \"Priority\": 0,\n                        \"Watermark\": 100\n                    }\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"df2b7cce-8159-4b06-83aa-80d5d341a78a\"\n    }\n}",
+        "title": "修改实例的QoS配置"
+      },
+      {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-h2tdbhtz\",\n    \"ModelRouterName\": \"测试模型路由名称\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"34c0e8fc-1ad7-4599-bcc4-f312f0ec22f1\"\n    }\n}",
@@ -1312,12 +1324,6 @@
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-h2tdbhtz\",\n    \"CertId\": \"SCkPG15A\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"34c0e8fc-1ad7-4599-bcc4-f312f0ec22f1\"\n    }\n}",
         "title": "替换实例的 HTTPS 证书"
-      },
-      {
-        "document": "修改实例的QoS配置",
-        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyModelRouterAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-2kz060z2\",\n    \"QoSConfig\": {\n        \"Enabled\": true,\n        \"DefaultPriority\": 2,\n        \"ModelWatermarks\": [\n            {\n                \"ModelName\": \"qos-1201-a\",\n                \"Watermarks\": [\n                    {\n                        \"Priority\": 0,\n                        \"Watermark\": 100\n                    }\n                ]\n            }\n        ]\n    }\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"df2b7cce-8159-4b06-83aa-80d5d341a78a\"\n    }\n}",
-        "title": "修改实例的QoS配置"
       }
     ],
     "ModifyModelRouterGuardrails": [
@@ -1398,6 +1404,12 @@
         "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyUserGroupAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-pm53f9c3\",\n    \"UserGroupId\": \"ugrp-9f8e7d6c\",\n    \"Models\": [\n        \"deepseek-v3\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d81e7b1f-3587-491b-8556-9e47222fecfd\"\n    }\n}",
         "title": "修改用户组属性"
+      },
+      {
+        "document": "修改用户组的业务优先级",
+        "input": "POST / HTTP/1.1\nHost: clb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyUserGroupAttributes\n<公共请求参数>\n\n{\n    \"ModelRouterId\": \"cmr-2kz060z2\",\n    \"UserGroupId\": \"ugrp-2e34fbe3\",\n    \"QoSPriority\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d66d9c47-dada-4273-ada5-513fc816e5b3\"\n    }\n}",
+        "title": "修改用户组的业务优先级"
       }
     ],
     "RefundModelRouterResourcePackage": [

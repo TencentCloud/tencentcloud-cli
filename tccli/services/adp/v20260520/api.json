@@ -617,16 +617,16 @@
       "status": "online"
     },
     "DescribeQA": {
-      "document": "查询 QA 详情",
+      "document": "查询问答详情",
       "input": "DescribeQARequest",
-      "name": "查询 QA 详情",
+      "name": "查询问答详情",
       "output": "DescribeQAResponse",
       "status": "online"
     },
     "DescribeQASummaryList": {
-      "document": "查询 QA 列表",
+      "document": "查询问答列表",
       "input": "DescribeQASummaryListRequest",
-      "name": "查询 QA 列表",
+      "name": "查询问答列表",
       "output": "DescribeQASummaryListResponse",
       "status": "online"
     },
@@ -2786,11 +2786,13 @@
           "example": "无",
           "member": "AgentToolBasicConfig",
           "name": "Config",
+          "output_required": false,
           "required": false,
-          "type": "object"
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
-      "usage": "in"
+      "usage": "both"
     },
     "AgentToolInputParameter": {
       "document": "Agent 工具输入参数定义",
@@ -13507,6 +13509,15 @@
           "name": "SummaryListSwitch",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -13784,6 +13795,15 @@
           "name": "KbId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -13848,6 +13868,15 @@
           "name": "PageSize",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -14492,6 +14521,15 @@
           "name": "ReadMask",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -14582,7 +14620,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>",
+          "document": "<p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>",
           "example": "无",
           "member": "Filter",
           "name": "FilterList",
@@ -14624,6 +14662,15 @@
           "name": "SummaryListSwitch",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -14895,6 +14942,15 @@
           "name": "Query",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -14977,6 +15033,15 @@
           "name": "SummaryListSwitch",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -15997,6 +16062,15 @@
           "name": "QaId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -16119,6 +16193,15 @@
           "name": "SummaryListSwitch",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间ID</p>",
+          "example": "default_space",
+          "member": "string",
+          "name": "SpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -26014,6 +26097,17 @@
           "output_required": false,
           "required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview",
+          "example": "1",
+          "member": "int64",
+          "name": "CompareMode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

@@ -64,6 +64,32 @@
         "title": "购车发票识别示例代码"
       }
     ],
+    "ChatMultimodalOCR": [
+      {
+        "document": "文档版面解析，返回 OCRContent 的 type=parsing，document.data 为 markdown/json/xml 文本，document.result_url 为版面解析结果包（COS 签名链接，30 分钟有效）。此场景耗时较长，建议开启 Stream=true 以避免云网关 30 秒同步超时。",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: MultimodalOCR\n<公共请求参数>\n\n{\n    \"Model\": \"youtu-vl-ocr\",\n    \"Stream\": true,\n    \"Messages\": [\n        {\n            \"Role\": \"user\",\n            \"Contents\": [\n                {\n                    \"Type\": \"text\",\n                    \"Text\": \"请解析文档版面，输出 markdown\"\n                },\n                {\n                    \"Type\": \"image_url\",\n                    \"ImageUrl\": {\n                        \"Url\": \"https://example.com/doc.jpg\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ocr-20261110-aa001122bbcc\",\n        \"Created\": 1762300800,\n        \"Id\": \"ocr-20261110-aa001122bbcc\",\n        \"Model\": \"youtu-vl-ocr\",\n        \"Choices\": [\n            {\n                \"Index\": 0,\n                \"FinishReason\": \"stop\",\n                \"Message\": {\n                    \"Role\": \"assistant\",\n                    \"Content\": \"{\\\"type\\\":\\\"parsing\\\",\\\"document\\\":{\\\"format\\\":\\\"markdown\\\",\\\"data\\\":\\\"# 标题\\\\n正文...\\\",\\\"result_url\\\":\\\"https://cos...zip\\\"}}\"\n                }\n            }\n        ],\n        \"Usage\": {\n            \"PromptTokens\": 2048,\n            \"CompletionTokens\": 512,\n            \"TotalTokens\": 2560\n        }\n    }\n}",
+        "title": "文档版面解析"
+      },
+      {
+        "document": "深度图像理解与推理，返回 OCRContent 的 type=deepthink，answer 为模型的推理结论。",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: MultimodalOCR\n<公共请求参数>\n\n{\n    \"Model\": \"youtu-vl-ocr\",\n    \"Messages\": [\n        {\n            \"Role\": \"user\",\n            \"Contents\": [\n                {\n                    \"Type\": \"text\",\n                    \"Text\": \"这张发票是否合法？请分析理由\"\n                },\n                {\n                    \"Type\": \"image_url\",\n                    \"ImageUrl\": {\n                        \"Url\": \"https://example.com/invoice.jpg\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ocr-20261110-cc998877eeff\",\n        \"Created\": 1762300800,\n        \"Id\": \"ocr-20261110-cc998877eeff\",\n        \"Model\": \"youtu-vl-ocr\",\n        \"Choices\": [\n            {\n                \"Index\": 0,\n                \"FinishReason\": \"stop\",\n                \"Message\": {\n                    \"Role\": \"assistant\",\n                    \"Content\": \"{\\\"type\\\":\\\"deepthink\\\",\\\"answer\\\":\\\"该发票的开票日期、金额、税率均符合国标，具备合法票据的全部要素...\\\"}\"\n                }\n            }\n        ],\n        \"Usage\": {\n            \"PromptTokens\": 1536,\n            \"CompletionTokens\": 128,\n            \"TotalTokens\": 1664\n        }\n    }\n}",
+        "title": "深度图像理解与推理"
+      },
+      {
+        "document": "结构化信息抽取，返回 OCRContent 的 type=structured，fields 数组承载 Key/Value/Confidence。",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: MultimodalOCR\n<公共请求参数>\n\n{\n    \"Model\": \"youtu-vl-ocr\",\n    \"Messages\": [\n        {\n            \"Role\": \"user\",\n            \"Contents\": [\n                {\n                    \"Type\": \"text\",\n                    \"Text\": \"抽取姓名、身份证号、地址\"\n                },\n                {\n                    \"Type\": \"image_url\",\n                    \"ImageUrl\": {\n                        \"Url\": \"data:image/jpeg;base64,/9j/4AAQSkZJRg...\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ocr-20261110-f93b5a7d2e18\",\n        \"Created\": 1762300800,\n        \"Id\": \"ocr-20261110-f93b5a7d2e18\",\n        \"Model\": \"youtu-vl-ocr\",\n        \"Choices\": [\n            {\n                \"Index\": 0,\n                \"FinishReason\": \"stop\",\n                \"Message\": {\n                    \"Role\": \"assistant\",\n                    \"Content\": \"{\\\"type\\\":\\\"structured\\\",\\\"fields\\\":[{\\\"key\\\":\\\"姓名\\\",\\\"value\\\":\\\"张三\\\"},{\\\"key\\\":\\\"身份证\\\",\\\"value\\\":\\\"4403...\\\"}]}\"\n                }\n            }\n        ],\n        \"Usage\": {\n            \"PromptTokens\": 1024,\n            \"CompletionTokens\": 56,\n            \"TotalTokens\": 1080\n        }\n    }\n}",
+        "title": "结构化字段抽取（Base64 图）"
+      },
+      {
+        "document": "通用高精度文字识别，返回 OCRContent 的 type=general，lines 数组承载每行文字与置信度。",
+        "input": "POST / HTTP/1.1\nHost: ocr.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: MultimodalOCR\n<公共请求参数>\n\n{\n    \"Model\": \"youtu-vl-ocr\",\n    \"Messages\": [\n        {\n            \"Role\": \"user\",\n            \"Contents\": [\n                {\n                    \"Type\": \"text\",\n                    \"Text\": \"请识别图中文字\"\n                },\n                {\n                    \"Type\": \"image_url\",\n                    \"ImageUrl\": {\n                        \"Url\": \"https://example.com/id.jpg\"\n                    }\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ocr-20261110-abc123def456\",\n        \"Created\": 1762300800,\n        \"Id\": \"ocr-20261110-abc123def456\",\n        \"Model\": \"youtu-vl-ocr\",\n        \"Choices\": [\n            {\n                \"Index\": 0,\n                \"FinishReason\": \"stop\",\n                \"Message\": {\n                    \"Role\": \"assistant\",\n                    \"Content\": \"{\\\"type\\\":\\\"general\\\",\\\"lines\\\":[{\\\"text\\\":\\\"身份证号 123456...\\\"}]}\"\n                }\n            }\n        ],\n        \"Usage\": {\n            \"PromptTokens\": 1050,\n            \"CompletionTokens\": 32,\n            \"TotalTokens\": 1082\n        }\n    }\n}",
+        "title": "通用文字识别（图 URL）"
+      }
+    ],
     "ClassifyDetectOCR": [
       {
         "document": "",

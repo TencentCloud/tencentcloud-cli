@@ -1095,8 +1095,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例的自定义数据。",
-          "example": "TXlVc2VyRGF0YQo=\t",
+          "document": "<p>实例的自定义数据。</p>",
+          "example": "TXlVc2VyRGF0YQo=",
           "member": "string",
           "name": "UserData",
           "output_required": false,

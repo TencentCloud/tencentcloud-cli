@@ -169,15 +169,15 @@
     "GetActionSequence": [
       {
         "document": "",
-        "input": "https://faceid.tencentcloudapi.com/?Action=GetActionSequence\r\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"ActionSequence\": \"1,2\",\n        \"RequestId\": \"f904f4cf-75db-4f8f-a5ec-dc4f942c7f7a\"\n    }\n}",
-        "title": "获取动作顺序成功示例"
+        "input": "https://faceid.tencentcloudapi.com/?Action=GetActionSequence\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"Error\": {\n            \"Code\": \"UnauthorizedOperation.Nonactivated\",\n            \"Message\": \"未开通服务。\"\n        },\n        \"RequestId\": \"4a75418f-96f7-4045-955f-32a7dd1b08bf\"\n    }\n}",
+        "title": "获取动作顺序失败示例"
       },
       {
         "document": "",
         "input": "https://faceid.tencentcloudapi.com/?Action=GetActionSequence\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"Error\": {\n            \"Code\": \"UnauthorizedOperation.Nonactivated\",\n            \"Message\": \"未开通服务。\"\n        },\n        \"RequestId\": \"4a75418f-96f7-4045-955f-32a7dd1b08bf\"\n    }\n}",
-        "title": "获取动作顺序失败示例"
+        "output": "{\n    \"Response\": {\n        \"ActionSequence\": \"1,2\",\n        \"RequestId\": \"f904f4cf-75db-4f8f-a5ec-dc4f942c7f7a\"\n    }\n}",
+        "title": "获取动作顺序成功示例"
       }
     ],
     "GetAttackDetail": [

@@ -136,6 +136,14 @@
         "title": "GetServicePodLogs"
       }
     ],
+    "InquirePriceDeleteService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: hai.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: InquirePriceDeleteService\n<公共请求参数>\n\n{\n    \"ServiceId\": \"svc-fnay2k0u\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ServiceRefund\": {\n            \"ServiceId\": \"svc-fnay2k0u\",\n            \"Refunds\": 100,\n            \"PriceDetail\": \"\"\n        },\n        \"RequestId\": \"4e3f0f2d-f548-4a93-a06f-b15e8f5691a5\"\n    }\n}",
+        "title": "InquirePriceDeleteService"
+      }
+    ],
     "InquirePriceRunInstances": [
       {
         "document": "",

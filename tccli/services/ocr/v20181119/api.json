@@ -56,6 +56,13 @@
       "output": "CarInvoiceOCRResponse",
       "status": "online"
     },
+    "ChatMultimodalOCR": {
+      "document": "多模态 OCR 接口，基于视觉语言大模型（youtu-vl-ocr）提供通用文字识别、结构化信息抽取、文档版面解析和深度图像理解四类能力。\n\n输入遵循 OpenAI Chat Completions 的多模态消息结构（Messages[].Contents[]），输出结果通过 Choices[0].Message.Content 承载一个 OCRContent 的 JSON 字符串，顶层 type 字段决定具体任务类型：general / structured / parsing / deepthink。\n\n支持同步 JSON（Stream=false）与流式 SSE（Stream=true）两种响应模式。对于端到端耗时可能超过云网关 30 秒同步超时的任务（例如文档版面解析），建议使用流式模式，服务端每 15 秒发送一次心跳帧保活连接。\n\n默认接口请求频率限制：按 AppId 维度做并发名额管控，超限返回 FailedOperation.EngineServerLimitExceeded。",
+      "input": "ChatMultimodalOCRRequest",
+      "name": "多模态 OCR",
+      "output": "ChatMultimodalOCRResponse",
+      "status": "online"
+    },
     "ClassifyDetectOCR": {
       "document": "支持身份证、护照、名片、银行卡、行驶证、驾驶证、港澳台通行证、户口本、港澳台来往内地通行证、港澳台居住证、不动产证、营业执照的智能分类。\n\n默认接口请求频率限制：20次/秒。",
       "input": "ClassifyDetectOCRRequest",
@@ -2943,6 +2950,181 @@
           "output_required": true,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "ChatMultimodalOCRRequest": {
+      "document": "ChatMultimodalOCR请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模型名称，当前仅支持 youtu-vl-ocr。</p>",
+          "example": "youtu-vl-ocr",
+          "member": "string",
+          "name": "Model",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>",
+          "example": "无",
+          "member": "Message",
+          "name": "Messages",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Stream",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>采样温度，可选，默认 0。</p>",
+          "example": "0",
+          "member": "float",
+          "name": "Temperature",
+          "required": false,
+          "type": "float"
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大输出 Token 数，可选，默认 4096。</p>",
+          "example": "4096",
+          "member": "int64",
+          "name": "MaxTokens",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ChatMultimodalOCRResponse": {
+      "document": "ChatMultimodalOCR返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>响应生成时间，Unix 秒级时间戳。</p>",
+          "example": "1762300800",
+          "member": "int64",
+          "name": "Created",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>响应 ID，与 RequestId 一致。</p>",
+          "example": "ocr-20261110-abc123def456",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际使用的模型名称。</p>",
+          "example": "youtu-vl-ocr",
+          "member": "string",
+          "name": "Model",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推理结果列表。当前固定返回 1 条。</p>",
+          "example": "无",
+          "member": "Choice",
+          "name": "Choices",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token 使用统计，用于计费对账。</p>",
+          "example": "无",
+          "member": "Usage",
+          "name": "Usage",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header \"X-TC-RequestId\" 中。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "Choice": {
+      "document": "单条推理结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>结果序号，从 0 开始。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Index",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束原因，正常完成时为 stop。</p>",
+          "example": "stop",
+          "member": "string",
+          "name": "FinishReason",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>",
+          "example": "无",
+          "member": "ChoiceMessage",
+          "name": "Message",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ChoiceMessage": {
+      "document": "推理结果消息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>固定为 assistant。</p>",
+          "example": "assistant",
+          "member": "string",
+          "name": "Role",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>",
+          "example": "{\"type\":\"general\",\"lines\":[{\"text\":\"身份证号 123456...\",\"confidence\":0.98}]}",
+          "member": "string",
+          "name": "Content",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -7992,6 +8174,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>",
+          "example": "无",
+          "member": "InputTokensDetailsObject",
+          "name": "InputTokensDetails",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -9124,6 +9316,42 @@
           "required": false,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "InputTokensDetailsObject": {
+      "document": "用于统计token数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文本输入消耗的 token 数。</p>",
+          "example": "27",
+          "member": "int64",
+          "name": "TextTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片输入消耗的 token 数。</p>",
+          "example": "6336",
+          "member": "int64",
+          "name": "ImageTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频输入消耗的 token 数。</p>",
+          "example": "2429",
+          "member": "int64",
+          "name": "VideoTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -11093,6 +11321,101 @@
         }
       ],
       "usage": "out"
+    },
+    "Message": {
+      "document": "对话消息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>",
+          "example": "user",
+          "member": "string",
+          "name": "Role",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "文本内容",
+          "member": "string",
+          "name": "Content",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MessageContent",
+          "name": "Contents",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MessageContent": {
+      "document": "多模态消息元素",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>元素类型，支持：text、image_url。</p>",
+          "example": "image_url",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本内容，当 Type=text 时必填。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "文本内容",
+          "member": "string",
+          "name": "Text",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片引用，当 Type=image_url 时必填。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MessageImageUrl",
+          "name": "ImageUrl",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MessageImageUrl": {
+      "document": "图片引用",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>",
+          "example": "https://example.com/id.jpg",
+          "member": "string",
+          "name": "Url",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "MixedInvoiceDetectRequest": {
       "document": "MixedInvoiceDetect请求参数结构体",
@@ -21312,6 +21635,42 @@
         }
       ],
       "type": "object"
+    },
+    "Usage": {
+      "document": "Token 使用统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>",
+          "example": "1050",
+          "member": "int64",
+          "name": "PromptTokens",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>",
+          "example": "32",
+          "member": "int64",
+          "name": "CompletionTokens",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>",
+          "example": "1082",
+          "member": "int64",
+          "name": "TotalTokens",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "UsedCarPurchaseInvoice": {
       "document": "二手车销售统一发票",

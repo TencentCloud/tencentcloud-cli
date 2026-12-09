@@ -6205,8 +6205,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例对象维度组合",
-          "example": "[           {             \"Name\": \"InstanceId\",             \"Value\": \"ins-j0hk02zo\"           }         ]",
+          "document": "<p>实例对象维度组合</p>",
+          "example": "无",
           "member": "Dimension",
           "name": "Dimensions",
           "output_required": true,
@@ -6215,7 +6215,7 @@
         },
         {
           "disabled": false,
-          "document": "时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了",
+          "document": "<p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>",
           "example": "[           1535079000,           1535079300,           1535079600,           1535079900,           1535080200,           1535080500         ]",
           "member": "float",
           "name": "Timestamps",
@@ -6225,7 +6225,7 @@
         },
         {
           "disabled": false,
-          "document": "监控值数组，该数组和Timestamps一一对应",
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>",
           "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
           "member": "float",
           "name": "Values",
@@ -6235,7 +6235,7 @@
         },
         {
           "disabled": false,
-          "document": "监控值数组，该数组和Timestamps一一对应\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
           "member": "float",
           "name": "MaxValues",
@@ -6245,7 +6245,7 @@
         },
         {
           "disabled": false,
-          "document": "监控值数组，该数组和Timestamps一一对应\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
           "member": "float",
           "name": "MinValues",
@@ -6255,10 +6255,50 @@
         },
         {
           "disabled": false,
-          "document": "监控值数组，该数组和Timestamps一一对应\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
           "member": "float",
           "name": "AvgValues",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
+          "member": "float",
+          "name": "P50Values",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
+          "member": "float",
+          "name": "P90Values",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
+          "member": "float",
+          "name": "P95Values",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控值数组，该数组和Timestamps一一对应</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[           2.566,           2.283,           6.316,           2.816,           2.7,           2.35         ]",
+          "member": "float",
+          "name": "P99Values",
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
@@ -20951,6 +20991,15 @@
           "name": "OpenDefaultRecord",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>全局采集间隔</p>",
+          "example": "1m",
+          "member": "string",
+          "name": "ScrapeInterval",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"

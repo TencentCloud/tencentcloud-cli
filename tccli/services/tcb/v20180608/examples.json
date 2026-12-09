@@ -2,16 +2,28 @@
   "actions": {
     "AddProvider": [
       {
+        "document": "添加小程序类型的身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"****e*******k**a*e***262e8\",\n    \"Name\": {\n        \"Message\": \"******\"\n    },\n    \"ProviderType\": \"WX_MICRO_APP\",\n    \"Id\": \"******************\",\n    \"Config\": {\n        \"ClientId\": \"********\",\n        \"ClientSecret\": \"************\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/jscode2session\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"openid\"\n        }\n    },\n    \"Description\": {\n        \"Message\": \"应用引用此方式后，小程序可以通过微信手机号登录\"\n    },\n    \"ReuseUserId\": \"TRUE\",\n    \"On\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2433a0ed-f623-4dc3-96ef-253131349627\"\n    }\n}",
+        "title": "添加小程序认证方式"
+      },
+      {
         "document": "添加谷歌认证源",
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-123\",\n    \"Name\": {\n        \"Message\": \"谷歌\"\n    },\n    \"ProviderType\": \"OAUTH\",\n    \"Id\": \"google\",\n    \"Picture\": \"https://qcloudimg.tencent-cloud.cn/raw/f3c2d4c33223231e42135df51723a59c.svg\",\n    \"Config\": {\n        \"ClientId\": \"example\",\n        \"ClientSecret\": \"example\",\n        \"Scope\": \"openid profile email\",\n        \"AuthorizationEndpoint\": \"https://accounts.google.com/o/oauth2/v2/auth\",\n        \"TokenEndpoint\": \"https://oauth2.googleapis.com/token\",\n        \"UserinfoEndpoint\": \"https://www.googleapis.com/oauth2/v3/userinfo\",\n        \"TokenEndpointAuthMethod\": \"CLIENT_SECRET_BASIC\",\n        \"RequestParametersMap\": {\n            \"RegisterUserType\": \"externalUser\"\n        }\n    },\n    \"TransparentMode\": \"FALSE\",\n    \"Description\": {\n        \"Message\": \"GitHub OAuth身份认证\"\n    },\n    \"On\": \"TRUE\",\n    \"AutoSignInWhenEmailMatch\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7a3a7e6b-7982-4acd-bb52-206d6e57f2b7\"\n    }\n}",
         "title": "添加谷歌认证源"
       },
       {
-        "document": "添加小程序类型的身份源",
-        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"****e*******k**a*e***262e8\",\n    \"Name\": {\n        \"Message\": \"******\"\n    },\n    \"ProviderType\": \"WX_MICRO_APP\",\n    \"Id\": \"******************\",\n    \"Config\": {\n        \"ClientId\": \"********\",\n        \"ClientSecret\": \"************\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/jscode2session\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"openid\"\n        }\n    },\n    \"Description\": {\n        \"Message\": \"应用引用此方式后，小程序可以通过微信手机号登录\"\n    },\n    \"ReuseUserId\": \"TRUE\",\n    \"On\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2433a0ed-f623-4dc3-96ef-253131349627\"\n    }\n}",
-        "title": "添加小程序认证方式"
+        "document": "添加微信开放平台身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"****e*i*-*****************\",\n    \"Name\": {\n        \"Message\": \"微信开放平台\",\n        \"Localized\": []\n    },\n    \"ProviderType\": \"OAUTH\",\n    \"Id\": \"wx_open\",\n    \"Picture\": \"\",\n    \"Homepage\": \"\",\n    \"Config\": {\n        \"ClientId\": \"****\",\n        \"ClientSecret\": \"***\",\n        \"Scope\": \"snsapi_login\",\n        \"AuthorizationEndpoint\": \"https://open.weixin.qq.com/connect/qrconnect\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/oauth2/access_token\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"TokenEndpointAuthMethod\": \"CLIENT_SECRET_POST\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"unionid\",\n            \"Name\": \"nickname\",\n            \"Picture\": \"headimgurl\"\n        }\n    },\n    \"On\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"54626441-a826-433e-b3ea-75210e1770f5\"\n    }\n}",
+        "title": "添加微信开放平台身份源"
+      },
+      {
+        "document": "添加微信公众号登录身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"**-***********************\",\n    \"Name\": {\n        \"Message\": \"微信公众号\",\n        \"Localized\": []\n    },\n    \"ProviderType\": \"WX_MP\",\n    \"Id\": \"wx_mp\",\n    \"Config\": {\n        \"ClientId\": \"****\",\n        \"ClientSecret\": \"*******\",\n        \"Scope\": \"snsapi_userinfo\",\n        \"AuthorizationEndpoint\": \"https://open.weixin.qq.com/connect/oauth2/authorize\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/oauth2/access_token\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\"\n    },\n    \"On\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"4ee44273-ce79-4df9-a3f4-98c7ddb5ed3d\"\n    }\n}",
+        "title": "添加微信公众号身份源"
       }
     ],
     "AllocateEnv": [
@@ -84,6 +96,20 @@
         "title": "增加安全域名"
       }
     ],
+    "CreateAuthUser": [
+      {
+        "document": "用手机号开通用户，手机号已确认使其创建即可用。",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAuthUser\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test*****************42a4\",\n    \"Phone\": \"+86169****3739\",\n    \"PhoneConfirm\": true,\n    \"UserMetadata\": \"{\\\"username\\\": \\\"yu*******er\\\", \\\"scene\\\": \\\"create\\\"}\"\n}",
+        "output": "{\n    \"Response\": {\n        \"User\": {\n            \"AUD\": \"authenticated\",\n            \"AppMetadata\": \"{\\\"provider\\\":\\\"phone\\\",\\\"providers\\\":[\\\"phone\\\"]}\",\n            \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n            \"Email\": \"\",\n            \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n            \"Identities\": [\n                {\n                    \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n                    \"IdentityData\": \"{\\\"email_verified\\\":false,\\\"phone\\\":\\\"86169****3739\\\",\\\"phone_verified\\\":false,\\\"sub\\\":\\\"f4733a9f-7378-4894-b2b0-8879776a9569\\\"}\",\n                    \"IdentityId\": \"5ca9757a-1dcd-41a8-beff-765710f39912\",\n                    \"LastSignInAt\": \"2026-08-21T06:31:37Z\",\n                    \"Provider\": \"phone\",\n                    \"UpdatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"UserId\": \"f4733a9f-7378-4894-b2b0-8879776a9569\"\n                }\n            ],\n            \"Phone\": \"86169****3739\",\n            \"PhoneConfirmedAt\": \"2026-08-21T06:31:37Z\",\n            \"Role\": \"authenticated\",\n            \"UpdatedAt\": \"2026-08-21T06:31:37Z\",\n            \"UserMetadata\": \"**\"\n        },\n        \"RequestId\": \"de8ada29-1cd8-42ff-9ac7-2fefcb2b96d5\"\n    }\n}",
+        "title": "用手机号创建用户"
+      },
+      {
+        "document": "用「邮箱 + 密码」直接创建用户，邮箱自动确认使其创建即可用，跳过发验证邮件的流程。",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAuthUser\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test*****************50c5d\",\n    \"Email\": \"yun*********************est.com\",\n    \"Password\": \"P@ssword1234!\",\n    \"EmailConfirm\": true,\n    \"UserMetadata\": \"{\\\"username\\\": \\\"yunapi-user\\\", \\\"scene\\\": \\\"create\\\"}\"\n}",
+        "output": "{\n    \"Response\": {\n        \"User\": {\n            \"AUD\": \"authenticated\",\n            \"AppMetadata\": \"{\\\"provider\\\":\\\"email\\\",\\\"providers\\\":[\\\"email\\\"]}\",\n            \"CreatedAt\": \"2026-08-17T13:16:45Z\",\n            \"Email\": \"yun********************test.com\",\n            \"EmailConfirmedAt\": \"2026-08-17T13:16:46Z\",\n            \"Id\": \"35aed415-db6b-4213-9114-532db1bcd6da\",\n            \"Identities\": [\n                {\n                    \"CreatedAt\": \"2026-08-17T13:16:45Z\",\n                    \"Email\": \"yunapi-u-1786959203741@test.com\",\n                    \"Id\": \"35aed415-db6b-4213-9114-532db1bcd6da\",\n                    \"IdentityData\": \"{\\\"email\\\":**y*************592**********.com\\\",\\\"email_verified\\\":false,\\\"phone_verified\\\":false,\\\"sub\\\":\\\"35aed415-db6b-4213-9114-532db1bcd6da\\\"}\",\n                    \"IdentityId\": \"651426b3-a96c-47e6-8220-ee5e968d3d46\",\n                    \"LastSignInAt\": \"2026-08-17T13:16:45Z\",\n                    \"Provider\": \"email\",\n                    \"UpdatedAt\": \"2026-08-17T13:16:45Z\",\n                    \"UserId\": \"35aed415-db6b-4213-9114-532db1bcd6da\"\n                }\n            ],\n            \"Phone\": \"\",\n            \"Role\": \"authenticated\",\n            \"UpdatedAt\": \"2026-08-17T13:16:46Z\",\n            \"UserMetadata\": \"{\\\"email_verified\\\":true,\\\"scene\\\":\\\"create\\\",\\\"username\\\":\\\"yunapi-user\\\"}\"\n        },\n        \"RequestId\": \"3f91cb76-2fbd-44c9-a3c5-3d3d8b0add11\"\n    }\n}",
+        "title": "用邮箱创建用户"
+      }
+    ],
     "CreateBillDeal": [
       {
         "document": "购买新环境，并指定所需资源类型，以及自动绑定CAM标签。\n环境创建完之后，通过DescribeEnvs接口查询初始化进度及详细信息等。",
@@ -134,6 +160,20 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudApp\n<公共请求参数>\n\n{\n    \"EnvId\": \"lowcode-****************\",\n    \"ServiceName\": \"my-vue-app-01\",\n    \"DeployType\": \"custom\",\n    \"Source\": {\n        \"Type\": \"git\",\n        \"Repo\": \"https://gi**u*********************-**********.git\",\n        \"Ref\": \"master\",\n        \"Channel\": \"github\"\n    },\n    \"CustomSteps\": [\n        {\n            \"Name\": \"ls\",\n            \"Command\": \"node -v\"\n        }\n    ],\n    \"NodeJsVersion\": \"22\",\n    \"PostDeployCommand\": \"cat /root/*******s************************************************\"\n}",
         "output": "{\n    \"Response\": {\n        \"BuildId\": \"**********\",\n        \"ServiceName\": \"my-***-***-**\",\n        \"VersionName\": \"my-vue-app-01-001\",\n        \"RequestId\": \"75628170-c5b9-4bda-b370-fec9dd4362f0\"\n    }\n}",
         "title": "创建 custom 服务"
+      }
+    ],
+    "CreateCustomAuthProvider": [
+      {
+        "document": "创建自定义Provider",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test002-********z449d42a4\",\n    \"ProviderType\": \"oauth2\",\n    \"Identifier\": \"custom:yunapi-1604\",\n    \"Name\": \"YunAPI OAuth2 Provider\",\n    \"ClientId\": \"yunapi-client-id\",\n    \"ClientSecret\": \"yunapi-client-secret-plain\",\n    \"Scopes\": [\n        \"openid\"\n    ],\n    \"Enabled\": true,\n    \"AuthorizationUrl\": \"https://example.com/oauth/authorize\",\n    \"TokenUrl\": \"https://example.com/oauth/token\",\n    \"UserInfoUrl\": \"https://example.com/oauth/userinfo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Provider\": {\n            \"AcceptableClientIds\": [],\n            \"AttributeMapping\": \"**\",\n            \"AuthorizationParams\": \"**\",\n            \"AuthorizationUrl\": \"https://example.com/oauth/authorize\",\n            \"ClientId\": \"yunapi-client-id\",\n            \"CreatedAt\": \"2026-08-27T08:04:32Z\",\n            \"EmailOptional\": false,\n            \"Enabled\": true,\n            \"Id\": \"f3d4065f-197e-4e12-b5e5-44863b8a0b66\",\n            \"Identifier\": \"custom:yunapi-1604\",\n            \"Name\": \"YunAPI OAuth2 Provider\",\n            \"ProviderType\": \"oauth2\",\n            \"Scopes\": [\n                \"openid\"\n            ],\n            \"SkipNonceCheck\": false,\n            \"TokenUrl\": \"https://example.com/oauth/token\",\n            \"UpdatedAt\": \"2026-08-27T08:04:32Z\",\n            \"UserInfoUrl\": \"https://example.com/oauth/userinfo\"\n        },\n        \"RequestId\": \"9c07e394-b07a-4c90-9dc4-223eedc1876b\"\n    }\n}",
+        "title": "创建自定义Provider"
+      },
+      {
+        "document": "创建SAML类型的自定义provider",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-test123\",\n    \"ProviderType\": \"saml\",\n    \"Identifier\": \"AuthingSaml\",\n    \"AttributeMapping\": \"{\\\"email\\\":\\\"email\\\",\\\"name\\\":\\\"name\\\"}\",\n    \"Enabled\": true,\n    \"MetadataXml\": \"<md:EntityDescriptor...</md:EntityDescriptor>\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Provider\": {\n            \"CreatedAt\": \"2026-10-21T12:29:04Z\",\n            \"Enabled\": false,\n            \"Id\": \"9a135019-e621-4e57-88d2-8122e220beac\",\n            \"Identifier\": \"AuthingSaml\",\n            \"Saml\": {\n                \"AttributeMapping\": \"\",\n                \"EntityId\": \"https://xxx.authing.cn\",\n                \"MetadataXml\": \"<md:EntityDescriptor ....../md:EntityDescriptor>\"\n            },\n            \"UpdatedAt\": \"2026-10-21T12:29:04Z\"\n        },\n        \"RequestId\": \"7e81b2fe-3e1c-4c78-9d09-36b6c25e0ec1\"\n    }\n}",
+        "title": "创建自定义SAML身份源"
       }
     ],
     "CreateCustomLoginKey": [
@@ -280,6 +320,14 @@
         "title": "删除安全域名"
       }
     ],
+    "DeleteAuthUser": [
+      {
+        "document": "删除认证用户",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAuthUser\n<公共请求参数>\n\n{\n    \"EnvId\": \"postgresqltest-env0001aaaa0001\",\n    \"Ids\": [\n        \"uuid-1\",\n        \"uuid-2\"\n    ],\n    \"ShouldSoftDelete\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"SuccessCount\": 2,\n        \"FailedCount\": 0,\n        \"RequestId\": \"eb985f06-ebb2-4d1f-a224-2f5bdc0c4eb4\"\n    }\n}",
+        "title": "删除认证用户"
+      }
+    ],
     "DeleteCloudApp": [
       {
         "document": "",
@@ -294,6 +342,20 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudAppVersion\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-xx12\",\n    \"DeployType\": \"static-hosting\",\n    \"ServiceName\": \"vue\",\n    \"VersionName\": \"vue-01\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"c4ab40c6-be31-4b3c-b70d-de920f28d262\"\n    }\n}",
         "title": "删除云应用版本"
+      }
+    ],
+    "DeleteCustomAuthProvider": [
+      {
+        "document": "删除SAML身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-test123\",\n    \"Identifier\": \"AuthingSaml\",\n    \"Type\": \"saml\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3fa71c5c-c767-4d38-9daa-71321921799e\"\n    }\n}",
+        "title": "删除SAML身份源"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"postgresqltest-env0001aaaa0001\",\n    \"Identifier\": \"custom:corp-idp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"eb985f06-ebb2-4d1f-a224-2f5bdc0c4eb4\"\n    }\n}",
+        "title": "删除自定义OAuth Provider"
       }
     ],
     "DeleteFunction": [
@@ -372,12 +434,36 @@
         "title": "查询API Key列表"
       }
     ],
+    "DescribeAuthConfig": [
+      {
+        "document": "查询Auth配置",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAuthConfig\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test002-**********49d42a4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Config\": {\n            \"SmtpAdminEmail\": \"admin@example.com\",\n            \"SmtpHeaders\": \"{\\\"X-Test-Header\\\":\\\"yunapi\\\"}\",\n            \"SmtpHost\": \"smtp-yunapi-1709.test.com\",\n            \"SmtpLoggingEnabled\": true,\n            \"SmtpMaxFrequency\": 60,\n            \"SmtpPass\": \"******\",\n            \"SmtpPort\": 587,\n            \"SmtpSenderName\": \"cloudbase-auth-yunapi\",\n            \"SmtpUser\": \"smtpuser\"\n        },\n        \"Version\": 1,\n        \"RequestId\": \"82ef5f9d-0be9-4533-a2db-81d57cd31ea4\"\n    }\n}",
+        "title": "查询Auth配置"
+      }
+    ],
     "DescribeAuthDomains": [
       {
         "document": "查询安全域名列表",
         "input": "https://tcb.tencentcloudapi.com/?Action=DescribeAuthDomains\n&EnvId=test-23\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"51a33e48-a808-4fe7-8c02-4e7be5245351\",\n        \"Domains\": [\n            {\n                \"Status\": \"ENABLE\",\n                \"Domain\": \"localhost\",\n                \"UpdateTime\": \"2020-03-02 17:16:39\",\n                \"CreateTime\": \"2020-03-02 17:16:39\",\n                \"Type\": \"USER\",\n                \"Id\": \"38e5c159-c715-4887-9a15-453e6749e949\"\n            }\n        ]\n    }\n}",
         "title": "查询安全域名列表"
+      }
+    ],
+    "DescribeAuthUser": [
+      {
+        "document": "查询用户详情",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAuthUser\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test****d***n*******d42a4\",\n    \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\"\n}",
+        "output": "{\n    \"Response\": {\n        \"User\": {\n            \"AUD\": \"authenticated\",\n            \"AppMetadata\": \"{\\\"provider\\\":\\\"phone\\\",\\\"providers\\\":[\\\"phone\\\"]}\",\n            \"ConfirmedAt\": \"2026-08-21T06:31:37Z\",\n            \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n            \"Email\": \"\",\n            \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n            \"Identities\": [\n                {\n                    \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n                    \"IdentityData\": \"{\\\"email_verified\\\":false,\\\"phone\\\":\\\"86169****3739\\\",\\\"phone_verified\\\":false,\\\"sub\\\":\\\"f4733a9f-7378-4894-b2b0-8879776a9569\\\"}\",\n                    \"IdentityId\": \"5ca9757a-1dcd-41a8-beff-765710f39912\",\n                    \"LastSignInAt\": \"2026-08-21T06:31:37Z\",\n                    \"Provider\": \"phone\",\n                    \"UpdatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"UserId\": \"f4733a9f-7378-4894-b2b0-8879776a9569\"\n                }\n            ],\n            \"Phone\": \"86169*****739\",\n            \"PhoneConfirmedAt\": \"2026-08-21T06:31:37Z\",\n            \"Role\": \"authenticated\",\n            \"UpdatedAt\": \"2026-08-21T06:31:37Z\",\n            \"UserMetadata\": \"**\"\n        },\n        \"RequestId\": \"4b0e074d-29e3-4efe-bdad-fc0951bfe79d\"\n    }\n}",
+        "title": "查询用户详情"
+      }
+    ],
+    "DescribeAuthUsers": [
+      {
+        "document": "查询用户列表",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAuthUsers\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test002-d5gqncfvz449d42a4\",\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 4,\n        \"UserSet\": [\n            {\n                \"AUD\": \"authenticated\",\n                \"AppMetadata\": \"{\\\"provider\\\":\\\"email\\\",\\\"providers\\\":[\\\"email\\\"]}\",\n                \"ConfirmedAt\": \"2026-08-21T08:01:17Z\",\n                \"CreatedAt\": \"2026-08-21T08:01:16Z\",\n                \"Email\": \"*****18418@***com\",\n                \"EmailConfirmedAt\": \"2026-08-21T08:01:17Z\",\n                \"Id\": \"c8ec8fea-e9af-49e3-8a5d-010f9608efd5\",\n                \"Identities\": null,\n                \"Phone\": \"\",\n                \"Role\": \"authenticated\",\n                \"UpdatedAt\": \"2026-08-25T08:43:55Z\",\n                \"UserMetadata\": \"{\\\"email_verified\\\":true,\\\"scene\\\":\\\"create\\\",\\\"username\\\":\\\"yunapi-user\\\"}\"\n            }\n        ],\n        \"RequestId\": \"3823cfa8-1a96-4a88-a211-c7880d5cdf07\"\n    }\n}",
+        "title": "查询用户列表"
       }
     ],
     "DescribeBaasPackageList": [
@@ -528,6 +614,22 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCurveData\n<公共请求参数>\n\n{\n    \"EnvId\": \"envid-xxxxxxx\",\n    \"MetricName\": \"TkeInvokeNumService\",\n    \"StartTime\": \"2026-03-16 00:00:00\",\n    \"EndTime\": \"2026-03-16 23:59:59\",\n    \"ResourceID\": \"ibot-agent123\"\n}",
         "output": "{\n    \"Response\": {\n        \"EndTime\": \"2026-03-16 23:55:00\",\n        \"MetricName\": \"TkeInvokeNumService\",\n        \"NewValues\": [\n            0\n        ],\n        \"Period\": 300,\n        \"StartTime\": \"2026-03-16 00:00:00\",\n        \"Statistics\": \"sum\",\n        \"Time\": [\n            1773590400\n        ],\n        \"Values\": [\n            0\n        ],\n        \"RequestId\": \"cd2cec9d-c0e9-4bab-b889-0ccc230cdc83\"\n    }\n}",
         "title": "根据用户传入的指标，拉取一段时间内的监控数据"
+      }
+    ],
+    "DescribeCustomAuthProvider": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"po********test-env**********01\",\n    \"Identifier\": \"custom:corp-idp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Provider\": {\n            \"Identifier\": \"custom:corp-idp\",\n            \"ProviderType\": \"oidc\"\n        },\n        \"RequestId\": \"eb985f06-ebb2-4d1f-a224-2f5bdc0c4eb4\"\n    }\n}",
+        "title": "查询自定义OAuth Provider"
+      }
+    ],
+    "DescribeCustomAuthProviders": [
+      {
+        "document": "列出自定义OAuth Providers",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCustomAuthProviders\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test*********cfvz449d42a4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Providers\": [\n            {\n                \"AcceptableClientIds\": [\n                    \"oauth2-client-id\"\n                ],\n                \"AttributeMapping\": \"{\\\"avatar_url\\\":\\\"$.picture\\\",\\\"email\\\":\\\"$.email\\\",\\\"name\\\":\\\"$.name\\\"}\",\n                \"AuthorizationParams\": \"{\\\"access_type\\\":\\\"offline\\\",\\\"prompt\\\":\\\"consent\\\"}\",\n                \"AuthorizationUrl\": \"https://example.com/oauth/authorize\",\n                \"ClientId\": \"oauth2-client-id\",\n                \"CreatedAt\": \"2026-08-27T08:54:55Z\",\n                \"EmailOptional\": true,\n                \"Enabled\": true,\n                \"Id\": \"99aca31f-b69b-4b88-a888-356df017d7cb\",\n                \"Identifier\": \"custom:oauth2-full\",\n                \"JwksUri\": \"https://example.com/oauth/jwks\",\n                \"Name\": \"OAuth2 Full Params Provider\",\n                \"ProviderType\": \"oauth2\",\n                \"Scopes\": [\n                    \"openid\"\n                ],\n                \"SkipNonceCheck\": false,\n                \"TokenUrl\": \"https://example.com/oauth/token\",\n                \"UpdatedAt\": \"2026-08-27T08:54:55Z\",\n                \"UserInfoUrl\": \"https://example.com/oauth/userinfo\"\n            }\n        ],\n        \"RequestId\": \"aa56fcec-5dad-4cef-b3da-372850c314f3\"\n    }\n}",
+        "title": "列出自定义OAuth Providers"
       }
     ],
     "DescribeDatabaseACL": [
@@ -936,6 +1038,30 @@
         "title": "打开单个模型"
       }
     ],
+    "ModifyAuthConfig": [
+      {
+        "document": "修改Auth邮箱配置",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAuthConfig\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test***-d5*************a4\",\n    \"Config\": {\n        \"SmtpAdminEmail\": \"admin@example.com\",\n        \"SmtpHeaders\": \"{\\\"X-Test-Header\\\":\\\"yunapi\\\"}\",\n        \"SmtpHost\": \"smtp-yunapi-1709.test.com\",\n        \"SmtpLoggingEnabled\": true,\n        \"SmtpMaxFrequency\": 60,\n        \"SmtpPass\": \"passwd-yunapi-1709\",\n        \"SmtpPort\": 587,\n        \"SmtpSenderName\": \"cloudbase-auth-yunapi\",\n        \"SmtpUser\": \"smtpuser\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a3dffa80-0239-42c9-a923-266ba3f0e669\"\n    }\n}",
+        "title": "修改Auth邮箱配置"
+      }
+    ],
+    "ModifyAuthEmailTemplate": [
+      {
+        "document": "恢复确认注册默认邮件模板",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAuthEmailTemplate\n<公共请求参数>\n\n{\n    \"EnvId\": \"gqtest002-d5gqncfvz449d42a4\",\n    \"Template\": \"confirmation\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"dd2d73d0-76e7-49c4-bb5b-13bd88bd12aa\"\n    }\n}",
+        "title": "恢复确认注册默认邮件模板"
+      }
+    ],
+    "ModifyAuthUser": [
+      {
+        "document": "修改用户登录邮箱",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAuthUser\n<公共请求参数>\n\n{\n    \"EnvId\": \"gqtest002-d5gqncfvz449d42a4\",\n    \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n    \"Email\": \"yunapi-u-alt-1786959203723@test.com\"\n}",
+        "output": "{\n    \"Response\": {\n        \"User\": {\n            \"AUD\": \"authenticated\",\n            \"AppMetadata\": \"{\\\"provider\\\":\\\"phone\\\",\\\"providers\\\":[\\\"phone\\\"]}\",\n            \"ConfirmedAt\": \"2026-08-21T06:31:37Z\",\n            \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n            \"Email\": \"yunapi-u-alt-1786959203723@test.com\",\n            \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n            \"Identities\": [\n                {\n                    \"CreatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"Id\": \"f4733a9f-7378-4894-b2b0-8879776a9569\",\n                    \"IdentityData\": \"{\\\"email_verified\\\":false,\\\"phone\\\":\\\"8616959203739\\\",\\\"phone_verified\\\":false,\\\"sub\\\":\\\"f4733a9f-7378-4894-b2b0-8879776a9569\\\"}\",\n                    \"IdentityId\": \"5ca9757a-1dcd-41a8-beff-765710f39912\",\n                    \"LastSignInAt\": \"2026-08-21T06:31:37Z\",\n                    \"Provider\": \"phone\",\n                    \"UpdatedAt\": \"2026-08-21T06:31:37Z\",\n                    \"UserId\": \"f4733a9f-7378-4894-b2b0-8879776a9569\"\n                }\n            ],\n            \"Phone\": \"**169****3739\",\n            \"PhoneConfirmedAt\": \"2026-08-21T06:31:37Z\",\n            \"Role\": \"authenticated\",\n            \"UpdatedAt\": \"2026-08-21T07:29:28Z\",\n            \"UserMetadata\": \"**\"\n        },\n        \"RequestId\": \"7b0d3670-718f-4b00-bf0d-55ee553d4ebb\"\n    }\n}",
+        "title": "修改用户登录邮箱"
+      }
+    ],
     "ModifyClient": [
       {
         "document": "修改AccessToken和RefreshToken失效时间以及最大在线会话数",
@@ -950,6 +1076,20 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyClsTopic\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-xxyyzzaa\",\n    \"Period\": 10\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"uuid-here\"\n    }\n}",
         "title": "绑定自定义日志"
+      }
+    ],
+    "ModifyCustomAuthProvider": [
+      {
+        "document": "修改SAML身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"env-123\",\n    \"Identifier\": \"AuthingSaml\",\n    \"AttributeMapping\": \"{\\\"email\\\":\\\"email\\\",\\\"name\\\":\\\"name\\\"}\",\n    \"Enabled\": true,\n    \"MetadataXml\": \"<md:EntityDescriptor ...></md:EntityDescriptor>\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Provider\": {\n            \"CreatedAt\": \"2026-10-21T12:29:04Z\",\n            \"Enabled\": false,\n            \"Id\": \"9a135019-e621-4e57-88d2-8122e220beac\",\n            \"Identifier\": \"AuthingSaml\",\n            \"Saml\": {\n                \"AttributeMapping\": \"\",\n                \"EntityId\": \"https://xxx.authing.cn\",\n                \"MetadataXml\": \"<md:EntityDescriptor ....../md:EntityDescriptor>\"\n            },\n            \"UpdatedAt\": \"2026-10-21T12:29:04Z\"\n        },\n        \"RequestId\": \"fb9475cf-5888-47b6-b848-1ac65061c842\"\n    }\n}",
+        "title": "修改SAML身份源"
+      },
+      {
+        "document": "禁用自定义Provider",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCustomAuthProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"**test002-********z449d42a4\",\n    \"Identifier\": \"custom:yunapi-1604\",\n    \"Enabled\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Provider\": {\n            \"AcceptableClientIds\": [],\n            \"AttributeMapping\": \"**\",\n            \"AuthorizationParams\": \"**\",\n            \"AuthorizationUrl\": \"https://example.com/oauth/authorize\",\n            \"ClientId\": \"yunapi-client-id\",\n            \"CreatedAt\": \"2026-08-27T08:04:32Z\",\n            \"EmailOptional\": false,\n            \"Enabled\": false,\n            \"Id\": \"f3d4065f-197e-4e12-b5e5-44863b8a0b66\",\n            \"Identifier\": \"custom:yunapi-1604\",\n            \"Name\": \"YunAPI OAuth2 Provider\",\n            \"ProviderType\": \"oauth2\",\n            \"Scopes\": [\n                \"openid\"\n            ],\n            \"SkipNonceCheck\": false,\n            \"TokenUrl\": \"https://example.com/oauth/token\",\n            \"UpdatedAt\": \"2026-08-27T09:00:39Z\",\n            \"UserInfoUrl\": \"https://example.com/oauth/userinfo\"\n        },\n        \"RequestId\": \"652b5b7c-8ed1-4e23-a307-61a3fcca786b\"\n    }\n}",
+        "title": "禁用自定义Provider"
       }
     ],
     "ModifyDatabaseACL": [
@@ -1068,6 +1208,18 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"***f**i*****************e8\",\n    \"Id\": \"******************\",\n    \"Name\": {\n        \"Message\": \"******\"\n    },\n    \"ProviderType\": \"WX_MICRO_APP\",\n    \"Config\": {\n        \"ClientId\": \"**\",\n        \"ClientSecret\": \"**\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/jscode2session\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"openid\"\n        }\n    },\n    \"On\": \"TRUE\",\n    \"Description\": {\n        \"Message\": \"应用引用此方式后，小程序可以通过微信手机号登录\"\n    },\n    \"ReuseUserId\": \"TRUE\",\n    \"AutoSignInWhenPhoneNumberMatch\": \"TRUE\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3e0fc620-fa7d-4d09-8548-3873726fa502\"\n    }\n}",
         "title": "编辑小程序登录身份源"
+      },
+      {
+        "document": "修改微信开放平台登录身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"******ix********v*8*******\",\n    \"Id\": \"wx_open\",\n    \"Name\": {\n        \"Message\": \"微信开放平台\",\n        \"Localized\": []\n    },\n    \"Picture\": \"\",\n    \"Homepage\": \"\",\n    \"ProviderType\": \"OAUTH\",\n    \"Config\": {\n        \"ClientId\": \"***\",\n        \"ClientSecret\": \"***\",\n        \"Scope\": \"snsapi_login\",\n        \"AuthorizationEndpoint\": \"https://open.weixin.qq.com/connect/qrconnect\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/oauth2/access_token\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\",\n        \"TokenEndpointAuthMethod\": \"CLIENT_SECRET_POST\",\n        \"RequestParametersMap\": {\n            \"ClientId\": \"appid\",\n            \"ClientSecret\": \"secret\"\n        },\n        \"ResponseParametersMap\": {\n            \"Sub\": \"unionid\",\n            \"Name\": \"nickname\",\n            \"Picture\": \"headimgurl\"\n        }\n    },\n    \"On\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ed78cd33-2f57-4622-917f-eefbca21a842\"\n    }\n}",
+        "title": "修改微信开放平台身份源"
+      },
+      {
+        "document": "修改微信公众号登录身份源",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyProvider\n<公共请求参数>\n\n{\n    \"EnvId\": \"**************************\",\n    \"Id\": \"wx_mp\",\n    \"Name\": {\n        \"Message\": \"微信公众号\",\n        \"Localized\": []\n    },\n    \"ProviderType\": \"WX_MP\",\n    \"Config\": {\n        \"ClientId\": \"****\",\n        \"ClientSecret\": \"*******\",\n        \"Scope\": \"snsapi_userinfo\",\n        \"AuthorizationEndpoint\": \"https://open.weixin.qq.com/connect/oauth2/authorize\",\n        \"TokenEndpoint\": \"https://api.weixin.qq.com/sns/oauth2/access_token\",\n        \"UserinfoEndpoint\": \"https://api.weixin.qq.com/sns/userinfo\"\n    },\n    \"On\": \"TRUE\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5dfc76c7-6b33-430a-9b2d-4358b8a949dd\"\n    }\n}",
+        "title": "修改微信公众号身份源"
       }
     ],
     "ModifyResourcePermission": [

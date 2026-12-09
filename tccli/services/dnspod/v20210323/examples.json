@@ -190,7 +190,7 @@
       {
         "document": " 批量删除域名",
         "input": "POST / HTTP/1.1\nHost: dnspod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDomainBatch\n<公共请求参数>\n\n{\n    \"DomainList\": [\n        \"sdfsdfsdf.com\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"DetailList\": [\n            {\n                \"Domain\": \"yyds999.com\",\n                \"DomainId\": 12620607,\n                \"Error\": null,\n                \"Operation\": \"remove\",\n                \"Status\": \"waiting\"\n            }\n        ],\n        \"JobId\": 1703509,\n        \"RequestId\": \"5090a972-50ca-4be9-abf3-a1f90e8db36c\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"DetailList\": [\n            {\n                \"Domain\": \"sdfsdfsdf.com\",\n                \"DomainId\": 12620607,\n                \"Error\": null,\n                \"Operation\": \"remove\",\n                \"Status\": \"waiting\"\n            }\n        ],\n        \"JobId\": 1703509,\n        \"RequestId\": \"5090a972-50ca-4be9-abf3-a1f90e8db36c\"\n    }\n}",
         "title": "批量删除域名"
       }
     ],

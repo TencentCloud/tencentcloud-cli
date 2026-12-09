@@ -762,16 +762,16 @@
     ],
     "DescribeCfwLogs": [
       {
-        "document": "首次查询传入 LogType；如果 Data.HasMore 为 true，保存 Data.NextToken 用于续查。",
-        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCfwLogs\n<公共请求参数>\n\n{\n    \"LogType\": \"cfw_netflow_border\",\n    \"Query\": \"src_ip:1.1.1.1\",\n    \"TimeRange\": \"1h\",\n    \"Limit\": 100\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": \"{\\\"Items\\\":[{\\\"src_ip\\\":\\\"1.1.1.1\\\"}],\\\"TotalCount\\\":1,\\\"Limit\\\":100,\\\"HasMore\\\":true,\\\"NextToken\\\":\\\"opaque-token\\\"}\",\n        \"RequestId\": \"4266525E-10C4-41E1-8A28-5CCE1FBF6A58\"\n    }\n}",
-        "title": "首次查询防火墙日志"
-      },
-      {
         "document": "续查只回传 NextToken；调用方不要解析或构造 token。",
         "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCfwLogs\n<公共请求参数>\n\n{\n    \"NextToken\": \"opaque-token\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": \"{\\\"Items\\\":[],\\\"TotalCount\\\":0,\\\"Limit\\\":100,\\\"HasMore\\\":false}\",\n        \"RequestId\": \"4266525E-10C4-41E1-8A28-5CCE1FBF6A58\"\n    }\n}",
         "title": "使用 NextToken 续查"
+      },
+      {
+        "document": "首次查询传入 LogType；如果 Data.HasMore 为 true，保存 Data.NextToken 用于续查。",
+        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCfwLogs\n<公共请求参数>\n\n{\n    \"LogType\": \"cfw_netflow_border\",\n    \"Query\": \"src_ip:1.1.1.1\",\n    \"TimeRange\": \"1h\",\n    \"Limit\": 100\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": \"{\\\"Items\\\":[{\\\"src_ip\\\":\\\"1.1.1.1\\\"}],\\\"TotalCount\\\":1,\\\"Limit\\\":100,\\\"HasMore\\\":true,\\\"NextToken\\\":\\\"opaque-token\\\"}\",\n        \"RequestId\": \"4266525E-10C4-41E1-8A28-5CCE1FBF6A58\"\n    }\n}",
+        "title": "首次查询防火墙日志"
       }
     ],
     "DescribeCfwRiskOverview": [

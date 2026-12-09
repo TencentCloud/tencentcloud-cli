@@ -2765,6 +2765,24 @@
           "name": "StateCOSBucket",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Session集群SerialId</p>",
+          "example": "session-aoln958b",
+          "member": "string",
+          "name": "SessionClusterSerialId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量作业调度间隔(秒)</p>",
+          "example": "900",
+          "member": "int64",
+          "name": "ScheduleInterval",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2796,7 +2814,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名",
+          "document": "<p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>",
           "example": "job_new",
           "member": "string",
           "name": "Name",
@@ -2805,7 +2823,7 @@
         },
         {
           "disabled": false,
-          "document": "作业的类型，1 表示 SQL 作业，2 表示 JAR 作业",
+          "document": "<p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>",
           "example": "2",
           "member": "int64",
           "name": "JobType",
@@ -2814,7 +2832,7 @@
         },
         {
           "disabled": false,
-          "document": "集群的类型，1 表示共享集群，2 表示独享集群",
+          "document": "<p>集群的类型，1 表示共享集群，2 表示独享集群</p>",
           "example": "2",
           "member": "int64",
           "name": "ClusterType",
@@ -2823,7 +2841,7 @@
         },
         {
           "disabled": false,
-          "document": "当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID",
+          "document": "<p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>",
           "example": "cluster-xxxxxxxx",
           "member": "string",
           "name": "ClusterId",
@@ -2832,7 +2850,7 @@
         },
         {
           "disabled": false,
-          "document": "设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存",
+          "document": "<p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>",
           "example": "4",
           "member": "uint64",
           "name": "CuMem",
@@ -2841,7 +2859,7 @@
         },
         {
           "disabled": false,
-          "document": "作业的备注信息，可以随意设置",
+          "document": "<p>作业的备注信息，可以随意设置</p>",
           "example": "测试作业",
           "member": "string",
           "name": "Remark",
@@ -2850,7 +2868,7 @@
         },
         {
           "disabled": false,
-          "document": "作业名所属文件夹ID，根目录为\"root\"",
+          "document": "<p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>",
           "example": "folder-xxxxxxxx",
           "member": "string",
           "name": "FolderId",
@@ -2859,7 +2877,7 @@
         },
         {
           "disabled": false,
-          "document": "作业运行的Flink版本",
+          "document": "<p>作业运行的Flink版本</p>",
           "example": "Flink-1.11",
           "member": "string",
           "name": "FlinkVersion",
@@ -2868,7 +2886,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-1327",
           "member": "string",
           "name": "WorkSpaceId",
@@ -2877,7 +2895,7 @@
         },
         {
           "disabled": false,
-          "document": "作业标签",
+          "document": "<p>作业标签</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -2886,7 +2904,7 @@
         },
         {
           "disabled": false,
-          "document": "作业描述",
+          "document": "<p>作业描述</p>",
           "example": "description of job",
           "member": "string",
           "name": "Description",
@@ -2895,7 +2913,7 @@
         },
         {
           "disabled": false,
-          "document": "开启默认告警",
+          "document": "<p>开启默认告警</p>",
           "example": "1",
           "member": "int64",
           "name": "OpenJobDefaultAlarm",
@@ -2904,7 +2922,7 @@
         },
         {
           "disabled": false,
-          "document": "用户Uid",
+          "document": "<p>用户Uid</p>",
           "example": "123345",
           "member": "int64",
           "name": "Uid",
@@ -2913,12 +2931,30 @@
         },
         {
           "disabled": false,
-          "document": "jdk版本",
+          "document": "<p>jdk版本</p>",
           "example": "8",
           "member": "string",
           "name": "JdkVersion",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "RunningMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量作业开启调度</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ScheduleEnabled",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2928,7 +2964,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业Id",
+          "document": "<p>作业Id</p>",
           "example": "cql-qlpn5o2a",
           "member": "string",
           "name": "JobId",
@@ -3286,7 +3322,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源ID",
+          "document": "<p>资源ID</p>",
           "example": "resource-xxx",
           "member": "string",
           "name": "ResourceId",
@@ -3295,8 +3331,8 @@
         },
         {
           "disabled": false,
-          "document": "位置信息",
-          "example": "[]",
+          "document": "<p>位置信息</p>",
+          "example": "无",
           "member": "ResourceLoc",
           "name": "ResourceLoc",
           "required": true,
@@ -3304,8 +3340,8 @@
         },
         {
           "disabled": false,
-          "document": "资源描述信息",
-          "example": "xxx",
+          "document": "<p>资源描述信息</p>",
+          "example": "Remark-xxx",
           "member": "string",
           "name": "Remark",
           "required": false,
@@ -3313,7 +3349,7 @@
         },
         {
           "disabled": false,
-          "document": "1： 资源版本达到上限，自动删除最早可删除的版本",
+          "document": "<p>1： 资源版本达到上限，自动删除最早可删除的版本</p>",
           "example": "0",
           "member": "int64",
           "name": "AutoDelete",
@@ -3322,7 +3358,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-xxx",
           "member": "string",
           "name": "WorkSpaceId",
@@ -3337,7 +3373,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源版本ID",
+          "document": "<p>资源版本ID</p>",
           "example": "1",
           "member": "int64",
           "name": "Version",
@@ -3359,7 +3395,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源位置",
+          "document": "<p>资源位置</p>",
           "example": "无",
           "member": "ResourceLoc",
           "name": "ResourceLoc",
@@ -3368,7 +3404,7 @@
         },
         {
           "disabled": false,
-          "document": "资源类型。目前只支持 JAR，取值为 1",
+          "document": "<p>资源类型。目前只支持 JAR，取值为 1</p>",
           "example": "1",
           "member": "int64",
           "name": "ResourceType",
@@ -3377,7 +3413,7 @@
         },
         {
           "disabled": false,
-          "document": "资源描述",
+          "document": "<p>资源描述</p>",
           "example": "v1",
           "member": "string",
           "name": "Remark",
@@ -3386,7 +3422,7 @@
         },
         {
           "disabled": false,
-          "document": "资源名称",
+          "document": "<p>资源名称</p>",
           "example": "1",
           "member": "string",
           "name": "Name",
@@ -3395,7 +3431,7 @@
         },
         {
           "disabled": false,
-          "document": "资源版本描述",
+          "document": "<p>资源版本描述</p>",
           "example": "1",
           "member": "string",
           "name": "ResourceConfigRemark",
@@ -3404,7 +3440,7 @@
         },
         {
           "disabled": false,
-          "document": "目录ID",
+          "document": "<p>目录ID</p>",
           "example": "folder-xxxx",
           "member": "string",
           "name": "FolderId",
@@ -3413,7 +3449,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-12",
           "member": "string",
           "name": "WorkSpaceId",
@@ -3428,7 +3464,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源ID",
+          "document": "<p>资源ID</p>",
           "example": "resource-xxx",
           "member": "string",
           "name": "ResourceId",
@@ -3438,7 +3474,7 @@
         },
         {
           "disabled": false,
-          "document": "资源版本",
+          "document": "<p>资源版本</p>",
           "example": "1",
           "member": "int64",
           "name": "Version",
@@ -3578,7 +3614,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作空间名称",
+          "document": "<p>工作空间名称</p>",
           "example": "MySpace",
           "member": "string",
           "name": "WorkSpaceName",
@@ -3587,12 +3623,21 @@
         },
         {
           "disabled": false,
-          "document": "项目空间备注",
+          "document": "<p>项目空间备注</p>",
           "example": "default0",
           "member": "string",
           "name": "Description",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -3602,7 +3647,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-1327",
           "member": "string",
           "name": "WorkSpaceId",
@@ -3972,6 +4017,23 @@
       ],
       "type": "object"
     },
+    "DeletedTag": {
+      "document": "需要删除的Tag数据结构",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>tag key名字</p>",
+          "example": "Oceanus",
+          "member": "string",
+          "name": "TagKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "DescribeClustersRequest": {
       "document": "DescribeClusters请求参数结构体",
       "members": [
@@ -4275,7 +4337,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "flink rest api 路径",
+          "document": "<p>flink rest api 路径</p>",
           "example": "/overview",
           "member": "string",
           "name": "Path",
@@ -4284,7 +4346,7 @@
         },
         {
           "disabled": false,
-          "document": "作业id",
+          "document": "<p>作业id</p>",
           "example": "cql-1sxcv",
           "member": "string",
           "name": "JobSerialId",
@@ -4293,10 +4355,19 @@
         },
         {
           "disabled": false,
-          "document": "请求rest api 方法",
+          "document": "<p>请求rest api 方法</p>",
           "example": "Get",
           "member": "string",
           "name": "Method",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>作业实例id</p>",
+          "example": "cqli-xxx",
+          "member": "string",
+          "name": "JobInstanceSerialId",
           "required": false,
           "type": "string"
         }
@@ -4308,7 +4379,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "flink rest api 响应",
+          "document": "<p>flink rest api 响应</p>",
           "example": "{\"taskmanagers\":1,\"slots-total\":1,\"slots-available\":0,\"jobs-running\":1,\"jobs-finished\":0,\"jobs-cancelled\":0,\"jobs-failed\":0,\"flink-version\":\"1.13.6\",\"flink-commit\":\"9cfdad4\"}",
           "member": "string",
           "name": "Data",
@@ -4460,7 +4531,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业ID",
+          "document": "<p>作业ID</p>",
           "example": "cql-xxx",
           "member": "string",
           "name": "JobId",
@@ -4469,7 +4540,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间ID",
+          "document": "<p>工作空间ID</p>",
           "example": "space-xxx",
           "member": "string",
           "name": "WorkSpaceId",
@@ -4478,12 +4549,21 @@
         },
         {
           "disabled": false,
-          "document": "作业运行信息 key",
+          "document": "<p>作业运行信息 key</p>",
           "example": "[\"TaskManagers\",\"StreamGraph\",\"SubTasks\",\"JobManagers\"]",
           "member": "string",
           "name": "IncludeInfo",
           "required": true,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "cqli-abc",
+          "member": "string",
+          "name": "JobInstanceSerialId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -4493,7 +4573,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业运行时信息",
+          "document": "<p>作业运行时信息</p>",
           "example": "无",
           "member": "JobRuntimeInfo",
           "name": "JobRuntimeInfo",
@@ -5837,7 +5917,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "cluster-lq6dtnk5",
           "member": "string",
           "name": "ClusterId",
@@ -5846,7 +5926,7 @@
         },
         {
           "disabled": false,
-          "document": "Sql Gateway会话ID",
+          "document": "<p>Sql Gateway会话ID</p>",
           "example": "b523f113-aa32-40cc-9665-5884a1dd480d",
           "member": "string",
           "name": "SessionId",
@@ -5855,7 +5935,7 @@
         },
         {
           "disabled": false,
-          "document": "sql的查询id",
+          "document": "<p>sql的查询id</p>",
           "example": "f613c399-e1c7-4ab9-a07f-ee08a782b546",
           "member": "string",
           "name": "OperationHandleId",
@@ -5864,10 +5944,19 @@
         },
         {
           "disabled": false,
-          "document": "下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递",
+          "document": "<p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>",
           "example": "/v1/sessions/b523f113-aa32-40cc-9665-5884a1dd480d/operations/f613c399-e1c7-4ab9-a07f-ee08a782b546/result/1",
           "member": "string",
           "name": "ResultUri",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>flink version</p>",
+          "example": "Flink-1.18",
+          "member": "string",
+          "name": "FlinkVersion",
           "required": false,
           "type": "string"
         }
@@ -5879,8 +5968,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "错误信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>错误信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"error\"]",
           "member": "string",
           "name": "ErrorMessage",
           "output_required": true,
@@ -5889,7 +5978,7 @@
         },
         {
           "disabled": false,
-          "document": "返回类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>返回类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "PAYLOAD",
           "member": "string",
           "name": "ResultType",
@@ -5899,7 +5988,7 @@
         },
         {
           "disabled": false,
-          "document": "是否DQL结果\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否DQL结果</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "IsQueryResult",
@@ -5909,7 +5998,7 @@
         },
         {
           "disabled": false,
-          "document": "结果类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>结果类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "SUCCESS",
           "member": "string",
           "name": "ResultKind",
@@ -5919,7 +6008,7 @@
         },
         {
           "disabled": false,
-          "document": "结果\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>结果</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "StatementResult",
           "name": "Results",
@@ -5929,10 +6018,20 @@
         },
         {
           "disabled": false,
-          "document": "下一次请求的uri\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>下一次请求的uri</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "/v1/sessions/1c7a1105-4759-46d4-b35f-3a21f7a7cf8d/operations/a675de79-58c7-44cf-910f-bdae095041bf/result/1",
           "member": "string",
           "name": "NextResultUri",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>jobId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1c7a1105",
+          "member": "string",
+          "name": "JobID",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
@@ -7074,6 +7173,34 @@
       ],
       "usage": "out"
     },
+    "JobRunningOrder": {
+      "document": "本次启动的每个作业及其新建实例的编号",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>作业id</p>",
+          "example": "cql-123scs",
+          "member": "string",
+          "name": "JobId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>作业启动的实例序号</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "RunningOrderId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "JobRuntimeInfo": {
       "document": "作业运行时信息",
       "members": [
@@ -7642,6 +7769,106 @@
           "output_required": false,
           "type": "bool",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Session名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "session-flink-1.16",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Session集群SerialId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ses-626yl37s",
+          "member": "string",
+          "name": "SessionClusterSerialId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "RunningMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近运行状态数组</p>",
+          "example": "[2]",
+          "member": "int64",
+          "name": "RecentStatuses",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>作业实例数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "JobInstanceCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量作业调度间隔(秒)</p>",
+          "example": "90",
+          "member": "int64",
+          "name": "ScheduleInterval",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量作业下次触发时间</p>",
+          "example": "2026-11-19 01:11:11",
+          "member": "string",
+          "name": "NextRunTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启调度</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ScheduleEnabled",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近运行实例</p>",
+          "example": "无",
+          "member": "RecentInstance",
+          "name": "RecentInstances",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "SessionClusterStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -7887,7 +8114,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业Id",
+          "document": "<p>作业Id</p>",
           "example": "cql-6iaginqp",
           "member": "string",
           "name": "JobId",
@@ -7896,8 +8123,8 @@
         },
         {
           "disabled": false,
-          "document": "作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名",
-          "example": "test",
+          "document": "<p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>",
+          "example": "sql",
           "member": "string",
           "name": "Name",
           "required": false,
@@ -7905,8 +8132,8 @@
         },
         {
           "disabled": false,
-          "document": "描述",
-          "example": "测试",
+          "document": "<p>描述</p>",
+          "example": "sql",
           "member": "string",
           "name": "Remark",
           "required": false,
@@ -7914,7 +8141,7 @@
         },
         {
           "disabled": false,
-          "document": "拖拽文件需传入此参数",
+          "document": "<p>拖拽文件需传入此参数</p>",
           "example": "folder-xxxxxxxx",
           "member": "string",
           "name": "TargetFolderId",
@@ -7923,7 +8150,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-1237",
           "member": "string",
           "name": "WorkSpaceId",
@@ -7932,7 +8159,7 @@
         },
         {
           "disabled": false,
-          "document": "作业描述",
+          "document": "<p>作业描述</p>",
           "example": "description",
           "member": "string",
           "name": "Description",
@@ -7941,10 +8168,19 @@
         },
         {
           "disabled": false,
-          "document": "停止持续告警",
+          "document": "<p>停止持续告警</p>",
           "example": "1",
           "member": "int64",
           "name": "ContinueAlarm",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>增量作业调度开关</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ScheduleEnabled",
           "required": false,
           "type": "int"
         }
@@ -8040,7 +8276,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "1327",
           "member": "string",
           "name": "WorkSpaceId",
@@ -8049,7 +8285,7 @@
         },
         {
           "disabled": false,
-          "document": "待修改的工作空间名称",
+          "document": "<p>待修改的工作空间名称</p>",
           "example": "MySpace",
           "member": "string",
           "name": "WorkSpaceName",
@@ -8058,12 +8294,30 @@
         },
         {
           "disabled": false,
-          "document": "待修改的工作空间备注",
+          "document": "<p>待修改的工作空间备注</p>",
           "example": "default0",
           "member": "string",
           "name": "Description",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>可替换标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "ReplaceTags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需删除标签</p>",
+          "example": "无",
+          "member": "DeletedTag",
+          "name": "DeleteTags",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -8267,6 +8521,56 @@
           "member": "string",
           "name": "Value",
           "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "RecentInstance": {
+      "document": "RecentInstance",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "JobInstanceId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间</p>",
+          "example": "2026-12-07 11:11:11",
+          "member": "string",
+          "name": "StartTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间</p>",
+          "example": "2026-12-08 11:11:11",
+          "member": "string",
+          "name": "StopTime",
+          "output_required": false,
+          "required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -9209,7 +9513,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业Id",
+          "document": "<p>作业Id</p>",
           "example": "cql-6w8eab6f",
           "member": "string",
           "name": "JobId",
@@ -9218,7 +9522,7 @@
         },
         {
           "disabled": false,
-          "document": "运行类型，1：启动，2：恢复",
+          "document": "<p>运行类型，1：启动，2：恢复</p>",
           "example": "1",
           "member": "int64",
           "name": "RunType",
@@ -9227,7 +9531,7 @@
         },
         {
           "disabled": false,
-          "document": "兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）\n保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）",
+          "document": "<p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>",
           "example": "LATEST",
           "member": "string",
           "name": "StartMode",
@@ -9236,7 +9540,7 @@
         },
         {
           "disabled": false,
-          "document": "当前作业的某个版本\n（不传默认为非草稿的作业版本）",
+          "document": "<p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>",
           "example": "1",
           "member": "uint64",
           "name": "JobConfigVersion",
@@ -9245,7 +9549,7 @@
         },
         {
           "disabled": false,
-          "document": "Savepoint路径",
+          "document": "<p>Savepoint路径</p>",
           "example": "Savepoint",
           "member": "string",
           "name": "SavepointPath",
@@ -9254,7 +9558,7 @@
         },
         {
           "disabled": false,
-          "document": "Savepoint的Id",
+          "document": "<p>Savepoint的Id</p>",
           "example": "cql-6w8eab6f",
           "member": "string",
           "name": "SavepointId",
@@ -9263,7 +9567,7 @@
         },
         {
           "disabled": false,
-          "document": "使用历史版本系统依赖",
+          "document": "<p>使用历史版本系统依赖</p>",
           "example": "false",
           "member": "bool",
           "name": "UseOldSystemConnector",
@@ -9272,7 +9576,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义时间戳",
+          "document": "<p>自定义时间戳</p>",
           "example": "1690531378626",
           "member": "int64",
           "name": "CustomTimestamp",
@@ -9281,12 +9585,21 @@
         },
         {
           "disabled": false,
-          "document": "timestamp; latest-offset;  earliest-offset; 任选一种",
+          "document": "<p>timestamp; latest-offset;  earliest-offset; 任选一种</p>",
           "example": "earliest-offset",
           "member": "string",
           "name": "KafkaScanMode",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量</p>",
+          "example": "无",
+          "member": "RuntimeVar",
+          "name": "RuntimeVars",
+          "required": false,
+          "type": "list"
         }
       ],
       "usage": "in"
@@ -9296,7 +9609,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "批量启动作业的描述信息",
+          "document": "<p>批量启动作业的描述信息</p>",
           "example": "无",
           "member": "RunJobDescription",
           "name": "RunJobDescriptions",
@@ -9305,7 +9618,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-1237",
           "member": "string",
           "name": "WorkSpaceId",
@@ -9318,6 +9631,16 @@
     "RunJobsResponse": {
       "document": "RunJobs返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>作业启动的实例</p>",
+          "example": "无",
+          "member": "JobRunningOrder",
+          "name": "JobRunningOrders",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -9401,6 +9724,45 @@
         }
       ],
       "type": "object"
+    },
+    "RuntimeVar": {
+      "document": "该节点本次实际下发的变量列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>变量key</p>",
+          "example": "StartTime",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量value</p>",
+          "example": "2026-09-01 16:00:00",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>",
+          "example": "system",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "Savepoint": {
       "document": "描述Savepoint信息",
@@ -10452,23 +10814,30 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业Id",
+          "document": "<p>作业Id</p>",
           "example": "1",
           "member": "string",
           "name": "JobId",
           "required": true,
-          "type": "string",
-          "value_allowed_null": false
+          "type": "string"
         },
         {
           "disabled": false,
-          "document": "停止类型，1 停止 2 暂停",
+          "document": "<p>停止类型，1 停止 2 暂停</p>",
           "example": "1",
           "member": "int64",
           "name": "StopType",
           "required": true,
-          "type": "int",
-          "value_allowed_null": false
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "cqli-abc",
+          "member": "string",
+          "name": "JobInstanceSerialId",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"
@@ -10967,7 +11336,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业 SerialId",
+          "document": "<p>作业 SerialId</p>",
           "example": "cql-12345",
           "member": "string",
           "name": "JobId",
@@ -10976,7 +11345,7 @@
         },
         {
           "disabled": false,
-          "document": "描述",
+          "document": "<p>描述</p>",
           "example": "Description",
           "member": "string",
           "name": "Description",
@@ -10985,7 +11354,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-1327",
           "member": "string",
           "name": "WorkSpaceId",
@@ -11000,7 +11369,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否成功",
+          "document": "<p>是否成功</p>",
           "example": "true",
           "member": "bool",
           "name": "SavepointTrigger",
@@ -11010,7 +11379,7 @@
         },
         {
           "disabled": false,
-          "document": "错误消息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>错误消息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "errormsg",
           "member": "string",
           "name": "ErrorMsg",
@@ -11020,7 +11389,7 @@
         },
         {
           "disabled": false,
-          "document": "快照路径\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>快照路径</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "cos",
           "member": "string",
           "name": "FinalSavepointPath",
@@ -11030,7 +11399,7 @@
         },
         {
           "disabled": false,
-          "document": "快照 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>快照 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "cql-xxx",
           "member": "string",
           "name": "SavepointId",
@@ -11427,152 +11796,162 @@
       "members": [
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "spc-xxx",
           "member": "string",
           "name": "SerialId",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "用户 APPID",
+          "document": "<p>用户 APPID</p>",
           "example": "32442423",
           "member": "int64",
           "name": "AppId",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "主账号 UIN",
+          "document": "<p>主账号 UIN</p>",
           "example": "424244",
           "member": "string",
           "name": "OwnerUin",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "创建者 UIN",
+          "document": "<p>创建者 UIN</p>",
           "example": "5345343",
           "member": "string",
           "name": "CreatorUin",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间名称",
+          "document": "<p>工作空间名称</p>",
           "example": "myspace",
           "member": "string",
           "name": "WorkSpaceName",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "区域",
+          "document": "<p>区域</p>",
           "example": "ap-beijing",
           "member": "string",
           "name": "Region",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "2020-01-21 00:00:10",
           "member": "string",
           "name": "CreateTime",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "更新时间",
+          "document": "<p>更新时间</p>",
           "example": "2020-01-21 00:00:10",
           "member": "string",
           "name": "UpdateTime",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "1 未初始化 2 可用  -1 已删除",
+          "document": "<p>1 未初始化 2 可用  -1 已删除</p>",
           "example": "2",
           "member": "int64",
           "name": "Status",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间描述",
+          "document": "<p>工作空间描述</p>",
           "example": "description",
           "member": "string",
           "name": "Description",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间包含集群信息",
+          "document": "<p>工作空间包含集群信息</p>",
           "example": "无",
           "member": "ClusterGroupSetItem",
           "name": "ClusterGroupSetItem",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间角色的信息",
+          "document": "<p>工作空间角色的信息</p>",
           "example": "无",
           "member": "RoleAuth",
           "name": "RoleAuth",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间成员数量",
+          "document": "<p>工作空间成员数量</p>",
           "example": "12",
           "member": "int64",
           "name": "RoleAuthCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "spc_xxx",
           "member": "string",
           "name": "WorkSpaceId",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "1\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>1</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "JobsCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>空间标签</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": true
         }
       ],

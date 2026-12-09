@@ -103,3 +103,40 @@ Output:
 }
 ```
 
+**Example 4: 1.0.7 正常请求与成功响应**
+
+展示 1.0.7 支持的请求参数与对应响应结构。调用时请将示例中的网关及资源 ID 替换为实际值。
+
+Input: 
+
+```
+tccli cngw CreateCloudNativeAPIGatewayLLMModelService --cli-unfold-argument  \
+    --GatewayId gateway-aeb0be15 \
+    --Name openai-service \
+    --ServiceType LLMService \
+    --ModelProvider OpenAI \
+    --ModelProtocol OpenAI/v1 \
+    --ModelSelector PassThrough \
+    --SecretKeyIds secret-f4e97d19d1e876 \
+    --EnableModelParamCheck True \
+    --ModelParamCheckRule.AllowModelList gpt-5.1 gpt-5-mini \
+    --ModelParamCheckRule.ModelValidationFailureStrategy Return404 \
+    --Description OpenAI透传模型服务 \
+    --UpstreamURL https://api.openai.com \
+    --ConnectTimeout 10000 \
+    --WriteTimeout 60000 \
+    --ReadTimeout 60000 \
+    --Retries 0
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Result": true,
+        "ModelServiceId": "ms-84cnfq44",
+        "RequestId": "00000000-0000-4000-8000-000000000107"
+    }
+}
+```
+

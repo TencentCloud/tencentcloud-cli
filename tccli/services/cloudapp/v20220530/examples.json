@@ -1,5 +1,13 @@
 {
   "actions": {
+    "DescribeCloudappLicense": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cloudapp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudappLicense\n<公共请求参数>\n\n{\n    \"CloudappId\": \"cloudapp-260128-3\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AdditionLicenseList\": [\n            {\n                \"AuthorizedCloudappId\": \"cloudapp-260128-3\",\n                \"AuthorizedCloudappRoleId\": \"\",\n                \"AuthorizedSpecification\": [\n                    {\n                        \"ParamKey\": \"Version\",\n                        \"ParamKeyName\": \"版本\",\n                        \"ParamValue\": \"standard\",\n                        \"ParamValueName\": \"有赞商城普通版\"\n                    }\n                ],\n                \"AuthorizedUserUin\": \"700002335211\",\n                \"BillingMode\": 1,\n                \"CreateSource\": \"ordersn:11:1\",\n                \"IssueDate\": \"2026-01-28T10:52:36+08:00\",\n                \"LicenseData\": {\n                    \"Metadata\": []\n                },\n                \"LicenseId\": \"700002335211:pkg-aoxtyxg99:cloudapp-260128-3:c88131012\",\n                \"LicenseLevel\": \"Child\",\n                \"LicenseMode\": \"Permanent\",\n                \"LicenseStatus\": \"Issued\",\n                \"LicenseType\": \"Standard\",\n                \"LifeSpan\": -1,\n                \"LifeSpanUnit\": \"\",\n                \"ProviderId\": 100000070,\n                \"ProviderUin\": \"700002335211\",\n                \"SoftwarePackageId\": \"pkg-aoxtyxg99\",\n                \"SoftwarePackageVersion\": \"0.0.1\"\n            }\n        ],\n        \"DosageItems\": [\n            {\n                \"Status\": \"Issued\"\n            }\n        ],\n        \"MainLicense\": {\n            \"AuthorizedCloudappId\": \"cloudapp-260128-3\",\n            \"AuthorizedCloudappRoleId\": \"\",\n            \"AuthorizedSpecification\": [\n                {\n                    \"ParamKey\": \"Version\",\n                    \"ParamKeyName\": \"版本\",\n                    \"ParamValue\": \"standard\",\n                    \"ParamValueName\": \"有赞商城普通版\"\n                }\n            ],\n            \"AuthorizedUserUin\": \"700002335211\",\n            \"BillingMode\": 1,\n            \"CreateSource\": \"ordersn:11:1\",\n            \"IssueDate\": \"2026-01-28T10:47:23+08:00\",\n            \"LicenseData\": {\n                \"Metadata\": []\n            },\n            \"LicenseId\": \"700002335211:pkg-aoxtyxg99:cloudapp-260128-3:m44603561\",\n            \"LicenseLevel\": \"Master\",\n            \"LicenseMode\": \"Permanent\",\n            \"LicenseStatus\": \"WaitIssue\",\n            \"LicenseType\": \"Standard\",\n            \"LifeSpan\": -1,\n            \"LifeSpanUnit\": \"\",\n            \"ProviderId\": 100000070,\n            \"ProviderUin\": \"700002335211\",\n            \"SoftwarePackageId\": \"pkg-aoxtyxg99\",\n            \"SoftwarePackageVersion\": \"0.0.1\"\n        },\n        \"RequestId\": \"a0749d10-06c7-4ea4-8906-795e31bce66a\"\n    }\n}",
+        "title": "查询云应用实例 License 信息"
+      }
+    ],
     "DescribeLicense": [
       {
         "document": "云应用准备更新 LICENCE 校验的接口",
@@ -20,6 +28,14 @@
         "input": "POST / HTTP/1.1\nHost: cloudapp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: IssueLicense\n<公共请求参数>\n\n{\n    \"CloudappId\": \"cloudapp-i9sp7jii\",\n    \"LicenseId\": \"100040308038:pkg-n4v3hdhs:cloudapp-i9sp7jii:m81491718\",\n    \"LicenseData\": {\n        \"Text\": \"7s9G2kP5xR8aM1zQ4eT6bN0yS7dV3fW9hJ2gK5jL1pO8nU4iY6cX0mZ7bA3sD9fF2gH5jI1kL8pN4oP6qR0rS7tU3vW9xX2yY5zZ1aB8cC4dD6eE0fF7gG3hH9jJ2kK5lL1mM8nN4oO6pP0qQ7rR3sS9tT2uU5vV1wW8xX4yY6zZ0aA7bB3cC9dD2eE5fF1gG8hH4jJ6kK0lL7mM3nN9oO2pP5qQ1rR8sS4tT6uU0vV7wW3xX9yY2zZ5aA1bB8cC4dD6eE0fF7gG3hH9jJ2kK5lL1mM8nN4oO6pP0qQ7rR3sS9tT2uU5vV1wW8xX4yY6zZ0aA7bB3cC9dD2eE5fF1gG8hH4jJ6kK0lL7mM3nN9oO2pP5qQ1rR8sS4tT6uU0vV7wW3xX9yY2zZ5aA1bB8cC4dD6eE0fF7gG3hH9jJ2kK5lL1mM8nN4oO6pP0qQ7rR3sS9tT2uU5vV1wW8xX45613256bB3cC9dD2eE5fFdD6eE0\"\n    },\n    \"ActivateMode\": \"scheduled\",\n    \"ActivateAt\": \"2026-01-15T15:15:00+08:00\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7f8f4852-8f94-4e3d-a92d-a1d0c2d8e7f1\"\n    }\n}",
         "title": "伙伴给客户颁发 License"
+      }
+    ],
+    "SendMeasures": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cloudapp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SendMeasures\n<公共请求参数>\n\n{\n    \"CloudappId\": \"cloudapp-pjhq5oyf\",\n    \"ReportDate\": \"2025-12-24T17:12:36+08:00\",\n    \"DosageList\": [\n        {\n            \"DosageId\": \"mission-DawnMission-8d58bf14b68e4d3d9d05e703ff88852c-300\",\n            \"Dosage\": 100,\n            \"StartTime\": \"2025-12-24T17:11:45+08:00\",\n            \"EndTime\": \"2025-12-24T17:12:36+08:00\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a62b0bf4-34de-4352-8cbc-fe3ecdb60a3b\"\n    }\n}",
+        "title": "云应用按量计费，用量数据推送"
       }
     ],
     "VerifyLicense": [

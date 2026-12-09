@@ -3081,7 +3081,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名数组",
+          "document": "<p>域名数组</p>",
           "example": "[\"domain.com\"]",
           "member": "string",
           "name": "DomainList",
@@ -3096,7 +3096,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务 ID",
+          "document": "<p>任务 ID</p>",
           "example": "213",
           "member": "uint64",
           "name": "JobId",
@@ -3105,7 +3105,7 @@
         },
         {
           "disabled": false,
-          "document": "任务详情数组",
+          "document": "<p>任务详情数组</p>",
           "example": "无",
           "member": "DeleteDomainBatchDetail",
           "name": "DetailList",

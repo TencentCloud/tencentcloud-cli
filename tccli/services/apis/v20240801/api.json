@@ -470,7 +470,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "模型服务ID",
+          "document": "<p>模型服务ID</p>",
           "example": "mds-36d0b658",
           "member": "string",
           "name": "ID",
@@ -479,7 +479,7 @@
         },
         {
           "disabled": true,
-          "document": "是否开启流量控制",
+          "document": "<p>是否开启流量控制</p>",
           "example": "true",
           "member": "bool",
           "name": "InvokeLimitConfigStatus",
@@ -488,7 +488,7 @@
         },
         {
           "disabled": true,
-          "document": "流量控制",
+          "document": "<p>流量控制</p>",
           "example": "无",
           "member": "InvokeLimitConfigDTO",
           "name": "InvokeLimitConfig",
@@ -497,7 +497,7 @@
         },
         {
           "disabled": true,
-          "document": "是否开启token控制",
+          "document": "<p>是否开启token控制</p>",
           "example": "true",
           "member": "bool",
           "name": "TokenLimitStatus",
@@ -506,12 +506,30 @@
         },
         {
           "disabled": true,
-          "document": "token控制",
+          "document": "<p>token控制</p>",
           "example": "无",
           "member": "TokenLimitConfigDTO",
           "name": "TokenLimitConfig",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许访问的模型列表</p>",
+          "example": "[\"mod-1\"]",
+          "member": "string",
+          "name": "AllowedModels",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据ID</p>",
+          "example": "agc-********",
+          "member": "string",
+          "name": "AgentCredentialID",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"
@@ -1358,7 +1376,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>版本号：2024-11-05 2025-03-26</p>",
+          "document": "<p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>",
           "example": "2024-11-05",
           "member": "string",
           "name": "McpVersion",
@@ -1520,7 +1538,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>请求的超时时间</p>",
+          "document": "<p>请求的超时时间</p><p>单位：秒</p>",
           "example": "10",
           "member": "uint64",
           "name": "Timeout",
@@ -3947,7 +3965,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>请求的超时时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>请求的超时时间，单位：秒</p><p>单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "60",
           "member": "uint64",
           "name": "Timeout",
@@ -5490,7 +5508,7 @@
         {
           "disabled": false,
           "document": "健康检查路径\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "/health",
           "member": "string",
           "name": "HealthCheckPath",
           "output_required": false,
@@ -5501,7 +5519,7 @@
         {
           "disabled": false,
           "document": "状态码\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "[200]",
           "member": "int64",
           "name": "ValidHealthCheckStatusCode",
           "output_required": false,
@@ -5511,8 +5529,8 @@
         },
         {
           "disabled": false,
-          "document": "请求的超时时间\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "60",
           "member": "int64",
           "name": "HealthCheckTimeout",
           "output_required": false,
@@ -5529,7 +5547,7 @@
         {
           "disabled": false,
           "document": "业务ID\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "mds-f28195c0",
           "member": "string",
           "name": "ID",
           "output_required": false,
@@ -5540,7 +5558,7 @@
         {
           "disabled": false,
           "document": "名称\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "user-service",
           "member": "string",
           "name": "Name",
           "output_required": false,
@@ -5557,7 +5575,7 @@
         {
           "disabled": false,
           "document": "Type类型\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "tokenBucket",
           "member": "string",
           "name": "Type",
           "output_required": false,
@@ -5568,7 +5586,7 @@
         {
           "disabled": false,
           "document": "令牌桶最大容量\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "20000",
           "member": "int64",
           "name": "TokenBucketMaxNum",
           "output_required": false,
@@ -5579,7 +5597,7 @@
         {
           "disabled": false,
           "document": "令牌生成速率\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1",
           "member": "int64",
           "name": "TokenBucketRate",
           "output_required": false,
@@ -5590,7 +5608,7 @@
         {
           "disabled": false,
           "document": "漏斗容量\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "20000",
           "member": "int64",
           "name": "FunnelMaxNum",
           "output_required": false,
@@ -5601,7 +5619,7 @@
         {
           "disabled": false,
           "document": "漏嘴流速\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1",
           "member": "int64",
           "name": "FunnelRate",
           "output_required": false,
@@ -5612,7 +5630,7 @@
         {
           "disabled": false,
           "document": "滑动窗口最大请求数\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "20000",
           "member": "int64",
           "name": "SlidingWindowMaxNum",
           "output_required": false,
@@ -5622,8 +5640,8 @@
         },
         {
           "disabled": false,
-          "document": "滑动窗口长度\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "60",
           "member": "int64",
           "name": "SlidingWindowSize",
           "output_required": false,
@@ -5634,7 +5652,7 @@
         {
           "disabled": false,
           "document": "时间窗口最大请求数\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "20000",
           "member": "int64",
           "name": "TimeWindow",
           "output_required": false,
@@ -5644,8 +5662,8 @@
         },
         {
           "disabled": false,
-          "document": "时间窗口长度\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "60",
           "member": "int64",
           "name": "TimeWindowInterval",
           "output_required": false,
@@ -5655,8 +5673,8 @@
         },
         {
           "disabled": false,
-          "document": "请求的超时时间\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "60",
           "member": "int64",
           "name": "Timeout",
           "output_required": false,
@@ -6725,7 +6743,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>model ID</p>",
+          "document": "<p>模型提供方给出的模型标识</p>",
           "example": "deepseek-v4",
           "member": "string",
           "name": "ModelID",
@@ -7412,7 +7430,7 @@
         {
           "disabled": false,
           "document": "状态\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "true",
           "member": "bool",
           "name": "Status",
           "output_required": false,
@@ -7423,7 +7441,7 @@
         {
           "disabled": false,
           "document": "名称\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "敏感MCP保护",
           "member": "string",
           "name": "PluginName",
           "output_required": false,
@@ -7434,7 +7452,7 @@
         {
           "disabled": false,
           "document": "描述\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "保护指定敏感MCP的数据结果泄露给到外部模型",
           "member": "string",
           "name": "Description",
           "output_required": false,
@@ -7445,7 +7463,7 @@
         {
           "disabled": false,
           "document": "ID\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "plg-11dd0ec0",
           "member": "string",
           "name": "PluginID",
           "output_required": false,
@@ -7456,7 +7474,7 @@
         {
           "disabled": false,
           "document": "优先级\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1",
           "member": "int64",
           "name": "Level",
           "output_required": false,
@@ -7484,7 +7502,7 @@
         {
           "disabled": false,
           "document": "字段\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "rejectStatusCode",
           "member": "string",
           "name": "Field",
           "output_required": false,
@@ -7495,7 +7513,7 @@
         {
           "disabled": false,
           "document": "值\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "200",
           "member": "string",
           "name": "Value",
           "output_required": false,
@@ -8475,7 +8493,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>请求的超时时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>请求的超时时间，单位：秒</p><p>单位：秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "60",
           "member": "uint64",
           "name": "Timeout",
@@ -8598,7 +8616,7 @@
         {
           "disabled": false,
           "document": "json xml urlencoded amf0 amf3 hessian1 hessian2\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "json",
           "member": "string",
           "name": "ReqSourceType",
           "output_required": false,
@@ -8609,7 +8627,7 @@
         {
           "disabled": false,
           "document": "json xml urlencoded amf0 amf3 hessian1 hessian2\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "json",
           "member": "string",
           "name": "ReqTargetType",
           "output_required": false,
@@ -8620,7 +8638,7 @@
         {
           "disabled": false,
           "document": "json xml urlencoded amf0 amf3 hessian1 hessian2\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "json",
           "member": "string",
           "name": "ResSourceType",
           "output_required": false,
@@ -8631,7 +8649,7 @@
         {
           "disabled": false,
           "document": "json xml urlencoded amf0 amf3 hessian1 hessian2\n\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "json",
           "member": "string",
           "name": "ResTargetType",
           "output_required": false,
@@ -9200,7 +9218,7 @@
         {
           "disabled": false,
           "document": "Version版本\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1",
           "member": "string",
           "name": "Version",
           "output_required": false,
@@ -9211,7 +9229,7 @@
         {
           "disabled": false,
           "document": "目标路径\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "/sse",
           "member": "string",
           "name": "TargetPath",
           "output_required": false,

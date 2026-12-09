@@ -63,6 +63,13 @@
       "output": "CreateAuthDomainResponse",
       "status": "online"
     },
+    "CreateAuthUser": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户",
+      "input": "CreateAuthUserRequest",
+      "name": "创建认证用户",
+      "output": "CreateAuthUserResponse",
+      "status": "online"
+    },
     "CreateBillDeal": {
       "document": "创建云开发产品计费订单，用于以下几种场景：\n1. 购买云开发环境\n2. 续费云开发环境\n3. 变更云开发环境套餐\n4. 购买云开发资源包\n5. 购买云开发大促包\n\n该接口支持下单并支付(CreateAndPay=true时)，此时会自动在腾讯云账户中扣除余额（余额不足会下单失败）。\n该接口支持自动扣除代金券（AutoVoucher=true时），符合条件的代金券会被自动扣除。",
       "input": "CreateBillDealRequest",
@@ -75,6 +82,13 @@
       "input": "CreateCloudAppRequest",
       "name": "创建云应用",
       "output": "CreateCloudAppResponse",
+      "status": "online"
+    },
+    "CreateCustomAuthProvider": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。\n注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。",
+      "input": "CreateCustomAuthProviderRequest",
+      "name": "创建自定义OAuth Provider",
+      "output": "CreateCustomAuthProviderResponse",
       "status": "online"
     },
     "CreateCustomLoginKey": {
@@ -182,6 +196,13 @@
       "output": "DeleteAuthDomainResponse",
       "status": "online"
     },
+    "DeleteAuthUser": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除",
+      "input": "DeleteAuthUserRequest",
+      "name": "删除认证用户",
+      "output": "DeleteAuthUserResponse",
+      "status": "online"
+    },
     "DeleteCloudApp": {
       "document": "删除云应用服务",
       "input": "DeleteCloudAppRequest",
@@ -194,6 +215,13 @@
       "input": "DeleteCloudAppVersionRequest",
       "name": "删除云应用服务版本",
       "output": "DeleteCloudAppVersionResponse",
+      "status": "online"
+    },
+    "DeleteCustomAuthProvider": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。\n注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。",
+      "input": "DeleteCustomAuthProviderRequest",
+      "name": "删除自定义OAuth Provider",
+      "output": "DeleteCustomAuthProviderResponse",
       "status": "online"
     },
     "DeleteFunction": {
@@ -252,11 +280,32 @@
       "output": "DescribeApiKeyListResponse",
       "status": "online"
     },
+    "DescribeAuthConfig": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)",
+      "input": "DescribeAuthConfigRequest",
+      "name": "查询Auth配置",
+      "output": "DescribeAuthConfigResponse",
+      "status": "online"
+    },
     "DescribeAuthDomains": {
       "document": "本接口用于获取当前环境的安全域名列表。\n云开发会校验网页应用请求的来源域名，您需要将来源域名加入到WEB安全域名列表中。\n可以通过接口 [CreateAuthDomain](https://cloud.tencent.com/document/product/876/42764) 增加安全域名。",
       "input": "DescribeAuthDomainsRequest",
       "name": "获取安全域名列表",
       "output": "DescribeAuthDomainsResponse",
+      "status": "online"
+    },
+    "DescribeAuthUser": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象",
+      "input": "DescribeAuthUserRequest",
+      "name": "查询认证用户详情",
+      "output": "DescribeAuthUserResponse",
+      "status": "online"
+    },
+    "DescribeAuthUsers": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景",
+      "input": "DescribeAuthUsersRequest",
+      "name": "查询认证用户列表",
+      "output": "DescribeAuthUsersResponse",
       "status": "online"
     },
     "DescribeBaasPackageList": {
@@ -362,6 +411,20 @@
       "input": "DescribeCurveDataRequest",
       "name": "查询环境监控曲线",
       "output": "DescribeCurveDataResponse",
+      "status": "online"
+    },
+    "DescribeCustomAuthProvider": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情",
+      "input": "DescribeCustomAuthProviderRequest",
+      "name": "查询自定义OAuth Provider",
+      "output": "DescribeCustomAuthProviderResponse",
+      "status": "online"
+    },
+    "DescribeCustomAuthProviders": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。\n注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。",
+      "input": "DescribeCustomAuthProvidersRequest",
+      "name": "列出自定义OAuth Providers",
+      "output": "DescribeCustomAuthProvidersResponse",
       "status": "online"
     },
     "DescribeDatabaseACL": {
@@ -672,6 +735,27 @@
       "output": "ModifyAIModelStatusResponse",
       "status": "online"
     },
+    "ModifyAuthConfig": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)",
+      "input": "ModifyAuthConfigRequest",
+      "name": "修改Auth配置",
+      "output": "ModifyAuthConfigResponse",
+      "status": "online"
+    },
+    "ModifyAuthEmailTemplate": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板",
+      "input": "ModifyAuthEmailTemplateRequest",
+      "name": "恢复默认邮件模板",
+      "output": "ModifyAuthEmailTemplateResponse",
+      "status": "online"
+    },
+    "ModifyAuthUser": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封",
+      "input": "ModifyAuthUserRequest",
+      "name": "更新认证用户",
+      "output": "ModifyAuthUserResponse",
+      "status": "online"
+    },
     "ModifyClient": {
       "document": "修改客户端配置。采用增量更新策略，仅更新请求中传入的非空字段，未传入的字段保持原值不变。支持修改客户端基本信息（名称、图标、描述、主页地址）、安全域名、允许的 Scope 列表、Token 有效期、会话控制策略及启用状态等配置。\nId、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户端 ID 等于环境 ID 且客户端尚未创建时，将自动创建默认客户端配置。",
       "input": "ModifyClientRequest",
@@ -684,6 +768,13 @@
       "input": "ModifyClsTopicRequest",
       "name": "修改日志主题",
       "output": "ModifyClsTopicResponse",
+      "status": "online"
+    },
+    "ModifyCustomAuthProvider": {
+      "document": "[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。\n注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。",
+      "input": "ModifyCustomAuthProviderRequest",
+      "name": "修改自定义OAuth Provider",
+      "output": "ModifyCustomAuthProviderResponse",
       "status": "online"
     },
     "ModifyDatabaseACL": {
@@ -1635,6 +1726,617 @@
       ],
       "type": "object"
     },
+    "AuthConfig": {
+      "document": "认证配置对象",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>启用自定义OAuth Provider</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CustomOauthEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>关闭注册</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "DisableSignup",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许匿名用户</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalAnonymousUsersEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Apple 附加client id。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Apple 的 Web 登录用 Services ID，iOS/macOS 原生「Sign in with Apple」用 App Bundle ID，两者 ID 不同，都需被接受。</p>",
+          "example": "apple-additional-cid-{{runId}},apple-native-cid-{{runId}}",
+          "member": "string",
+          "name": "ExternalAppleAdditionalClientIds",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apple OAuth client id</p>",
+          "example": "apple-cid-{{runId}}",
+          "member": "string",
+          "name": "ExternalAppleClientId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apple 启用开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalAppleEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apple OAuth client secret(敏感)</p>",
+          "example": "******",
+          "member": "string",
+          "name": "ExternalAppleSecret",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用邮箱登录</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalEmailEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用邮箱MagicLink</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalEmailMagicLinkEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用手机号登录</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalPhoneEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许未验证邮箱登录</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "MailerAllowUnverifiedEmailSignIns",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>免邮箱验证</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "MailerAUTOCONFIRM",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮件OTP过期(秒)</p>",
+          "example": "3600",
+          "member": "int64",
+          "name": "MailerOtpExp",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮件OTP长度</p>",
+          "example": "8",
+          "member": "int64",
+          "name": "MailerOtpLength",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全邮箱变更</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "MailerSecureEmailChangeEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>匿名用户请求上限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "RateLimitAnonymousUsers",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每小时发信上限</p>",
+          "example": "30",
+          "member": "int64",
+          "name": "RateLimitEmailSent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每小时OTP上限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "RateLimitOtp",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每小时发短信上限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "RateLimitSmsSent",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>5分钟token refresh上限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "RateLimitTokenRefresh",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>5分钟verify上限</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "RateLimitVerify",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否免短信验证直接确认手机号</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SmsAUTOCONFIRM",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信OTP过期时间(秒)</p>",
+          "example": "3600",
+          "member": "int64",
+          "name": "SmsOtpExp",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信OTP长度</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "SmsOtpLength",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信服务商(twilio/messagebird/textlocal/vonage等)</p>",
+          "example": "tencent",
+          "member": "string",
+          "name": "SmsProvider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>测试用固定OTP(手机号:验证码,多个逗号分隔)</p>",
+          "example": "13800000000=123456",
+          "member": "string",
+          "name": "SmsTestOtp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP管理员邮箱</p>",
+          "example": "noreply-1141@yourdomain.com",
+          "member": "string",
+          "name": "SmtpAdminEmail",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义SMTP头(JSON)</p>",
+          "example": "{\"X-Test-Header\":\"yunapi\"}",
+          "member": "string",
+          "name": "SmtpHeaders",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP主机</p>",
+          "example": "smtp-yunapi-1141.test.com",
+          "member": "string",
+          "name": "SmtpHost",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP日志</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SmtpLoggingEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最短发信间隔(秒)</p>",
+          "example": "120",
+          "member": "int64",
+          "name": "SmtpMaxFrequency",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP密码(敏感)</p>",
+          "example": "passwd-yunapi",
+          "member": "string",
+          "name": "SmtpPass",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP端口</p>",
+          "example": "587",
+          "member": "int64",
+          "name": "SmtpPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>发件人名称</p>",
+          "example": "cloudbase-auth-yunapi",
+          "member": "string",
+          "name": "SmtpSenderName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SMTP用户</p>",
+          "example": "smtpuser",
+          "member": "string",
+          "name": "SmtpUser",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>重定向白名单(CSV)</p>",
+          "example": "https://app.example.com,https://staging.example.com",
+          "member": "string",
+          "name": "UriAllowList",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时需要输入当前密码</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SecurityUpdatePwdCurrentPwd",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许没有电子邮件地址的用户使用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalAppleEmailOptional",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>测试OTP有效期截止时间</p>",
+          "example": "2099-12-31T23:59:59Z",
+          "member": "string",
+          "name": "SmsTestOtpValidUntil",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>BYO短信授权方式(secret_key=自填密钥,默认;assume_role=CAM策略授权,仅腾讯云,发送时按envID取STS临时凭证,无需托管密钥)</p>",
+          "example": "secret_key",
+          "member": "string",
+          "name": "SmsBYOAuthType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>BYO短信 SecretId(阿里云为AccessKey ID;auth_type=secret_key时必填,明文存储可回显)</p>",
+          "example": "AKIDexample{{runId}}",
+          "member": "string",
+          "name": "SmsBYOSecretId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>BYO短信 SecretKey(阿里云为AccessKey Secret;敏感,加密落库,回读掩码)</p>",
+          "example": "******",
+          "member": "string",
+          "name": "SmsBYOSecretKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>BYO短信凭据keyID(凭据管理服务托管密钥的引用,与自填密钥二选一)</p>",
+          "example": "cloudbase-sms-byo-{{runId}}",
+          "member": "string",
+          "name": "SmsBYOCredentialKeyId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云短信 SDK AppId(仅腾讯云;阿里云无需填写)</p>",
+          "example": "1400123456",
+          "member": "string",
+          "name": "SmsBYOSdkAppId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信签名(腾讯云/阿里云通用)</p>",
+          "example": "腾讯云",
+          "member": "string",
+          "name": "SmsBYOSignName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信模板ID(阿里云填模板CODE;模板变量固定为${code})</p>",
+          "example": "SMS_123456789",
+          "member": "string",
+          "name": "SmsBYOTemplateId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信SenderId(可选,仅腾讯云国际/港澳台短信,国内必须为空)</p>",
+          "example": "1400123456",
+          "member": "string",
+          "name": "SmsBYOSenderId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当短信自定义模板含多个占位符时，平台只负责生成验证码值，其余占位符由调用方在此提供。  无需提供验证码对应的占位的值，验证码由云开发平台侧生成。 如果是命名占位的服务商的短信模板，这里的参数按照需要对应的占位的key和value，会按照对应的key和value在发送短信时，填充到模板中。 如果是序号占位的服务商的短信模板，这里的参数不需要key, 只需要填写对应的value, 会按照填写的顺序依次填充到模板中。</p><p>参数格式：必须是json类型的字符串</p>",
+          "example": "[{\\\"key\\\":\\\"name\\\",\\\"value\\\":\\\"登录验证\\\"}]",
+          "member": "string",
+          "name": "SmsBYOTemplateExtendParam",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>短信验证码发送通道类型。</p><p>枚举值：</p><ul><li>template： 自定义短信模板配置，需要配置对应的短信服务商使用<br>腾讯云 · 凭据管理服务托管（keyID(云开发平台-扩展功能-授权管理界面获取， 如果不填会默认创建一个key) + ak/sk）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;secret_key&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;,<br>  &quot;SmsBYOCredentialKeyId&quot;: &quot;smsLoginKey_tencent_cn&quot;,<br>  &quot;SmsBYOSecretId&quot;: &quot;AKID-xxx&quot;,<br>  &quot;SmsBYOSecretKey&quot;: &quot;sk-xxx&quot;<br>}<br>腾讯云 · CAM 策略授权（仅限同一个uin账号下）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;assume_role&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;<br>}</li><li>function： 使用云函数作为短信发送通道，需配合 CloudFunction 参数使用</li></ul>",
+          "example": "template",
+          "member": "string",
+          "name": "SmsBYOType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>发送验证码的云函数名，当前仅支持 SendVerificationCode。</p><p>函数入参：</p><ul><li>Mobile：字符串（手机号，连续 E.164 格式，如 +8613800000000）</li><li>VerificationCode：字符串（验证码，如 123456）</li></ul><p>函数返回值：</p><ul><li>ErrorCode：int（0 表示成功，非 0 表示失败）</li><li>ErrorMessage：字符串（ErrorCode 非 0 时返回错误信息）</li></ul>",
+          "example": "SendVerificationCode",
+          "member": "string",
+          "name": "SmsBYOFunctionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Google 登录总开关。默认 false。关闭后 /authorize?provider=google 与 signInWithIdToken（google issuer）均不可用</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ExternalGoogleEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Google Cloud Console 创建的 OAuth Client ID（通常是 xxx.apps.googleusercontent.com）。</p>",
+          "example": "**3********************.googleusercontent.com",
+          "member": "string",
+          "name": "ExternalGoogleClientId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Google Client Id对应的Client Secret（GOCSPX- 前缀）。</p>",
+          "example": "****",
+          "member": "string",
+          "name": "ExternalGoogleSecret",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Google附加的Client ID。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Web / iOS / Android 在 Google Cloud Console 是三个独立 OAuth Client，client_id 各不相同。原生端用 Google SDK 登录拿到的 id_token，其 aud 是平台自己的 client_id，不是 Web 端的。不配则报 Unacceptable audience in id_token。</p>",
+          "example": "***4*******ios.apps.googleusercontent.com,**3*5******android.apps.googleusercontent.com",
+          "member": "string",
+          "name": "ExternalGoogleAdditionalClientIds",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Google跳过 OIDC id_token 的 nonce 校验。默认 false。仅当第三方端自身不回传 nonce 时才开，开启会削弱重放防护，生产不建议</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ExternalGoogleSkipNonceCheck",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "AuthDomain": {
       "document": "合法域名",
       "members": [
@@ -1696,6 +2398,247 @@
           "name": "UpdateTime",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AuthIdentity": {
+      "document": "第三方Identity",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>identity 记录自身的唯一 Id</p>",
+          "example": "edf797c2-4d6a-4d77-9718-a6d6f4be6d29",
+          "member": "string",
+          "name": "IdentityId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Identity ID</p>",
+          "example": "37f014b5-f80e-44f8-bde1-39c657687188",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户UUID</p>",
+          "example": "37f014b5-f80e-44f8-bde1-39c657687188",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>提供商</p>",
+          "example": "email",
+          "member": "string",
+          "name": "Provider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Identity数据。因云API不支持对象类型，返回为 JSON 字符串</p>",
+          "example": "{\"email_verified\":false,\"phone\":\"86169****3739\",\"phone_verified\":false,\"sub\":\"f4733a9f-7378-4894-b2b0-8879776a9569\"}",
+          "member": "string",
+          "name": "IdentityData",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱</p>",
+          "example": "alice@example.com",
+          "member": "string",
+          "name": "Email",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-21T06:33:13Z",
+          "member": "datetime_iso",
+          "name": "LastSignInAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-21T06:33:13Z",
+          "member": "datetime_iso",
+          "name": "CreatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-21T06:31:37Z",
+          "member": "datetime_iso",
+          "name": "UpdatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AuthUser": {
+      "document": "认证用户对象",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户UUID</p>",
+          "example": "6f88ab12-3c4d-5e6f-7g8h-9c4b1a2b3c4d",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AUD</p>",
+          "example": "authenticated",
+          "member": "string",
+          "name": "AUD",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>角色，默认authenticated</p>",
+          "example": "authenticated",
+          "member": "string",
+          "name": "Role",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱</p>",
+          "example": "alice@example.com",
+          "member": "string",
+          "name": "Email",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱确认时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-07-29T09:00:00Z",
+          "member": "datetime_iso",
+          "name": "EmailConfirmedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机号</p>",
+          "example": "8616959203739",
+          "member": "string",
+          "name": "Phone",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机确认时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-21T06:31:37Z",
+          "member": "datetime_iso",
+          "name": "PhoneConfirmedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户首次确认时间</p>",
+          "example": "2026-08-21T06:31:37Z",
+          "member": "datetime_iso",
+          "name": "ConfirmedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>",
+          "example": "{\"provider\":\"email\",\"providers\":[\"email\"]}",
+          "member": "string",
+          "name": "AppMetadata",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>",
+          "example": "{\"username\":\"alice\"}",
+          "member": "string",
+          "name": "UserMetadata",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-07-29T09:00:00Z",
+          "member": "datetime_iso",
+          "name": "CreatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-07-29T09:00:00Z",
+          "member": "datetime_iso",
+          "name": "UpdatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>",
+          "example": "无",
+          "member": "AuthIdentity",
+          "name": "Identities",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -3260,6 +4203,106 @@
       ],
       "type": "object"
     },
+    "CreateAuthUserRequest": {
+      "document": "CreateAuthUser请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test*****************50c5d",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱。Email/Phone 至少填一个。最大 320 字符。</p>",
+          "example": "yun*********************est.com",
+          "member": "string",
+          "name": "Email",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机号。Email/Phone 至少填一个。最大 32 字符。</p>",
+          "example": "+86169****3739",
+          "member": "string",
+          "name": "Phone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码(不传即不设置；显式传空串=设置空密码)。最大 128 字符。</p>",
+          "example": "P@ssword1234!",
+          "member": "string",
+          "name": "Password",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>免验证直接标记邮箱已确认</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EmailConfirm",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>免验证直接标记手机已确认</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "PhoneConfirm",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>",
+          "example": "{\"username\": \"yu*******er\", \"scene\": \"create\"}",
+          "member": "string",
+          "name": "UserMetadata",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>",
+          "example": "{\"tier\": \"gold\"}",
+          "member": "string",
+          "name": "AppMetadata",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAuthUserResponse": {
+      "document": "CreateAuthUser返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建后的用户对象</p>",
+          "example": "无",
+          "member": "AuthUser",
+          "name": "User",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateBillDealRequest": {
       "document": "CreateBillDeal请求参数结构体",
       "members": [
@@ -3639,6 +4682,250 @@
           "name": "ServiceName",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCustomAuthProviderRequest": {
+      "document": "CreateCustomAuthProvider请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test002-********z449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>",
+          "example": "oauth2",
+          "member": "string",
+          "name": "ProviderType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。<br>SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>",
+          "example": "custom:yunapi-1604",
+          "member": "string",
+          "name": "Identifier",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名。最大 128 字符。</p>",
+          "example": "YunAPI OAuth2 Provider",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth client id</p>",
+          "example": "yunapi-client-id",
+          "member": "string",
+          "name": "ClientId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth client secret(明文传入，服务端加密落库；响应中永不出现)。最大 512 字符。</p>",
+          "example": "yunapi-client-secret-plain",
+          "member": "string",
+          "name": "ClientSecret",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC多audience。最多支持 100 个。</p>",
+          "example": "[\"oauth2-client-id\"]",
+          "member": "string",
+          "name": "AcceptableClientIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求scope</p>",
+          "example": "[\"openid\"]",
+          "member": "string",
+          "name": "Scopes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>",
+          "example": "{\"email\":\"$.email\",\"name\":\"$.name\",\"avatar_url\":\"$.picture\"}",
+          "member": "string",
+          "name": "AttributeMapping",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>",
+          "example": "[\"groups\"]",
+          "member": "string",
+          "name": "CustomClaimsAllowList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>",
+          "example": "{\"prompt\":\"consent\",\"access_type\":\"offline\"}",
+          "member": "string",
+          "name": "AuthorizationParams",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启停开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许不返回email</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EmailOptional",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Issuer(仅oidc)。最大 512 字符。</p>",
+          "example": "https://idp.corp.com",
+          "member": "string",
+          "name": "Issuer",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>",
+          "example": "https://idp.corp.com/.well-known/openid-configuration",
+          "member": "string",
+          "name": "DiscoveryUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过nonce校验(仅oidc)</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipNonceCheck",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>授权端点(仅oauth2)。最大 1024 字符。</p>",
+          "example": "https://example.com/oauth/authorize",
+          "member": "string",
+          "name": "AuthorizationUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token端点(仅oauth2)</p>",
+          "example": "https://example.com/oauth/token",
+          "member": "string",
+          "name": "TokenUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户信息查询端点</p>",
+          "example": "https://example.com/oauth/userinfo",
+          "member": "string",
+          "name": "UserInfoUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>JWKS URI(仅oauth2)。最大 1024 字符。</p>",
+          "example": "https://example.com/oauth/jwks",
+          "member": "string",
+          "name": "JwksUri",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>",
+          "example": "<md:EntityDescriptor...</md:EntityDescriptor>",
+          "member": "string",
+          "name": "MetadataXml",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>",
+          "example": "https://idp.corp.example.com/saml/metadata.xml",
+          "member": "string",
+          "name": "MetadataUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>",
+          "example": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+          "member": "string",
+          "name": "NameIdFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>",
+          "example": "user",
+          "member": "string",
+          "name": "NameAttribute",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCustomAuthProviderResponse": {
+      "document": "CreateCustomAuthProvider返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建后的Provider</p>",
+          "example": "无",
+          "member": "CustomAuthProvider",
+          "name": "Provider",
+          "output_required": true,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -4725,6 +6012,232 @@
       ],
       "type": "object"
     },
+    "CustomAuthProvider": {
+      "document": "自定义OAuth Provider",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Provider主键(UUID)</p>",
+          "example": "0f9c-...-ab21",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Provider标识(以custom:开头)</p>",
+          "example": "custom:corp-idp",
+          "member": "string",
+          "name": "Identifier",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>",
+          "example": "oidc",
+          "member": "string",
+          "name": "ProviderType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名</p>",
+          "example": "Corp IdP",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth client id</p>",
+          "example": "app-123",
+          "member": "string",
+          "name": "ClientId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC多audience。最多支持 100 个。</p>",
+          "example": "[\"oauth2-client-id-v2\"]",
+          "member": "string",
+          "name": "AcceptableClientIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求scope</p>",
+          "example": "[\"openid\"]",
+          "member": "string",
+          "name": "Scopes",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>",
+          "example": "{\"avatar_url\":\"$.picture\",\"email\":\"$.email\",\"name\":\"$.displayName\"}",
+          "member": "string",
+          "name": "AttributeMapping",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>",
+          "example": "{\"access_type\":\"offline\",\"prompt\":\"login\"}",
+          "member": "string",
+          "name": "AuthorizationParams",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启停开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许不返回email</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EmailOptional",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Issuer(仅oidc)</p>",
+          "example": "https://idp.corp.com",
+          "member": "string",
+          "name": "Issuer",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Discovery URL(仅oidc)</p>",
+          "example": "https://idp.corp.com/.well-known/openid-configuration",
+          "member": "string",
+          "name": "DiscoveryUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过nonce校验(仅oidc)</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipNonceCheck",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>授权端点(仅oauth2)</p>",
+          "example": "https://example.com/oauth/authorize-v2",
+          "member": "string",
+          "name": "AuthorizationUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token端点(仅oauth2)</p>",
+          "example": "https://example.com/oauth/token-v2",
+          "member": "string",
+          "name": "TokenUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询用户端点</p>",
+          "example": "https://example.com/oauth/userinfo-v2",
+          "member": "string",
+          "name": "UserInfoUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>JWKS URI(仅oauth2)</p>",
+          "example": "https://example.com/oauth/jwks-v2",
+          "member": "string",
+          "name": "JwksUri",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-07-29T09:00:00Z",
+          "member": "datetime_iso",
+          "name": "CreatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-07-29T09:00:00Z",
+          "member": "datetime_iso",
+          "name": "UpdatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SAML 协议的专属配置对象，即该身份源对接的 IdP 元数据与断言解析规则。仅当身份源类型为 SAML（ProviderType=saml）时返回；OAuth/OIDC、CAS 身份源的响应中不含该字段</p>",
+          "example": "无",
+          "member": "CustomSamlProvider",
+          "name": "Saml",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可选，CAS 专属，ProviderType=cas 时生效。<br>CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>",
+          "example": "user",
+          "member": "string",
+          "name": "NameAttribute",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "CustomLogConfig": {
       "document": "安全网关自定义日志配置",
       "members": [
@@ -4789,6 +6302,67 @@
           "example": "topicId",
           "member": "string",
           "name": "LogTopicId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CustomSamlProvider": {
+      "document": "自定义saml身份源配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>IdP 断言里的属性 → 本地用户元数据的映射规则。<br>注意：未配置时，返回里没有这个键——此时登录后用户拿不到任何属性，只有 NameID 作为标识（通常表现为没有邮箱/姓名）。</p>",
+          "example": "{\"email\": \"email\", \"name\": \"name\"}",
+          "member": "string",
+          "name": "AttributeMapping",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>从 IdP 元数据里解析出的 entityID，是 IdP 在全球唯一的身份标识，SP 用它校验收到的断言确实来自该 IdP（签发者校验），也用于标识元数据归属。<br>注意：修改 metadata 时 EntityID 必须和已注册的一致，否则会校验不通过报错。</p>",
+          "example": "https://xxx.authing.cn",
+          "member": "string",
+          "name": "EntityId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 的 SAML 元数据 XML 落库内容，里面包含 SSO 跳转地址（SingleSignOnService）、绑定方式（HTTP-POST/HTTP-Redirect）、签名证书（X509Certificate）等，是每次登录发断言验证的实际依据。</p><p>场景与注意：<br>用 MetadataUrl 创建时，服务端会拉取并存成 MetadataXml，所以返回里两个都有值；<br>只传 XML 不传 URL 的场景有过期风险：IdP 证书过期前必须人工重新上传 XML，否则登录会失败。</p>",
+          "example": "<md:EntityDescriptor ....../md:EntityDescriptor>",
+          "member": "string",
+          "name": "MetadataXml",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SP 发 AuthnRequest 时要求的 NameIDPolicy.Format，决定 IdP 用什么形式返回用户主体标识。<br>示例值：<br>不传，运行时按 SP 默认的 persistent 处理；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress — 主体即邮箱（会被转小写并回填 email）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent — 稳定不透明 ID（如 UUID）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:transient — 每次都变（不要用于生产，无法识别用户）；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified — 由 IdP 决定；</p>",
+          "example": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+          "member": "string",
+          "name": "NameIdFormat",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 元数据的 HTTPS 来源地址，是「自维护」选项。<br>场景与优势：登录时（ACS 阶段）若判定元数据已陈旧（IsSAMLMetadataStale），服务端会自动重新拉取并更新 MetadataXml——IdP 轮换证书时无需人工介入。</p>",
+          "example": "https://sso.corp-a.com/realms/corp-a/protocol/saml/descriptor",
+          "member": "string",
+          "name": "MetadataUrl",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -5043,6 +6617,80 @@
       ],
       "type": "object"
     },
+    "DeleteAuthUserRequest": {
+      "document": "DeleteAuthUser请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "postgresqltest-env0001aaaa0001",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单个用户UUID(与Ids二选一)</p>",
+          "example": "1a0cd221-de93-4507-9758-fea55dfd8f9a",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>批量用户UUID(与Id二选一)。最多支持 100 个。</p>",
+          "example": "[\"uuid-1\",\"uuid-2\"]",
+          "member": "string",
+          "name": "Ids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否软删除(保留用户行，清凭证)</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ShouldSoftDelete",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteAuthUserResponse": {
+      "document": "DeleteAuthUser返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>成功删除数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "SuccessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "FailedCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteCloudAppRequest": {
       "document": "DeleteCloudApp请求参数结构体",
       "members": [
@@ -5153,6 +6801,51 @@
           "type": "bool",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCustomAuthProviderRequest": {
+      "document": "DeleteCustomAuthProvider请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "postgresqltest-env0001aaaa0001",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Provider标识(custom:开头)。最大 128 字符。</p>",
+          "example": "custom:corp-idp",
+          "member": "string",
+          "name": "Identifier",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型。SAML / CAS 删除时必须带 Type, 否则会按照其他类型删除，导致删除失败报错。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul><p>默认值：oauth2</p>",
+          "example": "oauth2",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCustomAuthProviderResponse": {
+      "document": "DeleteCustomAuthProvider返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -5580,6 +7273,53 @@
       ],
       "type": "object"
     },
+    "DescribeAuthConfigRequest": {
+      "document": "DescribeAuthConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test002-**********49d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAuthConfigResponse": {
+      "document": "DescribeAuthConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>认证配置对象;敏感字段回读为<strong>**</strong>。字段详见 AuthConfig 数据结构。</p>",
+          "example": "无",
+          "member": "AuthConfig",
+          "name": "Config",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前配置版本号(用于乐观锁)</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Version",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeAuthDomainsRequest": {
       "document": "DescribeAuthDomains请求参数结构体",
       "members": [
@@ -5606,6 +7346,126 @@
           "name": "Domains",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAuthUserRequest": {
+      "document": "DescribeAuthUser请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test****d***n*******d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户UUID</p>",
+          "example": "f4733a9f-7378-4894-b2b0-8879776a9569",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAuthUserResponse": {
+      "document": "DescribeAuthUser返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户对象</p>",
+          "example": "无",
+          "member": "AuthUser",
+          "name": "User",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAuthUsersRequest": {
+      "document": "DescribeAuthUsers请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test002-d5gqncfvz449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页码，从 1 开始。不传默认为 1，最小值为 1。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页条数。不传默认为 50，取值范围 1~1000。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模糊匹配串，命中邮箱(email LIKE '%Filter%')或用户资料中的全名(user_metadata.full_name ILIKE '%Filter%')。不传则不过滤。</p>",
+          "example": "no-such-user-zzz",
+          "member": "string",
+          "name": "Filter",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAuthUsersResponse": {
+      "document": "DescribeAuthUsers返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户列表</p>",
+          "example": "无",
+          "member": "AuthUser",
+          "name": "UserSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -7231,15 +9091,6 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>",
-          "example": "[\"FLEXDB\"]",
-          "member": "string",
-          "name": "Modules",
-          "required": true,
-          "type": "list"
-        },
-        {
-          "disabled": false,
           "document": "<p>开始日期</p>",
           "example": "2026-02-01",
           "member": "string",
@@ -7273,6 +9124,15 @@
           "name": "EnvId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>TCB_CI： TCB构建</li><li>StableIP： 固定IP</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>",
+          "example": "[\"FLEXDB\"]",
+          "member": "string",
+          "name": "Modules",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -7552,6 +9412,107 @@
           "name": "Statistics",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomAuthProviderRequest": {
+      "document": "DescribeCustomAuthProvider请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "po********test-env**********01",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Provider标识(custom:开头)。最大 128 字符。</p>",
+          "example": "custom:corp-idp",
+          "member": "string",
+          "name": "Identifier",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型。SAML / CAS 时必须带 Type。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>",
+          "example": "oauth2",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomAuthProviderResponse": {
+      "document": "DescribeCustomAuthProvider返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Provider详情</p>",
+          "example": "无",
+          "member": "CustomAuthProvider",
+          "name": "Provider",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomAuthProvidersRequest": {
+      "document": "DescribeCustomAuthProviders请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test*********cfvz449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型。SAML / CAS 时必须带 Type。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>",
+          "example": "oidc",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomAuthProvidersResponse": {
+      "document": "DescribeCustomAuthProviders返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Provider列表</p>",
+          "example": "无",
+          "member": "CustomAuthProvider",
+          "name": "Providers",
+          "output_required": true,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -8703,15 +10664,6 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>",
-          "example": "[\"PostgreSQL\"]",
-          "member": "string",
-          "name": "Modules",
-          "required": true,
-          "type": "list"
-        },
-        {
-          "disabled": false,
           "document": "<p>开始日期</p><p>参数格式：YYYY-MM-DD</p>",
           "example": "2026-09-11",
           "member": "string",
@@ -8745,6 +10697,15 @@
           "name": "PlatformId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>",
+          "example": "[\"PostgreSQL\"]",
+          "member": "string",
+          "name": "Modules",
+          "required": false,
+          "type": "list"
         },
         {
           "disabled": false,
@@ -12139,7 +14100,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>参数名列表</p><p>入参限制：最多 30 项，单项 1~128 字节</p>",
+          "document": "<p>参数名列表</p><p>入参限制：最多 100 项，单项 1～128 字节，仅支持大小写字母、数字、下划线（_）和连字符（-）</p>",
           "example": "[\"y\"]",
           "member": "string",
           "name": "QueryStringValues",
@@ -12625,7 +14586,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>",
+          "document": "<p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>",
           "example": "无",
           "member": "HTTPServiceSecuritySet",
           "name": "Security",
@@ -13067,7 +15028,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>",
+          "document": "<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 100 条</p>",
           "example": "[\"jpg\"]",
           "member": "string",
           "name": "Values",
@@ -13156,8 +15117,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>",
-          "example": "CLIENT_IP",
+          "document": "<p>Target 匹配对象，BASIC Target：仅支持 CLIENT_IP、REFERER、UA，其他 Target 仅用于 PRECISE</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法，仅支持 EQ、NE</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP。仅支持 EQ、NE；Values仅支持 IPv4 单 IP 或 IPv4 CIDR，不支持 IPv6</li><li>REFERER： Referer 请求头原始值，协议参与匹配；EQ/NE 按完整字符串匹配，HTTP/HTTPS 需分别配置</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>",
+          "example": "UA",
           "member": "string",
           "name": "Target",
           "output_required": false,
@@ -13167,7 +15128,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>",
+          "document": "<p>Key 自定义请求头名称，仅 Target=HEADER 时必填，其他 Target 不得填写。长度为 1～64 字节，仅支持大小写英文字母、数字及以下字符：!、#、%、*、+、-、.、^、_、~</p>",
           "example": "X-Client-Tag",
           "member": "string",
           "name": "Key",
@@ -13179,7 +15140,7 @@
         {
           "disabled": false,
           "document": "<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>",
-          "example": "EXACT",
+          "example": "EQ",
           "member": "string",
           "name": "MatchType",
           "output_required": false,
@@ -13189,8 +15150,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>",
-          "example": "[\"1.1.1.1\"]",
+          "document": "<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：Values 内任一命中即认为条件成立（OR 语义）。单项 1～1024 字节，最多 100 条。EQ、NE、WILDCARD_MATCH、WILDCARD_NOT_MATCH 至少传 1 项；EMPTY、NOT_EMPTY、EXISTS、NOT_EXISTS 不得传 Values。</p>",
+          "example": "[\"https://www.example.com/docs/guide?page=1\"]",
           "member": "string",
           "name": "Values",
           "output_required": false,
@@ -13202,11 +15163,11 @@
       "usage": "both"
     },
     "HTTPServiceSecuritySet": {
-      "document": "HTTPServiceSecuritySet 安全防控配置（域名维度）。\n承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。\n仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。",
+      "document": "HTTPServiceSecuritySet 安全防控配置（域名维度）。仅支持自定义域名。\nBASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件。\n规则优先级说明：仅 PRECISE 支持 Priority，数值越小优先级越高，未设置按 0 处理；同优先级按 OBSERVE → ALLOW → DENY 顺序评估。OBSERVE 命中后继续评估，ALLOW/DENY 命中后终止。",
       "members": [
         {
           "disabled": false,
-          "document": "<p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>",
+          "document": "<p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>",
           "example": "无",
           "member": "HTTPServiceSecurityRule",
           "name": "Rules",
@@ -14735,6 +16696,196 @@
       ],
       "type": "object"
     },
+    "ModifyAuthConfigRequest": {
+      "document": "ModifyAuthConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test***-d5*************a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>认证配置对象(扁平PascalCase键,PATCH语义)。字段详见 AuthConfig 数据结构。</p>",
+          "example": "无",
+          "member": "AuthConfig",
+          "name": "Config",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAuthConfigResponse": {
+      "document": "ModifyAuthConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAuthEmailTemplateRequest": {
+      "document": "ModifyAuthEmailTemplate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "gqtest002-d5gqncfvz449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板枚举：invite/confirmation/recovery/email_change/magic_link/reauthentication。最大 256 字符。</p>",
+          "example": "confirmation",
+          "member": "string",
+          "name": "Template",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAuthEmailTemplateResponse": {
+      "document": "ModifyAuthEmailTemplate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAuthUserRequest": {
+      "document": "ModifyAuthUser请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "gqtest002-d5gqncfvz449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户UUID</p>",
+          "example": "f4733a9f-7378-4894-b2b0-8879776a9569",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱(可选)</p>",
+          "example": "yunapi-u-alt-1786959203723@test.com",
+          "member": "string",
+          "name": "Email",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机号(可选)</p>",
+          "example": "8616959203739",
+          "member": "string",
+          "name": "Phone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码(可选)</p>",
+          "example": "P@ssword1234!",
+          "member": "string",
+          "name": "Password",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>直接标记邮箱已确认</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EmailConfirm",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>直接标记手机已确认</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "PhoneConfirm",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>",
+          "example": "{\"provider\":\"phone\",\"providers\":[\"phone\"]}",
+          "member": "string",
+          "name": "UserMetadata",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>",
+          "example": "{\"provider\":\"phone\",\"providers\":[\"phone\"]}",
+          "member": "string",
+          "name": "AppMetadata",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>封禁时长：&quot;876000h&quot;=永久封禁；&quot;none&quot;=解封。最大 32 字符。</p>",
+          "example": "none",
+          "member": "string",
+          "name": "BanDuration",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAuthUserResponse": {
+      "document": "ModifyAuthUser返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>更新后的用户对象</p>",
+          "example": "无",
+          "member": "AuthUser",
+          "name": "User",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyClientRequest": {
       "document": "ModifyClient请求参数结构体",
       "members": [
@@ -14825,6 +16976,259 @@
     "ModifyClsTopicResponse": {
       "document": "ModifyClsTopic返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCustomAuthProviderRequest": {
+      "document": "ModifyCustomAuthProvider请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境id</p>",
+          "example": "**test002-********z449d42a4",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>",
+          "example": "custom:yunapi-1604",
+          "member": "string",
+          "name": "Identifier",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名。最大 128 字符。</p>",
+          "example": "OAuth2 Full Params Provider (updated)",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth client id</p>",
+          "example": "oauth2-client-id-v2",
+          "member": "string",
+          "name": "ClientId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth client secret(明文；响应中永不出现)。最大 512 字符。</p>",
+          "example": "oauth2-secret-plain-v2",
+          "member": "string",
+          "name": "ClientSecret",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC多audience。最多支持 100 个。</p>",
+          "example": "[\"oauth2-client-id-v2\"]",
+          "member": "string",
+          "name": "AcceptableClientIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求scope</p>",
+          "example": "[\"openid\"]",
+          "member": "string",
+          "name": "Scopes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>PKCEEnabled</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "PKCEEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>",
+          "example": "{\"email\":\"$.email\",\"name\":\"$.displayName\",\"avatar_url\":\"$.picture\"}",
+          "member": "string",
+          "name": "AttributeMapping",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>",
+          "example": "[\"groups\"]",
+          "member": "string",
+          "name": "CustomClaimsAllowList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>",
+          "example": "{\"prompt\":\"login\",\"access_type\":\"offline\"}",
+          "member": "string",
+          "name": "AuthorizationParams",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启停开关</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Enabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许不返回email</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EmailOptional",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Issuer(仅oidc)。最大 512 字符。</p>",
+          "example": "https://example.com/v2",
+          "member": "string",
+          "name": "Issuer",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>",
+          "example": "https://example.com/v2/.well-known/openid-configuration",
+          "member": "string",
+          "name": "DiscoveryUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过nonce校验(仅oidc)</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipNonceCheck",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>授权端点(仅oauth2)。最大 1024 字符。</p>",
+          "example": "https://example.com/oauth/authorize-v2",
+          "member": "string",
+          "name": "AuthorizationUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Token端点(仅oauth2)</p>",
+          "example": "https://example.com/oauth/token-v2",
+          "member": "string",
+          "name": "TokenUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询用户信息端点</p>",
+          "example": "https://example.com/oauth/userinfo-v2",
+          "member": "string",
+          "name": "UserInfoUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>JWKS URI(仅oauth2)。最大 1024 字符。</p>",
+          "example": "https://example.com/oauth/jwks-v2",
+          "member": "string",
+          "name": "JwksUri",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>",
+          "example": "<md:EntityDescriptor...</md:EntityDescriptor>",
+          "member": "string",
+          "name": "MetadataXml",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>",
+          "example": "https://idp.corp.example.com/saml/metadata.xml",
+          "member": "string",
+          "name": "MetadataUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>",
+          "example": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+          "member": "string",
+          "name": "NameIdFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>",
+          "example": "oauth2",
+          "member": "string",
+          "name": "ProviderType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>",
+          "example": "user",
+          "member": "string",
+          "name": "NameAttribute",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCustomAuthProviderResponse": {
+      "document": "ModifyCustomAuthProvider返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改后Provider</p>",
+          "example": "无",
+          "member": "CustomAuthProvider",
+          "name": "Provider",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -16294,7 +18698,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>",
+          "document": "<p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>",
           "example": "DEDICATED",
           "member": "string",
           "name": "TenantType",

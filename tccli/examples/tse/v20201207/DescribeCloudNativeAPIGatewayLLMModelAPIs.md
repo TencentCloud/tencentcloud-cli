@@ -1,6 +1,6 @@
 **Example 1: 查询 LLM 模型 API 列表**
 
-
+查询网关下所有 LLM 模型 API，支持按名称模糊搜索和过滤。
 
 Input: 
 
@@ -45,8 +45,7 @@ Output:
                         "WeightedConfig": [
                             {
                                 "ModelServiceId": "5168ae1f1ba440e396251a95ea61e4e9",
-                                "Weight": 30,
-                                "StandardModelName": "claude-haiku-4-5"
+                                "Weight": 30
                             }
                         ]
                     },
@@ -80,33 +79,12 @@ Output:
                             "PrincipalName": "deep-sk"
                         }
                     ],
-                    "StripPath": true,
-                    "ConsumerDirectModelScopes": [
-                        {
-                            "PrincipalId": "consumer-example",
-                            "PrincipalName": "示例消费者",
-                            "ModelScope": {
-                                "ScopeType": "ALLOWLIST",
-                                "AllowList": [
-                                    "claude-haiku-4-5"
-                                ]
-                            },
-                            "EffectiveModelNames": [
-                                "claude-haiku-4-5"
-                            ]
-                        }
-                    ],
-                    "ModelNameRoute": {
-                        "ModelNames": [
-                            "claude-haiku-4-5"
-                        ]
-                    },
-                    "StandardModelName": "claude-haiku-4-5"
+                    "StripPath": true
                 }
             ],
             "TotalCount": 1
         },
-        "RequestId": "bfe6b00c-612d-43d1-99ba-f062eb971a6c"
+        "RequestId": "4d827ae9-c629-42f2-9992-f00c1d83c722"
     }
 }
 ```

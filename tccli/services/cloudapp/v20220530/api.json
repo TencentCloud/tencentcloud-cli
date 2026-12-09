@@ -1,5 +1,12 @@
 {
   "actions": {
+    "DescribeCloudappLicense": {
+      "document": "查询云应用 License 信息",
+      "input": "DescribeCloudappLicenseRequest",
+      "name": "查询云应用实例 License 数据",
+      "output": "DescribeCloudappLicenseResponse",
+      "status": "online"
+    },
     "DescribeLicense": {
       "document": "# DescribeLicense\n\n客户根据请求的参数获取当前名下的许可证信息\n\n```json\n{\n  \"Filters\": [\n    {\n      \"Name\": \"QueryType\",\n      \"Values\": [\"IncludeAddition\"]\n    }\n  ]\n}\n```\n\n返回的内容结构如下：\n\n- Response.RequestId 为当前请求的唯一 id\n- Response.Token 为 license 信息 jwt 加密后的 token 串\n\n```json\n{\n  \"Response\": {\n    \"RequestId\": \"cd15813b-adff-460e-b9fc-64579e96412d\",\n    \"Token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjkzMjQ4MTc5ODAsImlhdCI6MTc1NjE3Nzk4MCwiaXNzIjoibGljZW5zZS1zZXJ2aWNlIiwicGF5bG9hZCI6eyJNYWluTGljZW5zZSI6eyJMaWNlbnNlTW9kZSI6IlN1YnNjcmlwdGlvbiIsIkJpbGxpbmdNb2RlIjoxLCJDcmVhdGVTb3VyY2UiOiJTTjE3MTk0MDc1NDc0SEJETSIsIkF1dGhvcml6ZWRDbG91ZGFwcFJvbGVJZCI6IjcwMDAwMTgzMzgwNiIsIkF1dGhvcml6ZWRDbG91ZGFwcElkIjoiY2xvdWRhcHAtc2V3ZWM2cHMiLCJBdXRob3JpemVkVXNlclVpbiI6IjcwMDAwMDkxODE1NiIsIkxpZmVTcGFuVW5pdCI6IlkiLCJMaWZlU3BhbiI6MzY1LCJTb2Z0d2FyZVBhY2thZ2VJZCI6InBrZy0xZ2xlaG9tNyIsIlNvZnR3YXJlUGFja2FnZVZlcnNpb24iOiIwLjAuMSIsIkF1dGhvcml6ZWRTcGVjaWZpY2F0aW9uIjpbeyJQYXJhbUtleSI6InZlcnNpb24iLCJQYXJhbUtleU5hbWUiOiLniYjmnKwiLCJQYXJhbVZhbHVlIjoiYmFzaWMiLCJQYXJhbVZhbHVlTmFtZSI6IuWfuuehgOeJiCJ9LHsiUGFyYW1LZXkiOiJzaXplIiwiUGFyYW1LZXlOYW1lIjoi6KeE5qC8IiwiUGFyYW1WYWx1ZSI6IjEwMCIsIlBhcmFtVmFsdWVOYW1lIjoiMTAw5Lq66KeE5qihIn1dLCJQcm92aWRlcklkIjoxMDAwMDAwNzEsIlByb3ZpZGVyVWluIjoiNzAwMDAwOTE4MTU2IiwiSXNzdWVEYXRlIjoiMjAyNC0wNi0yNlQyMToxMjozMiswODowMCIsIkFjdGl2YXRpb25EYXRlIjoiMjAyNC0wNi0yNlQyMToxMjozNSswODowMCIsIkV4cGlyYXRpb25EYXRlIjoiMjM4OS0wNi0yNlQyMToxMjozNSswODowMCIsIkxpY2Vuc2VTdGF0dXMiOiJBY3RpdmUiLCJMaWNlbnNlSWQiOiI3MDAwMDA5MTgxNTY6cGtnLTFnbGVob203OmNsb3VkYXBwLXNld2VjNnBzOjgwMDciLCJMaWNlbnNlVHlwZSI6IlN0YW5kYXJkIiwiTGljZW5zZUxldmVsIjoiTWFzdGVyIn0sIkFkZGl0aW9uTGljZW5zZXMiOltdLCJUaW1lc3RhbXAiOiIyMDI1LTA4LTI2VDExOjEzOjAwKzA4OjAwIn19.G8Lx49xZBW0Rh3lRA15XzZ-PzLJj0bAxwnklx0pTjrHWxqxQdETAdGfU_QaGI_WZfYh2IVbFcwHnRLiRj6pQb4guCMpCbcsgL28BRS4g1wnaFhjcyEQLLtpDdz4_lPnOR2VHHvnfwhLZtccAgsRpeedPMBK1hwO9D3WKisQg2LcIr0V-QB8gmgIqqyqrLW6z37QpjgB4ZyJ5bIC1J-0-VmghskA04xnQRPdGJtlyBhjzVjeDxBq5JOqm3Am0Nqu1jyTd3MuYgSRwJqkDyjVBOGFGGy6mZCIYnxU_ET6-0ZEendqYwXDkpYG4rZZv5YmRCXiSESYz0zx4czwmFWkw-TjRSvUQBxBfsoDcAgyzpY7zBOTnbrr7DyoMvVnnHo7vb0if8_vkub6o0MuRnvdDYxNJtnTtlIScCadWAIvWUQ1DlUw2kzS-h9Ju2h7JhKw9cUeutu0X_6V4arZu9JlgWT9Ns7BtS9Y5JxgQOd36Aan39Rwohy_BrVwjOkbvDuTFLc_yNUlNdq5T2GNbDjABCmi73CGhCuWyPgtRs4ftpPugDRrTe4E95F224jdhf7I0He-nY4i1MoVjz8Zzm4v0vH67cMfcu0XVhs7ywvmu5tBSwm0uuhAXFFIbSrgEzuadxNhSi6qVCFNLnjiPYplK1M9mxG8Hc-fU-0A0TPepx8Q\"\n  }\n}\n```\n\n验签过程：\n对 Response.Token 内容使用公钥进行解码转换得到许可结构体信息，返回的内容结构如下，其中 paylod 中的信息为许可证信息结构：\n\n```json\n{\n  \"exp\": 9324758169,\n  \"iat\": 1756118169,\n  \"iss\": \"license-service\",\n  \"payload\": {\n    \"MainLicense\": {\n      \"LicenseMode\": \"Subscription\",\n      \"BillingMode\": 1,\n      \"CreateSource\": \"SN1719406931EJJ1E\",\n      \"AuthorizedCloudappRoleId\": \"700001833621\",\n      \"AuthorizedCloudappId\": \"cloudapp-992nqg9u\",\n      \"AuthorizedUserUin\": \"700001833621\",\n      \"LifeSpanUnit\": \"Y\",\n      \"LifeSpan\": 365,\n      \"SoftwarePackageId\": \"pkg-1glehom7\",\n      \"SoftwarePackageVersion\": \"0.0.1\",\n      \"AuthorizedSpecification\": [\n        {\n          \"ParamKey\": \"version\",\n          \"ParamKeyName\": \"版本\",\n          \"ParamValue\": \"basic\",\n          \"ParamValueName\": \"基础版\"\n        },\n        {\n          \"ParamKey\": \"size\",\n          \"ParamKeyName\": \"规格\",\n          \"ParamValue\": \"100\",\n          \"ParamValueName\": \"100 人规模\"\n        }\n      ],\n      \"ProviderId\": 100000071,\n      \"ProviderUin\": \"700000918156\",\n      \"IssueDate\": \"2024-06-26T21:02:16+08:00\",\n      \"ActivationDate\": \"2024-06-26T21:02:19+08:00\",\n      \"ExpirationDate\": \"2389-06-26T21:02:19+08:00\",\n      \"LicenseStatus\": \"Active\",\n      \"LicenseId\": \"700000918156:pkg-1glehom7:cloudapp-992nqg9u:3988\",\n      \"LicenseType\": \"Standard\",\n      \"LicenseLevel\": \"Master\"\n    },\n    \"AdditionLicenses\": [\n      {\n        \"LicenseMode\": \"Subscription\",\n        \"BillingMode\": 1,\n        \"CreateSource\": \"SN1719406931EJJ1E\",\n        \"AuthorizedCloudappRoleId\": \"700001833621\",\n        \"AuthorizedCloudappId\": \"cloudapp-992nqg9u\",\n        \"AuthorizedUserUin\": \"700001833621\",\n        \"LifeSpanUnit\": \"Y\",\n        \"LifeSpan\": 365,\n        \"SoftwarePackageId\": \"pkg-1glehom7\",\n        \"SoftwarePackageVersion\": \"0.0.1\",\n        \"AuthorizedSpecification\": [\n          {\n            \"ParamKey\": \"version\",\n            \"ParamKeyName\": \"版本\",\n            \"ParamValue\": \"basic\",\n            \"ParamValueName\": \"基础版\"\n          },\n          {\n            \"ParamKey\": \"size\",\n            \"ParamKeyName\": \"规格\",\n            \"ParamValue\": \"100\",\n            \"ParamValueName\": \"100 人规模\"\n          }\n        ],\n        \"ProviderId\": 100000071,\n        \"ProviderUin\": \"700000918156\",\n        \"IssueDate\": \"2024-06-26T21:02:16+08:00\",\n        \"ActivationDate\": \"2024-06-26T21:02:19+08:00\",\n        \"ExpirationDate\": \"2389-06-26T21:02:19+08:00\",\n        \"LicenseStatus\": \"Active\",\n        \"LicenseId\": \"700000918156:pkg-1glehom7:cloudapp-992nqg9u:3988\",\n        \"LicenseType\": \"Standard\",\n        \"LicenseLevel\": \"Master\"\n      }\n    ],\n    \"Timestamp\": \"2025-08-25T18:36:09+08:00\"\n  }\n}\n```",
       "input": "DescribeLicenseRequest",
@@ -12,6 +19,13 @@
       "input": "IssueLicenseRequest",
       "name": "颁发 License",
       "output": "IssueLicenseResponse",
+      "status": "online"
+    },
+    "SendMeasures": {
+      "document": "按量计费项使用量推送，用于结算费用。\n\n## 调用前提\n- 已存在一条后付费资源记录（购买后付费商品后由系统创建）。\n- 该资源的 pay_mode = 0（后付费）。\n- 调用方 UIN 与该资源的服务商 UIN 一致。\n\n## 注意事项\n1. 上报存在时间窗口，如果 EndTime 超过时间窗口，上报时数据会被丢弃并报错。接入时可以联系确认时间窗口大小。\n2. 需要在每月1号8点之前将上月用量尽数上报，否则可能会导致上月用量在下月结算情况。\n3. 若用量跨月且用量结束时间为0点，则用量默认归属于上个月的账单中，如需归属当月可联系对接人修改配置。例如：用量开始时间11月30日0点，用量结束时间12月1日0点，系统根据用量结束时间所在月份归属账单，针对0点临界值默认归属于11月份的账单中。\n4. 若用量跨月且结束时间非0点，则基于结束时间所在月份归属到对应月的账单中。例如：用量开始时间11月30日23:10:10，用量结束时间12月1日0:10:10，因结束时间为12月份，则该笔用量将在12月份出账。\n\n\n## 常见错误处理\n| 错误信息 | 原因 | 排查方向 |\n|---|---|---|\n| resource not found | 未找到匹配的后付费资源 | 检查 CloudappId 是否正确，资源是否已销毁 |\n| dosage type not found | 同一 CloudappId 下存在多个后付费资源且未指定 DosageType | 请求中传入 DosageType 参数 |\n| goods config invalid | 商品配置中缺少 dosage_attributes | 联系运营确认后付费商品配置是否正确 |\n| invalid report date format | 时间格式不符合 RFC3339 规范 | 确保时间格式为 YYYY-MM-DDTHH:mm:ss+08:00 |\n| data time exceeds the processing window | 用量时间超出计费处理窗口 | 使用当前时间附近的时间窗口（建议不超过 24 小时） |",
+      "input": "SendMeasuresRequest",
+      "name": "按量计费-用量推送",
+      "output": "SendMeasuresResponse",
       "status": "online"
     },
     "VerifyLicense": {
@@ -29,6 +43,73 @@
     "serviceShortName": "cloudapp"
   },
   "objects": {
+    "DescribeCloudappLicenseRequest": {
+      "document": "DescribeCloudappLicense请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云应用实例 ID</p>",
+          "example": "cloudapp-260128-3",
+          "member": "string",
+          "name": "CloudappId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudappLicenseResponse": {
+      "document": "DescribeCloudappLicense返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>主商品 License 信息</p>",
+          "example": "无",
+          "member": "License",
+          "name": "MainLicense",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>增购项 License 信息</p>",
+          "example": "无",
+          "member": "License",
+          "name": "AdditionLicenseList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按量计费项信息</p>",
+          "example": "无",
+          "member": "DosageInfo",
+          "name": "DosageItems",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源包信息</p>",
+          "example": "无",
+          "member": "ResourcePackLicense",
+          "name": "ResourcePacks",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLicenseRequest": {
       "document": "DescribeLicense请求参数结构体",
       "members": [
@@ -93,6 +174,141 @@
         }
       ],
       "usage": "both"
+    },
+    "DosageAttribute": {
+      "document": "按量计费推量数据属性",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>属性 KEY</p>",
+          "example": "taskId",
+          "member": "string",
+          "name": "AttributeKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>属性值</p>",
+          "example": "101",
+          "member": "string",
+          "name": "AttributeValue",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "DosageData": {
+      "document": "按量计费推量数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用量唯一ID，用来标识唯一一条用量</p>",
+          "example": "mission-DawnMission-8d58bf14b68e4d3d9d05e703ff88852c-300",
+          "member": "string",
+          "name": "DosageId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "Dosage",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>",
+          "example": "2025-12-24T17:11:45+08:00",
+          "member": "datetime_iso",
+          "name": "StartTime",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>",
+          "example": "2025-12-24T17:12:36+08:00",
+          "member": "datetime_iso",
+          "name": "EndTime",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推量数据属性</p>",
+          "example": "无",
+          "member": "DosageAttribute",
+          "name": "Attributes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "DosageInfo": {
+      "document": "按量计费开通信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>推量参数</p>",
+          "example": "disk",
+          "member": "string",
+          "name": "DosageType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按量计费项状态</p>",
+          "example": "Active",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>",
+          "example": "2026-01-28T11:05:38+08:00",
+          "member": "string",
+          "name": "ActivationDate",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>",
+          "example": "2026-01-28T11:05:38+08:00",
+          "member": "string",
+          "name": "DeactivationDate",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "Filter": {
       "document": "描述键值对过滤器，用于条件过滤查询。例如过滤 ID、名称、状态等\n\n- 若存在多个 Filter 时，Filter间的关系为逻辑与（AND）关系。\n- 若同一个 Filter 存在多个 Values，同一 Filter 下 Values 间的关系为逻辑或（OR）关系。",
@@ -485,6 +701,72 @@
       ],
       "usage": "both"
     },
+    "ResourcePackLicense": {
+      "document": "资源包license信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>licenseID</p>",
+          "example": "700002032836:pkg-0nmtauz3:cloudapp-yvji80ed-t13:r38757664",
+          "member": "string",
+          "name": "LicenseId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>激活时间</p>",
+          "example": "2026-09-08T16:19:26+08:00",
+          "member": "datetime_iso",
+          "name": "ActivationDate",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>过期时间</p>",
+          "example": "2026-10-08T16:19:26+08:00",
+          "member": "datetime_iso",
+          "name": "ExpirationDate",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>",
+          "example": "Active",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>license规格</p>",
+          "example": "无",
+          "member": "SaleParam",
+          "name": "AuthorizedSpecification",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "shop-17888554353NVTZAXEC",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "SaleParam": {
       "document": "表示商品 SKU 的单个售卖参数",
       "members": [
@@ -611,6 +893,60 @@
         }
       ],
       "usage": "both"
+    },
+    "SendMeasuresRequest": {
+      "document": "SendMeasures请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云应用实例 ID</p>",
+          "example": "cloudapp-pjhq5oyf",
+          "member": "string",
+          "name": "CloudappId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用量推送时间</p>",
+          "example": "2025-12-24T17:12:36+08:00",
+          "member": "datetime_iso",
+          "name": "ReportDate",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用量明细列表</p>",
+          "example": "无",
+          "member": "DosageData",
+          "name": "DosageList",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>",
+          "example": "count_sp_magicdawnsaas_byqty",
+          "member": "string",
+          "name": "DosageType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "SendMeasuresResponse": {
+      "document": "SendMeasures返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "VerifyLicenseRequest": {
       "document": "VerifyLicense请求参数结构体",

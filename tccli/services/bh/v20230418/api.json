@@ -5685,8 +5685,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名",
-          "example": "[{\"Name\": \"TaskName\", \"Values\": [\"task1\"]}]",
+          "document": "<p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filters",
           "required": false,
@@ -5694,7 +5694,7 @@
         },
         {
           "disabled": false,
-          "document": "所属部门ID",
+          "document": "<p>所属部门ID</p>",
           "example": "\"1,2\"",
           "member": "string",
           "name": "DepartmentId",
@@ -5703,7 +5703,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量，默认0",
+          "document": "<p>分页偏移量，默认0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -5712,12 +5712,21 @@
         },
         {
           "disabled": false,
-          "document": "每页条目数量，默认20",
+          "document": "<p>每页条目数量，默认20</p>",
           "example": "20",
           "member": "uint64",
           "name": "Limit",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>",
+          "example": "0475404082b5f5cae7d9fd05ff8b42611372abcc3bedc3c2462aeba028f3dd5c14b6f8bd0ec1dda4159a6fd7e7c5f7ee9ed73075d6104c0816130cc8bb25fa1f84",
+          "member": "string",
+          "name": "ClientPublicKey",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -5727,8 +5736,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务详情",
-          "example": "[{\"Id\":1,\"OperationId\":\"ops-bhtest\"}]",
+          "document": "<p>任务详情</p>",
+          "example": "无",
           "member": "ChangePwdTaskInfo",
           "name": "Tasks",
           "output_required": false,
@@ -5737,7 +5746,7 @@
         },
         {
           "disabled": false,
-          "document": "任务总数",
+          "document": "<p>任务总数</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",

@@ -1,6 +1,6 @@
 **Example 1: 修改MCP 服务**
 
-
+通过 ServerId 定位 MCP 服务并更新显示名称、上游配置、超时和重试次数。
 
 Input: 
 

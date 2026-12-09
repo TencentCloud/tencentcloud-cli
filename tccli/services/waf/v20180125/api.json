@@ -2156,7 +2156,7 @@
         },
         {
           "disabled": false,
-          "document": "uri",
+          "document": "需要防护的 URL 路径",
           "example": "/index.html",
           "member": "string",
           "name": "Uri",
@@ -2286,7 +2286,7 @@
         {
           "disabled": false,
           "document": "需要新增的封禁地域",
-          "example": "cd",
+          "example": "[\"新疆\",\"江西\"]",
           "member": "string",
           "name": "Areas",
           "required": true,
@@ -2294,8 +2294,8 @@
         },
         {
           "disabled": false,
-          "document": "waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写",
-          "example": "spart-waf",
+          "document": "waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写",
+          "example": "sparta-waf",
           "member": "string",
           "name": "Edition",
           "required": false,
@@ -2313,7 +2313,7 @@
         {
           "disabled": false,
           "document": "定时任务配置",
-          "example": "{     \"Timed\": [         {             \"StartDateTime\": 1711618518,             \"EndDateTime\": 1711918518         }     ],     \"Cron\": [         {             \"Day\": 12,             \"WDay\": 2,             \"StartTime\": \"12:11\",             \"EndTime\": \"21:00\"         }     ],     \"TimeTZone\": \"UTC+8\" }",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "required": false,
@@ -6897,7 +6897,7 @@
         {
           "disabled": false,
           "document": "域名列表",
-          "example": "\"www.a.com\",\"www.b.com\"",
+          "example": "[\"www.a.com\",\"www.b.com\"]",
           "member": "string",
           "name": "Hosts",
           "output_required": true,
@@ -6906,8 +6906,8 @@
         },
         {
           "disabled": false,
-          "document": "55101145",
-          "example": "规则ID",
+          "document": "黑白名单规则 ID",
+          "example": "55101145",
           "member": "uint64",
           "name": "RuleId",
           "output_required": false,
@@ -6957,7 +6957,7 @@
         {
           "disabled": false,
           "document": "定时任务配置详情",
-          "example": "{                                 \"Timed\": [                                     {                                         \"StartDateTime\": 0,                                         \"EndDateTime\": 0                                     }                                 ],                                 \"Cron\": null,                                 \"TimeTZone\": \"UTC+8\"                             }",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "output_required": false,
@@ -13302,7 +13302,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "老版本查询的日志主题ID，新版本传空字符串即可",
+          "document": "<p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>",
           "example": "\"1ae37c76-df99-4e2b-998c-20f39eba6226\"",
           "member": "string",
           "name": "TopicId",
@@ -13311,7 +13311,7 @@
         },
         {
           "disabled": false,
-          "document": "要查询的日志的起始时间，Unix时间戳，单位ms",
+          "document": "<p>要查询的日志的起始时间，Unix时间戳，单位ms</p>",
           "example": "1625395948532",
           "member": "int64",
           "name": "From",
@@ -13320,7 +13320,7 @@
         },
         {
           "disabled": false,
-          "document": "要查询的日志的结束时间，Unix时间戳，单位ms",
+          "document": "<p>要查询的日志的结束时间，Unix时间戳，单位ms</p>",
           "example": "1625395948532",
           "member": "int64",
           "name": "To",
@@ -13329,7 +13329,7 @@
         },
         {
           "disabled": false,
-          "document": "查询语句，语句长度最大为4096",
+          "document": "<p>查询语句，语句长度最大为4096</p>",
           "example": "bot_ai:0",
           "member": "string",
           "name": "Query",
@@ -13338,7 +13338,7 @@
         },
         {
           "disabled": false,
-          "document": "柱状图间隔时间差，单位ms",
+          "document": "<p>柱状图间隔时间差，单位ms</p>",
           "example": "12096000",
           "member": "int64",
           "name": "Interval",
@@ -13353,7 +13353,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "柱状图间隔时间差，单位ms",
+          "document": "<p>柱状图间隔时间差，单位ms</p>",
           "example": "12096000",
           "member": "int64",
           "name": "Interval",
@@ -13363,7 +13363,7 @@
         },
         {
           "disabled": false,
-          "document": "满足条件的日志条数",
+          "document": "<p>满足条件的日志条数</p>",
           "example": "6221",
           "member": "int64",
           "name": "TotalCount",
@@ -13373,8 +13373,8 @@
         },
         {
           "disabled": false,
-          "document": "注意：此字段可能返回 null，表示取不到有效值",
-          "example": "[{\"BTime\":0,\"BeginTime\":0,\"Count\":0}]",
+          "document": "<p>注意：此字段可能返回 null，表示取不到有效值</p>",
+          "example": "无",
           "member": "AccessHistogramItem",
           "name": "HistogramInfos",
           "output_required": true,
@@ -17423,7 +17423,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "起始时间",
+          "document": "<p>起始时间</p>",
           "example": "2019-12-30 00:00:00",
           "member": "datetime",
           "name": "FromTime",
@@ -17432,7 +17432,7 @@
         },
         {
           "disabled": false,
-          "document": "结束时间",
+          "document": "<p>结束时间</p>",
           "example": "2019-12-31 00:00:00",
           "member": "datetime",
           "name": "ToTime",
@@ -17441,7 +17441,7 @@
         },
         {
           "disabled": false,
-          "document": "聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合",
+          "document": "<p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>",
           "example": "ip",
           "member": "string",
           "name": "QueryField",
@@ -17450,8 +17450,8 @@
         },
         {
           "disabled": false,
-          "document": "条件，access为访问日志，attack为攻击日志",
-          "example": "0",
+          "document": "<p>条件，access为访问日志，attack为攻击日志</p>",
+          "example": "access",
           "member": "string",
           "name": "Source",
           "required": true,
@@ -17459,7 +17459,7 @@
         },
         {
           "disabled": false,
-          "document": "兼容Host，逐步淘汰Host字段",
+          "document": "<p>兼容Host，逐步淘汰Host字段</p>",
           "example": "www.test.com",
           "member": "string",
           "name": "Host",
@@ -17468,7 +17468,7 @@
         },
         {
           "disabled": false,
-          "document": "只有两个值有效，sparta-waf，clb-waf，不传则不过滤",
+          "document": "<p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>",
           "example": "clb-waf",
           "member": "string",
           "name": "Edition",
@@ -17477,7 +17477,7 @@
         },
         {
           "disabled": false,
-          "document": "WAF实例ID，不传则不过滤",
+          "document": "<p>WAF实例ID，不传则不过滤</p>",
           "example": "waf_000q3t12p",
           "member": "string",
           "name": "InstanceID",
@@ -17486,7 +17486,7 @@
         },
         {
           "disabled": false,
-          "document": "域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host",
+          "document": "<p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>",
           "example": "waf.com",
           "member": "string",
           "name": "Domain",
@@ -17501,7 +17501,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "统计数据",
+          "document": "<p>统计数据</p>",
           "example": "[\"100\"]",
           "member": "string",
           "name": "Histogram",
@@ -36949,7 +36949,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串",
+          "document": "<p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>",
           "example": "\"1ae37c76-df99-4e2b-998c-20f39eba6226\"",
           "member": "string",
           "name": "TopicId",
@@ -36958,7 +36958,7 @@
         },
         {
           "disabled": false,
-          "document": "要查询的日志的起始时间，Unix时间戳，单位ms",
+          "document": "<p>要查询的日志的起始时间，Unix时间戳，单位ms</p>",
           "example": "1625395948532",
           "member": "int64",
           "name": "From",
@@ -36967,7 +36967,7 @@
         },
         {
           "disabled": false,
-          "document": "要查询的日志的结束时间，Unix时间戳，单位ms",
+          "document": "<p>要查询的日志的结束时间，Unix时间戳，单位ms</p>",
           "example": "1626000748532",
           "member": "int64",
           "name": "To",
@@ -36976,7 +36976,7 @@
         },
         {
           "disabled": false,
-          "document": "查询语句，语句长度最大为4096",
+          "document": "<p>查询语句，语句长度最大为4096</p>",
           "example": "\"schema: http\"",
           "member": "string",
           "name": "Query",
@@ -36985,7 +36985,7 @@
         },
         {
           "disabled": false,
-          "document": "单次查询返回的日志条数，最大值为100",
+          "document": "<p>单次查询返回的日志条数，最大值为100</p>",
           "example": "100",
           "member": "int64",
           "name": "Limit",
@@ -36994,7 +36994,7 @@
         },
         {
           "disabled": false,
-          "document": "新版本此字段失效，填空字符串，翻页使用Page",
+          "document": "<p>新版本此字段失效，填空字符串，翻页使用Page</p>",
           "example": "\"Y29udGV4dC1mMTE4NWE2My1mZTBmLTQ2YTctOTQzOS0zMzFlNGU2Y2EzYTAxNjI",
           "member": "string",
           "name": "Context",
@@ -37003,7 +37003,7 @@
         },
         {
           "disabled": false,
-          "document": "日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc",
+          "document": "<p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>",
           "example": "\"desc\"",
           "member": "string",
           "name": "Sort",
@@ -37012,7 +37012,7 @@
         },
         {
           "disabled": false,
-          "document": "第几页，从0开始。新版本接口字段",
+          "document": "<p>第几页，从0开始。新版本接口字段</p>",
           "example": "1",
           "member": "int64",
           "name": "Page",
@@ -37027,7 +37027,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "新接口此字段失效，默认返回空字符串",
+          "document": "<p>新接口此字段失效，默认返回空字符串</p>",
           "example": "\"Y29udGV4dC04ZWEyOGZlNi0zOTc1LTRmMGUtYTQzNy02OWU4MWQ5NzJkODkxNj\"",
           "member": "string",
           "name": "Context",
@@ -37037,7 +37037,7 @@
         },
         {
           "disabled": false,
-          "document": "日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回",
+          "document": "<p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>",
           "example": "false",
           "member": "bool",
           "name": "ListOver",
@@ -37047,7 +37047,7 @@
         },
         {
           "disabled": false,
-          "document": "返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果",
+          "document": "<p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>",
           "example": "false",
           "member": "bool",
           "name": "Analysis",
@@ -37057,7 +37057,7 @@
         },
         {
           "disabled": true,
-          "document": "如果Analysis为True，则返回分析结果的列名，否则为空\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>",
           "example": "[]",
           "member": "string",
           "name": "ColNames",
@@ -37067,8 +37067,8 @@
         },
         {
           "disabled": false,
-          "document": "日志查询结果；当Analysis为True时，可能返回为null\n注意：此字段可能返回 null，表示取不到有效值",
-          "example": "[{\"Time\": 1730207183000,\"LogJson\": \"\"}]",
+          "document": "<p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>",
+          "example": "无",
           "member": "AccessLogInfo",
           "name": "Results",
           "output_required": true,
@@ -37077,8 +37077,8 @@
         },
         {
           "disabled": true,
-          "document": "日志分析结果；当Analysis为False时，可能返回为null\n注意：此字段可能返回 null，表示取不到有效值",
-          "example": "[]",
+          "document": "<p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>",
+          "example": "无",
           "member": "AccessLogItems",
           "name": "AnalysisResults",
           "output_required": true,

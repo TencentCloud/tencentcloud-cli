@@ -68,3 +68,37 @@ Output:
 }
 ```
 
+**Example 3: 创建AI网关配额，消费者支持全部模型服务的月度配额结转配置**
+
+消费者创建全部模型服务配额时，开启月末结转功能并设置月末结转额度上限
+
+Input: 
+
+```
+tccli cngw CreateCloudNativeAPIGatewayAIQuota --cli-unfold-argument  \
+    --GatewayId gateway-9457e787 \
+    --ResourceType Consumer \
+    --ResourceId 3235db64-91eb-4222-a5df-66de456ad22f \
+    --Scope All \
+    --SubResourceType ModelService \
+    --QuotaType RequestCount \
+    --PeriodUnit Month \
+    --QuotaLimit 150 \
+    --Enabled True \
+    --QuotaCarryOverEnabled True \
+    --QuotaCarryOverLimit 50
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Result": {
+            "Success": true,
+            "ID": "5bab1241-9d6b-431c-abdb-d493a6e948ab"
+        },
+        "RequestId": "399c1c87-3f28-41f0-8066-0a2afac35ac2"
+    }
+}
+```
+

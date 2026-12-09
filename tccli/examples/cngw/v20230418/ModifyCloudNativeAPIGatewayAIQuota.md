@@ -58,3 +58,38 @@ Output:
 }
 ```
 
+**Example 3: 修改AI网关配额的月末结转配置**
+
+消费者修改全部模型服务配额的月末结转开关和月末结转额度上限
+
+Input: 
+
+```
+tccli cngw ModifyCloudNativeAPIGatewayAIQuota --cli-unfold-argument  \
+    --CacheHitStat Full \
+    --Enabled True \
+    --ExceedAction Reject \
+    --GatewayId gateway-5e877ccd \
+    --Id 66534b0d-d605-4c27-aec7-43a30c7e4312 \
+    --PeriodUnit Month \
+    --QuotaCarryOverEnabled True \
+    --QuotaCarryOverLimit 100 \
+    --QuotaLimit 800 \
+    --QuotaType TotalToken \
+    --Scope All \
+    --SubResourceType ModelService
+```
+
+Output: 
+```
+{
+    "Response": {
+        "Result": {
+            "Success": true,
+            "SourceChanged": false
+        },
+        "RequestId": "020e0d80-3958-474b-b03e-4ab279286add"
+    }
+}
+```
+

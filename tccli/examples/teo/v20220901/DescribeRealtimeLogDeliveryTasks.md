@@ -59,6 +59,7 @@ Output:
                 "LogFormat": null,
                 "LogType": "domain",
                 "S3": null,
+                "AWSS3": null,
                 "Sample": 0,
                 "TaskId": "f0e1686a-1c4e-4f15-967b-5afb2a0803ea",
                 "TaskName": "ccc",

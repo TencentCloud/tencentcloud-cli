@@ -1,5 +1,12 @@
 {
   "actions": {
+    "BindDatabase": {
+      "document": "把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。",
+      "input": "BindDatabaseRequest",
+      "name": "绑定数据库到项目",
+      "output": "BindDatabaseResponse",
+      "status": "online"
+    },
     "BlockProject": {
       "document": "封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。",
       "input": "BlockProjectRequest",
@@ -12,6 +19,13 @@
       "input": "CancelDeploymentRequest",
       "name": "取消部署",
       "output": "CancelDeploymentResponse",
+      "status": "online"
+    },
+    "CreateDatabase": {
+      "document": "创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。",
+      "input": "CreateDatabaseRequest",
+      "name": "创建数据库",
+      "output": "CreateDatabaseResponse",
       "status": "online"
     },
     "CreateDeployment": {
@@ -42,6 +56,13 @@
       "output": "CreateZoneCustomDomainResponse",
       "status": "online"
     },
+    "DeleteDatabase": {
+      "document": "删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。",
+      "input": "DeleteDatabaseRequest",
+      "name": "删除数据库",
+      "output": "DeleteDatabaseResponse",
+      "status": "online"
+    },
     "DeleteProject": {
       "document": "删除项目。进行中的构建会阻止删除。",
       "input": "DeleteProjectRequest",
@@ -70,11 +91,74 @@
       "output": "DeleteTokensResponse",
       "status": "online"
     },
+    "DescribeAgentMetricsByZone": {
+      "document": "查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。",
+      "input": "DescribeAgentMetricsByZoneRequest",
+      "name": "查询站点级 Agent 可观测指标概览",
+      "output": "DescribeAgentMetricsByZoneResponse",
+      "status": "online"
+    },
+    "DescribeBlobStats": {
+      "document": "查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。",
+      "input": "DescribeBlobStatsRequest",
+      "name": "查询 Blob 请求流量与存储容量时序统计",
+      "output": "DescribeBlobStatsResponse",
+      "status": "online"
+    },
+    "DescribeCloudFunctionMetrics": {
+      "document": "查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。",
+      "input": "DescribeCloudFunctionMetricsRequest",
+      "name": "查询云函数与 Agent 时序指标",
+      "output": "DescribeCloudFunctionMetricsResponse",
+      "status": "online"
+    },
+    "DescribeCloudFunctionProjectRequestCount": {
+      "document": "查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。",
+      "input": "DescribeCloudFunctionProjectRequestCountRequest",
+      "name": "查询各项目云函数与 Agent 请求数",
+      "output": "DescribeCloudFunctionProjectRequestCountResponse",
+      "status": "online"
+    },
     "DescribeCosTempToken": {
       "document": "获取上传制品用的 COS 桶、地域、目标路径和临时密钥。",
       "input": "DescribeCosTempTokenRequest",
       "name": "获取上传临时密钥",
       "output": "DescribeCosTempTokenResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseBindings": {
+      "document": "列出某库已绑定的项目，按绑定时间降序。",
+      "input": "DescribeDatabaseBindingsRequest",
+      "name": "查询数据库的项目绑定",
+      "output": "DescribeDatabaseBindingsResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseDetail": {
+      "document": "查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。",
+      "input": "DescribeDatabaseDetailRequest",
+      "name": "查询数据库详情",
+      "output": "DescribeDatabaseDetailResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseObjects": {
+      "document": "列出 public 下的表和视图。库必须 READY。",
+      "input": "DescribeDatabaseObjectsRequest",
+      "name": "查询数据库对象",
+      "output": "DescribeDatabaseObjectsResponse",
+      "status": "online"
+    },
+    "DescribeDatabaseQuota": {
+      "document": "查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。",
+      "input": "DescribeDatabaseQuotaRequest",
+      "name": "查询数据库配额",
+      "output": "DescribeDatabaseQuotaResponse",
+      "status": "online"
+    },
+    "DescribeDatabases": {
+      "document": "列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。",
+      "input": "DescribeDatabasesRequest",
+      "name": "查询数据库列表",
+      "output": "DescribeDatabasesResponse",
       "status": "online"
     },
     "DescribeDeploymentLog": {
@@ -98,6 +182,13 @@
       "output": "DescribeEnvironmentsResponse",
       "status": "online"
     },
+    "DescribeProjectDatabases": {
+      "document": "列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。",
+      "input": "DescribeProjectDatabasesRequest",
+      "name": "查询项目绑定的数据库",
+      "output": "DescribeProjectDatabasesResponse",
+      "status": "online"
+    },
     "DescribeProjectEnvs": {
       "document": "查询项目环境变量。不传 Env 时返回全部作用域。",
       "input": "DescribeProjectEnvsRequest",
@@ -112,11 +203,53 @@
       "output": "DescribeProjectsResponse",
       "status": "online"
     },
+    "DescribeTimingFunctionAnalysisData": {
+      "document": "查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。",
+      "input": "DescribeTimingFunctionAnalysisDataRequest",
+      "name": "查询边缘函数时序分析数据",
+      "output": "DescribeTimingFunctionAnalysisDataResponse",
+      "status": "online"
+    },
+    "DescribeTimingFunctionRequestCountData": {
+      "document": "查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。",
+      "input": "DescribeTimingFunctionRequestCountDataRequest",
+      "name": "查询边缘函数执行次数分类时序数据",
+      "output": "DescribeTimingFunctionRequestCountDataResponse",
+      "status": "online"
+    },
+    "DescribeTimingL7StatusCategoryData": {
+      "document": "查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。",
+      "input": "DescribeTimingL7StatusCategoryDataRequest",
+      "name": "查询 L7 状态码分类时序数据",
+      "output": "DescribeTimingL7StatusCategoryDataResponse",
+      "status": "online"
+    },
     "DescribeZoneCustomDomains": {
       "document": "查询项目在站点下的自定义域名和预设域名。",
       "input": "DescribeZoneCustomDomainsRequest",
       "name": "查询自定义域名",
       "output": "DescribeZoneCustomDomainsResponse",
+      "status": "online"
+    },
+    "DescribeZoneL7AnalysisData": {
+      "document": "查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。",
+      "input": "DescribeZoneL7AnalysisDataRequest",
+      "name": "查询站点 L7 访问时序数据",
+      "output": "DescribeZoneL7AnalysisDataResponse",
+      "status": "online"
+    },
+    "ExecuteDatabaseStatement": {
+      "document": "通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。",
+      "input": "ExecuteDatabaseStatementRequest",
+      "name": "执行SQL语句",
+      "output": "ExecuteDatabaseStatementResponse",
+      "status": "online"
+    },
+    "ModifyDatabaseBinding": {
+      "document": "修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。",
+      "input": "ModifyDatabaseBindingRequest",
+      "name": "修改数据库绑定",
+      "output": "ModifyDatabaseBindingResponse",
       "status": "online"
     },
     "ModifyProject": {
@@ -140,11 +273,32 @@
       "output": "ModifyZoneCustomDomainEnvResponse",
       "status": "online"
     },
+    "RevealDatabaseCredential": {
+      "document": "下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。",
+      "input": "RevealDatabaseCredentialRequest",
+      "name": "获取 Data API 密钥",
+      "output": "RevealDatabaseCredentialResponse",
+      "status": "online"
+    },
     "RevertDeployment": {
       "document": "把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。",
       "input": "RevertDeploymentRequest",
       "name": "回滚生产部署",
       "output": "RevertDeploymentResponse",
+      "status": "online"
+    },
+    "RotateDatabaseCredential": {
+      "document": "更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。",
+      "input": "RotateDatabaseCredentialRequest",
+      "name": "轮转密钥",
+      "output": "RotateDatabaseCredentialResponse",
+      "status": "online"
+    },
+    "UnbindDatabase": {
+      "document": "删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。",
+      "input": "UnbindDatabaseRequest",
+      "name": "解除数据库绑定",
+      "output": "UnbindDatabaseResponse",
       "status": "online"
     }
   },
@@ -155,6 +309,439 @@
     "serviceShortName": "makers"
   },
   "objects": {
+    "AgentMetricChart": {
+      "document": "Agent 时序图表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>图表标识</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent_call_chart",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>图表标题</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Agent 调用",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>单位</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "次",
+          "member": "string",
+          "name": "Unit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否多条曲线</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "IsMultiLine",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>时序数据点列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "AgentMetricPoint",
+          "name": "Series",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentMetricPoint": {
+      "document": "Agent 图表数据点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Unix 秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796713394",
+          "member": "int64",
+          "name": "Name",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "42",
+          "member": "float",
+          "name": "Data",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>多曲线场景下的序列名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "input_tokens",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentOverviewItem": {
+      "document": "Agent 概览指标卡",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>指标标识，如 agent_call、model_call、model_error_rate、model_avg_latency、token_total、avg_token_per_model</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "agent_call",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标展示名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Agent 调用",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标数值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Value",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>单位，如 %、s</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "%",
+          "member": "string",
+          "name": "Unit",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>环比/同比变化百分比</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "15.6",
+          "member": "float",
+          "name": "Yoy",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>变化语义：higherIsBetter 或 lowerIsBetter</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "lowerIsBetter",
+          "member": "string",
+          "name": "DeltaSemantic",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AgentZoneProjectMetric": {
+      "document": "站点下单个 Agent 项目的调用明细",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-******poau5c",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "consume-agents",
+          "member": "string",
+          "name": "ProjectName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 调用次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "AgentCall",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型调用次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "ModelCall",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "AnalysisFilter": {
+      "document": "分析查询过滤条件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>过滤字段名，如 domain、host、functionName</p>",
+          "example": "domain",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>运算符：equals、notEquals、include、notInclude、startWith、notStartWith、endWith、notEndWith</p>",
+          "example": "equals",
+          "member": "string",
+          "name": "Operator",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤值列表</p>",
+          "example": "[\"test.example.com\"]",
+          "member": "string",
+          "name": "Value",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
+    "BindDatabaseRequest": {
+      "document": "BindDatabase请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindDatabaseResponse": {
+      "document": "BindDatabase返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID，pgbind- 开头</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的环境变量前缀。</p><p>别名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p><p>创建时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BlobStoragePoint": {
+      "document": "Blob 存储容量快照点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>快照时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-09 01:00:00",
+          "member": "string",
+          "name": "SnapshotTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储总大小（字节）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "5209325619",
+          "member": "int64",
+          "name": "TotalSizeBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>对象总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "210",
+          "member": "int64",
+          "name": "ObjectCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "BlobTimeSeriesItem": {
+      "document": "Blob 请求与流量时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>时间桶标识</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-08 07:00:00",
+          "member": "string",
+          "name": "TimeBucket",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>简单操作（读）次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "120",
+          "member": "int64",
+          "name": "SimpleOps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>复杂操作（写）次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "35",
+          "member": "int64",
+          "name": "ComplexOps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>外网出流量（字节）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1048576",
+          "member": "int64",
+          "name": "EgressBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>入流量（字节）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "524288",
+          "member": "int64",
+          "name": "IngressBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "BlockProjectRequest": {
       "document": "BlockProject请求参数结构体",
       "members": [
@@ -255,6 +842,538 @@
       ],
       "type": "object"
     },
+    "CloudFunctionErrorRatePoint": {
+      "document": "云函数与 Agent 错误率时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桶起点 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误请求数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "ErrorCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总请求数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误率（0~1）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "ErrorRate",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMaxAvgPoint": {
+      "document": "云函数与 Agent 最大值与均值时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桶起点 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796083200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>区间峰值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Max",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>区间均值，无调用时为 null</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "12.5",
+          "member": "float",
+          "name": "Avg",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMemDurationPoint": {
+      "document": "云函数与 Agent 资源使用量时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桶起点 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796706000000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源使用量（MB·ms）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Sum",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>计费口径 GB·s</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "GbSeconds",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsData": {
+      "document": "云函数与 Agent 时序指标响应体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>聚合粒度：5min、hour、day</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点大区：mainland、intl</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mainland",
+          "member": "string",
+          "name": "Site",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目类型回显：cloud_function 或 agent，未传为 null</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询作用域</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMetricsScope",
+          "name": "Scope",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>对齐后的查询起始 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>对齐后的查询结束 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796814000000",
+          "member": "int64",
+          "name": "EndTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>各指标时序数据</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMetricsSeries",
+          "name": "Series",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsScope": {
+      "document": "云函数与 Agent 时序指标查询作用域",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号 AppId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1374***487",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionMetricsSeries": {
+      "document": "云函数与 Agent 各指标时序集合（按 Metrics 参数按需返回）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>调用次数时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionRequestCountPoint",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行时长（ms）时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMaxAvgPoint",
+          "name": "Duration",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存占用时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMaxAvgPoint",
+          "name": "MemUsage",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源使用量时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMemDurationPoint",
+          "name": "MemDuration",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态码分布时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionStatusCodePoint",
+          "name": "StatusCode",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求路径 Top 列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionPathTopItem",
+          "name": "PathTop",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误率时序</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionErrorRatePoint",
+          "name": "ErrorRate",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionPathTopItem": {
+      "document": "云函数与 Agent 请求路径 Top 项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>请求路径</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/api/hello",
+          "member": "string",
+          "name": "Path",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>调用次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "128",
+          "member": "int64",
+          "name": "Calls",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountData": {
+      "document": "按项目聚合云函数与 Agent 请求数响应体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点大区：mainland、intl</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "mainland",
+          "member": "string",
+          "name": "Site",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询作用域</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountScope",
+          "name": "Scope",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>对齐后的查询起始 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "StartTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>对齐后的查询结束 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796814000000",
+          "member": "int64",
+          "name": "EndTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按请求数倒序的项目列表，最多 1000 条</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountItem",
+          "name": "Items",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountItem": {
+      "document": "单个项目的云函数与 Agent 请求数汇总",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间范围内总请求数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1651",
+          "member": "int64",
+          "name": "RequestCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionProjectRequestCountScope": {
+      "document": "按项目聚合云函数与 Agent 请求数查询作用域",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号 AppId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1374***487",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目类型：cloud_function 或 agent</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionRequestCountPoint": {
+      "document": "云函数与 Agent 请求数时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桶起点 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>调用次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Value",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CloudFunctionStatusCodePoint": {
+      "document": "云函数与 Agent 应用层状态码分布时序点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>桶起点 UTC 毫秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1796659200000",
+          "member": "int64",
+          "name": "Ts",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>2xx 次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Code2xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>3xx 次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Code3xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>4xx 次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Code4xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>5xx 次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "Code5xx",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "CosCredentials": {
       "document": "COS 临时密钥",
       "members": [
@@ -290,6 +1409,218 @@
         }
       ],
       "usage": "out"
+    },
+    "CreateDatabaseRequest": {
+      "document": "CreateDatabase请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "DatabaseRegion",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>",
+          "example": "makers-p2*****q9",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateDatabaseResponse": {
+      "document": "CreateDatabase返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名称。</p><p>数据库名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库展示名称。</p><p>展示名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库归属工作空间。</p><p>库归属站点</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ProvisionFailed",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p><p>创建时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateDeploymentRequest": {
       "document": "CreateDeployment请求参数结构体",
@@ -879,6 +2210,322 @@
       ],
       "usage": "out"
     },
+    "Database": {
+      "document": "平台托管 PostgreSQL 数据库",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-********",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "****_t12",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "****_t12",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库归属站点</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-************",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败码。成功时为空</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "null",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 主机名。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-******************************************",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*********************************************************",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pk_********************************",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01T10:09:53.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后修改时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01T10:09:53.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DatabaseBinding": {
+      "document": "数据库已绑定的项目",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pgbind-********",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-************",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境变量前缀</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-01T10:13:28.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DatabaseFilter": {
+      "document": "数据库列表过滤条件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>库名前缀匹配，LIKE 通配符已转义。最长 64</p>",
+          "example": "name",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确匹配。CREATING、READY、MIGRATING、DELETING、FAILED。不接受 DELETED</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>库地域精确匹配。ap-guangzhou、ap-singapore</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点精确匹配。最长 64</p>",
+          "example": "zoneid-xxx",
+          "member": "string",
+          "name": "ZoneId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "DatabaseTable": {
+      "document": "public 下的表或视图",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>表名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "table_name",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>BASE TABLE、VIEW 等</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "BASE TABLE",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "DeleteDatabaseRequest": {
+      "document": "DeleteDatabase请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteDatabaseResponse": {
+      "document": "DeleteDatabase返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>成功时为 DELETED。</p><p>成功为 DELETED</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "DELETED",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteProjectCustomDomainsRequest": {
       "document": "DeleteProjectCustomDomains请求参数结构体",
       "members": [
@@ -1280,6 +2927,393 @@
       ],
       "usage": "in"
     },
+    "DescribeAgentMetricsByZoneRequest": {
+      "document": "DescribeAgentMetricsByZone请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>",
+          "example": "1796713200",
+          "member": "int64",
+          "name": "StartTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，Unix 秒</p>",
+          "example": "1796799600",
+          "member": "int64",
+          "name": "EndTime",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>",
+          "example": "24hour",
+          "member": "string",
+          "name": "TimeRange",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境过滤：all、production、preview，默认 all</p>",
+          "example": "all",
+          "member": "string",
+          "name": "Environment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMetricsByZoneResponse": {
+      "document": "DescribeAgentMetricsByZone返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>概览 KPI 指标列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "AgentOverviewItem",
+          "name": "Overview",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>时序图表列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "AgentMetricChart",
+          "name": "Charts",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点下全量 Agent 项目数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Total",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前页按项目拆分的明细列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "AgentZoneProjectMetric",
+          "name": "Projects",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否触达 APM 单次返回上限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "HitLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBlobStatsRequest": {
+      "document": "DescribeBlobStats请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>聚合粒度：5min、1hour、1day</p>",
+          "example": "1hour",
+          "member": "string",
+          "name": "Granularity",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-12-08 07:00:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-12-09 07:00:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID，不传则按站点汇总</p>",
+          "example": "makers-******cwvens",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>",
+          "example": "480",
+          "member": "int64",
+          "name": "TimezoneOffset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBlobStatsResponse": {
+      "document": "DescribeBlobStats返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>请求与流量时序列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "BlobTimeSeriesItem",
+          "name": "TimeSeries",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储容量快照曲线</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "BlobStoragePoint",
+          "name": "Storage",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionMetricsRequest": {
+      "document": "DescribeCloudFunctionMetrics请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>",
+          "example": "2026-12-08T00:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，格式同 StartTime</p>",
+          "example": "2026-12-09T19:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>",
+          "example": "[\"request_count\"]",
+          "member": "string",
+          "name": "Metrics",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID，按单项目过滤</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目类型：cloud_function、agent</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署环境 slug（大小写敏感）：Production、Preview</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionMetricsResponse": {
+      "document": "DescribeCloudFunctionMetrics返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>时序指标数据</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionMetricsData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionProjectRequestCountRequest": {
+      "document": "DescribeCloudFunctionProjectRequestCount请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>",
+          "example": "2026-12-08T00:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，格式同 StartTime</p>",
+          "example": "2026-12-09T19:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目类型：cloud_function、agent</p>",
+          "example": "cloud_function",
+          "member": "string",
+          "name": "ProjectType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudFunctionProjectRequestCountResponse": {
+      "document": "DescribeCloudFunctionProjectRequestCount返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>项目请求数聚合结果</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CloudFunctionProjectRequestCountData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCosTempTokenRequest": {
       "document": "DescribeCosTempToken请求参数结构体",
       "members": [
@@ -1374,6 +3408,445 @@
           "name": "Credentials",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseBindingsRequest": {
+      "document": "DescribeDatabaseBindings请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>库 ID</p>",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseBindingsResponse": {
+      "document": "DescribeDatabaseBindings返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DatabaseBinding",
+          "name": "Bindings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总条数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseDetailRequest": {
+      "document": "DescribeDatabaseDetail请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseDetailResponse": {
+      "document": "DescribeDatabaseDetail返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名称。</p><p>数据库名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "app_data",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库展示名称。</p><p>展示名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Application data",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库归属工作空间。</p><p>库归属站点</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ProvisionFailed",
+          "member": "string",
+          "name": "FailureCode",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p><p>创建时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2025-01-15T08:00:00.000Z",
+          "member": "string",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库实际磁盘用量（字节）；仅 READY 且读到用量时返回，缺省不等于 0。</p>",
+          "example": "8192",
+          "member": "int64",
+          "name": "StorageUsedBytes",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseObjectsRequest": {
+      "document": "DescribeDatabaseObjects请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>库 ID。库必须 READY</p>",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseObjectsResponse": {
+      "document": "DescribeDatabaseObjects返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-xf8w1qzu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>public 下的表和视图</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DatabaseTable",
+          "name": "Tables",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseQuotaRequest": {
+      "document": "DescribeDatabaseQuota请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabaseQuotaResponse": {
+      "document": "DescribeDatabaseQuota返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>回显入参套餐。缺省 plan-free</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "plan-free",
+          "member": "string",
+          "name": "Plan",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该套餐的库数上限。白名单 AppId 为 9007199254740991，表示不封顶</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该 AppId 下未删除的库数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Used",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐单库存储上限（MB）</p><p>默认值：100</p><p>Free 100、Pro 8192、Business 153600。</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "StorageQuotaMb",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabasesRequest": {
+      "document": "DescribeDatabases请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-3fkb8e035afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页码，从 1 起。不传 PageSize 时被忽略</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页条数，1~100。不传则返回全部</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件。一个对象</p>",
+          "example": "无",
+          "member": "DatabaseFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDatabasesResponse": {
+      "document": "DescribeDatabases返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据库列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Database",
+          "name": "Databases",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤后的总条数，忽略分页</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": true
         },
         {
@@ -1624,6 +4097,62 @@
       ],
       "type": "object"
     },
+    "DescribeProjectDatabasesRequest": {
+      "document": "DescribeProjectDatabases请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeProjectDatabasesResponse": {
+      "document": "DescribeProjectDatabases返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>项目绑定的未删除数据库。</p><p>已绑定的库</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProjectDatabase",
+          "name": "Databases",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>匹配的总条数。</p><p>总条数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectEnvsRequest": {
       "document": "DescribeProjectEnvs请求参数结构体",
       "members": [
@@ -1798,6 +4327,333 @@
       ],
       "type": "object"
     },
+    "DescribeTimingFunctionAnalysisDataRequest": {
+      "document": "DescribeTimingFunctionAnalysisData请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，ISO 8601 带时区</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，ISO 8601 带时区</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间粒度：min、5min、hour、day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>",
+          "example": "[\"function_cpuCostTime\"]",
+          "member": "string",
+          "name": "MetricNames",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件列表</p>",
+          "example": "无",
+          "member": "AnalysisFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>统计地域：global、mainland、overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署环境 slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定域名列表</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionAnalysisDataResponse": {
+      "document": "DescribeTimingFunctionAnalysisData返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>边缘函数时序数据列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "L7AnalysisDataItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionRequestCountDataRequest": {
+      "document": "DescribeTimingFunctionRequestCountData请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，ISO 8601 带时区</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，ISO 8601 带时区</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间粒度：min、5min、hour、day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>统计地域：global、mainland、overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署环境 slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定域名列表</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingFunctionRequestCountDataResponse": {
+      "document": "DescribeTimingFunctionRequestCountData返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>总请求数/执行成功/执行异常三条曲线</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "GroupedTypeValueItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingL7StatusCategoryDataRequest": {
+      "document": "DescribeTimingL7StatusCategoryData请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，ISO 8601 带时区</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，ISO 8601 带时区</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间粒度：min、5min、hour、day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件列表</p>",
+          "example": "无",
+          "member": "AnalysisFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>统计地域：global、mainland、overseas</p>",
+          "example": "global",
+          "member": "string",
+          "name": "Area",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID，按单项目过滤</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>部署环境 slug</p>",
+          "example": "Production",
+          "member": "string",
+          "name": "Env",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定域名列表（优先于 ProjectId 自动查域名）</p>",
+          "example": "[\"makers-ji9e**********dgeone.app\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeTimingL7StatusCategoryDataResponse": {
+      "document": "DescribeTimingL7StatusCategoryData返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>按状态码分类的 5 条时序曲线</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "GroupedTypeValueItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeZoneCustomDomainsRequest": {
       "document": "DescribeZoneCustomDomains请求参数结构体",
       "members": [
@@ -1850,6 +4706,79 @@
           "example": "无",
           "member": "ZoneDomain",
           "name": "PagesDomains",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeZoneL7AnalysisDataRequest": {
+      "document": "DescribeZoneL7AnalysisData请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>",
+          "example": "2026-12-08T15:00:00+08:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，ISO 8601 带时区</p>",
+          "example": "2026-12-09T15:00:00+08:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间粒度：min、5min、hour、day</p>",
+          "example": "hour",
+          "member": "string",
+          "name": "Interval",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>",
+          "example": "[\"l7Flow_flux\"]",
+          "member": "string",
+          "name": "MetricNames",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeZoneL7AnalysisDataResponse": {
+      "document": "DescribeZoneL7AnalysisData返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>L7 访问时序数据列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "L7AnalysisDataItem",
+          "name": "Data",
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
@@ -2112,6 +5041,139 @@
       ],
       "usage": "out"
     },
+    "ExecuteDatabaseStatementRequest": {
+      "document": "ExecuteDatabaseStatement请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅支持 ADMIN，兼容历史小写 admin。</p>",
+          "example": "ADMIN",
+          "member": "string",
+          "name": "Scope",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>",
+          "example": "SELECT $1::int AS value",
+          "member": "string",
+          "name": "SQL",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>",
+          "example": "[1]",
+          "member": "string",
+          "name": "Parameters",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ExecuteDatabaseStatementResponse": {
+      "document": "ExecuteDatabaseStatement返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际执行范围，回显 ADMIN。</p>",
+          "example": "ADMIN",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一条语句的 PostgreSQL 命令标签。</p>",
+          "example": "SELECT",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一条语句影响或返回的行数。</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "RowCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一条语句的行结果，JSON 数组字符串。</p>",
+          "example": "[{\"value\":1}]",
+          "member": "string",
+          "name": "Rows",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一条语句的结果是否截断。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Truncated",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>逐条结果的 JSON 数组字符串；解码后的 Rows 是数组。</p>",
+          "example": "[{\"Command\":\"SELECT\",\"RowCount\":1,\"Rows\":[{\"value\":1}],\"Truncated\":false}]",
+          "member": "string",
+          "name": "Results",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "FileVerification": {
       "document": "文件归属校验信息",
       "members": [
@@ -2164,6 +5226,42 @@
       ],
       "usage": "out"
     },
+    "GroupedTypeValueItem": {
+      "document": "分组时序曲线（如状态码分类或执行状态）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>分组标识，如 1XX~5XX 或 total/ok/exception</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ok",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>曲线图例名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "执行成功",
+          "member": "string",
+          "name": "Legend",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该分组下的指标时序列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MetricTypeValue",
+          "name": "TypeValue",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "HstsConfig": {
       "document": "HSTS 配置",
       "members": [
@@ -2209,6 +5307,172 @@
         }
       ],
       "usage": "out"
+    },
+    "L7AnalysisDataItem": {
+      "document": "L7 或边缘函数时序数据块",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>各指标时序数据列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MetricTypeValue",
+          "name": "TypeValue",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "MetricTypeValue": {
+      "document": "单指标时序与汇总统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>指标名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "l7Flow_flux",
+          "member": "string",
+          "name": "MetricName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>区间累计值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Sum",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>区间最大值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Max",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>区间均值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Avg",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>时序明细点</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "TimingDetail",
+          "name": "Detail",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "ModifyDatabaseBindingRequest": {
+      "document": "ModifyDatabaseBinding请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>",
+          "example": "APP_PG",
+          "member": "string",
+          "name": "Alias",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDatabaseBindingResponse": {
+      "document": "ModifyDatabaseBinding返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的环境变量前缀。</p><p>别名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APP_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ModifyProjectEnvsRequest": {
       "document": "ModifyProjectEnvs请求参数结构体",
@@ -2804,6 +6068,92 @@
       ],
       "usage": "out"
     },
+    "ProjectDatabase": {
+      "document": "项目已绑定的数据库",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID，pgbind- 开头</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pgbind-********",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-********",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "****_t12",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "****_t12",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>库状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "READY",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储是否已超限被设为只读</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "StorageOverLimit",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境变量前缀</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MY_PG",
+          "member": "string",
+          "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 地址。没有时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*********************************************************",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "ProjectDeployment": {
       "document": "项目最近一次部署",
       "members": [
@@ -3026,6 +6376,111 @@
       ],
       "usage": "out"
     },
+    "RevealDatabaseCredentialRequest": {
+      "document": "RevealDatabaseCredential请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>",
+          "example": "authenticator",
+          "member": "string",
+          "name": "Scope",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RevealDatabaseCredentialResponse": {
+      "document": "RevealDatabaseCredential返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-kb*****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>固定为 authenticator。</p><p>固定 authenticator</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "authenticator",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>pk_ 开头。台账里没有时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pk_*****",
+          "member": "string",
+          "name": "PublishableKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>只在服务端使用，以 sk_ 开头；没有时不返回。</p><p>sk_ 开头。只能放服务端。台账里没有时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "sk_*****",
+          "member": "string",
+          "name": "SecretKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "*****.example.invalid",
+          "member": "string",
+          "name": "DataApiHost",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Data API 地址；不可用时不返回。</p><p>https://{DataApiHost}/rest/v1</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://*****.example.invalid/rest/v1",
+          "member": "string",
+          "name": "DataApiUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "RevertDeploymentRequest": {
       "document": "RevertDeployment请求参数结构体",
       "members": [
@@ -3071,6 +6526,71 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RotateDatabaseCredentialRequest": {
+      "document": "RotateDatabaseCredential请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p>",
+          "example": "zone-3fkb*****afr",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>",
+          "example": "makers-kb****xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>",
+          "example": "SECRET_KEY",
+          "member": "string",
+          "name": "CredentialType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RotateDatabaseCredentialResponse": {
+      "document": "RotateDatabaseCredential返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>已轮换密钥的数据库 ID。</p>",
+          "example": "makers-kb6***xk",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次轮换的范围，与请求值一致。</p>",
+          "example": "SECRET_KEY",
+          "member": "string",
+          "name": "CredentialType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -3172,6 +6692,107 @@
         }
       ],
       "usage": "out"
+    },
+    "TimingDetail": {
+      "document": "时序数据点",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Unix 秒时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1794240000",
+          "member": "int64",
+          "name": "Timestamp",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该时间点指标值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "float",
+          "name": "Value",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "UnbindDatabaseRequest": {
+      "document": "UnbindDatabase请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>",
+          "example": "zone-sd*****se23",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindDatabaseResponse": {
+      "document": "UnbindDatabase返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pgbind-vi*****4k",
+          "member": "string",
+          "name": "BindingId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-xf*****zu",
+          "member": "string",
+          "name": "DatabaseId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID。</p><p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-cs*****dc",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ZoneDomain": {
       "document": "站点下的自定义域名",

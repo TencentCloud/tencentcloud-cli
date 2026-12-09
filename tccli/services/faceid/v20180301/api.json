@@ -2338,7 +2338,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "默认不需要使用。",
+          "document": "<p>默认不需要使用。</p>",
           "example": "0",
           "member": "string",
           "name": "ActionType",
@@ -2353,7 +2353,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "动作顺序，例如：2,1 or 1,2。\n- 1代表张嘴，2代表闭眼。",
+          "document": "<p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>",
           "example": "2,1",
           "member": "string",
           "name": "ActionSequence",

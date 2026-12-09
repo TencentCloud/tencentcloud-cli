@@ -1,5 +1,13 @@
 {
   "actions": {
+    "BindDatabase": [
+      {
+        "document": "将 READY 数据库绑定到同一站点的项目。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BindDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\",\n    \"ProjectId\": \"makers-cs*****dc\",\n    \"Alias\": \"MY_PG\"\n}",
+        "output": "{\n    \"Response\": {\n        \"BindingId\": \"pgbind-vi*****4k\",\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"ProjectId\": \"makers-cs*****dc\",\n        \"Alias\": \"MY_PG\",\n        \"CreatedOn\": \"2025-01-15T08:00:00.000Z\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "绑定数据库"
+      }
+    ],
     "BlockProject": [
       {
         "document": "封禁或解封项目及 Preset、Custom、Deployment 域名。",
@@ -14,6 +22,14 @@
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CancelDeployment\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-************\",\n    \"ProjectId\": \"makers-************\",\n    \"DeploymentId\": \"************\"\n}",
         "output": "{\n    \"Response\": {\n        \"DeploymentId\": \"************\",\n        \"RequestId\": \"ede97ad0-663d-4b98-a955-cc44eb6103a2\"\n    }\n}",
         "title": "取消部署"
+      }
+    ],
+    "CreateDatabase": [
+      {
+        "document": "在广州创建数据库，库就绪后绑定项目。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"Name\": \"app_data\",\n    \"DatabaseRegion\": \"ap-guangzhou\",\n    \"ProjectId\": \"makers-p2*****q9\",\n    \"Alias\": \"MY_PG\",\n    \"DisplayName\": \"Application data\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-kb*****xk\",\n        \"Name\": \"app_data\",\n        \"DisplayName\": \"Application data\",\n        \"Plan\": \"plan-free\",\n        \"Region\": \"ap-guangzhou\",\n        \"ZoneId\": \"zone-sd*****se23\",\n        \"Status\": \"READY\",\n        \"FailureCode\": null,\n        \"StorageOverLimit\": false,\n        \"DataApiHost\": \"*****.example.invalid\",\n        \"DataApiUrl\": \"https://*****.example.invalid/rest/v1\",\n        \"PublishableKey\": \"pk_*****\",\n        \"CreatedOn\": \"2025-01-15T08:00:00.000Z\",\n        \"ModifiedOn\": \"2025-01-15T08:00:00.000Z\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "建库并绑定项目"
       }
     ],
     "CreateDeployment": [
@@ -48,6 +64,14 @@
         "title": "绑定自定义域名"
       }
     ],
+    "DeleteDatabase": [
+      {
+        "document": "删除指定数据库；迁移中不能删除。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"Status\": \"DELETED\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "删除数据库"
+      }
+    ],
     "DeleteProject": [
       {
         "document": "",
@@ -80,12 +104,84 @@
         "title": "删除 API Token"
       }
     ],
+    "DescribeAgentMetricsByZone": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentMetricsByZone\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": 1796713200,\n    \"EndTime\": 1796799600,\n    \"TimeRange\": \"24hour\",\n    \"Environment\": \"all\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Charts\": [\n            {\n                \"Key\": \"agent_call_chart\",\n                \"Series\": [],\n                \"Title\": \"Agent 调用\",\n                \"Unit\": \"次\"\n            }\n        ],\n        \"HitLimit\": false,\n        \"Overview\": [\n            {\n                \"Key\": \"agent_call\",\n                \"Label\": \"Agent 调用\",\n                \"Value\": 0\n            }\n        ],\n        \"Projects\": [\n            {\n                \"AgentCall\": 0,\n                \"ModelCall\": 0,\n                \"ProjectId\": \"makers-******poau5c\",\n                \"ProjectName\": \"consume-agents\"\n            }\n        ],\n        \"Total\": 1,\n        \"RequestId\": \"87986d80-ae8d-4ae8-9ae5-235f0403f3b0\"\n    }\n}",
+        "title": "查询站点级 Agent 可观测指标概览"
+      }
+    ],
+    "DescribeBlobStats": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBlobStats\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"Granularity\": \"1hour\",\n    \"StartTime\": \"2026-12-08 07:00:00\",\n    \"EndTime\": \"2026-12-09 07:00:00\",\n    \"ProjectId\": \"makers-******cwvens\",\n    \"TimezoneOffset\": 480\n}",
+        "output": "{\n    \"Response\": {\n        \"Storage\": [\n            {\n                \"ObjectCount\": 210,\n                \"SnapshotTime\": \"2026-12-08 07:00:00\",\n                \"TotalSizeBytes\": 5209325619\n            }\n        ],\n        \"TimeSeries\": [],\n        \"RequestId\": \"0a9ccc97-9839-4b71-8f32-3689a72c30da\"\n    }\n}",
+        "title": "查询 Blob 请求流量与存储容量时序统计"
+      }
+    ],
+    "DescribeCloudFunctionMetrics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudFunctionMetrics\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T00:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T19:00:00+08:00\",\n    \"Interval\": \"hour\",\n    \"Metrics\": [\n        \"request_count\"\n    ],\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"ProjectType\": \"cloud_function\",\n    \"Env\": \"Production\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"EndTime\": 1796814000000,\n            \"Interval\": \"hour\",\n            \"ProjectType\": \"cloud_function\",\n            \"Scope\": {\n                \"AppId\": \"1374***487\",\n                \"ProjectId\": \"makers-******vmdfmg\",\n                \"ZoneId\": \"zone-3******04hz8\"\n            },\n            \"Series\": {\n                \"Duration\": [\n                    {\n                        \"Avg\": null,\n                        \"Max\": 0,\n                        \"Ts\": 1796659200000\n                    }\n                ],\n                \"ErrorRate\": [\n                    {\n                        \"ErrorCount\": 0,\n                        \"ErrorRate\": 0,\n                        \"TotalCount\": 0,\n                        \"Ts\": 1796659200000\n                    }\n                ],\n                \"MemDuration\": [\n                    {\n                        \"GbSeconds\": 0,\n                        \"Sum\": 0,\n                        \"Ts\": 1796659200000\n                    }\n                ],\n                \"MemUsage\": [\n                    {\n                        \"Avg\": null,\n                        \"Max\": 0,\n                        \"Ts\": 1796659200000\n                    }\n                ],\n                \"PathTop\": [],\n                \"RequestCount\": [\n                    {\n                        \"Ts\": 1796659200000,\n                        \"Value\": 0\n                    }\n                ],\n                \"StatusCode\": [\n                    {\n                        \"Code2xx\": 0,\n                        \"Code3xx\": 0,\n                        \"Code4xx\": 0,\n                        \"Code5xx\": 0,\n                        \"Ts\": 1796659200000\n                    }\n                ]\n            },\n            \"Site\": \"mainland\",\n            \"StartTime\": 1796659200000\n        },\n        \"RequestId\": \"0a470e49-2655-4ece-9cf8-c3f7572c7ba0\"\n    }\n}",
+        "title": "查询云函数与 Agent 时序指标"
+      }
+    ],
+    "DescribeCloudFunctionProjectRequestCount": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudFunctionProjectRequestCount\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T00:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T19:00:00+08:00\",\n    \"ProjectType\": \"cloud_function\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"EndTime\": 1796814000000,\n            \"Items\": [],\n            \"Scope\": {\n                \"AppId\": \"1374***487\",\n                \"ProjectType\": \"cloud_function\",\n                \"ZoneId\": \"zone-3******04hz8\"\n            },\n            \"Site\": \"mainland\",\n            \"StartTime\": 1796659200000\n        },\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "查询各项目云函数与 Agent 请求数"
+      }
+    ],
     "DescribeCosTempToken": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCosTempToken\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-************\",\n    \"ProjectName\": \"**************\",\n    \"ProjectId\": \"makers-************\"\n}",
         "output": "{\n    \"Response\": {\n        \"Bucket\": \"*************************\",\n        \"Credentials\": {\n            \"TmpSecretId\": \"********************************************************************\",\n            \"TmpSecretKey\": \"********************************************\",\n            \"Token\": \"***********************************************************************************************_*********************************************************************_******************************_*********************************************************************************************************************************************************************************************************************************************************************************************************************************************_*******************************************************************************_**************************************************************************************************************************************7**************************************************************_***********************\"\n        },\n        \"Expiration\": \"2026-11-16T12:19:07Z\",\n        \"ExpiredTime\": 1794831547,\n        \"Region\": \"ap-shanghai\",\n        \"TargetPath\": \"***************************************\",\n        \"RequestId\": \"cb78930b-ef6e-44c6-ba35-c10114266df7\"\n    }\n}",
         "title": "获取上传临时密钥"
+      }
+    ],
+    "DescribeDatabaseBindings": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatabaseBindings\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-example\",\n    \"DatabaseId\": \"makers-ab12cd34\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 0,\n        \"Bindings\": [],\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "查询数据库的项目绑定"
+      }
+    ],
+    "DescribeDatabaseDetail": [
+      {
+        "document": "查询单个数据库及可用的实际磁盘用量。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatabaseDetail\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-kb*****xk\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-kb*****xk\",\n        \"Name\": \"app_data\",\n        \"DisplayName\": \"Application data\",\n        \"Plan\": \"plan-free\",\n        \"Region\": \"ap-guangzhou\",\n        \"ZoneId\": \"zone-sd*****se23\",\n        \"Status\": \"READY\",\n        \"FailureCode\": null,\n        \"StorageOverLimit\": false,\n        \"DataApiHost\": \"*****.example.invalid\",\n        \"DataApiUrl\": \"https://*****.example.invalid/rest/v1\",\n        \"PublishableKey\": \"pk_*****\",\n        \"CreatedOn\": \"2025-01-15T08:00:00.000Z\",\n        \"ModifiedOn\": \"2025-01-15T08:00:00.000Z\",\n        \"StorageUsedBytes\": 8192,\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "查询数据库详情"
+      }
+    ],
+    "DescribeDatabaseObjects": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatabaseObjects\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-example\",\n    \"DatabaseId\": \"makers-ab12cd34\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-ab12cd34\",\n        \"Tables\": [\n            {\n                \"Name\": \"posts\",\n                \"Type\": \"BASE TABLE\"\n            }\n        ],\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "查询数据库对象"
+      }
+    ],
+    "DescribeDatabaseQuota": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatabaseQuota\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-example\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Plan\": \"plan-free\",\n        \"Limit\": 2,\n        \"Used\": 0,\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "查询数据库配额"
+      }
+    ],
+    "DescribeDatabases": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDatabases\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-example\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Databases\": [\n            {\n                \"DatabaseId\": \"makers-ab12cd34\",\n                \"Name\": \"main\",\n                \"DisplayName\": \"主库\",\n                \"Plan\": \"plan-free\",\n                \"Region\": \"ap-guangzhou\",\n                \"ZoneId\": \"zone-example\",\n                \"Status\": \"READY\",\n                \"FailureCode\": \"\",\n                \"StorageOverLimit\": false,\n                \"DataApiHost\": \"makers-ab12cd34.ap-guangzhou.pg.edgeone.site\",\n                \"DataApiUrl\": \"https://makers-ab12cd34.ap-guangzhou.pg.edgeone.site/rest/v1\",\n                \"PublishableKey\": \"pk_example\",\n                \"CreatedOn\": \"2026-09-08T01:00:00.000Z\",\n                \"ModifiedOn\": \"2026-09-08T01:00:05.000Z\"\n            }\n        ],\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "查询数据库列表"
       }
     ],
     "DescribeDeploymentLog": [
@@ -112,6 +208,14 @@
         "title": "查询环境列表"
       }
     ],
+    "DescribeProjectDatabases": [
+      {
+        "document": "按绑定时间降序返回数据库，不含已删除的库。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeProjectDatabases\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"ProjectId\": \"makers-cs*****dc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Databases\": [\n            {\n                \"BindingId\": \"pgbind-b3*****j7\",\n                \"DatabaseId\": \"makers-d7*****a2\",\n                \"Name\": \"app_data\",\n                \"DisplayName\": \"Application data\",\n                \"Status\": \"READY\",\n                \"StorageOverLimit\": false,\n                \"Alias\": \"MY_PG\",\n                \"DataApiUrl\": \"https://*****.example.invalid/rest/v1\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "查询项目绑定的数据库"
+      }
+    ],
     "DescribeProjectEnvs": [
       {
         "document": "",
@@ -128,12 +232,60 @@
         "title": "获取用户项目列表"
       }
     ],
+    "DescribeTimingFunctionAnalysisData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTimingFunctionAnalysisData\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T15:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T15:00:00+08:00\",\n    \"Interval\": \"hour\",\n    \"MetricNames\": [\n        \"function_cpuCostTime\"\n    ],\n    \"Area\": \"global\",\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"Env\": \"Production\",\n    \"Hosts\": [\n        \"makers-ji9e**********dgeone.app\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"TypeValue\": [\n                    {\n                        \"Avg\": 0,\n                        \"Detail\": [],\n                        \"Max\": 0,\n                        \"MetricName\": \"function_cpuCostTime\",\n                        \"Sum\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"29750281-87e0-493e-bbad-8e7d1b026067\"\n    }\n}",
+        "title": "查询边缘函数时序分析数据"
+      }
+    ],
+    "DescribeTimingFunctionRequestCountData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTimingFunctionRequestCountData\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T15:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T15:00:00+08:00\",\n    \"Interval\": \"hour\",\n    \"Area\": \"global\",\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"Env\": \"Production\",\n    \"Hosts\": [\n        \"makers-ji9e**********dgeone.app\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"Legend\": \"总请求数\",\n                \"Type\": \"total\",\n                \"TypeValue\": [\n                    {\n                        \"Avg\": 0,\n                        \"Detail\": [],\n                        \"Max\": 0,\n                        \"MetricName\": \"function_requestCount\",\n                        \"Sum\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"309beb51-0e55-4d30-82ad-7a6aed8f099b\"\n    }\n}",
+        "title": "查询边缘函数执行次数分类时序数据"
+      }
+    ],
+    "DescribeTimingL7StatusCategoryData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeTimingL7StatusCategoryData\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T15:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T15:00:00+08:00\",\n    \"Interval\": \"hour\",\n    \"Area\": \"global\",\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"Env\": \"Production\",\n    \"Hosts\": [\n        \"makers-ji9e**********dgeone.app\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"Legend\": \"1XX\",\n                \"Type\": \"1XX\",\n                \"TypeValue\": [\n                    {\n                        \"Avg\": 0,\n                        \"Detail\": [],\n                        \"Max\": 0,\n                        \"MetricName\": \"l7Flow_request\",\n                        \"Sum\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"22cf94e0-f593-4f9b-b13d-5f4ac25e06dc\"\n    }\n}",
+        "title": "查询 L7 状态码分类时序数据"
+      }
+    ],
     "DescribeZoneCustomDomains": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeZoneCustomDomains\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-************\",\n    \"ProjectId\": \"makers-************\"\n}",
         "output": "{\n    \"Response\": {\n        \"PagesDomains\": [\n            {\n                \"Area\": \"overseas\",\n                \"Cname\": null,\n                \"Domain\": \"************************\",\n                \"Env\": \"Production\",\n                \"ForceRedirect\": {\n                    \"RedirectStatusCode\": 302,\n                    \"Switch\": \"off\"\n                },\n                \"Hsts\": {\n                    \"IncludeSubDomains\": \"off\",\n                    \"MaxAge\": 0,\n                    \"Preload\": \"off\",\n                    \"Switch\": \"off\"\n                },\n                \"Http2\": {\n                    \"Switch\": \"off\"\n                },\n                \"Ipv6\": {\n                    \"Switch\": \"off\"\n                },\n                \"MainDomain\": \"*********\",\n                \"OcspStapling\": {\n                    \"Switch\": \"off\"\n                },\n                \"OwnershipVerification\": {\n                    \"DnsVerification\": {\n                        \"RecordType\": \"TXT\",\n                        \"RecordValue\": \"reclaim-********************************\",\n                        \"Subdomain\": \"*****************************\"\n                    },\n                    \"FileVerification\": {\n                        \"Content\": \"********************************\",\n                        \"Path\": \"********************************************\"\n                    },\n                    \"NsVerification\": null\n                },\n                \"Status\": \"init\",\n                \"Type\": \"Custom\",\n                \"ZoneId\": \"zone-************\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"ef221935-2ac7-4f9c-acbb-d28e7e7a85e3\"\n    }\n}",
         "title": "查询自定义域名"
+      }
+    ],
+    "DescribeZoneL7AnalysisData": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeZoneL7AnalysisData\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"StartTime\": \"2026-12-08T15:00:00+08:00\",\n    \"EndTime\": \"2026-12-09T15:00:00+08:00\",\n    \"Interval\": \"hour\",\n    \"MetricNames\": [\n        \"l7Flow_flux\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"TypeValue\": [\n                    {\n                        \"Avg\": 0,\n                        \"Detail\": [],\n                        \"Max\": 0,\n                        \"MetricName\": \"l7Flow_flux\",\n                        \"Sum\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"d7b8ea37-8c7e-428a-a2b4-f6241ece7afc\"\n    }\n}",
+        "title": "查询站点 L7 访问时序数据"
+      }
+    ],
+    "ExecuteDatabaseStatement": [
+      {
+        "document": "使用 ADMIN 执行一条只读 SQL；绑定值是 JSON 数组字符串。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExecuteDatabaseStatement\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-kb*****xk\",\n    \"Scope\": \"ADMIN\",\n    \"SQL\": \"SELECT $1::int AS value\",\n    \"Parameters\": \"[1]\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-kb*****xk\",\n        \"Scope\": \"ADMIN\",\n        \"Command\": \"SELECT\",\n        \"RowCount\": 1,\n        \"Rows\": \"[{\\\"value\\\":1}]\",\n        \"Truncated\": false,\n        \"Results\": \"[{\\\"Command\\\":\\\"SELECT\\\",\\\"RowCount\\\":1,\\\"Rows\\\":[{\\\"value\\\":1}],\\\"Truncated\\\":false}]\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "执行带绑定参数的查询"
+      }
+    ],
+    "ModifyDatabaseBinding": [
+      {
+        "document": "更新数据库绑定的环境变量前缀。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDatabaseBinding\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\",\n    \"ProjectId\": \"makers-cs*****dc\",\n    \"Alias\": \"APP_PG\"\n}",
+        "output": "{\n    \"Response\": {\n        \"BindingId\": \"pgbind-vi*****4k\",\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"ProjectId\": \"makers-cs*****dc\",\n        \"Alias\": \"APP_PG\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "修改绑定别名"
       }
     ],
     "ModifyProject": [
@@ -160,12 +312,36 @@
         "title": "修改自定义域名环境"
       }
     ],
+    "RevealDatabaseCredential": [
+      {
+        "document": "仅展示凭据形状，不包含可用密钥或数据库密码。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RevealDatabaseCredential\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-kb*****xk\",\n    \"Scope\": \"authenticator\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-kb*****xk\",\n        \"Scope\": \"authenticator\",\n        \"PublishableKey\": \"pk_*****\",\n        \"SecretKey\": \"sk_*****\",\n        \"DataApiHost\": \"*****.example.invalid\",\n        \"DataApiUrl\": \"https://*****.example.invalid/rest/v1\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "查询 Data API 凭据"
+      }
+    ],
     "RevertDeployment": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RevertDeployment\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-************\",\n    \"ProjectId\": \"makers-************\",\n    \"DeploymentId\": \"************\"\n}",
         "output": "{\n    \"Response\": {\n        \"DeploymentId\": \"************\",\n        \"RequestId\": \"3c4ae4a9-298f-4c7d-883f-64e404784035\"\n    }\n}",
         "title": "回滚生产部署"
+      }
+    ],
+    "RotateDatabaseCredential": [
+      {
+        "document": "轮换 Data API 的 SecretKey，不更改 PublishableKey、JWT 签名密钥或数据库角色的登录密码。响应不包含密钥明文。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RotateDatabaseCredential\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3fkb*****afr\",\n    \"DatabaseId\": \"makers-kb****xk\",\n    \"CredentialType\": \"SECRET_KEY\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-kb6***xk\",\n        \"CredentialType\": \"SECRET_KEY\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "只轮换 SecretKey"
+      }
+    ],
+    "UnbindDatabase": [
+      {
+        "document": "解除数据库和项目的绑定。",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnbindDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\",\n    \"ProjectId\": \"makers-cs*****dc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"BindingId\": \"pgbind-vi*****4k\",\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"ProjectId\": \"makers-cs*****dc\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
+        "title": "解绑数据库"
       }
     ]
   },

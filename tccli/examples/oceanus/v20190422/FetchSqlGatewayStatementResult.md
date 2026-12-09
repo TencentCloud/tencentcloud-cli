@@ -6,10 +6,10 @@ Input:
 
 ```
 tccli oceanus FetchSqlGatewayStatementResult --cli-unfold-argument  \
-    --ClusterId abc \
-    --SessionId abc \
-    --OperationHandleId abc \
-    --ResultUri abc
+    --ClusterId cluster-x1 \
+    --SessionId session-1 \
+    --OperationHandleId o1 \
+    --ResultUri r1
 ```
 
 Output: 
@@ -17,35 +17,35 @@ Output:
 {
     "Response": {
         "ErrorMessage": [
-            "abc"
+            "error1"
         ],
-        "ResultType": "abc",
+        "ResultType": "r1",
         "IsQueryResult": true,
-        "ResultKind": "abc",
+        "ResultKind": "rr2",
         "Results": {
             "Columns": [
                 {
-                    "Name": "abc",
+                    "Name": "na1",
                     "LogicalType": {
-                        "Type": "abc",
+                        "Type": "type1",
                         "NullAble": true,
                         "Length": 0
                     },
-                    "Comment": "abc"
+                    "Comment": "comment1"
                 }
             ],
-            "RowFormat": "abc",
+            "RowFormat": "rf1",
             "Data": [
                 {
-                    "Kind": "abc",
+                    "Kind": "string",
                     "Fields": [
-                        "abc"
+                        "name"
                     ]
                 }
             ]
         },
-        "NextResultUri": "abc",
-        "RequestId": "abc"
+        "NextResultUri": "n1",
+        "RequestId": "r1"
     }
 }
 ```

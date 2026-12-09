@@ -6,9 +6,9 @@ Input:
 
 ```
 tccli live DescribeAreaBillBandwidthAndFluxList --cli-unfold-argument  \
-    --PlayDomains 5000.playdomain.com \
-    --StartTime 2019-02-0100:00:00 \
-    --EndTime 2019-02-0100:10:00
+    --EndTime 2019-02-01T00:10:00+08:00 \
+    --StartTime 2019-02-01 T00:00:00+08:00 \
+    --PlayDomains 5000.playdomain.com
 ```
 
 Output: 
@@ -25,21 +25,21 @@ Output:
                             {
                                 "Bandwidth": 6.95,
                                 "Flux": 260.7,
-                                "PeakTime": "2020-09-09 00:00:00",
-                                "Time": "2020-09-09 00:05:00"
+                                "PeakTime": "2020-09-09T00:00:00+08:00",
+                                "Time": "2020-09-09T00:05:00+08:00"
                             },
                             {
                                 "Bandwidth": 5.84,
                                 "Flux": 219.09,
-                                "PeakTime": "2020-09-09 00:05:00",
-                                "Time": "2020-09-09 00:10:00"
+                                "PeakTime": "2020-09-09T00:05:00+08:00",
+                                "Time": "2020-09-09T00:10:00+08:00"
                             }
                         ]
                     }
                 ]
             }
         ],
-        "RequestId": "xx"
+        "RequestId": "dc270af1-b88b-4ca0-b57b-0883582e0927"
     }
 }
 ```
