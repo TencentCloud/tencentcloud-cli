@@ -8449,6 +8449,36 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像预热闲置过期清理配置</p>",
+          "example": "10m",
+          "member": "string",
+          "name": "IdleTTL",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预计镜像预热过期清理时间</p>",
+          "example": "2026-11-17T15:30:00+08:00",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像仓库ID</p>",
+          "example": "pcir-puifbz7k",
+          "member": "string",
+          "name": "PreCacheImageRepositoryId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -10728,6 +10758,15 @@
           "name": "StorageMounts",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "LogConfiguration",
+          "name": "LogConfiguration",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"

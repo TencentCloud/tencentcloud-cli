@@ -1583,7 +1583,7 @@
         },
         {
           "disabled": false,
-          "document": "健康度汇总（2026-11），用于列表页健康状态标签。",
+          "document": "<p>健康度汇总（2026-11），用于列表页健康状态标签。</p>",
           "example": "无",
           "member": "AnalysisAgentHealth",
           "name": "Health",
@@ -1613,6 +1613,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析智能体绑定知识库id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "kb_034853a6d3e349d5bcd6ea46cbb693f4",
+          "member": "string",
+          "name": "KbId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -4002,7 +4013,7 @@
           "example": "17678671667189298",
           "member": "string",
           "name": "WorkspaceId",
-          "required": 1,
+          "required": true,
           "type": "string"
         },
         {
@@ -4011,7 +4022,7 @@
           "example": "test_max_0820_1.ipynb",
           "member": "string",
           "name": "FileName",
-          "required": 1,
+          "required": true,
           "type": "string"
         },
         {
@@ -5872,15 +5883,6 @@
         },
         {
           "disabled": false,
-          "document": "[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）",
-          "example": "\"res-001\"",
-          "member": "string",
-          "name": "ResourceId",
-          "required": false,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "是否强制删除",
           "example": "false",
           "member": "bool",
@@ -6001,7 +6003,7 @@
           "example": "17678671667189298",
           "member": "string",
           "name": "WorkspaceId",
-          "required": 1,
+          "required": true,
           "type": "string"
         },
         {
@@ -6010,7 +6012,7 @@
           "example": "878246303882788864",
           "member": "string",
           "name": "FileId",
-          "required": 1,
+          "required": true,
           "type": "string"
         },
         {
@@ -10418,7 +10420,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "执行内容",
+          "document": "<p>执行内容</p>",
           "example": "SELECT * FROM t",
           "member": "string",
           "name": "Content",
@@ -10428,7 +10430,7 @@
         },
         {
           "disabled": false,
-          "document": "执行耗时(毫秒)",
+          "document": "<p>执行耗时(毫秒)</p>",
           "example": "1200",
           "member": "string",
           "name": "CostTime",
@@ -10438,7 +10440,7 @@
         },
         {
           "disabled": false,
-          "document": "执行开始时间",
+          "document": "<p>执行开始时间</p>",
           "example": "2026-07-31 10:00:00",
           "member": "string",
           "name": "CreateTime",
@@ -10448,17 +10450,17 @@
         },
         {
           "disabled": false,
-          "document": "Dashboard 配置",
+          "document": "<p>Dashboard 配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "{\"chartType\":\"bar\"}",
           "member": "string",
           "name": "DashBoardConf",
           "output_required": false,
           "type": "string",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "结果数据",
+          "document": "<p>结果数据</p>",
           "example": "结果数据",
           "member": "string",
           "name": "Data",
@@ -10468,7 +10470,7 @@
         },
         {
           "disabled": false,
-          "document": "结果文件路径",
+          "document": "<p>结果文件路径</p>",
           "example": "/path/to/result",
           "member": "string",
           "name": "ResultFilePath",
@@ -10478,7 +10480,7 @@
         },
         {
           "disabled": false,
-          "document": "结果字段列表",
+          "document": "<p>结果字段列表</p>",
           "example": "无",
           "member": "QueryResultColumn",
           "name": "ResultSchema",
@@ -10488,13 +10490,23 @@
         },
         {
           "disabled": false,
-          "document": "结果总行数",
+          "document": "<p>结果总行数</p>",
           "example": "100",
           "member": "string",
           "name": "TotalCount",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Dashboard 配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\"chartType\":\"bar\"}",
+          "member": "string",
+          "name": "DashboardConf",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -16008,7 +16020,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>",
+          "document": "<p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>",
           "example": "[\"359\"]",
           "member": "string",
           "name": "TagIds",
@@ -16044,7 +16056,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>",
+          "document": "<p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>",
           "example": "tag1",
           "member": "string",
           "name": "KeyWord",
@@ -16113,6 +16125,15 @@
           "name": "PageSize",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>",
+          "example": "wei",
+          "member": "string",
+          "name": "Keyword",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -23172,15 +23193,6 @@
           "name": "ComputeResourceId",
           "required": false,
           "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）",
-          "example": "\"res-001\"",
-          "member": "string",
-          "name": "ResourceId",
-          "required": false,
-          "type": "string"
         }
       ],
       "type": "object"
@@ -23241,15 +23253,6 @@
           "example": "\"res-001\"",
           "member": "string",
           "name": "ComputeResourceId",
-          "required": false,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）",
-          "example": "\"res-001\"",
-          "member": "string",
-          "name": "ResourceId",
           "required": false,
           "type": "string"
         }

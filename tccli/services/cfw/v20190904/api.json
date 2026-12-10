@@ -11098,7 +11098,7 @@
         {
           "disabled": false,
           "document": "资产实例名称",
-          "example": "外联AI测试用-勿删",
+          "example": "外联AI测试资产",
           "member": "string",
           "name": "InstanceName",
           "output_required": true,
@@ -11447,7 +11447,7 @@
         },
         {
           "disabled": false,
-          "document": "敏感数据条目",
+          "document": "<p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>",
           "example": "[{\"Data\":\"177****5189\",\"Type\":6201}]",
           "member": "string",
           "name": "LeakDataEntries",
@@ -19061,7 +19061,7 @@
         {
           "disabled": false,
           "document": "私有网络名称",
-          "example": "test",
+          "example": "生产业务VPC",
           "member": "string",
           "name": "VpcName",
           "output_required": true,

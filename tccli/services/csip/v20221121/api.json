@@ -3402,6 +3402,13 @@
       "output": "DescribeListenerListResponse",
       "status": "online"
     },
+    "DescribeLogAnalysisAccessConfig": {
+      "document": "查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。",
+      "input": "DescribeLogAnalysisAccessConfigRequest",
+      "name": "查询日志分析接入配置",
+      "output": "DescribeLogAnalysisAccessConfigResponse",
+      "status": "online"
+    },
     "DescribeLoginTypeGlobalConf": {
       "document": "获取防卸载全局配置",
       "input": "DescribeLoginTypeGlobalConfRequest",
@@ -4954,6 +4961,13 @@
       "input": "ModifyLogAnalysisCLSDeliveryDetailRequest",
       "name": "保存CLS投递规则",
       "output": "ModifyLogAnalysisCLSDeliveryDetailResponse",
+      "status": "online"
+    },
+    "ModifyLogAnalysisStoreRegion": {
+      "document": "保存用户存储地域",
+      "input": "ModifyLogAnalysisStoreRegionRequest",
+      "name": "修改日志分析存储地域",
+      "output": "ModifyLogAnalysisStoreRegionResponse",
       "status": "online"
     },
     "ModifyLoginWhiteCustomEDR": {
@@ -61298,6 +61312,33 @@
       ],
       "type": "object"
     },
+    "DescribeLogAnalysisAccessConfigRequest": {
+      "document": "DescribeLogAnalysisAccessConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-********************e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisAccessConfigResponse": {
+      "document": "DescribeLogAnalysisAccessConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLoginTypeGlobalConfRequest": {
       "document": "DescribeLoginTypeGlobalConf请求参数结构体",
       "members": [
@@ -100728,6 +100769,61 @@
     "ModifyLogAnalysisCLSDeliveryDetailResponse": {
       "document": "ModifyLogAnalysisCLSDeliveryDetail返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisStoreRegionRequest": {
+      "document": "ModifyLogAnalysisStoreRegion请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>存储地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "StoreRegion",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否清理历史数据</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CleanHistoryLog",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-xxxxxx\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisStoreRegionResponse": {
+      "document": "ModifyLogAnalysisStoreRegion返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否清理历史数据</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "CleanHistoryLog",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

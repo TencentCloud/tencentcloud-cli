@@ -529,7 +529,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "名单名称",
+          "document": "<p>名单名称</p>",
           "example": "手机号黑名单",
           "member": "string",
           "name": "ListName",
@@ -538,7 +538,7 @@
         },
         {
           "disabled": false,
-          "document": "名单类型 [1 黑名单 2白名单]",
+          "document": "<p>名单类型 [1 黑名单 2白名单]</p>",
           "example": "1",
           "member": "int64",
           "name": "ListType",
@@ -547,7 +547,7 @@
         },
         {
           "disabled": false,
-          "document": "数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]",
+          "document": "<p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>",
           "example": "1",
           "member": "int64",
           "name": "DataType",
@@ -556,7 +556,7 @@
         },
         {
           "disabled": false,
-          "document": "描述",
+          "document": "<p>描述</p>",
           "example": "手机号名单",
           "member": "string",
           "name": "Remark",
@@ -565,7 +565,7 @@
         },
         {
           "disabled": false,
-          "document": "加密类型[0 无需加密 1 MD5加密 2 SHA256加密]",
+          "document": "<p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>",
           "example": "0",
           "member": "int64",
           "name": "EncryptionType",
@@ -574,7 +574,7 @@
         },
         {
           "disabled": false,
-          "document": "场景Code，all_scene代表全部场景",
+          "document": "<p>场景Code，all_scene代表全部场景</p>",
           "example": "e_activity_antirush",
           "member": "string",
           "name": "SceneCode",
@@ -622,8 +622,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "黑白名单数据ID集合",
-          "example": "1001",
+          "document": "<p>黑白名单数据ID集合</p>",
+          "example": "[1001]",
           "member": "int64",
           "name": "NameListDataIdList",
           "required": true,

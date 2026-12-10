@@ -3,7 +3,7 @@
     "CreateEtcdInstance": [
       {
         "document": "创建etcd实例",
-        "input": "POST / HTTP/1.1\nHost: cetcd.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEtcdInstance\n<公共请求参数>\n\n{\n    \"Name\": \"etcd-cluster-1\",\n    \"Description\": \"examplecluster\",\n    \"VpcId\": \"vpc-abcd1234\",\n    \"ServiceSubnetId\": \"subnet-abcd1234\",\n    \"SubnetIds\": [\n        \"subnet-abcd1234\"\n    ],\n    \"EtcdVersion\": \"v3.4.9\",\n    \"Size\": 3,\n    \"AdvancedSettings\": {\n        \"MonitorSettings\": {\n            \"ExistedPrometheusInstanceId\": \"prom-abcd1234\"\n        },\n        \"BackupSettings\": {\n            \"BackupInterval\": 300,\n            \"MaxBackupCount\": 5\n        }\n    },\n    \"DeletionProtection\": true\n}",
+        "input": "POST / HTTP/1.1\nHost: cetcd.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEtcdInstance\n<公共请求参数>\n\n{\n    \"Name\": \"etcd-cluster-1\",\n    \"Description\": \"examplecluster\",\n    \"VpcId\": \"vpc-abcd1234\",\n    \"ServiceSubnetId\": \"subnet-abcd1234\",\n    \"SubnetIds\": [\n        \"subnet-abcd1234\"\n    ],\n    \"EtcdVersion\": \"v3.4.9\",\n    \"Size\": 3,\n    \"Cpu\": 4,\n    \"Mem\": 8,\n    \"StorageType\": \"CLOUD_SSD\",\n    \"AdvancedSettings\": {\n        \"MonitorSettings\": {\n            \"ExistedPrometheusInstanceId\": \"prom-abcd1234\"\n        },\n        \"BackupSettings\": {\n            \"BackupInterval\": 300,\n            \"MaxBackupCount\": 5\n        }\n    },\n    \"DeletionProtection\": true\n}",
         "output": "{\n    \"Response\": {\n        \"InstanceId\": \"etcd-abcd1234\",\n        \"RequestId\": \"51abd77d-f503-41e7-ab28-010083e02a78\"\n    }\n}",
         "title": "创建etcd实例"
       }

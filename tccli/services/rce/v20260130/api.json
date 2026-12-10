@@ -868,7 +868,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>",
+          "document": "<p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>",
           "example": "2026-10-01T15:30:00.123+08:00",
           "member": "string",
           "name": "BookingTime",
@@ -2918,7 +2918,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>邀请人ID</p>",
+          "document": "<p>邀请人ID。客户系统中的用户ID。</p>",
           "example": "U*******7",
           "member": "string",
           "name": "InviterUserId",
@@ -2978,7 +2978,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>",
+          "document": "<p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>",
           "example": "2023-01-01T10:00:00.000+08:00",
           "member": "string",
           "name": "RegisterTime",
@@ -3509,7 +3509,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>邀请人ID</p>",
+          "document": "<p>邀请人ID。客户系统中的用户ID。</p>",
           "example": "e0*****b",
           "member": "string",
           "name": "InviterUserId",
@@ -3653,7 +3653,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>邀请人ID</p>",
+          "document": "<p>邀请人ID。客户系统中的用户ID。</p>",
           "example": "b5********a2",
           "member": "string",
           "name": "InviterUserId",
@@ -4141,7 +4141,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>邀请人ID</p>",
+          "document": "<p>邀请人ID。客户系统中的用户ID。</p>",
           "example": "U*******7",
           "member": "string",
           "name": "InviterUserId",

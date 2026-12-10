@@ -1203,6 +1203,15 @@
           "name": "TargetModel",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型输出模态。不填写时默认为 chat。</p>",
+          "example": "video",
+          "member": "string",
+          "name": "Capability",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -5801,7 +5810,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>",
+          "document": "<p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>",
           "example": "300",
           "member": "int64",
           "name": "InferenceTimeoutSeconds",
@@ -9454,6 +9463,15 @@
           "example": "gpt-4o",
           "member": "string",
           "name": "SourceModel",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型输出模态。不填写时默认为 chat。</p>",
+          "example": "video",
+          "member": "string",
+          "name": "Capability",
           "required": false,
           "type": "string"
         }
@@ -17855,7 +17873,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>",
+          "document": "<p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>",
           "example": "300",
           "member": "int64",
           "name": "InferenceTimeoutSeconds",
@@ -19498,6 +19516,15 @@
           "name": "SourceModel",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型输出模态。不填写时默认为 chat。</p>",
+          "example": "chat",
+          "member": "string",
+          "name": "Capability",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -19726,6 +19753,16 @@
           "example": "gpt-4o-mini",
           "member": "string",
           "name": "TargetModel",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型输出模态。</p>",
+          "example": "chat",
+          "member": "string",
+          "name": "Capability",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

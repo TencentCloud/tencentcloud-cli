@@ -16,6 +16,30 @@
         "title": "创建 Agent"
       }
     ],
+    "CreateAgentMemoryEdit": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAgentMemoryEdit\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"Scope\": \"AGENT\",\n    \"Instruction\": \"交付物默认使用英文\",\n    \"ClientToken\": \"4c1f9a7e-2b3d-4e5f-8a9b-0c1d2e3f4a5b\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Scope\": \"AGENT\",\n        \"Status\": \"QUEUED\",\n        \"CreatedTime\": \"2026-11-18T05:32:00Z\",\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "修改 Agent 级记忆"
+      }
+    ],
+    "CreateAgentMemoryEvolutionReview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAgentMemoryEvolutionReview\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"EvolutionId\": \"ev_01J8QRS\",\n    \"Decision\": \"APPROVE\",\n    \"Reason\": \"符合团队交付规范\",\n    \"ClientToken\": \"4c1f9a7e-2b3d-4e5f-8a9b-0c1d2e3f4a5b\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EvolutionId\": \"ev_01J8QRS\",\n        \"ReviewId\": \"rv_01J8TUV\",\n        \"Status\": \"SUBMITTING\",\n        \"AcceptedChangeCount\": 10,\n        \"RejectedChangeCount\": 2,\n        \"Reviewer\": {\n            \"UserId\": \"100012345678\",\n            \"UserIdType\": \"TENCENTCLOUD\"\n        },\n        \"CreatedTime\": \"2026-11-18T07:10:00Z\",\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "批准本轮进化"
+      }
+    ],
+    "CreateAgentMemoryImport": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAgentMemoryImport\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"Scope\": \"USER\",\n    \"Content\": \"# 个人偏好\\n回答尽量简洁。\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ImportId\": \"im_01J8QRS\",\n        \"Scope\": \"USER\",\n        \"Status\": \"RUNNING\",\n        \"SegmentCount\": 1,\n        \"SubmittedCount\": 1,\n        \"CreatedTime\": \"2026-11-19T01:58:00Z\",\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "导入个人记忆"
+      }
+    ],
     "CreateAgentSession": [
       {
         "document": "",
@@ -94,6 +118,36 @@
         "title": "查询已开启记忆的 Agent"
       }
     ],
+    "DescribeAgentMemoryEvolution": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentMemoryEvolution\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"EvolutionId\": \"ev_01J8QRS\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"EvolutionId\": \"ev_01J8QRS\",\n        \"VersionName\": \"prod-3\",\n        \"Status\": \"PENDING_REVIEW\",\n        \"ReviewStatus\": \"PENDING\",\n        \"CreatedTime\": \"2026-11-18T01:12:00Z\",\n        \"ExpiredTime\": \"2026-11-21T01:12:00Z\",\n        \"UnconfirmedConflictGroupCount\": 1,\n        \"RejectedChangeCount\": 0,\n        \"TotalCount\": 1,\n        \"ChangeSet\": [\n            {\n                \"ChangeId\": \"ch_002\",\n                \"Operation\": \"UPDATE\",\n                \"Domain\": \"customer-response\",\n                \"Topic\": \"complaint-handling\",\n                \"Title\": \"投诉首次响应时限\",\n                \"Body\": \"客户投诉 24 小时内首次响应。\",\n                \"Rationale\": \"团队统一服务口径\",\n                \"SupportCount\": 5,\n                \"Rejected\": false,\n                \"RejectReason\": \"\",\n                \"SourceSet\": [\n                    {\n                        \"Domain\": \"customer-service\",\n                        \"Topic\": \"complaint\"\n                    }\n                ],\n                \"ConflictGroupSet\": [\n                    {\n                        \"ConflictGroupId\": \"cf_001\",\n                        \"Point\": \"首次响应时限是 24 小时还是 48 小时\",\n                        \"SideSet\": [\n                            {\n                                \"Candidate\": \"SIDE_1\",\n                                \"Statement\": \"24 小时内首次响应\",\n                                \"SupportCount\": 5\n                            },\n                            {\n                                \"Candidate\": \"SIDE_2\",\n                                \"Statement\": \"48 小时内首次响应\",\n                                \"SupportCount\": 2\n                            }\n                        ],\n                        \"DefaultCandidate\": \"SIDE_1\",\n                        \"ChosenCandidate\": \"\",\n                        \"Confirmed\": false\n                    }\n                ]\n            }\n        ],\n        \"ReviewHistorySet\": [\n            {\n                \"ReviewId\": \"rv_01J8TUV\",\n                \"Decision\": \"APPROVE\",\n                \"Reason\": \"\",\n                \"Reviewer\": {\n                    \"UserId\": \"100012345678\",\n                    \"UserIdType\": \"TENCENTCLOUD\"\n                },\n                \"Result\": \"FAILED\",\n                \"CreatedTime\": \"2026-11-17T08:10:00Z\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "查询进化详情"
+      }
+    ],
+    "DescribeAgentMemoryEvolutionList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentMemoryEvolutionList\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"Status\": \"PENDING_REVIEW\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"EvolutionSet\": [\n            {\n                \"EvolutionId\": \"ev_01J8QRS\",\n                \"Status\": \"PENDING_REVIEW\",\n                \"ReviewStatus\": \"PENDING\",\n                \"ChangeCount\": 12,\n                \"RejectedChangeCount\": 1,\n                \"UnconfirmedConflictGroupCount\": 2,\n                \"CreatedTime\": \"2026-11-18T01:12:00Z\",\n                \"ExpiredTime\": \"2026-11-21T01:12:00Z\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "查询待审的进化记录"
+      }
+    ],
+    "DescribeAgentMemorySummary": [
+      {
+        "document": "创建人调用：两级记忆都可见",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentMemorySummary\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AgentId\": \"736918300000000001\",\n        \"VersionId\": \"2118000768319873025\",\n        \"MemoryEnabled\": true,\n        \"AgentMemory\": {\n            \"Visible\": true,\n            \"Summary\": \"团队约定：交付物默认使用英文。\",\n            \"GeneratedTime\": \"2026-11-18T01:40:00Z\",\n            \"LatestEdit\": {\n                \"Status\": \"SUCCEEDED\",\n                \"EntriesWritten\": 3,\n                \"InstructionDigest\": \"交付物默认使用英文\",\n                \"Operator\": {\n                    \"UserId\": \"100012345678\",\n                    \"UserIdType\": \"TENCENTCLOUD\"\n                },\n                \"CreatedTime\": \"2026-11-18T05:32:00Z\",\n                \"FinishedTime\": \"2026-11-18T05:33:10Z\"\n            }\n        },\n        \"UserMemory\": {\n            \"Visible\": true,\n            \"Summary\": \"你偏好简洁的回答。\",\n            \"GeneratedTime\": \"2026-11-19T02:00:00Z\",\n            \"LatestImport\": {\n                \"ImportId\": \"im_01J8QRS\",\n                \"Status\": \"SUCCEEDED\",\n                \"SegmentCount\": 2,\n                \"SubmittedCount\": 2,\n                \"SucceededCount\": 2,\n                \"FailedCount\": 0,\n                \"Operator\": {\n                    \"UserId\": \"100012345678\",\n                    \"UserIdType\": \"TENCENTCLOUD\"\n                },\n                \"CreatedTime\": \"2026-11-19T01:58:00Z\",\n                \"FinishedTime\": \"2026-11-19T02:00:00Z\"\n            }\n        },\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "查询记忆概览"
+      },
+      {
+        "document": "Agent 级只返回 Visible=false；个人级概览读取失败时 SummaryUnavailable=true，不能当作尚无概览",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentMemorySummary\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AgentId\": \"736918300000000001\",\n        \"VersionId\": \"2118000768319873025\",\n        \"MemoryEnabled\": true,\n        \"AgentMemory\": {\n            \"Visible\": false,\n            \"Summary\": \"\"\n        },\n        \"UserMemory\": {\n            \"Visible\": true,\n            \"Summary\": \"\",\n            \"SummaryUnavailable\": true\n        },\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "无 Agent 级权限的成员"
+      }
+    ],
     "DescribeAgentSession": [
       {
         "document": "",
@@ -170,6 +224,20 @@
         "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeExternalAgentList\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"Filters\": [\n        {\n            \"Name\": \"Bound\",\n            \"Values\": [\n                \"BOUND\"\n            ]\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"ExternalAgentSet\": [\n            {\n                \"A2AAgentId\": \"a2a-agent-001\",\n                \"BindingId\": \"5001\",\n                \"Name\": \"code-review-bot\",\n                \"Description\": \"代码评审机器人\",\n                \"IconUrl\": \"https://example.com/icon.png\",\n                \"Endpoint\": \"https://a2a.example.com/server\",\n                \"A2AVersion\": \"default\",\n                \"LatestVersionName\": \"test-1\",\n                \"A2ASkillSet\": [\n                    {\n                        \"A2ASkillId\": \"review\",\n                        \"Name\": \"代码评审\",\n                        \"Description\": \"按规范评审代码\"\n                    }\n                ],\n                \"Bound\": true\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
         "title": "查询外部 Agent 列表"
+      }
+    ],
+    "DescribeMemoryEvolutionReviewList": [
+      {
+        "document": "ExpiringSoonCount 是待审中 48 小时内到期的数量",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeMemoryEvolutionReviewList\n<公共请求参数>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"Status\",\n            \"Values\": [\n                \"PENDING_REVIEW\",\n                \"SUBMITTING\"\n            ]\n        }\n    ],\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"ExpiringSoonCount\": 1,\n        \"ReviewSet\": [\n            {\n                \"EvolutionId\": \"ev_01J8QRS\",\n                \"Status\": \"PENDING_REVIEW\",\n                \"ReviewStatus\": \"PENDING\",\n                \"ChangeCount\": 12,\n                \"RejectedChangeCount\": 0,\n                \"UnconfirmedConflictGroupCount\": 2,\n                \"CreatedTime\": \"2026-11-18T01:12:00Z\",\n                \"ExpiredTime\": \"2026-11-21T01:12:00Z\",\n                \"AgentId\": \"736918300000000001\",\n                \"AgentName\": \"客服助手\",\n                \"VersionId\": \"2118000768319873025\",\n                \"VersionName\": \"prod-3\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "查询待审与提交中的进化记录"
+      },
+      {
+        "document": "只读 TotalCount 作为角标，Limit 传 1",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeMemoryEvolutionReviewList\n<公共请求参数>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"Status\",\n            \"Values\": [\n                \"PENDING_REVIEW\"\n            ]\n        }\n    ],\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 3,\n        \"ExpiringSoonCount\": 1,\n        \"ReviewSet\": [\n            {\n                \"EvolutionId\": \"ev_01J8QRS\",\n                \"Status\": \"PENDING_REVIEW\",\n                \"ReviewStatus\": \"PENDING\",\n                \"ChangeCount\": 12,\n                \"RejectedChangeCount\": 0,\n                \"UnconfirmedConflictGroupCount\": 2,\n                \"CreatedTime\": \"2026-11-18T01:12:00Z\",\n                \"ExpiredTime\": \"2026-11-21T01:12:00Z\",\n                \"AgentId\": \"736918300000000001\",\n                \"AgentName\": \"客服助手\",\n                \"VersionId\": \"2118000768319873025\",\n                \"VersionName\": \"prod-3\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "角标取数"
       }
     ],
     "DescribeMessageEventList": [
@@ -268,6 +336,20 @@
         "title": "修改 Agent 的 A2A 配置"
       }
     ],
+    "ModifyAgentMemoryEvolutionChange": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentMemoryEvolutionChange\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"EvolutionId\": \"ev_01J8QRS\",\n    \"ChangeId\": \"ch_002\",\n    \"ConflictDecisionSet\": [\n        {\n            \"ConflictGroupId\": \"cf_001\",\n            \"Candidate\": \"SIDE_1\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Change\": {\n            \"ChangeId\": \"ch_002\",\n            \"Operation\": \"UPDATE\",\n            \"Domain\": \"customer-response\",\n            \"Topic\": \"complaint-handling\",\n            \"Title\": \"投诉首次响应时限\",\n            \"Body\": \"客户投诉 24 小时内首次响应。\",\n            \"Rationale\": \"团队统一服务口径\",\n            \"SupportCount\": 5,\n            \"Rejected\": false,\n            \"RejectReason\": \"\",\n            \"SourceSet\": [],\n            \"ConflictGroupSet\": [\n                {\n                    \"ConflictGroupId\": \"cf_001\",\n                    \"Point\": \"首次响应时限是 24 小时还是 48 小时\",\n                    \"SideSet\": [\n                        {\n                            \"Candidate\": \"SIDE_1\",\n                            \"Statement\": \"24 小时内首次响应\",\n                            \"SupportCount\": 5\n                        },\n                        {\n                            \"Candidate\": \"SIDE_2\",\n                            \"Statement\": \"48 小时内首次响应\",\n                            \"SupportCount\": 2\n                        }\n                    ],\n                    \"DefaultCandidate\": \"SIDE_1\",\n                    \"ChosenCandidate\": \"SIDE_1\",\n                    \"Confirmed\": true\n                }\n            ]\n        },\n        \"UnconfirmedConflictGroupCount\": 0,\n        \"RejectedChangeCount\": 0,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "给冲突组选边"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentMemoryEvolutionChange\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2118000768319873025\",\n    \"EvolutionId\": \"ev_01J8QRS\",\n    \"ChangeId\": \"ch_004\",\n    \"Title\": \"周报采用结论先行结构\",\n    \"Rejected\": true,\n    \"RejectReason\": \"仅个人偏好，不适合写入共享记忆\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Change\": {\n            \"ChangeId\": \"ch_004\",\n            \"Operation\": \"ADD\",\n            \"Domain\": \"weekly-report\",\n            \"Topic\": \"structure\",\n            \"Title\": \"周报采用结论先行结构\",\n            \"Body\": \"周报先写结论与风险。\",\n            \"Rationale\": \"\",\n            \"SupportCount\": 1,\n            \"Rejected\": true,\n            \"RejectReason\": \"仅个人偏好，不适合写入共享记忆\",\n            \"SourceSet\": [],\n            \"ConflictGroupSet\": []\n        },\n        \"UnconfirmedConflictGroupCount\": 0,\n        \"RejectedChangeCount\": 1,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "修改正文并驳回本条"
+      }
+    ],
     "ModifyAgentRouting": [
       {
         "document": "",
@@ -306,6 +388,14 @@
         "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnbindExternalAgent\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"A2AAgentId\": \"a2a-agent-001\",\n    \"BindingId\": \"5001\",\n    \"VersionId\": \"2087791755109965825\"\n}",
         "output": "{\n    \"Response\": {\n        \"Status\": \"UNBOUND\",\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
         "title": "解除外部 Agent 与 Agent 的绑定"
+      }
+    ],
+    "UploadSessionAttachment": [
+      {
+        "document": "将 hello.txt 的原始字节进行标准 Base64 编码，通过 FileContent 上传到指定会话。上传成功后，将返回的 ArtifactId 放入同一会话 ACP session/prompt 的 params._meta[\"codebuddy.ai\"].artifactIds 中发送；上传本身不会发起对话。需要保留附件在文本中的位置时，可在 prompt 中使用带 attachment 元数据的文本块引用该 ArtifactId。较大的文件可先以 FileSize 登记，按返回的 UploadUrl 和 UploadHeaders 向 COS 上传原始文件，再以 ArtifactId 调用本接口确认；确认成功后才能在消息中引用。上方参数值分别展示内容上传、登记和确认三个模式；FileContent、FileSize、ArtifactId 互斥，不应同时传入。示例 ID、上传地址和时间均为展示值，上传地址不可直接使用，实际调用请使用服务返回的值。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UploadSessionAttachment\n<公共请求参数>\n\n{\n    \"SessionId\": \"2100000000000000001\",\n    \"FileName\": \"hello.txt\",\n    \"ContentType\": \"text/plain\",\n    \"FileContent\": \"aGVsbG8K\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ArtifactId\": \"01960000-0000-7000-8000-000000000001\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000002\"\n    }\n}",
+        "title": "上传一个文本附件"
       }
     ]
   },

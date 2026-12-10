@@ -13,7 +13,7 @@ Output:
 ```
 {
     "Response": {
-        "Plaintext": "3434",
+        "Plaintext": "dGVzdAo=",
         "RequestId": "bd05b0b7-8019-44cf-a67e-fd9a940cee82"
     }
 }

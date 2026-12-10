@@ -14,6 +14,27 @@
       "output": "CreateAgentResponse",
       "status": "online"
     },
+    "CreateAgentMemoryEdit": {
+      "document": "按 Scope 提交一条自然语言修改指令，立即返回受理状态，最终结果通过 DescribeAgentMemorySummary 的 LatestEdit 查看。Scope=AGENT 仅创建人与管理员；Scope=USER 修改调用者本人的个人记忆，本人尚无记忆时直接返回 NO_CHANGE 且不创建 Space。同一 Space 的修改串行排队。记忆已关闭的 Agent 不接受修改。",
+      "input": "CreateAgentMemoryEditRequest",
+      "name": "提交记忆对话修改",
+      "output": "CreateAgentMemoryEditResponse",
+      "status": "online"
+    },
+    "CreateAgentMemoryEvolutionReview": {
+      "document": "整轮批准或驳回，仅 Agent 创建人与管理员可调用。批准发布所有未被单条驳回的变更，整轮驳回全部不发布。提交时实时校验：这一轮必须仍在待审；批准时重新拉取变更，确认没有未确认的冲突组（整轮驳回不受限）。批准不等于已写入：受理时 Status 恒为 SUBMITTING，后台跟踪到 SUCCEEDED 才算生效。同一轮的修正与审批按序处理；ClientToken 防止重复点击产生两次审批。记忆已关闭的 Agent 不接受审批。",
+      "input": "CreateAgentMemoryEvolutionReviewRequest",
+      "name": "审批 Agent 记忆进化",
+      "output": "CreateAgentMemoryEvolutionReviewResponse",
+      "status": "online"
+    },
+    "CreateAgentMemoryImport": {
+      "document": "按 Scope 导入文本：后端切分（每段不超过 9000 个字符）并按顺序逐段写入，立即返回受理结果，进度通过 DescribeAgentMemorySummary 的 LatestImport 查看。Content 最多 100000 个 Unicode 字符，切分后最多 50 段。同一 Space 上一次导入未结束时返回 ResourceInUse.MemoryImportRunning。重试：重新提交同一段文本即可，24 小时内已成功的段由平台去重复用，只重写失败的段。",
+      "input": "CreateAgentMemoryImportRequest",
+      "name": "导入记忆",
+      "output": "CreateAgentMemoryImportResponse",
+      "status": "online"
+    },
     "CreateAgentSession": {
       "document": "为指定 Agent 创建新的会话，返回会话 ID 和聊天凭证。",
       "input": "CreateAgentSessionRequest",
@@ -77,6 +98,27 @@
       "output": "DescribeAgentListResponse",
       "status": "online"
     },
+    "DescribeAgentMemoryEvolution": {
+      "document": "审批详情：变更列表、冲突组、单条驳回状态与审批历史，仅 Agent 创建人与管理员可调用。变更由服务端向 kinfra 拉全后在内存里分页（Offset / Limit 分页的是 ChangeSet），并顺带刷新计数。待审的记录读取变更失败时直接返回 ResourceUnavailable.MemoryBackend；已结束的记录读取失败时 ChangesUnavailable=true。来源只含脱敏后的 domain / topic，不返回来源 Space。",
+      "input": "DescribeAgentMemoryEvolutionRequest",
+      "name": "查询 Agent 记忆进化详情",
+      "output": "DescribeAgentMemoryEvolutionResponse",
+      "status": "online"
+    },
+    "DescribeAgentMemoryEvolutionList": {
+      "document": "该版本的进化记录，仅 Agent 创建人与管理员可调用。打开时服务端先立即向 kinfra 拉取一次（按 Space 限频，拉取失败不影响列表，返回已有数据）。Status=PENDING_REVIEW 时的 TotalCount 是“进化记录”页签红点的数据源。记忆关闭时仍可查看已有记录。",
+      "input": "DescribeAgentMemoryEvolutionListRequest",
+      "name": "查询 Agent 记忆进化记录列表",
+      "output": "DescribeAgentMemoryEvolutionListResponse",
+      "status": "online"
+    },
+    "DescribeAgentMemorySummary": {
+      "document": "一次返回该版本两级记忆的概览，以及最近一次对话修改与最近一次导入。Agent 级（AgentMemory）仅创建人与管理员可见，其他人只返回 Visible=false 且不含任何内容；个人级（UserMemory）恒为调用者本人，管理员也看不到他人的。只读平台已保存的概览，不触发重新生成，不创建 Space。记忆关闭时已有概览照常返回并带 MemoryEnabled=false。",
+      "input": "DescribeAgentMemorySummaryRequest",
+      "name": "查询 Agent 记忆概览",
+      "output": "DescribeAgentMemorySummaryResponse",
+      "status": "online"
+    },
     "DescribeAgentSession": {
       "document": "查询单个 Agent 会话详情：返回会话基础信息（会话名称 / Agent / 版本 / 状态 / 来源 / 发起人）与可用的聊天接入点列表（EndpointSet）。数据面鉴权走 DescribeUserAccessToken 的用户级访问令牌。",
       "input": "DescribeAgentSessionRequest",
@@ -138,6 +180,13 @@
       "input": "DescribeExternalAgentListRequest",
       "name": "列某 managed agent 绑定的外部 agent 列表",
       "output": "DescribeExternalAgentListResponse",
+      "status": "online"
+    },
+    "DescribeMemoryEvolutionReviewList": {
+      "document": "跨 Agent 的待审列表：调用者作为创建人或管理员、且已开启记忆的所有 Agent 下的进化记录，供管理台首页待办与侧栏角标使用。云下普通成员只看自己创建的 Agent，超管与云上调用者不收敛。数据来自 WMA 待办表，不实时查询 kinfra，最多滞后一个发现周期（默认 15 分钟加抖动）。角标取数传 Limit=1 只读 TotalCount（Limit=0 按默认 20 条处理）。",
+      "input": "DescribeMemoryEvolutionReviewListRequest",
+      "name": "查询记忆进化待审列表",
+      "output": "DescribeMemoryEvolutionReviewListResponse",
       "status": "online"
     },
     "DescribeMessageEventList": {
@@ -224,6 +273,13 @@
       "output": "ModifyAgentA2AConfigResponse",
       "status": "online"
     },
+    "ModifyAgentMemoryEvolutionChange": {
+      "document": "修正一条待审变更：标题与正文、冲突选边、驳回或取消驳回本条，仅 Agent 创建人与管理员可调用。Title / Body / Rejected 未传即不改，至少要有一项改动；RejectReason 只在 Rejected=true 时使用。这一轮必须仍在待审。修正与审批按 Run 串行，另一个操作进行中时返回 ResourceInUse.MemoryEvolutionBusy。成功后返回修正后的该条变更与重新拉全计算的计数。不开放 Domain / Topic 编辑。",
+      "input": "ModifyAgentMemoryEvolutionChangeRequest",
+      "name": "修正 Agent 记忆进化变更",
+      "output": "ModifyAgentMemoryEvolutionChangeResponse",
+      "status": "online"
+    },
     "ModifyAgentRouting": {
       "document": "覆盖式写入 Agent 路由配置（版本权重）。所有 VersionId 必须属于同一 Agent 且未弃用；允许空数组（下线 Agent 对外流量）；非空时权重总和须等于 1。",
       "input": "ModifyAgentRoutingRequest",
@@ -257,6 +313,13 @@
       "input": "UnbindExternalAgentRequest",
       "name": "解除外部 agent 与 managed agent 的绑定",
       "output": "UnbindExternalAgentResponse",
+      "status": "online"
+    },
+    "UploadSessionAttachment": {
+      "document": "向已有会话上传一份附件。调用方需要具备该会话的写入权限。文件内容使用标准 Base64 编码，保存成功后返回产物 ID，可在该会话的下一条消息中引用。",
+      "input": "UploadSessionAttachmentRequest",
+      "name": "上传会话附件",
+      "output": "UploadSessionAttachmentResponse",
       "status": "online"
     }
   },
@@ -746,6 +809,17 @@
           "example": "2006-01-02T15:04:05Z07:00",
           "member": "string",
           "name": "ModifiedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本发布说明；未填写时不下发该字段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "这是一个版本",
+          "member": "string",
+          "name": "Description",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -1271,6 +1345,374 @@
         }
       ],
       "usage": "both"
+    },
+    "CreateAgentMemoryEditRequest": {
+      "document": "CreateAgentMemoryEdit请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Agent 业务 ID</p>",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>",
+          "example": "AGENT",
+          "member": "string",
+          "name": "Scope",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>",
+          "example": "交付物默认使用英文",
+          "member": "string",
+          "name": "Instruction",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>",
+          "example": "4c1f9a7e-2b3d-4e5f-8a9b-0c1d2e3f4a5b",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAgentMemoryEditResponse": {
+      "document": "CreateAgentMemoryEdit返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>回显</p>",
+          "example": "AGENT",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>",
+          "example": "QUEUED",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Status=FAILED 时的失败原因</p>",
+          "example": "RATE_LIMITED",
+          "member": "string",
+          "name": "FailureReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>",
+          "example": "2026-11-18T05:32:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAgentMemoryEvolutionReviewRequest": {
+      "document": "CreateAgentMemoryEvolutionReview请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Agent 业务 ID",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）",
+          "example": "APPROVE",
+          "member": "string",
+          "name": "Decision",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "审批理由，最长 512 个字符，可空",
+          "example": "符合团队交付规范",
+          "member": "string",
+          "name": "Reason",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空",
+          "example": "4c1f9a7e-2b3d-4e5f-8a9b-0c1d2e3f4a5b",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAgentMemoryEvolutionReviewResponse": {
+      "document": "CreateAgentMemoryEvolutionReview返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "进化记录 ID",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "审批 ID",
+          "example": "rv_01J8TUV",
+          "member": "string",
+          "name": "ReviewId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态",
+          "example": "SUBMITTING",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数",
+          "example": "10",
+          "member": "int64",
+          "name": "AcceptedChangeCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "未发布（被单条驳回）的变更数",
+          "example": "2",
+          "member": "int64",
+          "name": "RejectedChangeCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "审批人",
+          "example": "无",
+          "member": "MemberRef",
+          "name": "Reviewer",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "审批时间（RFC3339，UTC）",
+          "example": "2026-11-18T07:10:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAgentMemoryImportRequest": {
+      "document": "CreateAgentMemoryImport请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Agent 业务 ID</p>",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>记忆作用域：AGENT / USER</p>",
+          "example": "USER",
+          "member": "string",
+          "name": "Scope",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>",
+          "example": "# 团队规范\n交付物默认使用英文。",
+          "member": "string",
+          "name": "Content",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>",
+          "example": "66245bfd-5f76-4516-8b06-8520bb29d22f",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateAgentMemoryImportResponse": {
+      "document": "CreateAgentMemoryImport返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>导入 ID</p>",
+          "example": "im_01J8QRS",
+          "member": "string",
+          "name": "ImportId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>回显</p>",
+          "example": "USER",
+          "member": "string",
+          "name": "Scope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>",
+          "example": "RUNNING",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>切分后的总段数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "SegmentCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已提交给平台的段数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "SubmittedCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>",
+          "example": "2026-11-19T01:58:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateAgentRequest": {
       "document": "CreateAgent请求参数结构体",
@@ -2223,6 +2665,368 @@
           "name": "AgentSet",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemoryEvolutionListRequest": {
+      "document": "DescribeAgentMemoryEvolutionList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Agent 业务 ID",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤",
+          "example": "PENDING_REVIEW",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "偏移量，从 0 开始，缺省 0",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "返回数量，缺省 20，最大 100",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemoryEvolutionListResponse": {
+      "document": "DescribeAgentMemoryEvolutionList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "满足过滤条件的进化记录总数",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "进化记录列表（分页后），最近创建的在前；空为 []",
+          "example": "无",
+          "member": "MemoryEvolution",
+          "name": "EvolutionSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemoryEvolutionRequest": {
+      "document": "DescribeAgentMemoryEvolution请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Agent 业务 ID</p>",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移量，从 0 开始，缺省 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回数量，缺省 20，最大 100</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemoryEvolutionResponse": {
+      "document": "DescribeAgentMemoryEvolution返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进化记录 ID</p>",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本名称</p>",
+          "example": "prod-3",
+          "member": "string",
+          "name": "VersionName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>整体状态，取值同 MemoryEvolution.Status</p>",
+          "example": "PENDING_REVIEW",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>",
+          "example": "PENDING",
+          "member": "string",
+          "name": "ReviewStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>",
+          "example": "PENDING",
+          "member": "string",
+          "name": "EffectStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>",
+          "example": "2026-11-18T01:12:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>",
+          "example": "2026-11-21T01:12:00Z",
+          "member": "string",
+          "name": "ExpiredTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>还没选边的冲突组数（被单条驳回的变更不计）</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "UnconfirmedConflictGroupCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>被单条驳回的变更数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "RejectedChangeCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>变更总数</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>变更列表（分页后）；有冲突组的变更排在最前</p>",
+          "example": "无",
+          "member": "MemoryEvolutionChange",
+          "name": "ChangeSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ChangesUnavailable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审批历史，最近的在前；空为 []</p>",
+          "example": "无",
+          "member": "MemoryEvolutionReview",
+          "name": "ReviewHistorySet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemorySummaryRequest": {
+      "document": "DescribeAgentMemorySummary请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Agent 业务 ID",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentMemorySummaryResponse": {
+      "document": "DescribeAgentMemorySummary返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "回显",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "回显",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "Agent 当前的记忆开关。关闭时已有概览照常返回",
+          "example": "true",
+          "member": "bool",
+          "name": "MemoryEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "该版本的共享记忆（Agent 级）。仅创建人与管理员可见",
+          "example": "无",
+          "member": "MemoryScopeSummary",
+          "name": "AgentMemory",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "调用者本人的个人记忆，Visible 恒为 true",
+          "example": "无",
+          "member": "MemoryScopeSummary",
+          "name": "UserMemory",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -3317,6 +4121,81 @@
           "example": "无",
           "member": "A2ASkillItem",
           "name": "A2ASkillSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeMemoryEvolutionReviewListRequest": {
+      "document": "DescribeMemoryEvolutionReviewList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "偏移量，从 0 开始，缺省 0",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "返回数量，缺省 20，最大 100",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeMemoryEvolutionReviewListResponse": {
+      "document": "DescribeMemoryEvolutionReviewList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "满足过滤条件的总数",
+          "example": "3",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "待审中 48 小时内到期的数量",
+          "example": "1",
+          "member": "int64",
+          "name": "ExpiringSoonCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "待办列表（分页后），最近创建的在前；空为 []",
+          "example": "无",
+          "member": "MemoryEvolutionTodo",
+          "name": "ReviewSet",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -4600,6 +5479,936 @@
       ],
       "usage": "both"
     },
+    "MemberRef": {
+      "document": "记忆接口里的用户标识",
+      "members": [
+        {
+          "disabled": false,
+          "document": "用户 ID：云上为子账号 Uin，云下为 WB 用户 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100012345678",
+          "member": "string",
+          "name": "UserId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "TENCENTCLOUD",
+          "member": "string",
+          "name": "UserIdType",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "陈默",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryConflictDecision": {
+      "document": "对一个冲突组的选择",
+      "members": [
+        {
+          "disabled": false,
+          "document": "冲突组 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cf_001",
+          "member": "string",
+          "name": "ConflictGroupId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SIDE_1",
+          "member": "string",
+          "name": "Candidate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEditStatus": {
+      "document": "一次对话修改的状态",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SUCCEEDED",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "RATE_LIMITED",
+          "member": "string",
+          "name": "FailureReason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "EntriesWritten",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>指令的前 100 个字符</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "交付物默认使用英文",
+          "member": "string",
+          "name": "InstructionDigest",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemberRef",
+          "name": "Operator",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T05:32:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间（RFC3339，UTC），未结束不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T05:33:10Z",
+          "member": "string",
+          "name": "FinishedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolution": {
+      "document": "一轮进化的概要",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进化记录 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "PENDING_REVIEW",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "PENDING",
+          "member": "string",
+          "name": "ReviewStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPLYING",
+          "member": "string",
+          "name": "EffectStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>这一轮的变更总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "12",
+          "member": "int64",
+          "name": "ChangeCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>被单条驳回（本轮不发布）的变更数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "RejectedChangeCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2",
+          "member": "int64",
+          "name": "UnconfirmedConflictGroupCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T01:12:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-21T01:12:00Z",
+          "member": "string",
+          "name": "ExpiredTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionChange": {
+      "document": "一条待审变更",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ch_002",
+          "member": "string",
+          "name": "ChangeId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "UPDATE",
+          "member": "string",
+          "name": "Operation",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "customer-response",
+          "member": "string",
+          "name": "Domain",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>主题标识（平台 kebab-case 标识）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "complaint-handling",
+          "member": "string",
+          "name": "Topic",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>标题</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "投诉首次响应时限",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>正文</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "客户投诉 24 小时内首次响应。",
+          "member": "string",
+          "name": "Body",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>变更理由</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "团队统一服务口径",
+          "member": "string",
+          "name": "Rationale",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持这条变更的人数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "5",
+          "member": "int64",
+          "name": "SupportCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>true 表示本条在本轮不发布</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "Rejected",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>驳回原因，Rejected 为 true 时有值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "不予采纳",
+          "member": "string",
+          "name": "RejectReason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>脱敏来源</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemoryEvolutionSource",
+          "name": "SourceSet",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>冲突组；一条变更可以有多个</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemoryEvolutionConflict",
+          "name": "ConflictGroupSet",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionConflict": {
+      "document": "一个冲突组",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>冲突组 ID，只在所属进化记录下有效</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cf_001",
+          "member": "string",
+          "name": "ConflictGroupId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>冲突点</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "首次响应时限是 24 小时还是 48 小时",
+          "member": "string",
+          "name": "Point",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>冲突的各方</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemoryEvolutionSide",
+          "name": "SideSet",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认候选：SIDE_N 或 REJECT</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SIDE_1",
+          "member": "string",
+          "name": "DefaultCandidate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SIDE_N",
+          "member": "string",
+          "name": "ChosenCandidate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "Confirmed",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionReview": {
+      "document": "一次审批的历史记录",
+      "members": [
+        {
+          "disabled": false,
+          "document": "审批 ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "rv_01J8TUV",
+          "member": "string",
+          "name": "ReviewId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "审批决定：APPROVE / REJECT\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPROVE",
+          "member": "string",
+          "name": "Decision",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "审批理由\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "符合团队交付规范",
+          "member": "string",
+          "name": "Reason",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "审批人\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemberRef",
+          "name": "Reviewer",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FAILED",
+          "member": "string",
+          "name": "Result",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "审批时间（RFC3339，UTC）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-17T08:10:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionSide": {
+      "document": "冲突的一方",
+      "members": [
+        {
+          "disabled": false,
+          "document": "候选值：SIDE_1 / SIDE_2 / …\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SIDE_1",
+          "member": "string",
+          "name": "Candidate",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "这一方的陈述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "24 小时内首次响应",
+          "member": "string",
+          "name": "Statement",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "支持这一方的人数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "5",
+          "member": "int64",
+          "name": "SupportCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionSource": {
+      "document": "变更的脱敏来源。不返回来源 Space（能反查到具体用户）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "来源的领域标识（脱敏）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "customer-service",
+          "member": "string",
+          "name": "Domain",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "来源的主题标识（脱敏）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "complaint",
+          "member": "string",
+          "name": "Topic",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryEvolutionTodo": {
+      "document": "跨 Agent 待办里的一轮进化：MemoryEvolution 的字段加上所属 Agent 与版本",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进化记录 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "PENDING_REVIEW",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "PENDING",
+          "member": "string",
+          "name": "ReviewStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPLYING",
+          "member": "string",
+          "name": "EffectStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>这一轮的变更总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "12",
+          "member": "int64",
+          "name": "ChangeCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>被单条驳回（本轮不发布）的变更数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "RejectedChangeCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2",
+          "member": "int64",
+          "name": "UnconfirmedConflictGroupCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T01:12:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-21T01:12:00Z",
+          "member": "string",
+          "name": "ExpiredTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 业务 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "客服助手",
+          "member": "string",
+          "name": "AgentName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Agent 版本 ID（十进制字符串）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本名称，如 prod-3</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "prod-3",
+          "member": "string",
+          "name": "VersionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryImportStatus": {
+      "document": "一次导入的状态",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>导入 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "im_01J8QRS",
+          "member": "string",
+          "name": "ImportId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "RUNNING",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>切分后的总段数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "SegmentCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "3",
+          "member": "int64",
+          "name": "SubmittedCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台处理成功的段数。不等于写入的条目数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "SucceededCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台处理失败的段数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "int64",
+          "name": "FailedCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作人</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemberRef",
+          "name": "Operator",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间（RFC3339，UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T05:32:00Z",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间（RFC3339，UTC），未结束不返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T05:32:00Z",
+          "member": "string",
+          "name": "FinishedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "MemoryScopeSummary": {
+      "document": "一级记忆（Agent 级或个人级）的概览与最近一次修改 / 导入",
+      "members": [
+        {
+          "disabled": false,
+          "document": "调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "Visible",
+          "output_required": true,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "团队约定：交付物默认使用英文。",
+          "member": "string",
+          "name": "Summary",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "概览的生成时间（RFC3339，UTC）；没有概览时不返回\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-11-18T01:40:00Z",
+          "member": "string",
+          "name": "GeneratedTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "SummaryUnavailable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "最近一次对话修改；没修改过不返回\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemoryEditStatus",
+          "name": "LatestEdit",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "最近一次导入；没导入过不返回\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MemoryImportStatus",
+          "name": "LatestImport",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "MessageEvent": {
       "document": "消息事件",
       "members": [
@@ -4661,6 +6470,56 @@
       ],
       "usage": "both"
     },
+    "MessageEventContentBlock": {
+      "document": "消息中的文本片段或附件引用，按顺序组成用户可见内容。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>",
+          "example": "",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>",
+          "example": "",
+          "member": "string",
+          "name": "Text",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>",
+          "example": "",
+          "member": "string",
+          "name": "ArtifactId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>",
+          "example": "",
+          "member": "string",
+          "name": "FileName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "MessageEventMessage": {
       "document": "消息内容",
       "members": [
@@ -4685,6 +6544,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>",
+          "example": "无",
+          "member": "MessageEventContentBlock",
+          "name": "ContentBlockSet",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -5038,6 +6908,135 @@
           "name": "A2AConfig",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentMemoryEvolutionChangeRequest": {
+      "document": "ModifyAgentMemoryEvolutionChange请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "Agent 业务 ID",
+          "example": "01M07AMA4*********JT4BAPDK",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离",
+          "example": "2118000768319873025",
+          "member": "string",
+          "name": "VersionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）",
+          "example": "ev_01J8QRS",
+          "member": "string",
+          "name": "EvolutionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）",
+          "example": "ch_002",
+          "member": "string",
+          "name": "ChangeId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符",
+          "example": "周报采用结论先行结构",
+          "member": "string",
+          "name": "Title",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "新正文；未传不改；不能为空，最长 10000 个字符",
+          "example": "周报先写结论与风险，再补充数据支撑。",
+          "member": "string",
+          "name": "Body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "true 驳回本条（本轮不发布）；false 取消驳回；未传不改",
+          "example": "true",
+          "member": "bool",
+          "name": "Rejected",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）",
+          "example": "仅个人偏好，不适合写入共享记忆",
+          "member": "string",
+          "name": "RejectReason",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "给本条变更下的冲突组选边；同一冲突组不能重复",
+          "example": "无",
+          "member": "MemoryConflictDecision",
+          "name": "ConflictDecisionSet",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentMemoryEvolutionChangeResponse": {
+      "document": "ModifyAgentMemoryEvolutionChange返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "修正后的该条变更",
+          "example": "无",
+          "member": "MemoryEvolutionChange",
+          "name": "Change",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "修正后这一轮仍未确认的冲突组数",
+          "example": "0",
+          "member": "int64",
+          "name": "UnconfirmedConflictGroupCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "修正后这一轮被单条驳回的变更数",
+          "example": "1",
+          "member": "int64",
+          "name": "RejectedChangeCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -6618,6 +8617,146 @@
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UploadHeader": {
+      "document": "直传 PUT 需要原样携带的请求头",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>请求头名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Content-Type",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求头取值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "application/octet-stream",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "UploadSessionAttachmentRequest": {
+      "document": "UploadSessionAttachment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>",
+          "example": "2100000000000000001",
+          "member": "string",
+          "name": "SessionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>",
+          "example": "hello.txt",
+          "member": "string",
+          "name": "FileName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>",
+          "example": "aGVsbG8K",
+          "member": "string",
+          "name": "FileContent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "FileSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>",
+          "example": "01960000-0000-7000-8000-000000000001",
+          "member": "string",
+          "name": "ArtifactId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>",
+          "example": "text/plain",
+          "member": "string",
+          "name": "ContentType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UploadSessionAttachmentResponse": {
+      "document": "UploadSessionAttachment返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>",
+          "example": "01960000-0000-7000-8000-000000000001",
+          "member": "string",
+          "name": "ArtifactId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://example.invalid/presigned-upload-url",
+          "member": "string",
+          "name": "UploadUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "UploadHeader",
+          "name": "UploadHeaders",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-10T12:00:00Z",
+          "member": "string",
+          "name": "UploadExpiredTime",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true

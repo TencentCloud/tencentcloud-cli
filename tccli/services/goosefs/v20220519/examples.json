@@ -310,6 +310,14 @@
         "title": "扩展文件系统容量"
       }
     ],
+    "ListClusters": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: goosefs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ListClusters\n<公共请求参数>\n\n{\n    \"Offset\": 0,\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"ClusterInfoList\": [\n            {\n                \"ClientNodeCount\": 0,\n                \"ClusterDeployType\": \"FULLY_MANAGED_CLUSTER\",\n                \"ClusterId\": \"g_cvm_*****f0c\",\n                \"CreateTime\": \"2026-03-05T17:04:17+08:00\",\n                \"DataCapacity\": 6144,\n                \"MasterNodeCount\": 9,\n                \"ModifyTime\": \"2026-03-05T17:07:56+08:00\",\n                \"Name\": \"默认实例_1772701441\",\n                \"OwnerUin\": 2832742109,\n                \"SoftVersion\": \"GooseFS-1.5.1.2\",\n                \"Status\": \"ACTIVE\",\n                \"SubnetId\": \"subnet-8tyrpj5h\",\n                \"Tag\": [],\n                \"Type\": \"goosefs\",\n                \"VpcId\": \"vpc-heljcrls\",\n                \"WorkerNodeCount\": 2,\n                \"Zone\": \"ap-beijing-7\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"fc2450bd-35b6-4f3a-b1ae-8eb5c994a238\"\n    }\n}",
+        "title": "展示所有集群信息"
+      }
+    ],
     "ListLoadTasks": [
       {
         "document": "",

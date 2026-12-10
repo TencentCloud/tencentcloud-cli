@@ -248,6 +248,12 @@
         "input": "POST / HTTP/1.1\nHost: apm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApmAssociation\n<公共请求参数>\n\n{\n    \"ProductName\": \"Prometheus\",\n    \"Status\": 2,\n    \"InstanceId\": \"apm-059oXBfTL\",\n    \"PeerId\": \"prom-26july28\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"9f3e2957-bdf4-4485-98fa-fd7119ec6800\"\n    }\n}",
         "title": "修改apm业务系统与其他产品的关联关系"
+      },
+      {
+        "document": "关联 TDEM 业务系统与 APM 业务系统。一个 APM 业务系统可绑定多个 TDEM 业务系统（可跨地域），每条 (PeerId, PeerRegion) 为一条关联记录；Status 传 2 表示解除关联",
+        "input": "POST / HTTP/1.1\nHost: apm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyApmAssociation\n<公共请求参数>\n\n{\n    \"ProductName\": \"TDEM\",\n    \"Status\": 1,\n    \"InstanceId\": \"apm-xxxxxxxx\",\n    \"PeerId\": \"tdem-xxxxxxxx\",\n    \"PeerRegion\": \"ap-shanghai\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9f3e2957-bdf4-4485-98fa-fd7119ec6800\"\n    }\n}",
+        "title": "关联 TDEM 业务系统与 APM 业务系统"
       }
     ],
     "ModifyApmInstance": [

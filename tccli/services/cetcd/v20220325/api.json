@@ -179,7 +179,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "etcd实例名称",
+          "document": "<p>etcd实例名称</p>",
           "example": "etcd-cluster-1",
           "member": "string",
           "name": "Name",
@@ -188,7 +188,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd所属vpc",
+          "document": "<p>etcd所属vpc</p>",
           "example": "vpc-abcd1234",
           "member": "string",
           "name": "VpcId",
@@ -197,7 +197,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd对外提供访问ip地址所在子网",
+          "document": "<p>etcd对外提供访问ip地址所在子网</p>",
           "example": "subnet-abcd1234",
           "member": "string",
           "name": "ServiceSubnetId",
@@ -206,7 +206,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd部署子网",
+          "document": "<p>etcd部署子网</p>",
           "example": "[\"subnet-abcd1234\"]",
           "member": "string",
           "name": "SubnetIds",
@@ -215,7 +215,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd版本",
+          "document": "<p>etcd版本</p>",
           "example": "v3.4.9",
           "member": "string",
           "name": "EtcdVersion",
@@ -224,7 +224,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd节点个数，可选范围: 1, 3, 5, 7, 9",
+          "document": "<p>etcd节点个数，可选范围: 1, 3, 5</p>",
           "example": "3",
           "member": "uint64",
           "name": "Size",
@@ -233,7 +233,7 @@
         },
         {
           "disabled": false,
-          "document": "etcd集群描述信息",
+          "document": "<p>etcd集群描述信息</p>",
           "example": "examplecluster",
           "member": "string",
           "name": "Description",
@@ -242,7 +242,34 @@
         },
         {
           "disabled": false,
-          "document": "高级设置",
+          "document": "<p>节点cpu</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "Cpu",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点内存</p>",
+          "example": "8",
+          "member": "uint64",
+          "name": "Mem",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点存储类型</p>",
+          "example": "CLOUD_SSD",
+          "member": "string",
+          "name": "StorageType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>高级设置</p>",
           "example": "无",
           "member": "EtcdAdvancedSettings",
           "name": "AdvancedSettings",
@@ -251,7 +278,25 @@
         },
         {
           "disabled": false,
-          "document": "付费类型：\nPREPAID 预付费\nPOSTPAID_BY_HOUR 后付费按小时付费",
+          "document": "<p>实例绑定安全组列表</p>",
+          "example": "[\"sg-1jdn2z6r\"]",
+          "member": "string",
+          "name": "SecurityGroupIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云标签</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>",
           "example": "PREPAID",
           "member": "string",
           "name": "ChargeType",
@@ -260,7 +305,7 @@
         },
         {
           "disabled": false,
-          "document": "预付费相关配置",
+          "document": "<p>预付费相关配置</p>",
           "example": "无",
           "member": "ChargePrepaidConfig",
           "name": "ChargePrepaid",
@@ -269,7 +314,7 @@
         },
         {
           "disabled": false,
-          "document": "存储大小GB",
+          "document": "<p>存储大小GB</p>",
           "example": "50",
           "member": "uint64",
           "name": "DiskSize",
@@ -278,7 +323,7 @@
         },
         {
           "disabled": false,
-          "document": "删除保护，true 删除保护开启；false删除保护关闭",
+          "document": "<p>删除保护，true 删除保护开启；false删除保护关闭</p>",
           "example": "true",
           "member": "bool",
           "name": "DeletionProtection",
@@ -293,7 +338,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建etcd实例的Id",
+          "document": "<p>创建etcd实例的Id</p>",
           "example": "etcd-abcd1234",
           "member": "string",
           "name": "InstanceId",
@@ -1804,6 +1849,32 @@
         }
       ],
       "type": "object"
+    },
+    "Tag": {
+      "document": "腾讯云标签",
+      "members": [
+        {
+          "disabled": false,
+          "document": "标签键",
+          "example": "key",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "标签值",
+          "example": "value",
+          "member": "string",
+          "name": "Value",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "TaskStepInfo": {
       "document": "任务步骤信息",

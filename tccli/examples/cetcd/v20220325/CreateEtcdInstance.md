@@ -13,6 +13,9 @@ tccli cetcd CreateEtcdInstance --cli-unfold-argument  \
     --SubnetIds subnet-abcd1234 \
     --EtcdVersion v3.4.9 \
     --Size 3 \
+    --Cpu 4 \
+    --Mem 8 \
+    --StorageType CLOUD_SSD \
     --AdvancedSettings.MonitorSettings.ExistedPrometheusInstanceId prom-abcd1234 \
     --AdvancedSettings.BackupSettings.BackupInterval 300 \
     --AdvancedSettings.BackupSettings.MaxBackupCount 5 \

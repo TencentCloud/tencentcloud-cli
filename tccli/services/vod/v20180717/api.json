@@ -51975,7 +51975,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>",
+          "document": "<p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>",
           "example": "1920",
           "member": "uint64",
           "name": "ImageWidth",
@@ -51986,7 +51986,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>",
+          "document": "<p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>",
           "example": "1080",
           "member": "uint64",
           "name": "ImageHeight",

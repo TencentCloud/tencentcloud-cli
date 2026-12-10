@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "CreateInstanceAccount": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateInstanceAccount\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-4m0uyqqyy2\",\n    \"Name\": \"test1\",\n    \"Password\": \"qwer@123\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AccountId\": \"test1@%\",\n        \"RequestId\": \"a580e028-552e-4534-af03-a00017fe2857\"\n    }\n}",
+        "title": "创建用户"
+      }
+    ],
+    "CreateInstances": [
+      {
+        "document": "<p>最小可用请求：1C2G 单节点（DeployMode=SingleNode），20GB 云盘，指定主可用区 ap-guangzhou-7；调用后立即返回实例ID与创建流程ID，实例随后由流程置为 running</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateInstances\n<公共请求参数>\n\n{\n    \"InstanceName\": \"nexa-test-01\",\n    \"Zone\": \"ap-guangzhou-7\",\n    \"VpcId\": \"vpc-qiw9x3c7\",\n    \"SubnetId\": \"subnet-fqjveegs\",\n    \"Cpu\": 1,\n    \"Memory\": 2,\n    \"DiskSize\": 20,\n    \"DiskType\": \"CLOUD_SSD\",\n    \"NodeCount\": 1,\n    \"KernelVersion\": \"1.2507.1.0\",\n    \"AdminPassword\": \"Nexa@2026Create\",\n    \"DeployMode\": \"SingleNode\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceIds\": [\n            \"tdsqlnexa-fyglwl6kti\"\n        ],\n        \"FlowId\": \"tdsqlnexa-fyglwl6kti-create-instance-1796626481842264814\",\n        \"RequestId\": \"80e8c150-3351-44dc-b8a5-eca46648c2ba\"\n    }\n}",
+        "title": "示例1 创建单节点实例（最低规格）"
+      },
+      {
+        "document": "<p>跨两个可用区的高可用实例，同时传入 Analysis 结构开通分析引擎并开启 TDE 加密；搜索、宽表、NTS、AI 引擎均未传，对应引擎不启用</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateInstances\n<公共请求参数>\n\n{\n    \"InstanceName\": \"nexa-ha-01\",\n    \"Zones\": [\n        \"ap-guangzhou-7\",\n        \"ap-guangzhou-6\"\n    ],\n    \"VpcId\": \"vpc-qiw9x3c7\",\n    \"SubnetId\": \"subnet-fqjveegs\",\n    \"Cpu\": 2,\n    \"Memory\": 4,\n    \"DiskSize\": 100,\n    \"DiskType\": \"CLOUD_SSD\",\n    \"NodeCount\": 3,\n    \"KernelVersion\": \"1.2507.1.0\",\n    \"AdminPassword\": \"Nexa@2026Create\",\n    \"DeployMode\": \"HighAvailability\",\n    \"Analysis\": {\n        \"Enable\": true,\n        \"Cpu\": 2,\n        \"Memory\": 4,\n        \"NodeCount\": 2,\n        \"DiskSize\": 200,\n        \"StorageType\": \"CLOUD_SSD\",\n        \"EnableEncryption\": true\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceIds\": [\n            \"tdsqlnexa-k3mr8dzq1x\"\n        ],\n        \"FlowId\": \"tdsqlnexa-k3mr8dzq1x-create-instance-1796627848133770421\",\n        \"RequestId\": \"5d2a7b41-9c6e-4f80-a1c3-3ee1f0a7b912\"\n    }\n}",
+        "title": "示例2 创建高可用实例并同时开通分析引擎（开启 TDE）"
+      }
+    ],
+    "DescribeInstanceAccounts": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceAccounts\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-4m0uyqqyy2\",\n    \"Name\": \"test1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Items\": [\n            {\n                \"Host\": \"%\",\n                \"Name\": \"test1\",\n                \"Status\": \"normal\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d7701270-770c-4f1f-a804-5bcfe24a4504\"\n    }\n}",
+        "title": "账号列表"
+      }
+    ],
+    "DescribeInstanceConnection": [
+      {
+        "document": "<p>Nexa 固定返回 4 个连接方式；未开启的条目 Address 为空，需调 EnableInstanceConnection 开通</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceConnection\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-21zz6caq8y\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Nexa\": [\n            {\n                \"Name\": \"MySQL\",\n                \"Title\": \"MySQL 协议\",\n                \"Description\": \"兼容 MySQL 8.0，适用于标准 SQL 读写与既有 MySQL 客户端 / 生态工具直连\",\n                \"Address\": \"172.16.0.17:3306\",\n                \"Status\": \"opened\",\n                \"StatusDesc\": \"已开启\"\n            },\n            {\n                \"Name\": \"ArrowFlightSQL\",\n                \"Title\": \"Arrow Flight SQL\",\n                \"Description\": \"以 Arrow Schema + RecordBatch 交互，完整表达 vector / array / list / map / struct 等复杂类型，可用通用 ADBC 客户端接入\",\n                \"Address\": \"\",\n                \"Status\": \"opening\",\n                \"StatusDesc\": \"开启中\"\n            },\n            {\n                \"Name\": \"LanceDB\",\n                \"Title\": \"LanceDB HTTP\",\n                \"Description\": \"非 SQL 检索接口，查询不经过 SQL 引擎，适用于向量 / 关键词检索与 RAG，并支持 Branch / Version / Tag 等能力\",\n                \"Address\": \"\",\n                \"Status\": \"closed\",\n                \"StatusDesc\": \"未开启\"\n            },\n            {\n                \"Name\": \"IcebergREST\",\n                \"Title\": \"Lance/Iceberg REST HTTP\",\n                \"Description\": \"支持 Lance / Iceberg 双表格式读写，Spark、Flink、Ray 等引擎配置本地地址即可接入\",\n                \"Address\": \"\",\n                \"Status\": \"closed\",\n                \"StatusDesc\": \"未开启\"\n            }\n        ],\n        \"Search\": [\n            {\n                \"Name\": \"OpenSearch\",\n                \"Title\": \"OpenSearch RESTful 协议\",\n                \"Description\": \"全面兼容 OpenSearch 客户端 / SDK，可直接复用现有生态工具\",\n                \"Address\": \"172.16.0.17:9200\",\n                \"Status\": \"opened\",\n                \"StatusDesc\": \"已开启\"\n            }\n        ],\n        \"Analysis\": [\n            {\n                \"Name\": \"MySQL\",\n                \"Title\": \"MySQL 协议\",\n                \"Description\": \"OLAP 直连，适用于多维聚合分析与报表查询\",\n                \"Address\": \"172.16.0.17:6008\",\n                \"Status\": \"opened\",\n                \"StatusDesc\": \"已开启\"\n            }\n        ],\n        \"WideTable\": [],\n        \"RequestId\": \"8091ed69-3838-4980-b333-761ba748e701\"\n    }\n}",
+        "title": "示例1 查询实例连接信息"
+      }
+    ],
+    "DescribeInstanceDetail": [
+      {
+        "document": "<p>查询指定实例的详情，返回实例规格、网络信息、两个引擎（Analysis 与 Nexa）的配置以及当前可执行的操作列表</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceDetail\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-3wu8sxzosu\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceId\": \"tdsqlnexa-3wu8sxzosu\",\n        \"InstanceName\": \"ryan_ap\",\n        \"Region\": \"ap-guangzhou\",\n        \"Zone\": \"ap-guangzhou-7\",\n        \"Zones\": [\n            \"ap-guangzhou-7\"\n        ],\n        \"Status\": \"running\",\n        \"StatusDesc\": \"运行中\",\n        \"NodeCount\": 10,\n        \"Cpu\": 1,\n        \"Memory\": 2,\n        \"DiskSize\": 100,\n        \"DiskType\": \"CLOUD_SSD\",\n        \"KernelVersion\": \"1.2507.1.0\",\n        \"VpcId\": \"vpc-777724wx\",\n        \"SubnetId\": \"subnet-f2mnqyt4\",\n        \"Vip\": \"172.16.32.3\",\n        \"VPort\": 3306,\n        \"DeployMode\": \"HighAvailability\",\n        \"Engines\": [\n            {\n                \"EngineType\": \"Analysis\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"NodeCount\": 2,\n                \"KernelVersion\": \"1.2507.1.0\",\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 6008,\n                \"CreateTime\": \"2026-11-23 15:23:41\"\n            },\n            {\n                \"EngineType\": \"Nexa\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"NodeCount\": 1,\n                \"KernelVersion\": \"1.2507.1.0\",\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 3306,\n                \"CreateTime\": \"2026-11-23 15:23:41\"\n            }\n        ],\n        \"EnableGooseFS\": false,\n        \"EnableEncryption\": false,\n        \"AllowedActions\": [\n            \"ModifyInstanceName\",\n            \"IsolateInstances\",\n            \"AddInstanceEngines\",\n            \"RemoveInstanceEngines\",\n            \"RestartInstanceEngines\",\n            \"ModifyInstanceSpec\",\n            \"ModifyInstanceParameters\",\n            \"EnableInstanceNTS\",\n            \"DisableInstanceNTS\",\n            \"ModifyInstanceNTSSpec\"\n        ],\n        \"CreateTime\": \"2026-11-23 15:21:24\",\n        \"UpdateTime\": \"2026-11-23 19:08:20\",\n        \"RequestId\": \"b3453c0d-cc0b-4733-b1b0-842b46c4e882\"\n    }\n}",
+        "title": "示例1 查询实例详情"
+      }
+    ],
+    "DescribeInstanceEngines": [
+      {
+        "document": "<p>不传 EngineType 返回全部已启用引擎</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceEngines\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-3wu8sxzosu\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 2,\n        \"Items\": [\n            {\n                \"EngineType\": \"Analysis\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"NodeCount\": 2,\n                \"KernelVersion\": \"1.2507.1.0\",\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 6008,\n                \"CreateTime\": \"2026-11-23 15:23:41\"\n            },\n            {\n                \"EngineType\": \"Nexa\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"NodeCount\": 1,\n                \"KernelVersion\": \"1.2507.1.0\",\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 3306,\n                \"CreateTime\": \"2026-11-23 15:23:41\"\n            }\n        ],\n        \"RequestId\": \"b3453c0d-cc0b-4733-b1b0-842b46c4e882\"\n    }\n}",
+        "title": "示例1 查询实例全部引擎"
+      },
+      {
+        "document": "<p>EngineType 只支持 Nexa/Analysis/Search，仅返回匹配的一条</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceEngines\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-3wu8sxzosu\",\n    \"EngineType\": \"Nexa\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Items\": [\n            {\n                \"EngineType\": \"Nexa\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"NodeCount\": 1,\n                \"KernelVersion\": \"1.2507.1.0\",\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 3306,\n                \"CreateTime\": \"2026-11-23 15:23:41\"\n            }\n        ],\n        \"RequestId\": \"b3453c0d-cc0b-4733-b1b0-842b46c4e882\"\n    }\n}",
+        "title": "示例2 按引擎类型筛选"
+      }
+    ],
+    "DescribeInstanceNTS": [
+      {
+        "document": "<p>未开启时 Status=disabled，规格与节点数为 0，CreateTime 为空</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceNTS\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-hlmis62ibm\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceId\": \"tdsqlnexa-hlmis62ibm\",\n        \"Status\": \"disabled\",\n        \"StatusDesc\": \"未开启\",\n        \"Cpu\": 0,\n        \"Memory\": 0,\n        \"NodeCount\": 0,\n        \"Version\": \"1.2507.1.0\",\n        \"CreateTime\": \"\",\n        \"RequestId\": \"0ee03a05-d85b-4988-abd1-12b6787b56bc\"\n    }\n}",
+        "title": "示例1 查询未开启 NTS 的实例"
+      },
+      {
+        "document": "<p>NodeCount = ntsmaster 固定 2 节点 + nts 节点数</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstanceNTS\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-hlmis62ibm\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceId\": \"tdsqlnexa-hlmis62ibm\",\n        \"Status\": \"running\",\n        \"StatusDesc\": \"运行中\",\n        \"Cpu\": 2,\n        \"Memory\": 8,\n        \"NodeCount\": 4,\n        \"Version\": \"1.2507.1.0\",\n        \"CreateTime\": \"2026-11-10 19:21:27\",\n        \"RequestId\": \"8b1b0a45-6a15-4bbf-9c76-1b0d4bb8d7cd\"\n    }\n}",
+        "title": "示例2 查询已开启 NTS 的实例"
+      }
+    ],
+    "DescribeInstances": [
+      {
+        "document": "<p>按分页参数 Limit=1 查询实例列表，返回 1 条运行中实例的概要信息及其引擎配置</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeInstances\n<公共请求参数>\n\n{\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 13,\n        \"Items\": [\n            {\n                \"InstanceId\": \"tdsqlnexa-3wu8sxzosu\",\n                \"InstanceName\": \"ryan_ap\",\n                \"Region\": \"ap-guangzhou\",\n                \"Zone\": \"ap-guangzhou-7\",\n                \"Zones\": [\n                    \"ap-guangzhou-7\"\n                ],\n                \"Status\": \"running\",\n                \"StatusDesc\": \"运行中\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"DiskSize\": 100,\n                \"DiskType\": \"CLOUD_SSD\",\n                \"VpcId\": \"vpc-777724wx\",\n                \"SubnetId\": \"subnet-f2mnqyt4\",\n                \"Vip\": \"172.16.32.3\",\n                \"VPort\": 3306,\n                \"DeployMode\": \"HighAvailability\",\n                \"Engines\": [\n                    {\n                        \"EngineType\": \"Analysis\",\n                        \"Cpu\": 1,\n                        \"Memory\": 2,\n                        \"NodeCount\": 2,\n                        \"KernelVersion\": \"1.2507.1.0\",\n                        \"DiskSize\": 100,\n                        \"DiskType\": \"CLOUD_SSD\",\n                        \"Vip\": \"172.16.32.3\",\n                        \"VPort\": 6008,\n                        \"CreateTime\": \"2026-11-23 15:23:41\"\n                    },\n                    {\n                        \"EngineType\": \"Nexa\",\n                        \"Cpu\": 1,\n                        \"Memory\": 2,\n                        \"NodeCount\": 1,\n                        \"KernelVersion\": \"1.2507.1.0\",\n                        \"DiskSize\": 100,\n                        \"DiskType\": \"CLOUD_SSD\",\n                        \"Vip\": \"172.16.32.3\",\n                        \"VPort\": 3306,\n                        \"CreateTime\": \"2026-11-23 15:23:41\"\n                    }\n                ],\n                \"AllowedActions\": [\n                    \"ModifyInstanceName\",\n                    \"IsolateInstances\",\n                    \"AddInstanceEngines\",\n                    \"RemoveInstanceEngines\",\n                    \"RestartInstanceEngines\",\n                    \"ModifyInstanceSpec\",\n                    \"ModifyInstanceParameters\",\n                    \"EnableInstanceNTS\",\n                    \"DisableInstanceNTS\",\n                    \"ModifyInstanceNTSSpec\"\n                ],\n                \"CreateTime\": \"2026-11-23 15:21:24\"\n            }\n        ],\n        \"RequestId\": \"b3453c0d-cc0b-4733-b1b0-842b46c4e882\"\n    }\n}",
+        "title": "示例1 查询实例列表"
+      }
+    ],
+    "DescribeSaleInfo": [
+      {
+        "document": "<p>查询可售卖地域与各地域下的可用区、可用磁盘类型</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSaleInfo\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RegionList\": [\n            {\n                \"Region\": \"ap-guangzhou\",\n                \"RegionName\": \"广州地域\",\n                \"Enable\": 1,\n                \"ZoneList\": [\n                    {\n                        \"Zone\": \"ap-guangzhou-6\",\n                        \"ZoneName\": \"广州六区\",\n                        \"Enable\": 1,\n                        \"DiskTypes\": [\n                            \"CLOUD_PREMIUM\",\n                            \"CLOUD_SSD\",\n                            \"CLOUD_HSSD\"\n                        ]\n                    },\n                    {\n                        \"Zone\": \"ap-guangzhou-7\",\n                        \"ZoneName\": \"广州七区\",\n                        \"Enable\": 1,\n                        \"DiskTypes\": [\n                            \"CLOUD_PREMIUM\",\n                            \"CLOUD_SSD\",\n                            \"CLOUD_HSSD\"\n                        ]\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"f9c48dd3-1fd6-4f31-99dd-137adac2fe82\"\n    }\n}",
+        "title": "可售卖地域列表"
+      }
+    ],
+    "DescribeSpecs": [
+      {
+        "document": "<p>查询 Nexa 引擎（默认引擎）的售卖规格档位</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSpecs\n<公共请求参数>\n\n{\n    \"Engine\": \"Nexa\"\n}",
+        "output": "{\n    \"Response\": {\n        \"SpecSet\": [\n            {\n                \"SpecCode\": \"1C2G\",\n                \"SpecName\": \"标准版 1C2G\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"Disk\": 100,\n                \"DiskMin\": 20,\n                \"DiskMax\": 1000,\n                \"NodeMin\": 1,\n                \"NodeMax\": 1,\n                \"DiskTypes\": [\n                    \"CLOUD_PREMIUM\",\n                    \"CLOUD_SSD\",\n                    \"CLOUD_HSSD\"\n                ]\n            },\n            {\n                \"SpecCode\": \"2C4G\",\n                \"SpecName\": \"标准版 2C4G\",\n                \"Cpu\": 2,\n                \"Memory\": 4,\n                \"Disk\": 100,\n                \"DiskMin\": 20,\n                \"DiskMax\": 1000,\n                \"NodeMin\": 1,\n                \"NodeMax\": 1,\n                \"DiskTypes\": [\n                    \"CLOUD_PREMIUM\",\n                    \"CLOUD_SSD\",\n                    \"CLOUD_HSSD\"\n                ]\n            }\n        ],\n        \"RequestId\": \"utg53c01-000d-napt-orcc-6jr4r0jxywkk\"\n    }\n}",
+        "title": "示例1 查询 Nexa 引擎售卖规格"
+      },
+      {
+        "document": "<p>宽表规格带 StorageType/SpecType，同编码可能对应云盘与本地盘两档</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSpecs\n<公共请求参数>\n\n{\n    \"Engine\": \"WideTable\"\n}",
+        "output": "{\n    \"Response\": {\n        \"SpecSet\": [\n            {\n                \"SpecCode\": \"1C2G\",\n                \"SpecName\": \"\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"Disk\": 50,\n                \"DiskMin\": 50,\n                \"DiskMax\": 8000,\n                \"NodeMin\": 3,\n                \"NodeMax\": 99,\n                \"DiskTypes\": [],\n                \"StorageType\": \"CLOUD_SSD\",\n                \"SpecType\": \"1:2\"\n            },\n            {\n                \"SpecCode\": \"1C2G\",\n                \"SpecName\": \"\",\n                \"Cpu\": 1,\n                \"Memory\": 2,\n                \"Disk\": 50,\n                \"DiskMin\": 50,\n                \"DiskMax\": 100,\n                \"NodeMin\": 3,\n                \"NodeMax\": 99,\n                \"DiskTypes\": [],\n                \"StorageType\": \"LOCAL_SSD\",\n                \"SpecType\": \"1:2\"\n            }\n        ],\n        \"RequestId\": \"utg53c01-000d-napr-si8c-6ja41049w9ri\"\n    }\n}",
+        "title": "示例2 查询宽表引擎售卖规格"
+      }
+    ],
+    "DescribeVersions": [
+      {
+        "document": "<p>返回已开放使用的内核版本，Version 可直接作为 CreateInstances 的 KernelVersion</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVersions\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"Items\": [\n            {\n                \"Version\": \"1.2507.1.0\",\n                \"Tag\": \"stable\",\n                \"ReleaseTime\": \"2026-12-03 09:20:49\"\n            }\n        ],\n        \"RequestId\": \"utg53c01-000d-napt-jy0n-6hj4p0hw1vvo\"\n    }\n}",
+        "title": "示例1 查询可用版本列表"
+      }
+    ],
+    "DescribeWideTableEngine": [
+      {
+        "document": "<p>返回宽表集群本地信息与上游逐节点磁盘明细</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeWideTableEngine\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-21zz6caq8y\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AppId\": 260206915,\n        \"Charset\": \"utf8mb4\",\n        \"Cpu\": 1,\n        \"CreateTime\": \"2026-11-03 15:48:54\",\n        \"Enabled\": true,\n        \"InstanceId\": \"tdsql3-1i5y6saxay\",\n        \"KernelVersion\": \"21.6.4.0\",\n        \"Memory\": 2,\n        \"NodeCount\": 3,\n        \"NodeItems\": [\n            {\n                \"DataDisk\": 50,\n                \"Ip\": \"25.1.2.219\",\n                \"LogDisk\": 20,\n                \"NodeId\": \"node-tdsql3-1i5y6saxay-001\",\n                \"NodeName\": \"hybrid-2\",\n                \"NodeStatus\": \"running\"\n            }\n        ],\n        \"Region\": \"ap-guangzhou\",\n        \"Status\": \"restarting\",\n        \"StorageType\": \"CLOUD_SSD\",\n        \"UpstreamUnreachable\": false,\n        \"VPort\": 4408,\n        \"Vip\": \"172.16.0.17\",\n        \"RequestId\": \"8267ec15-2164-40e1-ab20-60909fb0ff1f\"\n    }\n}",
+        "title": "示例1 查询已建成的宽表引擎"
+      },
+      {
+        "document": "<p>未启用或未建成时 Enabled=false，其余字段为空值，不返回错误</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeWideTableEngine\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-21zz6caq8y\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": false,\n        \"InstanceId\": \"\",\n        \"Region\": \"\",\n        \"AppId\": 0,\n        \"Charset\": \"\",\n        \"Vip\": \"\",\n        \"VPort\": 0,\n        \"Status\": \"\",\n        \"StorageType\": \"\",\n        \"KernelVersion\": \"\",\n        \"Cpu\": 0,\n        \"Memory\": 0,\n        \"NodeCount\": 0,\n        \"NodeItems\": [],\n        \"CreateTime\": \"\",\n        \"UpstreamUnreachable\": false,\n        \"RequestId\": \"b3453c0d-cc0b-4733-b1b0-842b46c4e882\"\n    }\n}",
+        "title": "示例2 查询未启用宽表引擎的实例"
+      }
+    ],
+    "DestroyInstances": [
+      {
+        "document": "<p>返回流程ID，销毁由后台流程异步完成；实例状态可通过 DescribeInstanceDetail 观察</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DestroyInstances\n<公共请求参数>\n\n{\n    \"InstanceIds\": [\n        \"tdsqlnexa-99918e45\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": \"tdsqlnexa-99918e45-destroy-instance-1796626481842264814\",\n        \"RequestId\": \"851e7d0b-b526-48a2-a3c4-8f0c11294509\"\n    }\n}",
+        "title": "示例1 销毁单个实例"
+      }
+    ],
+    "IsolateInstances": [
+      {
+        "document": "<p>按实例逐个返回结果；当前实现仅在数据库更新报错时进入 FailedInstanceIds</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: IsolateInstances\n<公共请求参数>\n\n{\n    \"InstanceIds\": [\n        \"tdsqlnexa-fce56bbe\",\n        \"tdsqlnexa-sewqwefg\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"SuccessInstanceIds\": [\n            \"tdsqlnexa-fce56bbe\"\n        ],\n        \"FailedInstanceIds\": [\n            \"tdsqlnexa-sewqwefg\"\n        ],\n        \"RequestId\": \"ad6ca5b0-1619-4e31-aac1-bca8f026dbe4\"\n    }\n}",
+        "title": "示例1 批量隔离实例"
+      }
+    ],
+    "ModifyInstanceAccountPassword": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyInstanceAccountPassword\n<公共请求参数>\n\n{\n    \"InstanceId\": \"tdsqlnexa-4m0uyqqyy2\",\n    \"Name\": \"root\",\n    \"Password\": \"Yunfan@2026\",\n    \"Host\": \"%\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8ae8fcad-2dbc-4696-8005-85646d9f38d5\"\n    }\n}",
+        "title": "修改密码"
+      }
+    ],
+    "ReleaseIsolatedInstances": [
+      {
+        "document": "<p>只有处于 isolated 状态的实例会被恢复为 running</p>",
+        "input": "POST / HTTP/1.1\nHost: nexa.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ReleaseIsolatedInstances\n<公共请求参数>\n\n{\n    \"InstanceIds\": [\n        \"tdsqlnexa-99918e45\",\n        \"tdsqlnexa-12345sda\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"SuccessInstanceIds\": [\n            \"tdsqlnexa-99918e45\"\n        ],\n        \"FailedInstanceIds\": [\n            \"tdsqlnexa-12345sda\"\n        ],\n        \"RequestId\": \"be59ab41-a25b-4045-ae70-ce6d2c3ea4be\"\n    }\n}",
+        "title": "示例1 批量解隔离实例"
+      }
+    ]
+  },
+  "version": "1.0"
+}

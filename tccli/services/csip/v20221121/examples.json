@@ -3960,6 +3960,20 @@
         "title": "示例1"
       }
     ],
+    "DescribeLogAnalysisAccessConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-********************e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"58301566-748d-4c9d-b525-04b60e472e3f\"\n    }\n}",
+        "title": "DescribeLogAnalysisAccessConfig-test2"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
+        "title": "参考数据存储配置列表"
+      }
+    ],
     "DescribeLoginTypeGlobalConf": [
       {
         "document": "查询扫码登录配置",
@@ -5764,6 +5778,20 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryDetail\n<公共请求参数>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"Region\": \"ap-guangzhou\",\n                    \"LogsetId\": \"78-12-64578\",\n                    \"LogsetName\": \"waf日志\",\n                    \"TopicId\": \"topic-b352hym6\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
         "title": "ModifyLogAnalysisCLSDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisStoreRegion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisStoreRegion\n<公共请求参数>\n\n{\n    \"StoreRegion\": \"ap-guangzhou\",\n    \"CleanHistoryLog\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5f1b1dd7-98a4-4975-931e-f48dad50d8e0\"\n    }\n}",
+        "title": "ModifyLogAnalysisStoreRegion-test1"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisStoreRegion\n<公共请求参数>\n\n{\n    \"StoreRegion\": \"ap-shanghai\",\n    \"CleanHistoryLog\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"CleanHistoryLog\": false,\n        \"RequestId\": \"7baad3d9-12d4-4e41-89b2-d7dd05a398cd\"\n    }\n}",
+        "title": "ModifyLogAnalysisStoreRegion-test2"
       }
     ],
     "ModifyLoginWhiteCustomEDR": [
