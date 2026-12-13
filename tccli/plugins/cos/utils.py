@@ -29,7 +29,7 @@ def parse_global_arg(parsed_globals):
     g_param["profile"] = profile
 
     # 加载配置文件
-    configure_path = os.path.join(os.path.expanduser("~"), ".tccli")
+    configure_path = get_tccli_home()
     conf_path = os.path.join(configure_path, profile + ".configure")
     cred_path = os.path.join(configure_path, profile + ".credential")
 
@@ -422,6 +422,7 @@ def should_skip_sync_copy(client, src_bucket, src_key, dest_bucket, dest_key,
 import sys
 import time
 import threading as _threading
+from tccli.config_path import get_tccli_home
 
 
 class TransferProgressMonitor(object):

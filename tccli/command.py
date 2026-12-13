@@ -21,6 +21,7 @@ from tccli.configure import ConfigureCommand
 from tccli.generatecliskeleton import GenerateCliSkeletonArgument
 from tccli.cli_input_json import CliInputJSONArgument
 from tccli.cli_unfold_argument import CliUnfoldArgument
+from tccli.config_path import get_tccli_home
 
 
 class BaseCommand(object):
@@ -59,7 +60,7 @@ class CLICommand(BaseCommand):
             location = args.index("--profile") + 1
             if location < len(args):
                 profile = args[location]
-        conf_path = os.path.join(os.path.expanduser("~"), ".tccli")
+        conf_path = get_tccli_home()
         conf = {}
         if Utils.file_existed(conf_path, profile+".configure")[0]:
             conf = Utils.load_json_msg(os.path.join(conf_path, profile+".configure"))

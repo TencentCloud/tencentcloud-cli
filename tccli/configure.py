@@ -9,6 +9,7 @@ from tccli.exceptions import ConfigurationError, ParamError, UnknownArgumentErro
 from tccli.help_command import BaseHelpCommand
 from tccli.utils import Utils
 from tccli.loaders import Loader
+from tccli.config_path import get_tccli_home
 
 
 def mask_secret(value):
@@ -40,7 +41,7 @@ class BasicConfigure(BasicCommand):
             OptionsDefine.SecretId, OptionsDefine.SecretKey, OptionsDefine.Token
         }
         self.conf_service_list = [OptionsDefine.Version, OptionsDefine.Endpoint]
-        self.cli_path = os.path.join(os.path.expanduser("~"), ".tccli")
+        self.cli_path = get_tccli_home()
         self._cli_data = Loader()
 
     def _run_main(self, parsed_args, parsed_globals):
