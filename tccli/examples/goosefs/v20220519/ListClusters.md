@@ -24,13 +24,13 @@ Output:
                 "MasterNodeCount": 9,
                 "ModifyTime": "2026-03-05T17:07:56+08:00",
                 "Name": "默认实例_1772701441",
-                "OwnerUin": 2832742109,
-                "SoftVersion": "GooseFS-1.5.1.2",
+                "OwnerUin": 2832740000,
+                "SoftVersion": "GooseFS-1.*****",
                 "Status": "ACTIVE",
-                "SubnetId": "subnet-8tyrpj5h",
+                "SubnetId": "subnet-8tyr****",
                 "Tag": [],
                 "Type": "goosefs",
-                "VpcId": "vpc-heljcrls",
+                "VpcId": "vpc-helj****",
                 "WorkerNodeCount": 2,
                 "Zone": "ap-beijing-7"
             }

@@ -28,7 +28,7 @@ Output:
         "CaptchaMsg": "",
         "Language": 2052,
         "MailAlarm": null,
-        "EncryptKey": "*******"
+        "EncryptKey": "\"*************************\""
     }
 }
 ```

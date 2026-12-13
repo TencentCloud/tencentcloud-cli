@@ -7,7 +7,8 @@ Input:
 ```
 tccli vod DeleteAigcQuota --cli-unfold-argument  \
     --SubAppId 200000004 \
-    --QuotaType Image
+    --QuotaType Image \
+    --ApiToken FnHR1a9GmP**********uddRHfLRU40t
 ```
 
 Output: 

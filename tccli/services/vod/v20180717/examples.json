@@ -207,7 +207,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAigcVideoRedrawTask\n<公共请求参数>\n\n{\n    \"SubAppId\": 221073,\n    \"FileInfo\": {\n        \"Type\": \"Url\",\n        \"Url\": \"https://cg-sdk-1258344699.cos.ap-nanjing.myqcloud.com/BackendBeauty/testcase/input.mp4\"\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"221073-AigcVideoRedrawTask-2242390fb******************e33b0t\",\n        \"RequestId\": \"6b3ebd10-f36c-4286-9389-f91b17e7042b\"\n    }\n}",
-        "title": "创建创建视频转绘任务"
+        "title": "创建视频转绘任务"
       }
     ],
     "CreateAigcVideoTask": [
@@ -599,7 +599,7 @@
     "DeleteAigcQuota": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAigcQuota\n<公共请求参数>\n\n{\n    \"SubAppId\": 200000004,\n    \"QuotaType\": \"Image\"\n}",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAigcQuota\n<公共请求参数>\n\n{\n    \"SubAppId\": 200000004,\n    \"QuotaType\": \"Image\",\n    \"ApiToken\": \"FnHR1a9GmP**********uddRHfLRU40t\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"861b6e52-fbb6-4023-9ee0-e9173fa6ebf2\"\n    }\n}",
         "title": "删除生图任务配额限制"
       }
@@ -712,20 +712,20 @@
       {
         "document": "视频文件不需要保存，删除该FileId下全部文件和信息。",
         "input": "https://vod.tencentcloudapi.com/?Action=DeleteMedia\n&FileId=7447398156998994860\n&SubAppId=1\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestId\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6b3ebd10-f36c-4286-9389-f91b17e7042b\"\n    }\n}",
         "title": "删除媒体文件"
-      },
-      {
-        "document": "只想删除部分defination的转码视频，保留其他格式的转码视频。\n例如删除转码defination为230的HLS文件，并且同时删除HLS Master Playlist",
-        "input": "https://vod.tencentcloudapi.com/?Action=DeleteMedia\n&FileId=7447398156998994860\n&SubAppId=1\n&DeleteParts.0.Type=TranscodeFiles\n&DeleteParts.0.Definition=230\n&DeleteParts.1.Type=TranscodeFiles\n&DeleteParts.1.Definition=10000\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestId\"\n    }\n}",
-        "title": "删除部分转码视频"
       },
       {
         "document": "删除指定FileId下的全部转码文件及微信发布文件。\n保留源文件，保留转码和截图等其他任务流生成的文件和信息。",
         "input": "https://vod.tencentcloudapi.com/?Action=DeleteMedia\n&FileId=7447398156998994860\n&SubAppId=1\n&DeleteParts.0.Type=TranscodeFiles\n&DeleteParts.1.Type=WechatPublishFiles\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"requestId\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9c2a7e41-3d5b-4f8a-b6c1-2e4d7a9f0b3c\"\n    }\n}",
         "title": "删除转码视频和微信发布视频"
+      },
+      {
+        "document": "只想删除部分definition的转码视频，保留其他格式的转码视频。\n例如删除转码definition为230的HLS文件，并且同时删除HLS Master Playlist",
+        "input": "https://vod.tencentcloudapi.com/?Action=DeleteMedia\n&FileId=7447398156998994860\n&SubAppId=1\n&DeleteParts.0.Type=TranscodeFiles\n&DeleteParts.0.Definition=230\n&DeleteParts.1.Type=TranscodeFiles\n&DeleteParts.1.Definition=10000\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"1a4d8f2e-6b3c-4e9a-8d7f-5c1b3e6a9d02\"\n    }\n}",
+        "title": "删除部分转码视频"
       }
     ],
     "DeletePersonSample": [
@@ -896,7 +896,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAigcApiTokens\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"ApiTokens\": [\n            \"D2JJ0DHJQ5p*****************rXFX\"\n        ],\n        \"ExtInfos\": [\n            \"{\\\"ip\\\":{\\\"127.0.0.1\\\":true}}\"\n        ],\n        \"RequestId\": \"35fa7c32-eea7-4a7b-ba41-ddd98a2d6bf9\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ApiTokens\": [\n            \"dqFQejeK2B**********x9OSGKa72PwN\",\n            \"8Tul4P4EiJKZ80AfF11HApbYSyK4uj1e\"\n        ],\n        \"ExtInfos\": [\n            \"{\\\"ip\\\":{\\\"127.0.0.1\\\":true}}\"\n        ],\n        \"RequestId\": \"35fa7c32-eea7-4a7b-ba41-ddd98a2d6bf9\"\n    }\n}",
         "title": "查询 AIGC API Token 列表。"
       }
     ],
@@ -1193,8 +1193,8 @@
     "DescribeLicenseUsageData": [
       {
         "document": "",
-        "input": "https://vod.tencentcloudapi.com/?Action=DescribeLicenseUsageData\n&LicenseType=DRM\n&StartTime=2020-09-07T00:00:00+08:00\n&EndTime=2020-09-09T23:59:59+08:00\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"LicenseUsageDataSet\": [\n            {\n                \"Time\": \"2020-09-07T00:00:00+08:00\",\n                \"Count\": 2\n            },\n            {\n                \"Time\": \"2020-09-08T00:00:00+08:00\",\n                \"Count\": 2\n            },\n            {\n                \"Time\": \"2020-09-09T00:00:00+08:00\",\n                \"Count\": 2\n            }\n        ],\n        \"RequestId\": \"requestId\"\n    }\n}",
+        "input": "https://vod.tencentcloudapi.com/?Action=DescribeLicenseUsageData\n&LicenseType=CommercialDRMLicense\n&StartTime=2020-09-07T00:00:00+08:00\n&EndTime=2020-09-09T23:59:59+08:00\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"LicenseUsageDataSet\": [\n            {\n                \"Time\": \"2020-09-07T00:00:00+08:00\",\n                \"Count\": 2\n            },\n            {\n                \"Time\": \"2020-09-08T00:00:00+08:00\",\n                \"Count\": 2\n            },\n            {\n                \"Time\": \"2020-09-09T00:00:00+08:00\",\n                \"Count\": 2\n            }\n        ],\n        \"RequestId\": \"6b3ebd10-f36c-4286-9389-f91b17e7042b\"\n    }\n}",
         "title": "查询 DRM 加密播放 License 请求次数"
       }
     ],
@@ -2112,6 +2112,12 @@
         "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ProcessMedia\n<公共请求参数>\n\n{\n    \"MediaProcessTask\": {\n        \"TranscodeTaskSet\": [\n            {\n                \"Definition\": 30\n            },\n            {\n                \"Definition\": 20\n            },\n            {\n                \"Definition\": 40\n            }\n        ],\n        \"SampleSnapshotTaskSet\": [\n            {\n                \"Definition\": 10\n            }\n        ]\n    },\n    \"FileId\": \"5285485487985271487\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6ca31e3a-6b8e-4b4e-9256-fdc700064ef3\",\n        \"TaskId\": \"125xxx65-procedurev2-bffb15f07530b57bc1aabb01fac74bca\"\n    }\n}",
         "title": "发起转码和采样截图任务"
+      },
+      {
+        "document": "在 [FileID + Path 模式](https://cloud.tencent.com/document/product/266/126825)的应用下，可以使用OutputAsIndependentMedia和OutputObjectPath参数，指定输出文件的保存路径。\n\n提示：仅 FileID 模式模式的应用不支持指定保存路径；打开OutputAsIndependentMedia后输出文件将作为独立媒资，拥有自己的FileID.",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ProcessMedia\n<公共请求参数>\n\n{\n    \"FileId\": \"9****************7\",\n    \"SubAppId\": 200005,\n    \"MediaProcessTask\": {\n        \"TranscodeTaskSet\": [\n            {\n                \"Definition\": 10181711,\n                \"OutputObjectPath\": \"/my-mp4/video.mp4\"\n            }\n        ],\n        \"AdaptiveDynamicStreamingTaskSet\": [\n            {\n                \"Definition\": 10,\n                \"OutputObjectPath\": \"/my-adaptive-dynamic-streaming/video.m3u8\"\n            }\n        ]\n    },\n    \"OutputAsIndependentMedia\": \"ON\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"2****5-procedurev2-a061ffda38dfdb6b43c70**************v\",\n        \"RequestId\": \"f1c3b53e-9dd1-423d-861a-0b2813bb26b2\"\n    }\n}",
+        "title": "将输出文件保存为自定义路径上的独立媒资"
       }
     ],
     "ProcessMediaByMPS": [

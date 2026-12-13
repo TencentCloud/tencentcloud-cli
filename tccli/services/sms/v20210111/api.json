@@ -1656,7 +1656,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。",
+          "document": "<p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>",
           "example": "1620734188",
           "member": "uint64",
           "name": "UserReceiveTime",
@@ -1666,7 +1666,7 @@
         },
         {
           "disabled": false,
-          "document": "国家（或地区）码。",
+          "document": "<p>国家（或地区）码。</p>",
           "example": "86",
           "member": "string",
           "name": "CountryCode",
@@ -1676,7 +1676,7 @@
         },
         {
           "disabled": false,
-          "document": "用户号码，普通格式，示例如：18501234444。",
+          "document": "<p>用户号码，普通格式，示例如：18501234444。</p>",
           "example": "18501234444",
           "member": "string",
           "name": "SubscriberNumber",
@@ -1686,7 +1686,7 @@
         },
         {
           "disabled": false,
-          "document": "手机号码，E.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。",
+          "document": "<p>手机号码，E.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>",
           "example": "+8618501234444",
           "member": "string",
           "name": "PhoneNumber",
@@ -1696,7 +1696,7 @@
         },
         {
           "disabled": false,
-          "document": "本次发送标识 ID。",
+          "document": "<p>本次发送标识 ID。</p>",
           "example": "5000:1045710669157053657849499619",
           "member": "string",
           "name": "SerialNo",
@@ -1706,7 +1706,7 @@
         },
         {
           "disabled": false,
-          "document": "实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。\n注：仅当运营商有返回短信接收状态时回包中才会有状态数据。",
+          "document": "<p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>",
           "example": "SUCCESS",
           "member": "string",
           "name": "ReportStatus",
@@ -1716,7 +1716,7 @@
         },
         {
           "disabled": false,
-          "document": "用户接收短信状态描述。",
+          "document": "<p>用户接收短信状态描述。</p>",
           "example": "DELIVRD",
           "member": "string",
           "name": "Description",
@@ -1726,11 +1726,31 @@
         },
         {
           "disabled": false,
-          "document": "用户的 session 内容。与请求中的 SessionContext 一致，默认为空，如需开通请联系 [腾讯云短信小助手](https://cloud.tencent.com/document/product/382/3773#.E6.8A.80.E6.9C.AF.E4.BA.A4.E6.B5.81) 评估。",
+          "document": "<p>用户的 session 内容。与请求中的 SessionContext 一致，默认为空，如需开通请联系 <a href=\"https://cloud.tencent.com/document/product/382/3773#.E6.8A.80.E6.9C.AF.E4.BA.A4.E6.B5.81\">腾讯云短信小助手</a> 评估。</p>",
           "example": "outsid_1729495320_1011",
           "member": "string",
           "name": "SessionContext",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子错误码，描述失败具体原因 参数格式：515</p>",
+          "example": "515",
+          "member": "string",
+          "name": "SubError",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子错误码对应的失败原因描述</p>",
+          "example": "The carrier did not return a delivery result. SMS status is unknown.",
+          "member": "string",
+          "name": "SubErrorDesc",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -2159,6 +2179,26 @@
           "name": "UserReceiveTime",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子错误码，描述失败具体原因</p><p>参数格式：515</p>",
+          "example": "515",
+          "member": "string",
+          "name": "SubError",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子错误码对应的失败原因描述</p>",
+          "example": "The carrier did not return a delivery result. SMS status is unknown.",
+          "member": "string",
+          "name": "SubErrorDesc",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

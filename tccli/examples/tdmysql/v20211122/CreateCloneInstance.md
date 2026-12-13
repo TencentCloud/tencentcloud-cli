@@ -1,4 +1,4 @@
-**Example 1: 加强型实例创建克隆**
+**Example 1: 用法**
 
 
 
@@ -6,30 +6,32 @@ Input:
 
 ```
 tccli tdmysql CreateCloneInstance --cli-unfold-argument  \
-    --Zone ap-chengdu-1 \
-    --VpcId vpc-jksnni36 \
-    --SubnetId subnet-dz7wfk4r \
+    --Zone ap-chengdu-2 \
+    --VpcId vpc-3czcf0gu \
+    --SubnetId subnet-kwhiz4kv \
     --SpecCode 1c2g \
-    --Disk 20 \
-    --StorageNodeNum 3 \
-    --InstanceId tdsql3-2a6b33ef \
-    --BackupName /tdsql3_ap_chengdu/251231015/tdsql3-2a6b33ef/automatic/physical/full-backup/2026-04-22/1776859363/tdstore-data \
+    --Disk 50 \
+    --StorageNodeNum 1 \
+    --InstanceId tdsql3-c8l56f1lu9 \
     --StorageNodeCpu 1 \
     --StorageNodeMem 2 \
-    --CreateVersion 21.2.5 \
+    --InstanceName fakerluo-clone-prepaid-04 \
+    --BackupName /tdsql3_ap_chengdu/260208705/tdsql3-c8l56f1lu9/automatic/physical/full-backup/2026-08-26/1787745606/tdstore-data \
+    --CreateVersion 21.6.4.0 \
     --InstanceType hybrid \
     --StorageType CLOUD_HSSD \
-    --Zones ap-chengdu-1 \
-    --InstanceMode enhanced
+    --Zones ap-chengdu-2 \
+    --FullReplications 1 \
+    --SecurityGroupIds sg-9gak6v41
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "FlowId": 4295036956,
-        "InstanceId": "tdsql3-ba6b4cbc",
-        "RequestId": "f23a4c9f-39d1-489f-839f-bab199c2d37e"
+        "FlowId": 79480,
+        "InstanceId": "tdsql3-gwwnnj51ud",
+        "RequestId": "f148c03d-ba4a-4073-9708-7cf452248152"
     }
 }
 ```

@@ -470,7 +470,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetQueryRun\n<公共请求参数>\n\n{\n    \"ExecutionId\": \"8862efce8f0411f19e9c5254001f81ed\",\n    \"RunId\": \"6820260803142824038\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Content\": \"\",\n            \"CostTime\": \"0\",\n            \"CreateTime\": \"\",\n            \"DashBoardConf\": \"\",\n            \"Data\": \"\",\n            \"ResultFilePath\": \"\",\n            \"ResultSchema\": [],\n            \"TotalCount\": \"0\"\n        },\n        \"RequestId\": \"c76543af-c89d-4730-adb1-10a29bcb277f\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Content\": \"\",\n            \"CostTime\": \"0\",\n            \"CreateTime\": \"\",\n            \"Data\": \"\",\n            \"ResultFilePath\": \"\",\n            \"ResultSchema\": [],\n            \"TotalCount\": \"0\"\n        },\n        \"RequestId\": \"c76543af-c89d-4730-adb1-10a29bcb277f\"\n    }\n}",
         "title": "获取SQL脚本运行记录的结果"
       }
     ],
@@ -947,8 +947,8 @@
     "RerunWorkflowRun": [
       {
         "document": "重跑工作流",
-        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RerunWorkflowRun\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697410068842890\",\n    \"WorkflowId\": \"18b1a42e-951d-4b31-98a0-b404dac2c324\",\n    \"WorkflowRunId\": \"18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000\",\n    \"RunType\": 1\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20260807233141_000001\",\n                    \"WorkflowId\": \"18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000\",\n                    \"WorkflowName\": \"\",\n                    \"WorkflowRunId\": \"\"\n                }\n            ]\n        },\n        \"RequestId\": \"fa65efd3-dd08-4f9d-9b94-acdba94366ca\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RerunWorkflowRun\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n    \"WorkflowRunId\": \"af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca\",\n    \"RunType\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20261211230258_000001\",\n                    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n                    \"WorkflowName\": \"gallop_workflow_1019\",\n                    \"WorkflowRunId\": \"af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca\"\n                }\n            ]\n        },\n        \"RequestId\": \"caa8d4f3-af23-481f-a9bd-bc1a62b1779c\"\n    }\n}",
         "title": "重跑工作流"
       }
     ],
@@ -963,9 +963,15 @@
     "RunWorkflow": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RunWorkflow\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697410068842890\",\n    \"WorkflowId\": \"8e0e3485-2736-4530-92ed-932e019898f1\",\n    \"RunType\": 1\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20260807195442_000001\",\n                    \"WorkflowId\": \"8e0e3485-2736-4530-92ed-932e019898f1_1786103682348\",\n                    \"WorkflowName\": \"new_workflow_20260807_190451\",\n                    \"WorkflowRunId\": \"\"\n                }\n            ]\n        },\n        \"RequestId\": \"5e78212a-8c5b-444f-a493-f64b563d707c\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RunWorkflow\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n    \"RunType\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20261211224604_000001\",\n                    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n                    \"WorkflowName\": \"gallop_workflow_1019\",\n                    \"WorkflowRunId\": \"af39770f-8090-435c-8121-b65bb20abf21_1797000364486_pe107dd7a66d28e02\"\n                }\n            ]\n        },\n        \"RequestId\": \"72492bb4-8ee6-4399-ba50-de0fbacd55d1\"\n    }\n}",
         "title": "运行工作流"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RunWorkflow\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17623497097012366\",\n    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n    \"RunType\": 2,\n    \"AdvancedParams\": [\n        {\n            \"ParamKey\": \"ad_p1\",\n            \"ParamValue\": \"ad_p1_v\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ActionResults\": [\n                {\n                    \"ErrorMessage\": \"\",\n                    \"OpStatus\": true,\n                    \"RunActionId\": \"cmd_20261211225727_000001\",\n                    \"WorkflowId\": \"af39770f-8090-435c-8121-b65bb20abf21\",\n                    \"WorkflowName\": \"gallop_workflow_1019\",\n                    \"WorkflowRunId\": \"af39770f-8090-435c-8121-b65bb20abf21_1797001047018_p4f132c84acfa2e9c\"\n                }\n            ]\n        },\n        \"RequestId\": \"b4190914-9d97-49fe-b16a-7ec0706cf967\"\n    }\n}",
+        "title": "高级运行工作流"
       }
     ],
     "SearchAsset": [

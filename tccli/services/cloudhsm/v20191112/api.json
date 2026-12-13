@@ -177,7 +177,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Subnet标识符",
+          "document": "<p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>",
           "example": "subnet-4vxnrlco",
           "member": "string",
           "name": "SubnetId",
@@ -192,7 +192,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "HSM数量",
+          "document": "<p>HSM数量</p>",
           "example": "2",
           "member": "int64",
           "name": "TotalCount",
@@ -202,7 +202,7 @@
         },
         {
           "disabled": false,
-          "document": "作为查询条件的SubnetId",
+          "document": "<p>SubnetId，可通过子网控制台查看。</p>",
           "example": "subnet-4vxnrlco",
           "member": "string",
           "name": "SubnetId",
@@ -271,7 +271,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回数量。Limit需要在[1, 100]之间。",
+          "document": "<p>返回数量。Limit需要在[1, 100]之间。</p>",
           "example": "10",
           "member": "int64",
           "name": "Limit",
@@ -280,7 +280,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量。偏移量最小为0。",
+          "document": "<p>偏移量。偏移量最小为0。</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -289,7 +289,7 @@
         },
         {
           "disabled": false,
-          "document": "查询指定VpcId下的子网信息。",
+          "document": "<p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>",
           "example": "vpc-nc9yvu5p",
           "member": "string",
           "name": "VpcId",
@@ -298,7 +298,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件",
+          "document": "<p>过滤条件</p>",
           "example": "subnet-4vxnrlco",
           "member": "string",
           "name": "SearchWord",
@@ -313,7 +313,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回的子网数量。",
+          "document": "<p>返回的子网数量。</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -323,8 +323,8 @@
         },
         {
           "disabled": false,
-          "document": "返回的子网实例列表。",
-          "example": "[{\"AvailableIpAddressCount\":239,\"CidrBlock\":\"10.0.0.0/24\",\"CreatedTime\":\"2024-05-09 19:51:50\",\"Ipv6CidrBlock\":\"\",\"IsDefault\":false,\"SubnetId\":\"subnet-4vxnrlco\",\"SubnetName\":\"test_5_01\",\"TotalIpAddressCount\":254,\"VpcId\":\"vpc-nc9yvu5p\"}]",
+          "document": "<p>返回的子网实例列表。</p>",
+          "example": "无",
           "member": "Subnet",
           "name": "SubnetList",
           "output_required": true,
@@ -345,7 +345,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM",
+          "document": "<p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>",
           "example": "all",
           "member": "string",
           "name": "HsmType",
@@ -360,8 +360,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "当前地域所支持的设备列表",
-          "example": "[{\"HsmTypes\":[{\"HsmType\":\"EHSM\",\"Model\":\"TASS CRYPTO ENGINE\",\"VsmTypes\":[{\"TypeID\":15,\"TypeName\":\"EHSM\"}]},{\"HsmType\":\"SHSM\",\"Model\":\"TASS CRYPTO ENGINE\",\"VsmTypes\":[{\"TypeID\":47,\"TypeName\":\"SHSM\"}]},{\"HsmType\":\"GHSM\",\"Model\":\"TASS CRYPTO ENGINE\",\"VsmTypes\":[{\"TypeID\":31,\"TypeName\":\"GHSM\"}]},{\"HsmType\":\"virtualization\",\"Model\":\"SJJ1528\",\"VsmTypes\":[{\"TypeID\":49,\"TypeName\":\"SVSM\"},{\"TypeID\":17,\"TypeName\":\"EVSM\"},{\"TypeID\":33,\"TypeName\":\"GVSM\"}]}],\"Manufacturer\":\"TASS\"},{\"HsmTypes\":[{\"HsmType\":\"virtualization\",\"Model\":\"SJJ1601\",\"VsmTypes\":[{\"TypeID\":149,\"TypeName\":\"SVSM\"},{\"TypeID\":117,\"TypeName\":\"EVSM\"},{\"TypeID\":133,\"TypeName\":\"GVSM\"}]}],\"Manufacturer\":\"SANSEC\"}]",
+          "document": "<p>当前地域所支持的设备列表</p>",
+          "example": "无",
           "member": "DeviceInfo",
           "name": "DeviceTypes",
           "output_required": false,
@@ -1112,7 +1112,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "需购买实例的数量",
+          "document": "<p>需购买实例的数量</p>",
           "example": "1",
           "member": "int64",
           "name": "GoodsNum",
@@ -1121,7 +1121,7 @@
         },
         {
           "disabled": false,
-          "document": "付费模式：0表示按需计费/后付费，1表示预付费",
+          "document": "<p>付费模式：0表示按需计费/后付费，1表示预付费</p>",
           "example": "1",
           "member": "int64",
           "name": "PayMode",
@@ -1130,7 +1130,7 @@
         },
         {
           "disabled": false,
-          "document": "商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格",
+          "document": "<p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>",
           "example": "1",
           "member": "string",
           "name": "TimeSpan",
@@ -1139,7 +1139,7 @@
         },
         {
           "disabled": false,
-          "document": "商品的时间单位，m表示月，y表示年",
+          "document": "<p>商品的时间单位，m表示月，y表示年</p>",
           "example": "m",
           "member": "string",
           "name": "TimeUnit",
@@ -1148,7 +1148,7 @@
         },
         {
           "disabled": false,
-          "document": "默认为CREATE，可选RENEW",
+          "document": "<p>默认为CREATE，可选RENEW</p>",
           "example": "CREATE",
           "member": "string",
           "name": "Type",
@@ -1157,7 +1157,7 @@
         },
         {
           "disabled": false,
-          "document": "Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM",
+          "document": "<p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>",
           "example": "virtualization",
           "member": "string",
           "name": "HsmType",
@@ -1166,7 +1166,7 @@
         },
         {
           "disabled": false,
-          "document": "货币类型，默认为CNY",
+          "document": "<p>货币类型，默认为CNY</p>",
           "example": "CNY",
           "member": "string",
           "name": "Currency",
@@ -1181,7 +1181,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "原始总金额，浮点型参数，精确到小数点后两位，如：2000.99",
+          "document": "<p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>",
           "example": "20000.0",
           "member": "float",
           "name": "TotalCost",
@@ -1191,7 +1191,7 @@
         },
         {
           "disabled": false,
-          "document": "购买的实例数量",
+          "document": "<p>购买的实例数量</p>",
           "example": "1",
           "member": "int64",
           "name": "GoodsNum",
@@ -1201,7 +1201,7 @@
         },
         {
           "disabled": false,
-          "document": "商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格",
+          "document": "<p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>",
           "example": "1",
           "member": "string",
           "name": "TimeSpan",
@@ -1211,7 +1211,7 @@
         },
         {
           "disabled": false,
-          "document": "商品的时间单位，m表示月，y表示年",
+          "document": "<p>商品的时间单位，m表示月，y表示年</p>",
           "example": "m",
           "member": "string",
           "name": "TimeUnit",
@@ -1221,7 +1221,7 @@
         },
         {
           "disabled": false,
-          "document": "应付总金额，浮点型参数，精确到小数点后两位，如：2000.99",
+          "document": "<p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>",
           "example": "20000.0",
           "member": "float",
           "name": "OriginalCost",
@@ -1243,7 +1243,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "告警事件，支持CPU、MEM、TCP",
+          "document": "<p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>",
           "example": "CPU",
           "member": "string",
           "name": "Event",
@@ -1252,7 +1252,7 @@
         },
         {
           "disabled": false,
-          "document": "告警阈值",
+          "document": "<p>告警阈值</p>",
           "example": "70",
           "member": "int64",
           "name": "Limit",
@@ -1261,7 +1261,7 @@
         },
         {
           "disabled": false,
-          "document": "告警状态，0表示停用，1表示启动",
+          "document": "<p>告警状态，0表示停用，1表示启动</p>",
           "example": "0",
           "member": "int64",
           "name": "Status",
@@ -1270,7 +1270,7 @@
         },
         {
           "disabled": false,
-          "document": "告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警",
+          "document": "<p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>",
           "example": "00:00:00",
           "member": "string",
           "name": "BeginTime",
@@ -1279,7 +1279,7 @@
         },
         {
           "disabled": false,
-          "document": "告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警",
+          "document": "<p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>",
           "example": "23:59:59",
           "member": "string",
           "name": "EndTime",
@@ -1306,7 +1306,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源Id",
+          "document": "<p>资源Id</p>",
           "example": "hsm-1234abcd",
           "member": "string",
           "name": "ResourceId",
@@ -1315,7 +1315,7 @@
         },
         {
           "disabled": false,
-          "document": "UpdateResourceName-修改资源名称,\nUpdateSgIds-修改安全组名称,\nUpdateNetWork-修改网络,\nDefault-默认不修改",
+          "document": "<p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>",
           "example": "[\"Default\"]",
           "member": "string",
           "name": "Type",
@@ -1324,7 +1324,7 @@
         },
         {
           "disabled": false,
-          "document": "资源名称",
+          "document": "<p>资源名称</p>",
           "example": "default-hsmName",
           "member": "string",
           "name": "ResourceName",
@@ -1333,7 +1333,7 @@
         },
         {
           "disabled": false,
-          "document": "安全组Id",
+          "document": "<p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>",
           "example": "[\"sg-abcdefgh\"]",
           "member": "string",
           "name": "SgIds",
@@ -1342,7 +1342,7 @@
         },
         {
           "disabled": false,
-          "document": "虚拟专网Id",
+          "document": "<p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>",
           "example": "vpc-abcdefgh",
           "member": "string",
           "name": "VpcId",
@@ -1351,7 +1351,7 @@
         },
         {
           "disabled": false,
-          "document": "子网Id",
+          "document": "<p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>",
           "example": "subnet-1234abcd",
           "member": "string",
           "name": "SubnetId",
@@ -1360,7 +1360,7 @@
         },
         {
           "disabled": false,
-          "document": "告警开关，0表示关闭告警，1表示启用告警",
+          "document": "<p>告警开关，0表示关闭告警，1表示启用告警</p>",
           "example": "0",
           "member": "int64",
           "name": "AlarmStatus",
@@ -1863,7 +1863,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "标签键",
+          "document": "<p>标签键</p>",
           "example": "env",
           "member": "string",
           "name": "TagKey",
@@ -1872,8 +1872,8 @@
         },
         {
           "disabled": false,
-          "document": "标签值",
-          "example": "dev",
+          "document": "<p>标签值</p>",
+          "example": "[\"prod\"]",
           "member": "string",
           "name": "TagValue",
           "required": false,

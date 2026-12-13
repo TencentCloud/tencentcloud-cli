@@ -19,7 +19,6 @@ Output:
             "Content": "",
             "CostTime": "0",
             "CreateTime": "",
-            "DashBoardConf": "",
             "Data": "",
             "ResultFilePath": "",
             "ResultSchema": [],

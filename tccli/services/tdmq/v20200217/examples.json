@@ -92,6 +92,14 @@
         "title": "创建RabbitMQ路由关系"
       }
     ],
+    "CreateRabbitMQPrometheusEndpoint": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f61daf46-33ab-42ce-aa99-aeec26f2e782\"\n    }\n}",
+        "title": "创建Prometheus接入点"
+      }
+    ],
     "CreateRabbitMQUser": [
       {
         "document": "",
@@ -143,7 +151,7 @@
     "CreateRocketMQGroupV2": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRocketMQGroup\n<公共请求参数>\n\n{\n    \"Remark\": \"测试创建\",\n    \"BroadcastEnable\": \"false\",\n    \"ClusterId\": \"rocketmq-2p9vx3ax9jxg\",\n    \"RetryMaxTimes\": \"16\",\n    \"Namespace\": \"test_namespace\",\n    \"ReadEnable\": \"true\",\n    \"GroupType\": \"TCP\",\n    \"GroupId\": \"test_group\"\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRocketMQGroupV2\n<公共请求参数>\n\n{\n    \"Remark\": \"测试创建\",\n    \"BroadcastEnable\": \"false\",\n    \"ClusterId\": \"rocketmq-2p9vx3ax9jxg\",\n    \"RetryMaxTimes\": \"16\",\n    \"Namespace\": \"test_namespace\",\n    \"ReadEnable\": \"true\",\n    \"GroupType\": \"TCP\",\n    \"GroupId\": \"test_group\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0604a303-6d5f-40e6-9dfe-6c4ddd8fe2df\"\n    }\n}",
         "title": "创建消费组"
       }
@@ -191,7 +199,7 @@
     "CreateRocketMQTopicV2": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRocketMQTopic\n<公共请求参数>\n\n{\n    \"Topic\": \"test_topic\",\n    \"Namespace\": \"test_namespace\",\n    \"Type\": \"Normal\",\n    \"ClusterId\": \"rocketmq-xj8kr5apevj7\",\n    \"Remark\": \"测试主题\",\n    \"PartitionNum\": 3\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRocketMQTopicV2\n<公共请求参数>\n\n{\n    \"Topic\": \"test_topic\",\n    \"Namespace\": \"test_namespace\",\n    \"Type\": \"Normal\",\n    \"ClusterId\": \"rocketmq-xj8kr5apevj7\",\n    \"Remark\": \"测试主题\",\n    \"PartitionNum\": 3\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"f844f173-93ed-4d89-979e-86e4e1d63b8a\"\n    }\n}",
         "title": "创建主题"
       }
@@ -295,9 +303,17 @@
     "DeleteRabbitMQPermission": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQVhost\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-2ppxx4rq\",\n    \"User\": \"admin\",\n    \"VirtualHost\": \"testVhost\"\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteRabbitMQPermission\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-2ppxx4rq\",\n    \"User\": \"admin\",\n    \"VirtualHost\": \"testVhost\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"b7bd149f-06e1-40ad-82cb-9f0500b5194c\"\n    }\n}",
         "title": "删除RabbitMQ权限"
+      }
+    ],
+    "DeleteRabbitMQPrometheusEndpoint": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"db5e4d5f-e2c5-4a17-9fbd-484ec2d98324\"\n    }\n}",
+        "title": "删除 RabbitMQ Prometheus 接入点"
       }
     ],
     "DeleteRabbitMQUser": [
@@ -644,6 +660,14 @@
         "title": "查询RabbitMQ权限列表"
       }
     ],
+    "DescribeRabbitMQPrometheusEndpoint": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"db5e4d5f-e2c5-4a17-9fbd-484ec2d98324\"\n    }\n}",
+        "title": "查询 RabbitMQ Prometheus 接入点"
+      }
+    ],
     "DescribeRabbitMQQueueDetail": [
       {
         "document": "",
@@ -687,7 +711,7 @@
     "DescribeRabbitMQVirtualHost": [
       {
         "document": "-",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQVhost\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-test\"\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQVirtualHost\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-test\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a8f28d5e-a7e2-4b0b-afa0-2fba09c077a0\",\n        \"VirtualHostList\": [\n            {\n                \"InstanceId\": \"amqp-test\",\n                \"VirtualHost\": \"vhost\",\n                \"Description\": \"\",\n                \"Tags\": [],\n                \"CreateTime\": \"2023-07-18 12:55:00.778\",\n                \"ModifyTime\": \"2023-07-18 12:55:00.778\",\n                \"VirtualHostStatistics\": {\n                    \"CurrentQueues\": 1,\n                    \"CurrentExchanges\": 6,\n                    \"CurrentConnections\": 1,\n                    \"CurrentChannels\": 1,\n                    \"CurrentUsers\": 1\n                },\n                \"TraceFlag\": true,\n                \"MessageHeapCount\": 0,\n                \"MessageRateIn\": 0,\n                \"MessageRateOut\": 0\n            },\n            {\n                \"InstanceId\": \"amqp-test\",\n                \"VirtualHost\": \"test2\",\n                \"Description\": \"\",\n                \"Tags\": [],\n                \"CreateTime\": \"2023-07-18 12:55:16.230\",\n                \"ModifyTime\": \"2023-07-18 12:55:19.856\",\n                \"VirtualHostStatistics\": {\n                    \"CurrentQueues\": 0,\n                    \"CurrentExchanges\": 0,\n                    \"CurrentConnections\": 0,\n                    \"CurrentChannels\": 0,\n                    \"CurrentUsers\": 0\n                },\n                \"TraceFlag\": true,\n                \"MessageHeapCount\": 0,\n                \"MessageRateIn\": 0,\n                \"MessageRateOut\": 0\n            }\n        ],\n        \"TotalCount\": 2\n    }\n}",
         "title": "查询RabbitMQ vhost列表"
       }
@@ -949,7 +973,7 @@
     "ExportRocketMQMessageDetail": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExportRocketMQMessageDetail\n<公共请求参数>\n\n{\n    \"ClusterId\": \"rocketmq-a5nzx52ab7jb\",\n    \"EnvironmentId\": \"test_namespace\",\n    \"TopicName\": \"test_topic\",\n    \"MsgId\": \"7F0000013AEC18B4AAC278B640D30002\",\n    \"DeadLetterMsg\": true,\n    \"IncludeMsgBody\": true\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExportRocketMQMessageDetail\n<公共请求参数>\n\n{\n    \"ClusterId\": \"rocketmq-a5nzx52ab7jb\",\n    \"EnvironmentId\": \"test_ns\",\n    \"TopicName\": \"test_topic\",\n    \"MsgId\": \"7F0000013AEC18B4AAC278B640D30002\",\n    \"DeadLetterMsg\": true,\n    \"IncludeMsgBody\": true\n}",
         "output": "{\n    \"Response\": {\n        \"MsgId\": \"7F0000013AEC18B4AAC278B640D30002\",\n        \"BornTimestamp\": 1729478721,\n        \"StoreTimestamp\": 1729478721,\n        \"BornHost\": \"10.2.139.175:8080\",\n        \"MsgTag\": \"test_tag\",\n        \"MsgKey\": \"test_key\",\n        \"Properties\": \"\",\n        \"ReConsumeTimes\": 1,\n        \"MsgBody\": \"This is a normal message for Apache RocketMQ\",\n        \"MsgBodyCRC\": 0,\n        \"MsgBodySize\": 18,\n        \"RequestId\": \"23ca1a58-0388-4d2d-8465-653a53addda7\"\n    }\n}",
         "title": "导出消息详情"
       }

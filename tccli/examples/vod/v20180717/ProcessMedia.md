@@ -162,3 +162,32 @@ Output:
 }
 ```
 
+**Example 8: 将输出文件保存为自定义路径上的独立媒资**
+
+在 [FileID + Path 模式](https://cloud.tencent.com/document/product/266/126825)的应用下，可以使用OutputAsIndependentMedia和OutputObjectPath参数，指定输出文件的保存路径。
+
+提示：仅 FileID 模式模式的应用不支持指定保存路径；打开OutputAsIndependentMedia后输出文件将作为独立媒资，拥有自己的FileID.
+
+Input: 
+
+```
+tccli vod ProcessMedia --cli-unfold-argument  \
+    --FileId 9****************7 \
+    --SubAppId 200005 \
+    --MediaProcessTask.TranscodeTaskSet.0.Definition 10181711 \
+    --MediaProcessTask.TranscodeTaskSet.0.OutputObjectPath /my-mp4/video.mp4 \
+    --MediaProcessTask.AdaptiveDynamicStreamingTaskSet.0.Definition 10 \
+    --MediaProcessTask.AdaptiveDynamicStreamingTaskSet.0.OutputObjectPath /my-adaptive-dynamic-streaming/video.m3u8 \
+    --OutputAsIndependentMedia ON
+```
+
+Output: 
+```
+{
+    "Response": {
+        "TaskId": "2****5-procedurev2-a061ffda38dfdb6b43c70**************v",
+        "RequestId": "f1c3b53e-9dd1-423d-861a-0b2813bb26b2"
+    }
+}
+```
+

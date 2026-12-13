@@ -4956,6 +4956,13 @@
       "output": "ModifyImageVulWhitelistResponse",
       "status": "online"
     },
+    "ModifyLogAnalysisAccessConfig": {
+      "document": "修改日志接入概览信息",
+      "input": "ModifyLogAnalysisAccessConfigRequest",
+      "name": "修改日志分析接入配置",
+      "output": "ModifyLogAnalysisAccessConfigResponse",
+      "status": "online"
+    },
     "ModifyLogAnalysisCLSDeliveryDetail": {
       "document": "保存CLS投递规则",
       "input": "ModifyLogAnalysisCLSDeliveryDetailRequest",
@@ -90416,6 +90423,23 @@
       ],
       "usage": "out"
     },
+    "LogAccessSourceEntry": {
+      "document": "日志接入源信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>",
+          "example": "2026-07-23 00:00:00",
+          "member": "string",
+          "name": "LogExpireTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "LogAnalysisDeliveryCategory": {
       "document": "一个日志分类的投递配置",
       "members": [
@@ -100733,6 +100757,52 @@
     "ModifyImageVulWhitelistResponse": {
       "document": "ModifyImageVulWhitelist返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisAccessConfigRequest": {
+      "document": "ModifyLogAnalysisAccessConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-xxxxxx\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志接入配置信息列表</p>",
+          "example": "无",
+          "member": "LogAccessSourceEntry",
+          "name": "LogAccessChangeList",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisAccessConfigResponse": {
+      "document": "ModifyLogAnalysisAccessConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改结果信息</p>",
+          "example": "success",
+          "member": "string",
+          "name": "ReturnMessage",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

@@ -1791,6 +1791,24 @@
         },
         {
           "disabled": false,
+          "document": "<p>存储节点CPU核数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "StorageNodeCpu",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>存储节点内存大小</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "StorageNodeMem",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>",
           "example": "\"my-instance\"",
           "member": "string",
@@ -1815,24 +1833,6 @@
           "name": "BackupName",
           "required": false,
           "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>存储节点CPU核数</p>",
-          "example": "2",
-          "member": "int64",
-          "name": "StorageNodeCpu",
-          "required": false,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "<p>存储节点内存大小</p>",
-          "example": "4",
-          "member": "int64",
-          "name": "StorageNodeMem",
-          "required": false,
-          "type": "int"
         },
         {
           "disabled": false,

@@ -75,8 +75,8 @@
     "DescribeSecret": [
       {
         "document": "查询指定凭据的详细信息。",
-        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecret\n<公共请求参数>\n\n{\n    \"SecretName\": \"prepaid-quota-gz-1779881924-003\"\n}",
-        "output": "{\n    \"Response\": {\n        \"AdditionalConfig\": \"\",\n        \"AssociatedInstanceIDs\": [],\n        \"CreateTime\": 1779881929,\n        \"CreateUin\": 700002670817,\n        \"CreateUinString\": \"700002670817\",\n        \"DeleteTime\": 0,\n        \"Description\": \"\",\n        \"EncryptSwitching\": false,\n        \"EncryptType\": 1,\n        \"KmsKeyId\": \"\",\n        \"ProductName\": \"default\",\n        \"ProjectID\": 0,\n        \"ResourceID\": \"260201473_700002670817_customize_1779881929918436370_W4H\",\n        \"ResourceName\": \"\",\n        \"RotationFrequency\": 0,\n        \"RotationStatus\": false,\n        \"SecretName\": \"prepaid-quota-gz-1779881924-003\",\n        \"SecretType\": 0,\n        \"Status\": \"Enabled\",\n        \"TargetUin\": 0,\n        \"TargetUinString\": \"0\",\n        \"RequestId\": \"cd63cc40-4d71-4b1d-b571-bcd38be27787\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: ssm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecret\n<公共请求参数>\n\n{\n    \"SecretName\": \"td-c-frank\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AccountInfoList\": [\n            {\n                \"AccountName\": \"frank1\",\n                \"Host\": [\n                    \"%\"\n                ],\n                \"Version\": \"SSM_Previous\"\n            }\n        ],\n        \"AdditionalConfig\": \"{\\\"rotation_pair_created\\\":true,\\\"ssm_account_hosts\\\":[{\\\"UserName\\\":\\\"frank1\\\",\\\"Hosts\\\":[\\\"%\\\"]},{\\\"UserName\\\":\\\"frank1_r\\\",\\\"Hosts\\\":[\\\"%\\\"]}]}\",\n        \"AssociatedInstanceIDs\": [],\n        \"CreateTime\": 1790565726,\n        \"CreateUin\": 700002780311,\n        \"CreateUinString\": \"700002780311\",\n        \"DeleteTime\": 0,\n        \"Description\": \"\",\n        \"EncryptSwitching\": false,\n        \"EncryptType\": 0,\n        \"KmsKeyId\": \"24ee521f-7b43-11f1-9307-525400ea6ff1\",\n        \"NextRotationTime\": \"2026-12-27\",\n        \"Owner\": {\n            \"AccountAppID\": \"260210396\",\n            \"AccountName\": \"frankstarye\",\n            \"AccountUin\": \"700002780311\"\n        },\n        \"ProductName\": \"Mysql\",\n        \"ProjectID\": 0,\n        \"ResourceID\": \"cdb-45ot3ksn\",\n        \"ResourceName\": \"\",\n        \"RotationFrequency\": 30,\n        \"RotationStatus\": true,\n        \"SecretName\": \"td-c-frank\",\n        \"SecretType\": 1,\n        \"Status\": \"Enabled\",\n        \"TargetUin\": 0,\n        \"TargetUinString\": \"0\",\n        \"RequestId\": \"5b68e557-d6e3-4c46-89dc-1f550e0f85cc\"\n    }\n}",
         "title": "获取凭据详细信息"
       }
     ],
@@ -155,7 +155,7 @@
     "PutSecretValue": [
       {
         "document": "为当前账号下的自定义凭据新增一个文本类型的凭据版本。",
-        "input": "https://ssm.tencentcloudapi.com/?Action=PutSecretValue\n&SecretName=lzctest\n&VersionId=v2.0\n&SecretString=lzctestv2\n&<公共请求参数>",
+        "input": "https://ssm.tencentcloudapi.com/?Action=PutSecretValue\n&SecretName=lzctest\n&VersionId=v2.0\n&SecretString=<SecretString>\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6764f1f5-8229-4033-a831-46180aee30cf\",\n        \"SecretName\": \"lzctest\",\n        \"VersionId\": \"v2.0\"\n    }\n}",
         "title": "增加新版本凭据"
       }

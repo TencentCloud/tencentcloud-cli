@@ -4595,7 +4595,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "作业 SerialId",
+          "document": "<p>作业 SerialId</p>",
           "example": "cql-asdf5678",
           "member": "string",
           "name": "JobId",
@@ -4604,7 +4604,7 @@
         },
         {
           "disabled": false,
-          "document": "分页参数，单页总数",
+          "document": "<p>分页参数，单页总数</p>",
           "example": "1",
           "member": "int64",
           "name": "Limit",
@@ -4613,7 +4613,7 @@
         },
         {
           "disabled": false,
-          "document": "分页参数，偏移量",
+          "document": "<p>分页参数，偏移量</p>",
           "example": "1",
           "member": "int64",
           "name": "Offset",
@@ -4622,7 +4622,7 @@
         },
         {
           "disabled": false,
-          "document": "工作空间 SerialId",
+          "document": "<p>工作空间 SerialId</p>",
           "example": "space-xxx",
           "member": "string",
           "name": "WorkSpaceId",
@@ -4631,12 +4631,21 @@
         },
         {
           "disabled": false,
-          "document": "2 是checkpoint\n1 是触发savepoint\n3 停止触发的savepoint",
-          "example": "[]",
+          "document": "<p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>",
+          "example": "[1]",
           "member": "int64",
           "name": "RecordTypes",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例id</p>",
+          "example": "cqli-7asdasd",
+          "member": "string",
+          "name": "JobInstanceSerialId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -4646,7 +4655,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "快照列表总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>快照列表总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "TotalNumber",
@@ -4656,7 +4665,7 @@
         },
         {
           "disabled": false,
-          "document": "快照列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>快照列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Savepoint",
           "name": "Savepoint",
@@ -4666,7 +4675,7 @@
         },
         {
           "disabled": false,
-          "document": "进行中的快照列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>进行中的快照列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Savepoint",
           "name": "RunningSavepoint",
@@ -4676,7 +4685,7 @@
         },
         {
           "disabled": false,
-          "document": "进行中的快照列表总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>进行中的快照列表总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "RunningTotalNumber",

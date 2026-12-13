@@ -5,7 +5,9 @@
 Input: 
 
 ```
-tccli tcb DescribeEnvInfo --cli-unfold-argument ```
+tccli tcb DescribeEnvInfo --cli-unfold-argument  \
+    --EnvId tokenhub-d0gjajnrw73fd6c35
+```
 
 Output: 
 ```

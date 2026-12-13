@@ -6,9 +6,9 @@ Input:
 
 ```
 tccli databuddy RerunWorkflowRun --cli-unfold-argument  \
-    --WorkspaceId 17697410068842890 \
-    --WorkflowId 18b1a42e-951d-4b31-98a0-b404dac2c324 \
-    --WorkflowRunId 18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000 \
+    --WorkspaceId 17623497097012366 \
+    --WorkflowId af39770f-8090-435c-8121-b65bb20abf21 \
+    --WorkflowRunId af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca \
     --RunType 1
 ```
 
@@ -21,14 +21,14 @@ Output:
                 {
                     "ErrorMessage": "",
                     "OpStatus": true,
-                    "RunActionId": "cmd_20260807233141_000001",
-                    "WorkflowId": "18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000",
-                    "WorkflowName": "",
-                    "WorkflowRunId": ""
+                    "RunActionId": "cmd_20261211230258_000001",
+                    "WorkflowId": "af39770f-8090-435c-8121-b65bb20abf21",
+                    "WorkflowName": "gallop_workflow_1019",
+                    "WorkflowRunId": "af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca"
                 }
             ]
         },
-        "RequestId": "fa65efd3-dd08-4f9d-9b94-acdba94366ca"
+        "RequestId": "caa8d4f3-af23-481f-a9bd-bc1a62b1779c"
     }
 }
 ```

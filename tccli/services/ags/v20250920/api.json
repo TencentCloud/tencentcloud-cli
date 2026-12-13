@@ -559,7 +559,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API密钥名称",
+          "document": "<p>API密钥名称</p>",
           "example": "LocalDev",
           "member": "string",
           "name": "Name",
@@ -570,7 +570,7 @@
         },
         {
           "disabled": false,
-          "document": "API密钥ID",
+          "document": "<p>API密钥ID</p>",
           "example": "ark-3edcft6y",
           "member": "string",
           "name": "KeyId",
@@ -581,7 +581,7 @@
         },
         {
           "disabled": false,
-          "document": "密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE",
+          "document": "<p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>",
           "example": "API_KEY_STATUS_ACTIVE",
           "member": "string",
           "name": "Status",
@@ -592,7 +592,7 @@
         },
         {
           "disabled": false,
-          "document": "隐藏部分字符的API密钥，方便用户辨认",
+          "document": "<p>隐藏部分字符的API密钥，方便用户辨认</p>",
           "example": "ark_g9****ztdA",
           "member": "string",
           "name": "MaskedKey",
@@ -603,10 +603,21 @@
         },
         {
           "disabled": false,
-          "document": "API密钥创建时间",
+          "document": "<p>API密钥创建时间</p>",
           "example": "2025-09-12T09:00:03.094Z",
           "member": "string",
           "name": "CreatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>",
+          "example": "2025-09-12T09:05:00Z",
+          "member": "string",
+          "name": "LastUsedAt",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -5077,6 +5088,24 @@
           "name": "NeedTotalCount",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移量</p><p>默认值：0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"

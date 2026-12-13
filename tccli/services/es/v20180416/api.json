@@ -8670,6 +8670,94 @@
       ],
       "usage": "both"
     },
+    "GrayBatch": {
+      "document": "灰度计划中的一个执行批次。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>灰度批次</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BatchIndex",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点灰度状态</p>",
+          "example": "无",
+          "member": "GrayNodeState",
+          "name": "Nodes",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "GrayNodeState": {
+      "document": "单个节点在灰度流程中的灰度状态。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>节点ID</p>",
+          "example": "1697789139003275749",
+          "member": "string",
+          "name": "NodeId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>",
+          "example": "running",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "GrayUpgradeOperation": {
+      "document": "灰度升级流程详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>",
+          "example": "rolling",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>",
+          "example": "[\"continue\"]",
+          "member": "string",
+          "name": "AvailableActions",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>灰度批次详情</p>",
+          "example": "无",
+          "member": "GrayBatch",
+          "name": "Batches",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "IndexMetaField": {
       "document": "索引元数据字段",
       "members": [
@@ -13687,6 +13775,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>灰度升级详情</p>",
+          "example": "无",
+          "member": "GrayUpgradeOperation",
+          "name": "GrayUpgrade",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -14466,6 +14564,24 @@
           "example": "false",
           "member": "bool",
           "name": "UpgradeKernel",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用灰度升级功能</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableGrayUpgrade",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "AcceptUnhealthyRisk",
           "required": false,
           "type": "bool"
         }
@@ -17766,7 +17882,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "es-xxxxxxxx",
           "member": "string",
           "name": "InstanceId",
@@ -17775,7 +17891,7 @@
         },
         {
           "disabled": false,
-          "document": "目标ES版本，支持：”6.4.3“, \"6.8.2\"，\"7.5.1\", \"7.10.1\", \"7.14.2\"",
+          "document": "<p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>",
           "example": "6.4.3",
           "member": "string",
           "name": "EsVersion",
@@ -17784,7 +17900,7 @@
         },
         {
           "disabled": false,
-          "document": "是否只做升级检查，默认值为false",
+          "document": "<p>是否只做升级检查，默认值为false</p>",
           "example": "false",
           "member": "bool",
           "name": "CheckOnly",
@@ -17793,7 +17909,7 @@
         },
         {
           "disabled": false,
-          "document": "目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic",
+          "document": "<p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>",
           "example": "basic",
           "member": "string",
           "name": "LicenseType",
@@ -17802,8 +17918,8 @@
         },
         {
           "disabled": false,
-          "document": "6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>",
-          "example": "security",
+          "document": "<p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>",
+          "example": "1",
           "member": "uint64",
           "name": "BasicSecurityType",
           "required": false,
@@ -17811,7 +17927,7 @@
         },
         {
           "disabled": false,
-          "document": "升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale",
+          "document": "<p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>",
           "example": "scale",
           "member": "string",
           "name": "UpgradeMode",
@@ -17820,7 +17936,7 @@
         },
         {
           "disabled": false,
-          "document": "升级版本前是否对集群进行备份，默认不备份",
+          "document": "<p>升级版本前是否对集群进行备份，默认不备份</p>",
           "example": "false",
           "member": "bool",
           "name": "CosBackup",
@@ -17829,7 +17945,7 @@
         },
         {
           "disabled": false,
-          "document": "滚动模式时，是否跳过检查，进行强制重启。默认值为false",
+          "document": "<p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>",
           "example": "false",
           "member": "bool",
           "name": "SkipCheckForceRestart",
@@ -17838,7 +17954,7 @@
         },
         {
           "disabled": false,
-          "document": "cvm延迟上架参数",
+          "document": "<p>cvm延迟上架参数</p>",
           "example": "1",
           "member": "uint64",
           "name": "CvmDelayOnlineTime",
@@ -17847,7 +17963,7 @@
         },
         {
           "disabled": false,
-          "document": "分片迁移并发数",
+          "document": "<p>分片迁移并发数</p>",
           "example": "2",
           "member": "uint64",
           "name": "ShardAllocationConcurrents",
@@ -17856,7 +17972,7 @@
         },
         {
           "disabled": false,
-          "document": "分片迁移并发速度",
+          "document": "<p>分片迁移并发速度</p>",
           "example": "40",
           "member": "uint64",
           "name": "ShardAllocationBytes",
@@ -17865,7 +17981,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启置放群组异步任务",
+          "document": "<p>是否开启置放群组异步任务</p>",
           "example": "false",
           "member": "bool",
           "name": "EnableScheduleRecoverGroup",
@@ -17874,12 +17990,30 @@
         },
         {
           "disabled": false,
-          "document": "置放群组异步任务时间段",
+          "document": "<p>置放群组异步任务时间段</p>",
           "example": "无",
           "member": "EnableScheduleOperationDuration",
           "name": "EnableScheduleOperationDuration",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用灰度升级功能</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableGrayUpgrade",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "AcceptUnhealthyRisk",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

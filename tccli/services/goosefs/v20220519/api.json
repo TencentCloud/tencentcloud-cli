@@ -991,7 +991,7 @@
         {
           "disabled": false,
           "document": "<p>集群ID</p>",
-          "example": "g_cvm_c8m6g72h",
+          "example": "g_cvm_c8m6****",
           "member": "string",
           "name": "ClusterId",
           "output_required": true,
@@ -1041,7 +1041,7 @@
         {
           "disabled": false,
           "document": "<p>vpc ID</p>",
-          "example": "vpc-9ae3sgkg",
+          "example": "vpc-9ae3****",
           "member": "string",
           "name": "VpcId",
           "output_required": true,
@@ -1051,7 +1051,7 @@
         {
           "disabled": false,
           "document": "<p>子网ID</p>",
-          "example": "subnet-f35l8tud",
+          "example": "subnet-f35l****",
           "member": "string",
           "name": "SubnetId",
           "output_required": true,
@@ -1151,7 +1151,7 @@
         {
           "disabled": false,
           "document": "<p>拥有者Uin</p>",
-          "example": "200029504095",
+          "example": "200029000000",
           "member": "uint64",
           "name": "OwnerUin",
           "output_required": true,
@@ -3867,7 +3867,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -3876,7 +3876,7 @@
         },
         {
           "disabled": false,
-          "document": "每页的数量",
+          "document": "<p>每页的数量</p>",
           "example": "1",
           "member": "uint64",
           "name": "Limit",
@@ -3891,7 +3891,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "总共的文件系统数量",
+          "document": "<p>总共的文件系统数量</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -3901,7 +3901,7 @@
         },
         {
           "disabled": false,
-          "document": "集群基本字段列表",
+          "document": "<p>集群基本字段列表</p>",
           "example": "无",
           "member": "ClusterInfo",
           "name": "ClusterInfoList",

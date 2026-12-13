@@ -70,6 +70,13 @@
       "output": "CreateRabbitMQBindingResponse",
       "status": "online"
     },
+    "CreateRabbitMQPrometheusEndpoint": {
+      "document": "创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。",
+      "input": "CreateRabbitMQPrometheusEndpointRequest",
+      "name": "创建 RabbitMQ Prometheus 接入点",
+      "output": "CreateRabbitMQPrometheusEndpointResponse",
+      "status": "online"
+    },
     "CreateRabbitMQUser": {
       "document": "创建RabbitMQ的用户",
       "input": "CreateRabbitMQUserRequest",
@@ -250,6 +257,13 @@
       "input": "DeleteRabbitMQPermissionRequest",
       "name": "删除RabbitMQ的权限",
       "output": "DeleteRabbitMQPermissionResponse",
+      "status": "online"
+    },
+    "DeleteRabbitMQPrometheusEndpoint": {
+      "document": "删除 RabbitMQ Prometheus 接入点。",
+      "input": "DeleteRabbitMQPrometheusEndpointRequest",
+      "name": "删除 RabbitMQ Prometheus 接入点",
+      "output": "DeleteRabbitMQPrometheusEndpointResponse",
       "status": "online"
     },
     "DeleteRabbitMQUser": {
@@ -530,6 +544,13 @@
       "input": "DescribeRabbitMQPermissionRequest",
       "name": "查询RabbitMQ权限列表",
       "output": "DescribeRabbitMQPermissionResponse",
+      "status": "online"
+    },
+    "DescribeRabbitMQPrometheusEndpoint": {
+      "document": "查询 RabbitMQ Prometheus 接入点状态与详情。",
+      "input": "DescribeRabbitMQPrometheusEndpointRequest",
+      "name": "查询 RabbitMQ Prometheus 接入点",
+      "output": "DescribeRabbitMQPrometheusEndpointResponse",
       "status": "online"
     },
     "DescribeRabbitMQQueueDetail": {
@@ -3806,6 +3827,23 @@
       ],
       "type": "object"
     },
+    "CreateRabbitMQPrometheusEndpointRequest": {
+      "document": "CreateRabbitMQPrometheusEndpoint请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "CreateRabbitMQPrometheusEndpointResponse": {
+      "document": "CreateRabbitMQPrometheusEndpoint返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateRabbitMQUserRequest": {
       "document": "CreateRabbitMQUser请求参数结构体",
       "members": [
@@ -4401,7 +4439,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "消费组名称",
+          "document": "<p>消费组名称</p>",
           "example": "test_group",
           "member": "string",
           "name": "GroupId",
@@ -4410,7 +4448,7 @@
         },
         {
           "disabled": false,
-          "document": "消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default",
+          "document": "<p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>",
           "example": "test_ns",
           "member": "string",
           "name": "Namespace",
@@ -4419,7 +4457,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启消费",
+          "document": "<p>是否开启消费</p>",
           "example": "true",
           "member": "bool",
           "name": "ReadEnable",
@@ -4428,7 +4466,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启广播消费",
+          "document": "<p>是否开启广播消费</p>",
           "example": "true",
           "member": "bool",
           "name": "BroadcastEnable",
@@ -4437,7 +4475,7 @@
         },
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "rocketmq-4k4orqgq",
           "member": "string",
           "name": "ClusterId",
@@ -4446,7 +4484,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "test remark info.",
           "member": "string",
           "name": "Remark",
@@ -4455,7 +4493,7 @@
         },
         {
           "disabled": false,
-          "document": "Group类型（TCP/HTTP）",
+          "document": "<p>Group类型（TCP/HTTP）</p>",
           "example": "TCP",
           "member": "string",
           "name": "GroupType",
@@ -4464,7 +4502,7 @@
         },
         {
           "disabled": false,
-          "document": "Group最大重试次数",
+          "document": "<p>Group最大重试次数</p>",
           "example": "16",
           "member": "uint64",
           "name": "RetryMaxTimes",
@@ -4473,7 +4511,7 @@
         },
         {
           "disabled": false,
-          "document": "标签列表",
+          "document": "<p>标签列表</p>",
           "example": "无",
           "member": "Tag",
           "name": "TagList",
@@ -4863,7 +4901,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "主题名称",
+          "document": "<p>主题名称</p>",
           "example": "test_topic",
           "member": "string",
           "name": "Topic",
@@ -4872,7 +4910,7 @@
         },
         {
           "disabled": false,
-          "document": "主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。",
+          "document": "<p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>",
           "example": "Normal",
           "member": "string",
           "name": "Type",
@@ -4881,7 +4919,7 @@
         },
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "rocketmq-4k4orqgq",
           "member": "string",
           "name": "ClusterId",
@@ -4890,7 +4928,7 @@
         },
         {
           "disabled": false,
-          "document": "主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default",
+          "document": "<p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>",
           "example": "test_ns",
           "member": "string",
           "name": "Namespace",
@@ -4899,7 +4937,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "info-mark",
           "member": "string",
           "name": "Remark",
@@ -4908,7 +4946,7 @@
         },
         {
           "disabled": false,
-          "document": "分区数，全局顺序无效",
+          "document": "<p>分区数，全局顺序无效</p>",
           "example": "3",
           "member": "int64",
           "name": "PartitionNum",
@@ -4917,7 +4955,7 @@
         },
         {
           "disabled": false,
-          "document": "标签列表",
+          "document": "<p>标签列表</p>",
           "example": "无",
           "member": "Tag",
           "name": "TagList",
@@ -4944,7 +4982,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例名称",
+          "document": "<p>实例名称</p>",
           "example": "mq-instance",
           "member": "string",
           "name": "Name",
@@ -4953,7 +4991,16 @@
         },
         {
           "disabled": false,
-          "document": "集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4",
+          "document": "<p>VPC信息</p>",
+          "example": "无",
+          "member": "RocketMQVpcInfo",
+          "name": "VpcInfo",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>",
           "example": "rocket-vip-basic-1",
           "member": "string",
           "name": "Spec",
@@ -4962,7 +5009,7 @@
         },
         {
           "disabled": false,
-          "document": "单节点存储空间，GB为单位，最低200GB",
+          "document": "<p>单节点存储空间，GB为单位，最低100GB</p>",
           "example": "500",
           "member": "int64",
           "name": "StorageSize",
@@ -4971,43 +5018,16 @@
         },
         {
           "disabled": false,
-          "document": "节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网",
+          "document": "<p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>",
           "example": "[\"100001\"]",
           "member": "string",
           "name": "ZoneIds",
-          "required": true,
+          "required": false,
           "type": "list"
         },
         {
           "disabled": false,
-          "document": "VPC信息",
-          "example": "无",
-          "member": "VpcInfo",
-          "name": "VpcInfo",
-          "required": true,
-          "type": "object"
-        },
-        {
-          "disabled": false,
-          "document": "购买时长，月为单位",
-          "example": "12",
-          "member": "int64",
-          "name": "TimeSpan",
-          "required": true,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "节点数量，创建专享集群时必填",
-          "example": "6",
-          "member": "int64",
-          "name": "NodeCount",
-          "required": false,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。",
+          "document": "<p>通用集群规格标识，新购通用集群时必填，从 <a href=\"https://cloud.tencent.com/document/api/1179/127066\">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href=\"https://cloud.tencent.com/document/api/1179/46089#GeneralSKU\">GeneralSKU</a> 字段获取。</p>",
           "example": "general_12k",
           "member": "string",
           "name": "GeneralSkuCode",
@@ -5016,16 +5036,16 @@
         },
         {
           "disabled": false,
-          "document": "是否用于迁移上云，默认为false",
-          "example": "false",
-          "member": "bool",
-          "name": "SupportsMigrateToCloud",
+          "document": "<p>节点数量，创建专享集群时必填</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "NodeCount",
           "required": false,
-          "type": "bool"
+          "type": "int"
         },
         {
           "disabled": false,
-          "document": "是否开启公网",
+          "document": "<p>是否开启公网</p>",
           "example": "false",
           "member": "bool",
           "name": "EnablePublic",
@@ -5034,7 +5054,7 @@
         },
         {
           "disabled": false,
-          "document": "公网带宽，在开启公网情况下为必传字段",
+          "document": "<p>公网带宽，在开启公网情况下为必传字段</p>",
           "example": "0",
           "member": "int64",
           "name": "Bandwidth",
@@ -5043,7 +5063,7 @@
         },
         {
           "disabled": false,
-          "document": "公网白名单",
+          "document": "<p>公网白名单</p>",
           "example": "无",
           "member": "PublicAccessRule",
           "name": "IpRules",
@@ -5052,12 +5072,66 @@
         },
         {
           "disabled": false,
-          "document": "标签",
+          "document": "<p>公网是否按流量计费</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "BillingFlow",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大topic数量</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "MaxTopicNum",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>",
+          "example": "PREPAID",
+          "member": "string",
+          "name": "PayMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>购买时长，月为单位</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "TimeSpan",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否自动续费</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "RenewFlag",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": true,
+          "document": "<p>是否用于迁移上云，默认为false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SupportsMigrateToCloud",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -5067,7 +5141,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "rocketmq-7drjznvjqzee",
           "member": "string",
           "name": "ClusterId",
@@ -5798,7 +5872,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。",
+          "document": "<p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href=\"https://console.cloud.tencent.com/trabbitmq/cluster?rid=1\">TDMQ RabbitMQ 控制台</a>查询。</p>",
           "example": "amqp-2ppxx4rq",
           "member": "string",
           "name": "InstanceId",
@@ -5807,7 +5881,7 @@
         },
         {
           "disabled": false,
-          "document": "用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。",
+          "document": "<p>用户名，形如 admin。有效的 User 名称可通过登录 <a href=\"https://console.cloud.tencent.com/trabbitmq/cluster?rid=1\">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>",
           "example": "admin",
           "member": "string",
           "name": "User",
@@ -5816,7 +5890,7 @@
         },
         {
           "disabled": false,
-          "document": "VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。",
+          "document": "<p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href=\"https://console.cloud.tencent.com/trabbitmq/cluster?rid=1\">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -5828,6 +5902,23 @@
     },
     "DeleteRabbitMQPermissionResponse": {
       "document": "DeleteRabbitMQPermission返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteRabbitMQPrometheusEndpointRequest": {
+      "document": "DeleteRabbitMQPrometheusEndpoint请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DeleteRabbitMQPrometheusEndpointResponse": {
+      "document": "DeleteRabbitMQPrometheusEndpoint返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -8774,6 +8865,23 @@
       ],
       "type": "object"
     },
+    "DescribeRabbitMQPrometheusEndpointRequest": {
+      "document": "DescribeRabbitMQPrometheusEndpoint请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeRabbitMQPrometheusEndpointResponse": {
+      "document": "DescribeRabbitMQPrometheusEndpoint返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeRabbitMQQueueDetailRequest": {
       "document": "DescribeRabbitMQQueueDetail请求参数结构体",
       "members": [
@@ -9518,7 +9626,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群实例Id",
+          "document": "<p>集群实例Id</p>",
           "example": "amqp-xxx",
           "member": "string",
           "name": "InstanceId",
@@ -9527,7 +9635,7 @@
         },
         {
           "disabled": false,
-          "document": "vhost名,不传则查询全部",
+          "document": "<p>vhost名,不传则查询全部</p>",
           "example": "testVhost",
           "member": "string",
           "name": "VirtualHost",
@@ -9536,7 +9644,7 @@
         },
         {
           "disabled": false,
-          "document": "分页Offset",
+          "document": "<p>分页Offset</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -9545,7 +9653,7 @@
         },
         {
           "disabled": false,
-          "document": "分页Limit",
+          "document": "<p>分页Limit</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -9554,8 +9662,8 @@
         },
         {
           "disabled": false,
-          "document": "search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配",
-          "example": "查询条件",
+          "document": "<p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>",
+          "example": "无",
           "member": "Filter",
           "name": "Filters",
           "required": false,
@@ -9563,7 +9671,7 @@
         },
         {
           "disabled": false,
-          "document": "排序依据的字段：\nMessageHeapCount - 消息堆积数；\nMessageRateInOut - 生产消费速率之和；\nMessageRateIn - 生产速率；\nMessageRateOut - 消费速率；",
+          "document": "<p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>",
           "example": "MessageHeapCount",
           "member": "string",
           "name": "SortElement",
@@ -9572,7 +9680,7 @@
         },
         {
           "disabled": false,
-          "document": "排序顺序，ascend 或 descend",
+          "document": "<p>排序顺序，ascend 或 descend</p>",
           "example": "ascend",
           "member": "string",
           "name": "SortOrder",
@@ -9587,7 +9695,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回vhost数量",
+          "document": "<p>返回vhost数量</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -9597,7 +9705,7 @@
         },
         {
           "disabled": false,
-          "document": "vhost详情列表",
+          "document": "<p>vhost详情列表</p>",
           "example": "无",
           "member": "RabbitMQVirtualHostInfo",
           "name": "VirtualHostList",
@@ -10558,6 +10666,26 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DuplicateMsgItem",
+          "name": "DuplicateMessages",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "DuplicateMessagesCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -10571,7 +10699,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群id",
+          "document": "<p>集群id</p>",
           "example": "rocketmq-4k4orqgq",
           "member": "string",
           "name": "ClusterId",
@@ -10580,7 +10708,7 @@
         },
         {
           "disabled": false,
-          "document": "命名空间，4.x 通用集群命名空间固定为: tdmq_default",
+          "document": "<p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>",
           "example": "test_ns",
           "member": "string",
           "name": "EnvironmentId",
@@ -10589,7 +10717,7 @@
         },
         {
           "disabled": false,
-          "document": "主题，rocketmq查询死信时值为groupId",
+          "document": "<p>主题，rocketmq查询死信时值为groupId</p>",
           "example": "test_topic",
           "member": "string",
           "name": "TopicName",
@@ -10598,7 +10726,7 @@
         },
         {
           "disabled": false,
-          "document": "消息id",
+          "document": "<p>消息id</p>",
           "example": "092BAE5A1656070DEA4E276DF0760089",
           "member": "string",
           "name": "MsgId",
@@ -10607,7 +10735,7 @@
         },
         {
           "disabled": false,
-          "document": "消费组、订阅",
+          "document": "<p>消费组、订阅</p>",
           "example": "test_group",
           "member": "string",
           "name": "GroupName",
@@ -10616,7 +10744,7 @@
         },
         {
           "disabled": true,
-          "document": "查询死信时该值为true",
+          "document": "<p>查询死信时该值为true</p>",
           "example": "false",
           "member": "bool",
           "name": "QueryDLQMsg",
@@ -10625,12 +10753,30 @@
         },
         {
           "disabled": false,
-          "document": "查询死信时该值为true",
+          "document": "<p>查询死信时该值为true</p>",
           "example": "false",
           "member": "string",
           "name": "QueryDeadLetterMessage",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "QueryDelayMessage",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否为重试消息</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "QueryRetryMessage",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -10640,7 +10786,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "轨迹详情列表",
+          "document": "<p>轨迹详情列表</p>",
           "example": "无",
           "member": "TraceResult",
           "name": "Result",
@@ -10650,7 +10796,7 @@
         },
         {
           "disabled": false,
-          "document": "消息轨迹页展示的topic名称",
+          "document": "<p>消息轨迹页展示的topic名称</p>",
           "example": "test_topic",
           "member": "string",
           "name": "ShowTopicName",
@@ -12587,6 +12733,62 @@
       ],
       "usage": "both"
     },
+    "DuplicateMsgItem": {
+      "document": "同 UniqKey/MsgId 命中的其它消息项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "消息体\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "duplicate-body",
+          "member": "string",
+          "name": "Body",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "详情参数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\"UNIQ_KEY\":\"092BAE5A1656070DEA4E276DF0760089\"}",
+          "member": "string",
+          "name": "Properties",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "生产时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2021-11-23 21:21:27",
+          "member": "string",
+          "name": "ProduceTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "消息ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4271aaf9bF439C6F0eBE7abBc6FF85Df",
+          "member": "string",
+          "name": "MsgId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "生产者地址\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "9.43.174.91",
+          "member": "string",
+          "name": "ProducerAddr",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "Environment": {
       "document": "命名空间信息",
       "members": [
@@ -12865,8 +13067,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群id",
-          "example": "rocketmq-2sdw2",
+          "document": "<p>集群id</p>",
+          "example": "rocketmq-a5nzx52ab7jb",
           "member": "string",
           "name": "ClusterId",
           "required": true,
@@ -12874,8 +13076,8 @@
         },
         {
           "disabled": false,
-          "document": "应用命名空间",
-          "example": "test_namespace",
+          "document": "<p>应用命名空间</p>",
+          "example": "test_ns",
           "member": "string",
           "name": "EnvironmentId",
           "required": true,
@@ -12883,7 +13085,7 @@
         },
         {
           "disabled": false,
-          "document": "Topic名称\n如果是死信消息 isDlqMsg=true",
+          "document": "<p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>",
           "example": "test_topic",
           "member": "string",
           "name": "TopicName",
@@ -12892,7 +13094,7 @@
         },
         {
           "disabled": false,
-          "document": "消息id",
+          "document": "<p>消息id</p>",
           "example": "7F0000013AEC18B4AAC278B640D30002",
           "member": "string",
           "name": "MsgId",
@@ -12901,7 +13103,7 @@
         },
         {
           "disabled": false,
-          "document": "是否包含消息体",
+          "document": "<p>是否包含消息体</p>",
           "example": "false",
           "member": "bool",
           "name": "IncludeMsgBody",
@@ -12910,12 +13112,30 @@
         },
         {
           "disabled": false,
-          "document": "是否死信消息",
+          "document": "<p>是否死信消息</p>",
           "example": "false",
           "member": "bool",
           "name": "DeadLetterMsg",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否为重试消息</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "QueryRetryMessage",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>导出重试消息时，对应的消费组名称</p>",
+          "example": "group-order-pro",
+          "member": "string",
+          "name": "GroupId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -12925,7 +13145,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "消息id",
+          "document": "<p>消息id</p>",
           "example": "7F0000013AEC18B4AAC278B640D30002",
           "member": "string",
           "name": "MsgId",
@@ -12935,7 +13155,7 @@
         },
         {
           "disabled": false,
-          "document": "消息生成时间戳\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息生成时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1729478721",
           "member": "int64",
           "name": "BornTimestamp",
@@ -12945,7 +13165,7 @@
         },
         {
           "disabled": false,
-          "document": "消息存储时间戳\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息存储时间戳</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1729478721",
           "member": "int64",
           "name": "StoreTimestamp",
@@ -12955,7 +13175,7 @@
         },
         {
           "disabled": false,
-          "document": "消息生产客户端地址\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息生产客户端地址</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10.2.139.175:8080",
           "member": "string",
           "name": "BornHost",
@@ -12965,7 +13185,7 @@
         },
         {
           "disabled": false,
-          "document": "消息Tag\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息Tag</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test_tag",
           "member": "string",
           "name": "MsgTag",
@@ -12975,7 +13195,7 @@
         },
         {
           "disabled": false,
-          "document": "消息Key\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息Key</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test_key",
           "member": "string",
           "name": "MsgKey",
@@ -12985,7 +13205,7 @@
         },
         {
           "disabled": false,
-          "document": "消息属性\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息属性</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "{\"orderId\":\"1002328497239845\"}",
           "member": "string",
           "name": "Properties",
@@ -12995,7 +13215,7 @@
         },
         {
           "disabled": false,
-          "document": "消息重试次数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息重试次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "ReConsumeTimes",
@@ -13005,7 +13225,7 @@
         },
         {
           "disabled": false,
-          "document": "Base64编码格式字符串\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>Base64编码格式字符串</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "This is a normal message for Apache RocketMQ",
           "member": "string",
           "name": "MsgBody",
@@ -13015,7 +13235,7 @@
         },
         {
           "disabled": false,
-          "document": "消息内容的CRC32 Code\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息内容的CRC32 Code</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "MsgBodyCRC",
@@ -13025,7 +13245,7 @@
         },
         {
           "disabled": false,
-          "document": "消息体大小（单位K）\n当大于2048时不返回消息",
+          "document": "<p>消息体大小（单位K）<br>当大于2048时不返回消息</p>",
           "example": "1024",
           "member": "uint64",
           "name": "MsgBodySize",
@@ -15742,37 +15962,37 @@
           "example": "ON/OFF/CREATING/DELETEING",
           "member": "string",
           "name": "PrometheusEndpointStatus",
-          "required": false,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
           "document": "prometheus信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1.2.3.4:15692",
+          "example": "[\"1.2.3.4:15692\"]",
           "member": "string",
           "name": "VpcPrometheusEndpoint",
-          "required": false,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": true
         },
         {
           "disabled": false,
           "document": "节点信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "node1:15692",
+          "example": "[\"node1:15692\"]",
           "member": "string",
           "name": "NodePrometheusAddress",
-          "required": false,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": true
         },
         {
           "disabled": false,
           "document": "vpc信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "vpc sunbet ip",
+          "example": "无",
           "member": "VpcEndpointInfo",
           "name": "VpcEndpointInfo",
-          "required": false,
+          "output_required": true,
           "type": "object",
           "value_allowed_null": true
         }
@@ -16307,6 +16527,16 @@
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "PayMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -16440,6 +16670,36 @@
           "example": "2000",
           "member": "int64",
           "name": "TotalTps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群当前已使用的总分区数</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "TopicsPartitionsUsed",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主题已使用数</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "TopicsUsed",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主题可调整上限</p>",
+          "example": "1000",
+          "member": "int64",
+          "name": "MaxTopicsUpperBound",
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
@@ -19425,7 +19685,7 @@
           "disabled": false,
           "document": "<p>VPC信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
-          "member": "VpcConfig",
+          "member": "RocketMQVpcInfo",
           "name": "Vpcs",
           "output_required": true,
           "type": "list",
@@ -19660,6 +19920,16 @@
           "output_required": false,
           "type": "bool",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "PayMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -20059,7 +20329,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "命名空间",
+          "document": "<p>命名空间</p>",
           "example": "test_ns",
           "member": "string",
           "name": "Namespace",
@@ -20068,7 +20338,7 @@
         },
         {
           "disabled": false,
-          "document": "消费组名称",
+          "document": "<p>消费组名称</p>",
           "example": "test_group",
           "member": "string",
           "name": "GroupName",
@@ -20077,7 +20347,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启广播消费",
+          "document": "<p>是否开启广播消费</p>",
           "example": "false",
           "member": "bool",
           "name": "ConsumeBroadcastEnable",
@@ -20086,7 +20356,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启消费",
+          "document": "<p>是否开启消费</p>",
           "example": "false",
           "member": "bool",
           "name": "ConsumeEnable",
@@ -20095,7 +20365,7 @@
         },
         {
           "disabled": false,
-          "document": "备注信息",
+          "document": "<p>备注信息</p>",
           "example": "remark info",
           "member": "string",
           "name": "Remark",
@@ -20104,12 +20374,21 @@
         },
         {
           "disabled": false,
-          "document": "协议类型，支持以下枚举值\nTCP;\nHTTP;",
+          "document": "<p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>",
           "example": "TCP",
           "member": "string",
           "name": "ConsumerGroupType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的标签列表</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "TagList",
+          "required": false,
+          "type": "list"
         }
       ],
       "usage": "in"
@@ -20407,7 +20686,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "消息id",
+          "document": "<p>消息id</p>",
           "example": "092BAE5A1656070DEA4E276DF0760089",
           "member": "string",
           "name": "MsgId",
@@ -20417,7 +20696,7 @@
         },
         {
           "disabled": false,
-          "document": "消息tag\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息tag</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test_tag",
           "member": "string",
           "name": "MsgTag",
@@ -20427,7 +20706,7 @@
         },
         {
           "disabled": false,
-          "document": "消息key\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>消息key</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test_key",
           "member": "string",
           "name": "MsgKey",
@@ -20437,7 +20716,7 @@
         },
         {
           "disabled": false,
-          "document": "客户端地址",
+          "document": "<p>客户端地址</p>",
           "example": "9.43.174.90",
           "member": "string",
           "name": "ProducerAddr",
@@ -20447,7 +20726,7 @@
         },
         {
           "disabled": false,
-          "document": "消息发送时间",
+          "document": "<p>消息发送时间</p>",
           "example": "2023-10-08 15:45:16",
           "member": "string",
           "name": "ProduceTime",
@@ -20457,7 +20736,7 @@
         },
         {
           "disabled": false,
-          "document": "pulsar消息id",
+          "document": "<p>pulsar消息id</p>",
           "example": "092BAE5A1656070DEA4E276DF0760089",
           "member": "string",
           "name": "PulsarMsgId",
@@ -20467,7 +20746,7 @@
         },
         {
           "disabled": false,
-          "document": "死信重发次数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>死信重发次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "DeadLetterResendTimes",
@@ -20477,12 +20756,22 @@
         },
         {
           "disabled": false,
-          "document": "死信重发成功次数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>死信重发成功次数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "ResendSuccessCount",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消息进入死信队列的时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-10-08 15:45:16",
+          "member": "string",
+          "name": "EnterDeadLetterTime",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],
@@ -20741,6 +21030,24 @@
           "example": "无",
           "member": "RouterTencentMQTTTarget",
           "name": "TenMQTTTarget",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>源的网络连接配置</p>",
+          "example": "无",
+          "member": "RouterNetworkConnectConfig",
+          "name": "SourceNetworkConnectConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标的网络连接配置</p>",
+          "example": "无",
+          "member": "RouterNetworkConnectConfig",
+          "name": "TargetNetworkConnectConfig",
           "required": false,
           "type": "object"
         }
@@ -21054,7 +21361,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "命名空间",
+          "document": "<p>命名空间</p>",
           "example": "test_ns",
           "member": "string",
           "name": "Namespace",
@@ -21063,7 +21370,7 @@
         },
         {
           "disabled": false,
-          "document": "主题名称",
+          "document": "<p>主题名称</p>",
           "example": "test_topic",
           "member": "string",
           "name": "TopicName",
@@ -21072,7 +21379,7 @@
         },
         {
           "disabled": false,
-          "document": "主题类型：\nNormal，普通\nPartitionedOrder, 分区顺序\nTransaction，事务消息\nDelayScheduled，延迟/定时消息",
+          "document": "<p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>",
           "example": "Normal",
           "member": "string",
           "name": "Type",
@@ -21081,7 +21388,7 @@
         },
         {
           "disabled": false,
-          "document": "分区个数",
+          "document": "<p>分区个数</p>",
           "example": "3",
           "member": "int64",
           "name": "Partitions",
@@ -21090,12 +21397,21 @@
         },
         {
           "disabled": false,
-          "document": "备注信息",
+          "document": "<p>备注信息</p>",
           "example": "remark info",
           "member": "string",
           "name": "Remark",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的标签列表</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "TagList",
+          "required": false,
+          "type": "list"
         }
       ],
       "usage": "in"
@@ -21321,6 +21637,45 @@
         }
       ],
       "usage": "out"
+    },
+    "RocketMQVpcInfo": {
+      "document": "VPC 信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>vpc信息</p>",
+          "example": "vpc-cpqt7iik",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子网信息</p>",
+          "example": "subnet-cwg9hmyx",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC 名称</p>",
+          "example": "test_vpc",
+          "member": "string",
+          "name": "VpcName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "Role": {
       "document": "角色实例",
@@ -21584,6 +21939,67 @@
       ],
       "usage": "both"
     },
+    "RouterNetworkConnectConfig": {
+      "document": "路由任务源/目标的网络连接配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "VPC",
+          "member": "string",
+          "name": "NetworkConnectType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC ID，网络连接方式为 VPC 时必填</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "vpc-wksuweo",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>子网 ID，网络连接方式为 VPC 时必填</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "subnet-00wekjsdu",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CCN",
+          "member": "string",
+          "name": "VgwType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "network-test",
+          "member": "string",
+          "name": "ExtraNetworkId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "RouterRocketMQSource": {
       "document": "rocketmq router的rocketmq源信息",
       "members": [
@@ -21696,6 +22112,28 @@
           "required": false,
           "type": "int",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否使用阿里云 5.x Serverless 接入</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "AliYunServerlessPublicEndpoint",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消息体过滤与转换表达式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SELECT VALUE payload FROM <<payload>> WHERE payload.scene = 'one'",
+          "member": "string",
+          "name": "PayloadSql",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -21767,6 +22205,17 @@
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否使用阿里云 5.x Serverless 接入</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "AliYunServerlessPublicEndpoint",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
           "value_allowed_null": true
         }
       ],
@@ -21858,6 +22307,17 @@
           "example": "mqtt-47a342b2z-qy-internal.mqtt.tencenttdmq.com:1883",
           "member": "string",
           "name": "Endpoint",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消息体过滤与转换表达式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SELECT VALUE payload FROM <<payload>> WHERE payload.scene = 'one'",
+          "member": "string",
+          "name": "PayloadSql",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -22079,6 +22539,17 @@
           "example": "secretkey-text",
           "member": "string",
           "name": "SecretKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消息体过滤与转换表达式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SELECT VALUE payload FROM <<payload>> WHERE payload.scene = 'one'",
+          "member": "string",
+          "name": "PayloadSql",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -23733,34 +24204,6 @@
         }
       ],
       "usage": "out"
-    },
-    "VpcConfig": {
-      "document": "VPC配置信息",
-      "members": [
-        {
-          "disabled": false,
-          "document": "vpc的id",
-          "example": "vpc-9dlrd5h1",
-          "member": "string",
-          "name": "VpcId",
-          "output_required": true,
-          "required": true,
-          "type": "string",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "子网id",
-          "example": "subnet-jadmas",
-          "member": "string",
-          "name": "SubnetId",
-          "output_required": true,
-          "required": true,
-          "type": "string",
-          "value_allowed_null": false
-        }
-      ],
-      "usage": "both"
     },
     "VpcEndpointInfo": {
       "document": "VPC接入点信息",

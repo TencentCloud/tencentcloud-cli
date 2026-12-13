@@ -19,9 +19,9 @@
     "CreateCloneInstance": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloneInstance\n<公共请求参数>\n\n{\n    \"Zone\": \"ap-chengdu-1\",\n    \"VpcId\": \"vpc-jksnni36\",\n    \"SubnetId\": \"subnet-dz7wfk4r\",\n    \"SpecCode\": \"1c2g\",\n    \"Disk\": 20,\n    \"StorageNodeNum\": 3,\n    \"InstanceId\": \"tdsql3-2a6b33ef\",\n    \"BackupName\": \"/tdsql3_ap_chengdu/251231015/tdsql3-2a6b33ef/automatic/physical/full-backup/2026-04-22/1776859363/tdstore-data\",\n    \"StorageNodeCpu\": 1,\n    \"StorageNodeMem\": 2,\n    \"CreateVersion\": \"21.2.5\",\n    \"InstanceType\": \"hybrid\",\n    \"StorageType\": \"CLOUD_HSSD\",\n    \"Zones\": [\n        \"ap-chengdu-1\"\n    ],\n    \"InstanceMode\": \"enhanced\"\n}",
-        "output": "{\n    \"Response\": {\n        \"FlowId\": 4295036956,\n        \"InstanceId\": \"tdsql3-ba6b4cbc\",\n        \"RequestId\": \"f23a4c9f-39d1-489f-839f-bab199c2d37e\"\n    }\n}",
-        "title": "加强型实例创建克隆"
+        "input": "POST / HTTP/1.1\nHost: tdmysql.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloneInstance\n<公共请求参数>\n\n{\n    \"Zone\": \"ap-chengdu-2\",\n    \"VpcId\": \"vpc-3czcf0gu\",\n    \"SubnetId\": \"subnet-kwhiz4kv\",\n    \"SpecCode\": \"1c2g\",\n    \"Disk\": 50,\n    \"StorageNodeNum\": 1,\n    \"InstanceId\": \"tdsql3-c8l56f1lu9\",\n    \"StorageNodeCpu\": 1,\n    \"StorageNodeMem\": 2,\n    \"InstanceName\": \"fakerluo-clone-prepaid-04\",\n    \"BackupName\": \"/tdsql3_ap_chengdu/260208705/tdsql3-c8l56f1lu9/automatic/physical/full-backup/2026-08-26/1787745606/tdstore-data\",\n    \"CreateVersion\": \"21.6.4.0\",\n    \"InstanceType\": \"hybrid\",\n    \"StorageType\": \"CLOUD_HSSD\",\n    \"Zones\": [\n        \"ap-chengdu-2\"\n    ],\n    \"FullReplications\": 1,\n    \"SecurityGroupIds\": [\n        \"sg-9gak6v41\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 79480,\n        \"InstanceId\": \"tdsql3-gwwnnj51ud\",\n        \"RequestId\": \"f148c03d-ba4a-4073-9708-7cf452248152\"\n    }\n}",
+        "title": "用法"
       }
     ],
     "CreateDBInstances": [

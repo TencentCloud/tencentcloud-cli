@@ -3,8 +3,8 @@
     "DescribeCaptchaAppIdInfo": [
       {
         "document": "",
-        "input": "https://captcha.tencentcloudapi.com/?Action=DescribeCaptchaAppIdInfo\r\n&CaptchaAppId=211111111\r\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"SchemeColor\": \"#1a79ff\",\n        \"SceneType\": 1,\n        \"EvilInterceptGrade\": 0,\n        \"SmartVerify\": 0,\n        \"SmartEngine\": 1,\n        \"CapType\": 13,\n        \"AppName\": \"小程序短信验证\",\n        \"DomainLimit\": \"\",\n        \"TrafficThreshold\": 0,\n        \"TopFullScreen\": 0,\n        \"RequestId\": \"956f01e4-86e3-4b12-a1cd-1f668f71a121\",\n        \"CaptchaCode\": 0,\n        \"CaptchaMsg\": \"\",\n        \"Language\": 2052,\n        \"MailAlarm\": null,\n        \"EncryptKey\": \"*******\"\n    }\n}",
+        "input": "https://captcha.tencentcloudapi.com/?Action=DescribeCaptchaAppIdInfo\n&CaptchaAppId=211111111\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"SchemeColor\": \"#1a79ff\",\n        \"SceneType\": 1,\n        \"EvilInterceptGrade\": 0,\n        \"SmartVerify\": 0,\n        \"SmartEngine\": 1,\n        \"CapType\": 13,\n        \"AppName\": \"小程序短信验证\",\n        \"DomainLimit\": \"\",\n        \"TrafficThreshold\": 0,\n        \"TopFullScreen\": 0,\n        \"RequestId\": \"956f01e4-86e3-4b12-a1cd-1f668f71a121\",\n        \"CaptchaCode\": 0,\n        \"CaptchaMsg\": \"\",\n        \"Language\": 2052,\n        \"MailAlarm\": null,\n        \"EncryptKey\": \"\\\"*************************\\\"\"\n    }\n}",
         "title": "请求和返回示例"
       }
     ],

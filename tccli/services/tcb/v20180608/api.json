@@ -9656,7 +9656,17 @@
     },
     "DescribeEnvInfoRequest": {
       "document": "DescribeEnvInfo请求参数结构体",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境Id</p>",
+          "example": "",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        }
+      ],
       "type": "object"
     },
     "DescribeEnvInfoResponse": {
@@ -12519,6 +12529,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境QPS配置信息</p>",
+          "example": "无",
+          "member": "QpsConfig",
+          "name": "EnvQps",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -12588,33 +12608,33 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据库列表</p>",
+          "document": "<p>数据库列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DatabasesInfo",
           "name": "Databases",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "<p>存储列表</p>",
+          "document": "<p>存储列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "StorageInfo",
           "name": "Storages",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "<p>函数列表</p>",
+          "document": "<p>函数列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "FunctionInfo",
           "name": "Functions",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
@@ -12638,23 +12658,23 @@
         },
         {
           "disabled": false,
-          "document": "<p>云日志服务列表</p>",
+          "document": "<p>云日志服务列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "LogServiceInfo",
           "name": "LogServices",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "<p>静态资源信息</p>",
+          "document": "<p>静态资源信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "StaticStorageInfo",
           "name": "StaticStorages",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
@@ -12708,23 +12728,23 @@
         },
         {
           "disabled": false,
-          "document": "<p>环境标签列表</p>",
+          "document": "<p>环境标签列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
-          "document": "<p>自定义日志服务</p>",
+          "document": "<p>自定义日志服务</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "ClsInfo",
           "name": "CustomLogServices",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": false
+          "value_allowed_null": true
         },
         {
           "disabled": false,
@@ -12794,6 +12814,16 @@
           "name": "PostgreSQL",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台版套餐id</p>",
+          "example": "pf-************",
+          "member": "string",
+          "name": "PlatformId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -13292,7 +13322,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "命名空间",
+          "document": "<p>命名空间</p>",
           "example": "ns-xxyyzzaa",
           "member": "string",
           "name": "Namespace",
@@ -13302,11 +13332,21 @@
         },
         {
           "disabled": false,
-          "document": "所属地域。\n当前支持ap-shanghai",
+          "document": "<p>所属地域。<br>当前支持ap-shanghai</p>",
           "example": "ap-shanghai",
           "member": "string",
           "name": "Region",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>backend</p>",
+          "example": "scf",
+          "member": "string",
+          "name": "Backend",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -15853,7 +15893,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "log名",
+          "document": "<p>log名</p>",
           "example": "logset-env-xxyyzzaa",
           "member": "string",
           "name": "LogsetName",
@@ -15863,7 +15903,7 @@
         },
         {
           "disabled": false,
-          "document": "log-id",
+          "document": "<p>log-id</p>",
           "example": "338230b0-6f63-4c7f-97c7-9a299d0b11f1",
           "member": "string",
           "name": "LogsetId",
@@ -15873,7 +15913,7 @@
         },
         {
           "disabled": false,
-          "document": "topic名",
+          "document": "<p>topic名</p>",
           "example": "topic-env-xxyyzzaadfs",
           "member": "string",
           "name": "TopicName",
@@ -15883,7 +15923,7 @@
         },
         {
           "disabled": false,
-          "document": "topic-id",
+          "document": "<p>topic-id</p>",
           "example": "80706322-b4ef-4617-b087-de81b7a5b6ca",
           "member": "string",
           "name": "TopicId",
@@ -15893,7 +15933,7 @@
         },
         {
           "disabled": false,
-          "document": "cls日志所属地域",
+          "document": "<p>cls日志所属地域</p>",
           "example": "ap-shanghai",
           "member": "string",
           "name": "Region",
@@ -15903,7 +15943,7 @@
         },
         {
           "disabled": false,
-          "document": "topic保存时长 默认7天",
+          "document": "<p>topic保存时长 默认7天</p>",
           "example": "7",
           "member": "int64",
           "name": "Period",
@@ -20313,6 +20353,34 @@
         }
       ],
       "type": "object"
+    },
+    "QpsConfig": {
+      "document": "环境qps配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "int64",
+          "name": "QpsQuota",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "",
+          "example": "",
+          "member": "int64",
+          "name": "QpsCustomLimit",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "ReleaseEnvRequest": {
       "document": "ReleaseEnv请求参数结构体",

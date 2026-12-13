@@ -6,35 +6,50 @@ Input:
 
 ```
 tccli ssm DescribeSecret --cli-unfold-argument  \
-    --SecretName prepaid-quota-gz-1779881924-003
+    --SecretName td-c-frank
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "AdditionalConfig": "",
+        "AccountInfoList": [
+            {
+                "AccountName": "frank1",
+                "Host": [
+                    "%"
+                ],
+                "Version": "SSM_Previous"
+            }
+        ],
+        "AdditionalConfig": "{\"rotation_pair_created\":true,\"ssm_account_hosts\":[{\"UserName\":\"frank1\",\"Hosts\":[\"%\"]},{\"UserName\":\"frank1_r\",\"Hosts\":[\"%\"]}]}",
         "AssociatedInstanceIDs": [],
-        "CreateTime": 1779881929,
-        "CreateUin": 700002670817,
-        "CreateUinString": "700002670817",
+        "CreateTime": 1790565726,
+        "CreateUin": 700002780311,
+        "CreateUinString": "700002780311",
         "DeleteTime": 0,
         "Description": "",
         "EncryptSwitching": false,
-        "EncryptType": 1,
-        "KmsKeyId": "",
-        "ProductName": "default",
+        "EncryptType": 0,
+        "KmsKeyId": "24ee521f-7b43-11f1-9307-525400ea6ff1",
+        "NextRotationTime": "2026-12-27",
+        "Owner": {
+            "AccountAppID": "260210396",
+            "AccountName": "frankstarye",
+            "AccountUin": "700002780311"
+        },
+        "ProductName": "Mysql",
         "ProjectID": 0,
-        "ResourceID": "260201473_700002670817_customize_1779881929918436370_W4H",
+        "ResourceID": "cdb-45ot3ksn",
         "ResourceName": "",
-        "RotationFrequency": 0,
-        "RotationStatus": false,
-        "SecretName": "prepaid-quota-gz-1779881924-003",
-        "SecretType": 0,
+        "RotationFrequency": 30,
+        "RotationStatus": true,
+        "SecretName": "td-c-frank",
+        "SecretType": 1,
         "Status": "Enabled",
         "TargetUin": 0,
         "TargetUinString": "0",
-        "RequestId": "cd63cc40-4d71-4b1d-b571-bcd38be27787"
+        "RequestId": "5b68e557-d6e3-4c46-89dc-1f550e0f85cc"
     }
 }
 ```

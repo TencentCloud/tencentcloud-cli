@@ -526,7 +526,7 @@
       "status": "online"
     },
     "DeleteMedia": {
-      "document": "* 删除媒体及其对应的视频处理文件（原始文件、如转码视频、雪碧图、截图、微信发布视频等）；\n* 可单独删除指定 ID 的视频文件下的原文件、转码视频、微信发布视频等；\n* 注意：原文件删除后，无法发起转码、微信发布等任何视频处理操作。",
+      "document": "* 删除媒体及其对应的视频处理文件（原始文件、如转码视频、雪碧图、截图、微信发布视频等）；\n* 可单独删除指定 ID 的视频文件下的原文件、转码视频、微信发布视频等；\n* 注意：原文件删除后，无法发起转码、微信发布等任何视频处理操作。\n* 注意：删除媒体会刷新该媒体及其视频处理文件的 URL（原始文件、如转码视频、雪碧图、截图、微信发布视频等），每天最多刷新100000个URL，超过该配额会刷新失败，此时可以正常访问被删除媒体未被刷新的资源。（每天100000个URL的配额和RefreshUrlCache接口、ForbidMediaDistribution接口共用）",
       "input": "DeleteMediaRequest",
       "name": "删除媒体",
       "output": "DeleteMediaResponse",
@@ -1240,7 +1240,7 @@
       "status": "online"
     },
     "ModifyAigcQuota": {
-      "document": "用于编辑 AIGC 配额配置，配额用量从启用配额功能时开始累计，达到限额后将无法继续使用 AIGC 功能。\n\n由于AGC内客生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。",
+      "document": "用于编辑 AIGC 配额配置，配额用量从启用配额功能时开始累计，达到限额后将无法继续使用 AIGC 功能。\n\n由于 AIGC 内容生成为异步任务，无法获取实时用量数据，因此配额限制存在一定误差，无法实现与设置额度完全精准的控制。",
       "input": "ModifyAigcQuotaRequest",
       "name": "修改 AIGC 配额",
       "output": "ModifyAigcQuotaResponse",
@@ -2264,6 +2264,17 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href=\"https://cloud.tencent.com/document/product/266/126825\">FileID + Path 模式</a>的应用配合使用</p>",
+          "example": "/my-adaptive-dynamic-streaming/video.m3u8",
+          "member": "string",
+          "name": "OutputObjectPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -9248,6 +9259,26 @@
           "output_required": true,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AIGC 生图任务的用量。</p>",
+          "example": "无",
+          "member": "AigcImageTaskUsage",
+          "name": "Usage",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AIGC 生图任务的AVG用量。</p>",
+          "example": "无",
+          "member": "AigcImageTaskSvgUsage",
+          "name": "SvgUsage",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -9338,6 +9369,98 @@
       ],
       "usage": "out"
     },
+    "AigcImageTaskSvgUsage": {
+      "document": "AIGC 生图任务的SVG用量。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>本次任务输入 Token 数</p>",
+          "example": "2163",
+          "member": "int64",
+          "name": "InputTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次任务使用的模型名称</p>",
+          "example": "gpt-5.6-sol",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次任务输出 Token 数</p>",
+          "example": "5932",
+          "member": "int64",
+          "name": "OutputTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次任务思考 Token 数</p>",
+          "example": "281",
+          "member": "int64",
+          "name": "ReasoningTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次任务总 Token 数</p>",
+          "example": "8095",
+          "member": "int64",
+          "name": "TotalTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AigcImageTaskUsage": {
+      "document": "AIGC 生图任务的用量。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>输入文本的 Token 数目。</p>",
+          "example": "76",
+          "member": "int64",
+          "name": "InputTextTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输入图片的 Token 数目</p>",
+          "example": "1521",
+          "member": "int64",
+          "name": "InputImageTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出图片的 Token 数目</p>",
+          "example": "664",
+          "member": "int64",
+          "name": "OutputImageTokens",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AigcModelQuota": {
       "document": "AIGC 单配额模型。",
       "members": [
@@ -9352,7 +9475,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>",
+          "document": "<p>任务的配额数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>",
           "example": "10",
           "member": "uint64",
           "name": "QuotaLimit",
@@ -9406,7 +9529,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>",
+          "document": "<p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>",
           "example": "0",
           "member": "uint64",
           "name": "Usage",
@@ -10796,7 +10919,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>输入视频时长。</p>",
+          "document": "<p>输入视频时长，单位：秒。</p>",
           "example": "5",
           "member": "uint64",
           "name": "TotalInputVideoDuration",
@@ -10978,7 +11101,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>输入输出总时长。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>",
+          "document": "<p>输入输出总时长，单位：秒。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>",
           "example": "13",
           "member": "int64",
           "name": "TotalSeconds",
@@ -11384,7 +11507,7 @@
         },
         {
           "disabled": false,
-          "document": "投递的目标主题 ID。",
+          "document": "<p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>",
           "example": "\"780ba384-5bc1-4cb1-a0e9-0cf8fafd3ee0\"",
           "member": "string",
           "name": "TopicId",
@@ -11395,7 +11518,7 @@
         },
         {
           "disabled": false,
-          "document": "投递的目标集 ID。",
+          "document": "<p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>",
           "example": "\"54079098-61ea-48f9-8270-3b041a5d0150\"",
           "member": "string",
           "name": "LogsetId",
@@ -12194,7 +12317,7 @@
         {
           "disabled": false,
           "document": "<p>是否开启美颜。</p><p>枚举值：</p><ul><li>ON： 开</li><li>OFF： 关</li></ul>",
-          "example": "makeup",
+          "example": "ON",
           "member": "string",
           "name": "Switch",
           "output_required": false,
@@ -14797,7 +14920,7 @@
         {
           "disabled": false,
           "document": "音视频审核模板名称，长度限制：64 个字符。",
-          "example": "templetexxx",
+          "example": "templatexxx",
           "member": "string",
           "name": "Name",
           "output_required": true,
@@ -15568,7 +15691,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>",
+          "document": "<p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>",
           "example": "123333",
           "member": "string",
           "name": "ElementVoiceId",
@@ -16428,7 +16551,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>历史作品 ID，可通过引用历史作品提供音频素材。</p>",
+          "document": "<p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>",
           "example": "myVideoId",
           "member": "string",
           "name": "VideoId",
@@ -17140,7 +17263,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>",
+          "document": "<p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>",
           "example": "male-qn-qingse",
           "member": "string",
           "name": "VoiceId",
@@ -17427,7 +17550,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>",
+          "document": "<p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>",
           "example": "无",
           "member": "AigcVideoTaskInputFileInfo",
           "name": "FileInfos",
@@ -18220,7 +18343,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生视频控制控制信息。",
+          "document": "<p>音画质重生视频控制信息。</p>",
           "example": "无",
           "member": "RebuildVideoInfo",
           "name": "RebuildVideoInfo",
@@ -18229,7 +18352,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生音频控制控制信息。",
+          "document": "<p>音画质重生音频控制信息。</p>",
           "example": "无",
           "member": "RebuildAudioInfo",
           "name": "RebuildAudioInfo",
@@ -19469,7 +19592,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生视频控制控制信息。",
+          "document": "<p>音画质重生视频控制信息。</p>",
           "example": "无",
           "member": "RebuildVideoInfo",
           "name": "RebuildVideoInfo",
@@ -19478,7 +19601,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生音频控制控制信息。",
+          "document": "<p>音画质重生音频控制信息。</p>",
           "example": "无",
           "member": "RebuildAudioInfo",
           "name": "RebuildAudioInfo",
@@ -20796,7 +20919,7 @@
         {
           "disabled": false,
           "document": "<p>任务状态。</p><p>枚举值：</p><ul><li>WAITING： 等待中</li><li>PROCESSING： 处理中</li><li>FINISH： 已完成</li></ul>",
-          "example": "SUCCESS",
+          "example": "PROCESSING",
           "member": "string",
           "name": "Status",
           "output_required": true,
@@ -21173,7 +21296,7 @@
         {
           "disabled": false,
           "document": "API 的 Token",
-          "example": "dqFQejeK2BMU8PRmc57gx9OSGKa72PwN",
+          "example": "D2JJ0DHJQ5p*****************rXFX",
           "member": "string",
           "name": "ApiToken",
           "required": true,
@@ -21218,7 +21341,7 @@
         {
           "disabled": false,
           "document": "<p>仅当QuotaType=Text时有效，用于选择需要进行配额限制ApiToken</p>",
-          "example": "FnHR1a9GmP4qvdYiLEMGuddRHfLRU40t",
+          "example": "FnHR1a9GmP**********uddRHfLRU40t",
           "member": "string",
           "name": "ApiToken",
           "required": false,
@@ -21839,7 +21962,7 @@
         {
           "disabled": false,
           "document": "图片异步处理模板唯一标识。",
-          "example": "30",
+          "example": "10000",
           "member": "int64",
           "name": "Definition",
           "required": true,
@@ -22636,7 +22759,7 @@
         {
           "disabled": false,
           "document": "<p>API Token 列表</p>",
-          "example": "[\"dqFQejeK2BMU8PRmc57gx9OSGKa72PwN\", \"8Tul4P4EiJKZ80AfF11HApbYSyK4uj1e\"]",
+          "example": "[\"dqFQejeK2B**********x9OSGKa72PwN\",\"8Tul4P4EiJKZ80AfF11HApbYSyK4uj1e\"]",
           "member": "string",
           "name": "ApiTokens",
           "output_required": false,
@@ -22951,7 +23074,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>",
+          "document": "<p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>",
           "example": "0",
           "member": "uint64",
           "name": "Limit",
@@ -23932,7 +24055,7 @@
         {
           "disabled": false,
           "document": "客户端上传加速类型，取值有：\n<li> AccelerationWithHTTP：HTTP 传输方式的上传加速。</li>\n<li> AccelerationWithQUIC：QUIC 传输方式的上传加速。</li>\n默认查询所有加速类型的用量 。",
-          "example": "AccelarationWithHTTP",
+          "example": "AccelerationWithHTTP",
           "member": "string",
           "name": "Type",
           "required": false,
@@ -24306,7 +24429,7 @@
         {
           "disabled": false,
           "document": "<p>分发配置的域名。</p>",
-          "example": "test.vod2.myqcluod.com",
+          "example": "test.vod2.myqcloud.com",
           "member": "string",
           "name": "Domain",
           "output_required": true,
@@ -25880,7 +26003,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>",
+          "document": "<p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>",
           "example": "无",
           "member": "SortBy",
           "name": "SortBy",
@@ -27759,7 +27882,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：\n<li>域名个数度最大为 20。</li>",
+          "document": "<p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>",
           "example": "[\"myexample.com\"]",
           "member": "string",
           "name": "Domains",
@@ -30759,7 +30882,7 @@
         {
           "disabled": false,
           "document": "任务状态，取值：\n<li>PROCESSING：处理中；</li>\n<li>FINISH：已完成。</li>",
-          "example": "SUCCESS",
+          "example": "FINISH",
           "member": "string",
           "name": "Status",
           "required": true,
@@ -30919,7 +31042,7 @@
         {
           "disabled": false,
           "document": "<p>默认人物过滤标签，指定需要返回的默认人物的标签。如果未填或者为空，则全部默认人物结果都返回。标签可选值：</p><li>entertainment：娱乐明星；</li><li>sport：体育明星；</li><li>politician：相关人物。</li>",
-          "example": "[\"label1\", \"label2\"]",
+          "example": "[\"entertainment\"]",
           "member": "string",
           "name": "DefaultLibraryLabelSet",
           "output_required": true,
@@ -30976,7 +31099,7 @@
         {
           "disabled": false,
           "document": "<p>默认人物过滤标签，指定需要返回的默认人物的标签。如果未填或者为空，则全部默认人物结果都返回。标签可选值：</p><li>entertainment：娱乐明星；</li><li>sport：体育明星；</li><li>politician：相关人物。</li>",
-          "example": "[\"label1\", \"label2\"]",
+          "example": "[\"entertainment\"]",
           "member": "string",
           "name": "DefaultLibraryLabelSet",
           "required": false,
@@ -32650,7 +32773,7 @@
         {
           "disabled": false,
           "document": "分辨率自适应，可选值：\n<li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>\n<li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>\n默认值：open。",
-          "example": "Open",
+          "example": "open",
           "member": "string",
           "name": "ResolutionAdaptive",
           "output_required": true,
@@ -32846,7 +32969,7 @@
         {
           "disabled": false,
           "document": "水印的宽度。支持 %、px 两种格式：\n<li>当字符串以 % 结尾，表示水印 Width 为视频宽度的百分比大小，如 10% 表示 Width 为视频宽度的 10%；</li>\n<li>当字符串以 px 结尾，表示水印 Width 单位为像素，如 100px 表示 Width 为 100 像素。取值范围为[8, 4096]。</li>\n默认值：10%。",
-          "example": "10",
+          "example": "10%",
           "member": "string",
           "name": "Width",
           "required": false,
@@ -32855,7 +32978,7 @@
         {
           "disabled": false,
           "document": "水印的高度。支持 %、px 两种格式：\n<li>当字符串以 % 结尾，表示水印 Height 为视频高度的百分比大小，如 10% 表示 Height 为视频高度的 10%；</li>\n<li>当字符串以 px 结尾，表示水印 Height 单位为像素，如 100px 表示 Height 为 100 像素。取值范围为0或[8, 4096]。</li>\n默认值：0px，表示 Height 按照原始水印图片的宽高比缩放。",
-          "example": "10",
+          "example": "10%",
           "member": "string",
           "name": "Height",
           "required": false,
@@ -33622,7 +33745,7 @@
         {
           "disabled": false,
           "document": "<p>默认人物过滤标签，指定需要返回的默认人物的标签。如果未填或者为空，则全部默认人物结果都返回。</p><p>枚举值：</p><ul><li>entertainment： 娱乐明星</li><li>sport： 体育明星</li><li>politician： 政治人物</li></ul>",
-          "example": "[\"entertainmen\"]",
+          "example": "[\"entertainment\"]",
           "member": "string",
           "name": "DefaultLibraryLabelSet",
           "output_required": false,
@@ -33679,7 +33802,7 @@
         {
           "disabled": false,
           "document": "<p>默认人物过滤标签，指定需要返回的默认人物的标签。如果未填或者为空，则全部默认人物结果都返回。</p><p>枚举值：</p><ul><li>entertainment： 娱乐明星</li><li>sport： 体育明星</li><li>politician： 政治人物</li></ul>",
-          "example": "[\"entertainmen\"]",
+          "example": "[\"entertainment\"]",
           "member": "string",
           "name": "DefaultLibraryLabelSet",
           "required": false,
@@ -33932,7 +34055,7 @@
         },
         {
           "disabled": false,
-          "document": "ys \t 单次返回最大的条目数量，默认值为100，最小为1，最大为100。",
+          "document": "<p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>",
           "example": "10",
           "member": "int64",
           "name": "MaxKeys",
@@ -34160,7 +34283,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>系统保留字段，请勿填写。</p>",
+          "document": "<p>系统保留字段。</p>",
           "example": "custom information for ExtInfo",
           "member": "string",
           "name": "ExtInfo",
@@ -34372,7 +34495,7 @@
         {
           "disabled": false,
           "document": "<p>视频内容分析模板描述信息，长度限制：256 个字符。</p>",
-          "example": "智能分析模版",
+          "example": "智能分析模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -34488,7 +34611,7 @@
         {
           "disabled": false,
           "document": "<p>视频内容分析模板描述信息，长度限制：256 个字符。</p>",
-          "example": "智能分析模版",
+          "example": "智能分析模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -34592,7 +34715,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href=\"https://cloud.tencent.com/document/product/862/101530\">智能檫除</a><a href=\"https://cloud.tencent.com/document/product/862/112098\">智能拆条</a><a href=\"https://cloud.tencent.com/document/product/862/107280\">高光集锦</a><a href=\"https://cloud.tencent.com/document/product/862/112112\">智能横转竖</a></p>",
+          "document": "<p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href=\"https://cloud.tencent.com/document/product/862/101530\">智能擦除</a><a href=\"https://cloud.tencent.com/document/product/862/112098\">智能拆条</a><a href=\"https://cloud.tencent.com/document/product/862/107280\">高光集锦</a><a href=\"https://cloud.tencent.com/document/product/862/112112\">智能横转竖</a></p>",
           "example": "{\"vremake\": \"test\"}",
           "member": "string",
           "name": "ExtendedParameter",
@@ -34688,7 +34811,7 @@
         {
           "disabled": false,
           "document": "<p>字幕压制模板名称<br>长度限制：64 个字符。</p>",
-          "example": "字幕压制模版",
+          "example": "字幕压制模板",
           "member": "string",
           "name": "Name",
           "output_required": false,
@@ -34699,7 +34822,7 @@
         {
           "disabled": false,
           "document": "<p>字幕压制模板描述信息<br>长度限制：256 个字符。</p>",
-          "example": "字幕压制模版",
+          "example": "字幕压制模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -34738,7 +34861,7 @@
         {
           "disabled": false,
           "document": "<p>字幕压制名称<br>长度限制：64 个字符。</p>",
-          "example": "字幕压制模版",
+          "example": "字幕压制模板",
           "member": "string",
           "name": "Name",
           "output_required": false,
@@ -34749,7 +34872,7 @@
         {
           "disabled": false,
           "document": "<p>字幕压制模板描述信息<br>长度限制：256 个字符。</p>",
-          "example": "字幕压制模版",
+          "example": "字幕压制模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -34876,7 +34999,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。\n取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li>\n<li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li>\n<li>AiAnalysis.VideoRemakeTaskk.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li>\n<li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li>\n<li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>\n",
+          "document": "<p>文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。<br>取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.VideoRemakeTask.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>",
           "example": "AiAnalysis.DeLogo.Video",
           "member": "string",
           "name": "FileType",
@@ -35611,7 +35734,7 @@
         {
           "disabled": false,
           "document": "<p>智能擦除模板描述信息长度限制：256 个字符。</p>",
-          "example": "智能擦除模版",
+          "example": "智能擦除模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -35744,7 +35867,7 @@
         {
           "disabled": false,
           "document": "<p>智能字幕模板描述信息<br>长度限制：256 个字符。</p>",
-          "example": "智能字幕模版",
+          "example": "智能字幕模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -35893,7 +36016,7 @@
         {
           "disabled": false,
           "document": "<p>智能字幕模板描述信息<br>长度限制：256 个字符。</p>",
-          "example": "智能字幕模版",
+          "example": "智能字幕模板",
           "member": "string",
           "name": "Comment",
           "output_required": false,
@@ -36124,7 +36247,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕背景底板的x轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[-4096,4096]。 - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。 默认值：0px。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕背景底板的x轴坐标位置，取值为整数，单位由 BoardXUnit 指定： - 当 BoardXUnit 为 0（默认，像素）时，取值即像素值，范围为 [-4096,4096]。 - 当 BoardXUnit 为 1（百分比）时，取值表示源视频宽度的百分比，范围为 [-100,100]，例如 10 表示字幕背景底板 x 坐标为源视频宽度的 10%。 默认值：0。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "BoardX",
@@ -36146,7 +36269,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕背景底板的y轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[0,4096]。 - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图： <img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕背景底板的y轴坐标位置，取值为整数，单位由 BoardYUnit 指定： - 当 BoardYUnit 为 0（默认，像素）时，取值即像素值，范围为 [0,4096]。 - 当 BoardYUnit 为 1（百分比）时，取值表示源视频高度的百分比，范围为 [0,100]，例如 10 表示字幕背景底板 y 坐标为源视频高度的 10%。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "BoardY",
@@ -36262,7 +36385,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>",
+          "document": "<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>",
           "example": "50",
           "member": "int64",
           "name": "FontSize",
@@ -36306,7 +36429,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "0",
           "member": "int64",
           "name": "PosX",
@@ -36328,7 +36451,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
+          "document": "<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src=\"https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png\" alt=\"image\"></p>",
           "example": "4",
           "member": "int64",
           "name": "PosY",
@@ -36517,7 +36640,7 @@
         {
           "disabled": false,
           "document": "<p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>",
-          "example": "0",
+          "example": "0.4",
           "member": "float",
           "name": "OutlineAlpha",
           "output_required": false,
@@ -36578,7 +36701,7 @@
         {
           "disabled": false,
           "document": "<p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>",
-          "example": "0",
+          "example": "0.4",
           "member": "float",
           "name": "ShadowAlpha",
           "output_required": false,
@@ -39475,7 +39598,7 @@
         {
           "disabled": false,
           "document": "用户创建文件时透传的字段。",
-          "example": "rtmp://tpush.taua.com.cn/live/8831854A4419?txSecret=75c6250df9ed914d8b072c69cc7b578c&txTime=67DC2D05",
+          "example": "rtmp://tpush.taua.com.cn/live/8831854A4419?txSecret=********&txTime=********",
           "member": "string",
           "name": "SourceContext",
           "output_required": true,
@@ -40888,7 +41011,7 @@
         {
           "disabled": false,
           "document": "播放密钥，由大小写字母（a - Z）或者数字（0 - 9）组成，长度在8 - 20个字符之间。",
-          "example": "PlayKey",
+          "example": "PlayKey2023",
           "member": "string",
           "name": "PlayKey",
           "required": false,
@@ -40986,7 +41109,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生视频控制控制信息。",
+          "document": "<p>音画质重生视频控制信息。</p>",
           "example": "无",
           "member": "RebuildVideoInfo",
           "name": "RebuildVideoInfo",
@@ -40995,7 +41118,7 @@
         },
         {
           "disabled": false,
-          "document": "音画质重生音频控制控制信息。",
+          "document": "<p>音画质重生音频控制信息。</p>",
           "example": "无",
           "member": "RebuildAudioInfo",
           "name": "RebuildAudioInfo",
@@ -43830,7 +43953,7 @@
         {
           "disabled": false,
           "document": "<p>待解析的索引文件内容。</p>",
-          "example": "[\"hello\"]",
+          "example": "#EXTM3U\\n#EXT-X-VERSION:3\\n#EXT-X-TARGETDURATION:10\\n#EXTINF:10.000000,\\nsegment0.ts\\n#EXTINF:10.000000,\\nsegment1.ts\\n#EXT-X-ENDLIST",
           "member": "string",
           "name": "MediaManifestContent",
           "required": true,
@@ -44114,7 +44237,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>播放器对不于不同分辨率的子流展示名字。</p>",
+          "document": "<p>播放器对于不同分辨率的子流展示名字。</p>",
           "example": "无",
           "member": "ResolutionNameInfo",
           "name": "ResolutionNameSet",
@@ -44165,7 +44288,7 @@
         {
           "disabled": false,
           "document": "<p>模板描述信息。</p>",
-          "example": "Your Commment",
+          "example": "Your Comment",
           "member": "string",
           "name": "Comment",
           "output_required": true,
@@ -46392,7 +46515,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>",
+          "document": "<p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>",
           "example": "ON",
           "member": "string",
           "name": "OutputAsIndependentMedia",
@@ -47326,7 +47449,7 @@
         {
           "disabled": false,
           "document": "任务流状态，取值：\n<li>PROCESSING：处理中；</li>\n<li>FINISH：已完成。</li>",
-          "example": "SUCCESS",
+          "example": "FINISH",
           "member": "string",
           "name": "Status",
           "output_required": true,
@@ -49071,7 +49194,7 @@
         {
           "disabled": false,
           "document": "任务流状态，取值：\n<li>PROCESSING：处理中；</li>\n<li>FINISH：已完成。</li>",
-          "example": "SUCCESS",
+          "example": "FINISH",
           "member": "string",
           "name": "Status",
           "output_required": true,
@@ -49550,7 +49673,7 @@
       "usage": "out"
     },
     "RebuildVideoInfo": {
-      "document": "音画质重生视频控制控制信息。",
+      "document": "音画质重生视频控制信息。",
       "members": [
         {
           "disabled": false,
@@ -49558,6 +49681,7 @@
           "example": "无",
           "member": "RepairInfo",
           "name": "RepairInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49568,6 +49692,7 @@
           "example": "无",
           "member": "VideoFrameInterpolationInfo",
           "name": "VideoFrameInterpolationInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49578,6 +49703,7 @@
           "example": "无",
           "member": "SuperResolutionInfo",
           "name": "SuperResolutionInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49588,6 +49714,7 @@
           "example": "无",
           "member": "HDRInfo",
           "name": "HDRInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49598,6 +49725,7 @@
           "example": "无",
           "member": "VideoDenoiseInfo",
           "name": "VideoDenoiseInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49608,6 +49736,7 @@
           "example": "无",
           "member": "ColorEnhanceInfo",
           "name": "ColorInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49618,6 +49747,7 @@
           "example": "无",
           "member": "SharpEnhanceInfo",
           "name": "SharpInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49628,6 +49758,7 @@
           "example": "无",
           "member": "FaceEnhanceInfo",
           "name": "FaceInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49638,6 +49769,7 @@
           "example": "无",
           "member": "LowLightEnhanceInfo",
           "name": "LowLightInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49648,6 +49780,7 @@
           "example": "无",
           "member": "ScratchRepairInfo",
           "name": "ScratchRepairInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -49658,6 +49791,7 @@
           "example": "无",
           "member": "ArtifactRepairInfo",
           "name": "ArtifactRepairInfo",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -51573,7 +51707,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "媒体文件标识。",
+          "document": "<p>媒体文件标识。</p>",
           "example": "424135347803183092",
           "member": "string",
           "name": "FileId",
@@ -51584,7 +51718,7 @@
         },
         {
           "disabled": false,
-          "document": "播放的音视频类型，可选值：\n<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>\n<li>Original：原始音视频。</li>\nType 对应的格式必须为 HLS 格式。",
+          "document": "<p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>",
           "example": "Transcode",
           "member": "string",
           "name": "AudioVideoType",
@@ -51595,7 +51729,7 @@
         },
         {
           "disabled": false,
-          "document": "播放节目的 ID，由系统分配。",
+          "document": "<p>播放节目的 ID，由系统分配。</p>",
           "example": "a01",
           "member": "string",
           "name": "ItemId",
@@ -51606,7 +51740,7 @@
         },
         {
           "disabled": false,
-          "document": "指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。",
+          "document": "<p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>",
           "example": "10",
           "member": "int64",
           "name": "Definition",
@@ -51696,7 +51830,7 @@
         {
           "disabled": false,
           "document": "<p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>",
-          "example": "3995502b2c0bed6c54ad1c89af9c5ea3a97b4b71048d4178fb234b4c6e85b4c9",
+          "example": "3995502b2c**********1c89af9c5ea3a97b4b71048d4178fb234b4c6e85b4c9",
           "member": "string",
           "name": "Vector",
           "output_required": false,
@@ -52607,7 +52741,7 @@
         {
           "disabled": false,
           "document": "<p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>",
-          "example": "SUCCESS",
+          "example": "FINISH",
           "member": "string",
           "name": "Status",
           "output_required": true,
@@ -52637,7 +52771,7 @@
         {
           "disabled": false,
           "document": "<p>错误信息。</p>",
-          "example": "type:framework, code:101, msg:tcp client transport ReadFrame, cost: 3.000162139s, caused by read tcp4 11.141.77.191:33366->21.196.236.88:9000: i/o timeout",
+          "example": "type:framework, code:101, msg:tcp client transport ReadFrame, cost: 3.000162139s, caused by read tcp4 11.***.**.191:33366->21.***.***.88:9000: i/o timeout",
           "member": "string",
           "name": "Message",
           "output_required": true,
@@ -52836,7 +52970,7 @@
         {
           "disabled": false,
           "document": "<p>文件描述集合，模糊匹配媒体文件的描述，匹配度越高，排序越优先。</p><li>单个描述长度限制：100个字符。</li><li>数组长度限制：10。</li>",
-          "example": "[\"file escriptions\"]",
+          "example": "[\"file descriptions\"]",
           "member": "string",
           "name": "Descriptions",
           "required": false,
@@ -54442,7 +54576,7 @@
         },
         {
           "disabled": false,
-          "document": "贴图的高度。支持 %、px 两种格式：\n<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>\n<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>\n<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>\n<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>\n<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>",
+          "document": "<p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>",
           "example": "10%",
           "member": "string",
           "name": "Height",
@@ -54592,7 +54726,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "子应用 ID。",
+          "document": "<p>子应用 ID。</p>",
           "example": "1490012345",
           "member": "uint64",
           "name": "SubAppId",
@@ -54602,7 +54736,7 @@
         },
         {
           "disabled": false,
-          "document": "子应用名称。",
+          "document": "<p>子应用名称。</p>",
           "example": "MyAppName",
           "member": "string",
           "name": "SubAppIdName",
@@ -54612,8 +54746,8 @@
         },
         {
           "disabled": false,
-          "document": "子应用简介。",
-          "example": "desction of my app",
+          "document": "<p>子应用简介。</p>",
+          "example": "description of my app",
           "member": "string",
           "name": "Description",
           "output_required": true,
@@ -54622,7 +54756,7 @@
         },
         {
           "disabled": false,
-          "document": "子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。",
+          "document": "<p>子应用创建时间，采用 <a href=\"https://cloud.tencent.com/document/product/266/11732#I\">ISO 日期格式</a>。</p>",
           "example": "2020-09-07T00:00:00+08:00",
           "member": "string",
           "name": "CreateTime",
@@ -54632,7 +54766,7 @@
         },
         {
           "disabled": false,
-          "document": "子应用状态，有效值：\n<li>On：启用；</li>\n<li>Off：停用。</li>\n<li>Destroying：销毁中。</li>\n<li>Destroyed：销毁完成。</li>",
+          "document": "<p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>",
           "example": "On",
           "member": "string",
           "name": "Status",
@@ -54642,7 +54776,7 @@
         },
         {
           "disabled": false,
-          "document": "子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。",
+          "document": "<p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>",
           "example": "MyAppName",
           "member": "string",
           "name": "Name",
@@ -54652,7 +54786,7 @@
         },
         {
           "disabled": false,
-          "document": "此应用的模式，可选值为：\n- fileid：仅FileID模式\n- - fileid+path：FileID & Path模式\n留空时默认选择仅FileID模式",
+          "document": "<p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>",
           "example": "fileid",
           "member": "string",
           "name": "Mode",
@@ -54662,7 +54796,7 @@
         },
         {
           "disabled": false,
-          "document": "子应用已启用的存储地域。",
+          "document": "<p>子应用已启用的存储地域。</p>",
           "example": "[\"ap-beijing\"]",
           "member": "string",
           "name": "StorageRegions",
@@ -54672,8 +54806,8 @@
         },
         {
           "disabled": false,
-          "document": "子应用绑定的tag。",
-          "example": "",
+          "document": "<p>子应用绑定的tag。</p>",
+          "example": "无",
           "member": "ResourceTag",
           "name": "Tags",
           "output_required": false,
@@ -54688,7 +54822,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作类型，取值范围：\n<li>add：添加 Formats 指定的格式列表；</li>\n<li>delete：删除 Formats 指定的格式列表；<l/i>\n<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>",
+          "document": "<p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>",
           "example": "add",
           "member": "string",
           "name": "Type",
@@ -55055,7 +55189,7 @@
         },
         {
           "disabled": false,
-          "document": "视频码率上限，当 Type 指定了极速高清类型时有效。\n不填或填0表示由云点播自动设置码率上限。",
+          "document": "<p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>",
           "example": "0",
           "member": "uint64",
           "name": "MaxVideoBitrate",
@@ -55083,7 +55217,7 @@
         },
         {
           "disabled": false,
-          "document": "视频码率上限，不填代表不修改。",
+          "document": "<p>视频码率上限，单位：kbps。不填代表不修改。</p>",
           "example": "1000",
           "member": "uint64",
           "name": "MaxVideoBitrate",
@@ -55790,7 +55924,7 @@
         {
           "disabled": false,
           "document": "<p><strong>ExtParam</strong> 是 JSON 字符串字段，用于指定各模型的高级合成参数。字段名中的 . 表示嵌套对象，如 req_params.audio_params.speech_rate，需按层级组成本地 JSON 对象后整体转义传入。未列出的字段不生效。</p><hr><h3 id=\"MiniMax\">MiniMax</h3><ul><li>model（string）：合成模型，可选 minimax-speech-2.8-hd、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo，默认 minimax-speech-2.8-hd</li><li>voice_setting.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>voice_setting.vol（float）：音量，取值范围 (0, 10]，默认 1.0</li><li>voice_setting.pitch（integer）：音调，取值范围 [-12, 12]，默认 0</li><li>voice_setting.emotion（string）：情绪，可选 happy、sad、angry、fearful、disgusted、surprised、calm、fluent、whisper</li><li>audio_setting.format（string）：音频格式，可选 mp3、wav，默认 wav</li><li>audio_setting.sample_rate（integer）：采样率，可选 8000、16000、22050、24000、32000、44100，默认 16000</li><li>audio_setting.duration（float）：目标时长，单位秒</li><li>audio_setting.cut_silence（boolean）：是否裁剪静音段</li></ul><hr><h3 id=\"ElevenLabs\">ElevenLabs</h3><ul><li>language_code（string）：语言代码（ISO 639-1），用于强制语种与文本归一化</li><li>previous_text（string）：上一段文本（衔接上下文）</li><li>next_text（string）：下一段文本</li><li>seed（integer）：确定性采样种子，范围 [0, 4294967295]</li><li>apply_text_normalization（string）：文本规范化，可选 auto、on、off</li><li>apply_language_text_normalization（boolean）：是否启用语种相关的文本规范化</li><li>voice_settings.stability（float）：稳定性，默认 0.5</li><li>voice_settings.similarity_boost（float）：音色相似度，默认 0.75</li><li>voice_settings.style（float）：风格夸张度，默认 0</li><li>voice_settings.use_speaker_boost（boolean）：是否增强音色相似度，默认 true</li><li>voice_settings.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>audio_setting.format（string）：音频格式，可选 mp3、opus、alaw、pcm</li><li>audio_setting.sample_rate（integer）：采样率，需与 format 匹配</li><li>audio_setting.bitrate（integer）：比特率，需与 format、sample_rate 匹配</li></ul><hr>",
-          "example": "{\"model\":\"minimax-speech-2.8-turbo\",\"text_lang\":\"zh\",\"audio_setting\":{\"speed\":1.2,\"vol\":1.5,\"pitch\":2,\"emotion\":\"happy\",\"sample_rate\":32000,\"format\":\"mp3\",\"duration\":60,\"cut_silence\":false}}",
+          "example": "{\"voice_setting\":{\"speed\": 1.5}}",
           "member": "string",
           "name": "ExtParam",
           "required": false,
@@ -56040,7 +56174,7 @@
         {
           "disabled": false,
           "document": "<p><strong>ExtParam</strong> 是 JSON 字符串字段，用于指定各模型的高级合成参数。字段名中的 . 表示嵌套对象，如 req_params.audio_params.speech_rate，需按层级组成本地 JSON 对象后整体转义传入。未列出的字段不生效。</p><hr><h3 id=\"MiniMax\">MiniMax</h3><ul><li>model（string）：合成模型，可选 minimax-speech-2.8-hd、minimax-speech-2.8-turbo、minimax-speech-2.6-hd、minimax-speech-2.6-turbo、minimax-speech-02-hd、minimax-speech-02-turbo，默认 minimax-speech-2.8-hd</li><li>voice_setting.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>voice_setting.vol（float）：音量，取值范围 (0, 10]，默认 1.0</li><li>voice_setting.pitch（integer）：音调，取值范围 [-12, 12]，默认 0</li><li>voice_setting.emotion（string）：情绪，可选 happy、sad、angry、fearful、disgusted、surprised、calm、fluent、whisper</li><li>audio_setting.format（string）：音频格式，可选 mp3、wav，默认 wav</li><li>audio_setting.sample_rate（integer）：采样率，可选 8000、16000、22050、24000、32000、44100，默认 16000</li><li>audio_setting.duration（float）：目标时长，单位秒</li><li>audio_setting.cut_silence（boolean）：是否裁剪静音段</li></ul><hr><h3 id=\"ElevenLabs\">ElevenLabs</h3><ul><li>language_code（string）：语言代码（ISO 639-1），用于强制语种与文本归一化</li><li>previous_text（string）：上一段文本（衔接上下文）</li><li>next_text（string）：下一段文本</li><li>seed（integer）：确定性采样种子，范围 [0, 4294967295]</li><li>apply_text_normalization（string）：文本规范化，可选 auto、on、off</li><li>apply_language_text_normalization（boolean）：是否启用语种相关的文本规范化</li><li>voice_settings.stability（float）：稳定性，默认 0.5</li><li>voice_settings.similarity_boost（float）：音色相似度，默认 0.75</li><li>voice_settings.style（float）：风格夸张度，默认 0</li><li>voice_settings.use_speaker_boost（boolean）：是否增强音色相似度，默认 true</li><li>voice_settings.speed（float）：语速，取值范围 [0.5, 2.0]，默认 1.0</li><li>audio_setting.format（string）：音频格式，可选 mp3、opus、alaw、pcm</li><li>audio_setting.sample_rate（integer）：采样率，需与 format 匹配</li><li>audio_setting.bitrate（integer）：比特率，需与 format、sample_rate 匹配</li></ul><hr>",
-          "example": "{\"model\": \"minimax-speech-2.8-hd\", \"voice_setting\": {\"speed\": 2.0, \"vol\": 2.0}, \"audio_setting\": {\"sample_rate\": 32000, \"bitrate\": 128000, \"format\": \"mp3\"}}",
+          "example": "{\"model\": \"minimax-speech-2.8-turbo\"}",
           "member": "string",
           "name": "ExtParam",
           "required": false,
@@ -56536,6 +56670,17 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href=\"https://cloud.tencent.com/document/product/266/126825\">FileID + Path 模式</a>的应用配合使用</p>",
+          "example": "/my-mp4/video.mp4",
+          "member": "string",
+          "name": "OutputObjectPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -56655,7 +56800,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>",
+          "document": "<p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>",
           "example": "Video",
           "member": "string",
           "name": "ContainerType",
@@ -57314,7 +57459,7 @@
         },
         {
           "disabled": false,
-          "document": "验证方式：\n<li>dns：DNS 解析验证；</li>\n<li>fIle：文件验证。</li>\n\n默认值：dns。",
+          "document": "<p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>",
           "example": "dns",
           "member": "string",
           "name": "VerifyType",

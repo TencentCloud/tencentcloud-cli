@@ -8,7 +8,7 @@ Input:
 tccli ssm PutSecretValue --cli-unfold-argument  \
     --SecretName lzctest \
     --VersionId v2.0 \
-    --SecretString lzctestv2
+    --SecretString <SecretString>
 ```
 
 Output: 

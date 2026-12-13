@@ -7,7 +7,7 @@ Input:
 ```
 tccli tdmq ExportRocketMQMessageDetail --cli-unfold-argument  \
     --ClusterId rocketmq-a5nzx52ab7jb \
-    --EnvironmentId test_namespace \
+    --EnvironmentId test_ns \
     --TopicName test_topic \
     --MsgId 7F0000013AEC18B4AAC278B640D30002 \
     --DeadLetterMsg True \

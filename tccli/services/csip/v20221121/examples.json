@@ -5772,6 +5772,14 @@
         "title": "修改容器镜像漏洞白名单"
       }
     ],
+    "ModifyLogAnalysisAccessConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisAccessConfig\n<公共请求参数>\n\n{\n    \"LogAccessChangeList\": [\n        {}\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"6e1b5aa7-b121-48c2-9c0c-75b51bee5808\"\n    }\n}",
+        "title": "修改存储配置"
+      }
+    ],
     "ModifyLogAnalysisCLSDeliveryDetail": [
       {
         "document": "只保存CLS投递规则",

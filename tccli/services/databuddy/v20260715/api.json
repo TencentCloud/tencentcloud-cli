@@ -10450,16 +10450,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>Dashboard 配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "{\"chartType\":\"bar\"}",
-          "member": "string",
-          "name": "DashBoardConf",
-          "output_required": false,
-          "type": "string",
-          "value_allowed_null": true
-        },
-        {
-          "disabled": false,
           "document": "<p>结果数据</p>",
           "example": "结果数据",
           "member": "string",
@@ -20545,7 +20535,7 @@
         {
           "disabled": false,
           "document": "<p>工作空间ID，可通过 ListWorkspaces 获取。必填</p>",
-          "example": "17697410068842890",
+          "example": "17623497097012366",
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
@@ -20554,7 +20544,7 @@
         {
           "disabled": false,
           "document": "<p>工作流ID，可通过 ListWorkflows 获取。必填</p>",
-          "example": "18b1a42e-951d-4b31-98a0-b404dac2c324",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21",
           "member": "string",
           "name": "WorkflowId",
           "required": true,
@@ -20563,7 +20553,7 @@
         {
           "disabled": false,
           "document": "<p>工作流运行ID，可通过 ListWorkflowRuns 获取。必填</p>",
-          "example": "18b1a42e-951d-4b31-98a0-b404dac2c324_1786024800000",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21_1797001332997_p079368bfe24609ca",
           "member": "string",
           "name": "WorkflowRunId",
           "required": true,
@@ -20926,7 +20916,7 @@
       "usage": "both"
     },
     "RunActionBrief": {
-      "document": "单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为空 RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值",
+      "document": "单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为本次新创建的运行ID RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值",
       "members": [
         {
           "disabled": false,
@@ -20985,7 +20975,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "8f2a1c40-1d33-4f9a-9c21-6b0a7e5d3e11",
           "member": "string",
           "name": "WorkflowRunId",
@@ -21003,7 +20993,7 @@
         {
           "disabled": false,
           "document": "<p>工作空间ID，可通过 ListWorkspaces 获取。必填</p>",
-          "example": "17697410068842890",
+          "example": "17623497097012366",
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
@@ -21012,7 +21002,7 @@
         {
           "disabled": false,
           "document": "<p>工作流ID，可通过 ListWorkflows 获取。必填</p>",
-          "example": "8e0e3485-2736-4530-92ed-932e019898f1",
+          "example": "af39770f-8090-435c-8121-b65bb20abf21",
           "member": "string",
           "name": "WorkflowId",
           "required": true,

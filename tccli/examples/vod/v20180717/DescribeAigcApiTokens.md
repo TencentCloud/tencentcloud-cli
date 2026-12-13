@@ -12,7 +12,8 @@ Output:
 {
     "Response": {
         "ApiTokens": [
-            "D2JJ0DHJQ5p*****************rXFX"
+            "dqFQejeK2B**********x9OSGKa72PwN",
+            "8Tul4P4EiJKZ80AfF11HApbYSyK4uj1e"
         ],
         "ExtInfos": [
             "{\"ip\":{\"127.0.0.1\":true}}"
