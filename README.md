@@ -413,3 +413,11 @@ tccli cvm DescribeInstancesStatus --region ap-hongkong --waiter "{'expr':'Instan
     "InstanceIdSet": null
 }
 ```
+
+## 开启调试模式
+您可以在命令中添加 `--debug` 参数（或设置环境变量 `TCCLI_DEBUG=1`）开启调试模式，查看详细的请求与响应日志。
+```bash
+tccli cvm DescribeZones --debug
+# 或通过环境变量开启
+TCCLI_DEBUG=1 tccli cvm DescribeZones
+```

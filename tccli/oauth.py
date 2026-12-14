@@ -5,6 +5,7 @@ import time
 import requests
 import uuid
 
+from tccli import debug
 from tccli.utils import Utils
 
 _API_ENDPOINT = "https://cli.cloud.tencent.com"
@@ -29,12 +30,21 @@ def maybe_refresh_credential(profile):
 
         expires_at = cred["expiresAt"]
         if expires_at - now > _CRED_REFRESH_SAFE_DUR:
+            debug.debug_log(
+                "Credential check: type=oauth, expires in %ds (threshold=%ds, skip refresh)"
+                % (int(expires_at - now), _CRED_REFRESH_SAFE_DUR)
+            )
             return
 
+        debug.debug_log(
+            "Credential check: type=oauth, expires in %ds <= %ds, refreshing temporary credential..."
+            % (int(expires_at - now), _CRED_REFRESH_SAFE_DUR)
+        )
         token_info = cred["oauth"]
         site = token_info["site"]
         access_expires = token_info["expiresAt"]
         if access_expires - now < _ACCESS_REFRESH_SAFE_DUR:
+            debug.debug_log("OAuth access token expiring soon, refreshing user token...")
             refresh_token = token_info["refreshToken"]
             open_id = token_info["openId"]
             new_token = refresh_user_token(refresh_token, open_id, site)
@@ -43,6 +53,7 @@ def maybe_refresh_credential(profile):
         access_token = token_info["accessToken"]
         new_cred = get_temp_cred(access_token, site)
         save_credential(token_info, new_cred, profile)
+        debug.debug_log("OAuth temporary credential refreshed and saved to %s" % cred_path)
 
     except KeyError as e:
         print("failed to refresh credential, your credential file(%s) is corrupted, %s" % (cred_path, e))
@@ -59,7 +70,7 @@ def refresh_user_token(ref_token, open_id, site):
         "OpenId": open_id,
         "Site": site,
     }
-    http_response = requests.post(api_endpoint, json=body, verify=True)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body, verify=True)
     resp = http_response.json()
 
     if "Error" in resp:
@@ -78,7 +89,7 @@ def get_temp_cred(access_token, site):
         "AccessToken": access_token,
         "Site": site,
     }
-    http_response = requests.post(api_endpoint, json=body, verify=True)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body, verify=True)
     resp = http_response.json()
 
     if "Error" in resp:
