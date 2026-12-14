@@ -414,9 +414,9 @@
       "status": "online"
     },
     "DescribeSparkQueries": {
-      "document": "查询Spark查询信息列表",
+      "document": "查询Spark查询信息列表。本接口仅支持查询 EMR on CVM 集群的 Spark 查询数据；查询 EMR on TKE 集群（容器集群）的 Spark 应用列表请使用 DescribeSparkApplications 接口。",
       "input": "DescribeSparkQueriesRequest",
-      "name": "查询Spark查询列表",
+      "name": "查询EMR on CVM集群的Spark查询列表",
       "output": "DescribeSparkQueriesResponse",
       "status": "online"
     },
@@ -1165,6 +1165,17 @@
           "example": "password",
           "member": "string",
           "name": "Token",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名</p>",
+          "example": "cayo",
+          "member": "string",
+          "name": "UserName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -2400,6 +2411,52 @@
       ],
       "usage": "both"
     },
+    "CFSVolumeInfo": {
+      "document": "cfs简要信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>cfs类型</p>",
+          "example": "CFS",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>cfs的id</p>",
+          "example": "cfs-0ko20vir",
+          "member": "string",
+          "name": "FileSystemId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>挂载的子目录</p>",
+          "example": "/331",
+          "member": "string",
+          "name": "SubPath",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否禁用cfs</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Disable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "CLBSetting": {
       "document": "容器集群Pod服务CLB设置",
       "members": [
@@ -3484,6 +3541,56 @@
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启实例保护</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsTerminateProtection",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CFS挂载信息</p>",
+          "example": "无",
+          "member": "CFSVolumeInfo",
+          "name": "CFSVolumeList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群是否支持多db场景</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SupportMultiDB",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>元数据库信息</p>",
+          "example": "cdb-lvz9h3us",
+          "member": "string",
+          "name": "MetaDB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>KDC来源</p>",
+          "example": "EXTERNAL_KDC",
+          "member": "string",
+          "name": "KdcSource",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -4631,6 +4738,33 @@
           "name": "MetaDBGroupInfo",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CFS信息</p>",
+          "example": "无",
+          "member": "CFSVolume",
+          "name": "CFSVolumes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>kdc来源</p>",
+          "example": "EXTERNAL_KDC",
+          "member": "string",
+          "name": "KdcSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>外部kdc信息</p>",
+          "example": "无",
+          "member": "ExternalKdcInfo",
+          "name": "ExternalKdcInfo",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -5452,6 +5586,17 @@
           "example": "emr-onniypag",
           "member": "string",
           "name": "LinkInstanceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": true,
+          "document": "",
+          "example": "",
+          "member": "string",
+          "name": "Clustertype",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -8937,6 +9082,16 @@
           "example": "无",
           "member": "CustomMetaDBInfo",
           "name": "MetaDBGroupInfo",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TCQA元数据信息</p>",
+          "example": "无",
+          "member": "TCQASoftware",
+          "name": "TCQASoftwareList",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -12997,6 +13152,159 @@
       ],
       "usage": "both"
     },
+    "ExternalHdfsInfo": {
+      "document": "外部HDFS信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否依赖外部</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Depend",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>namenode服务id</p>",
+          "example": "HDFS414260005",
+          "member": "string",
+          "name": "NameService",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>namenode地址</p>",
+          "example": "无",
+          "member": "ExternalHdfsNameNode",
+          "name": "NameNodes",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
+    "ExternalHdfsNameNode": {
+      "document": "外部hdfs信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>namenode名称</p>",
+          "example": "nn1",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>rpc地址</p>",
+          "example": "10.0.128.208:4007",
+          "member": "string",
+          "name": "RpcAddress",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>http地址</p>",
+          "example": "10.0.128.208:4008",
+          "member": "string",
+          "name": "HttpAddress",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "ExternalKdcInfo": {
+      "document": "外部KDC信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>realm域名</p>",
+          "example": "COMPANY.COM",
+          "member": "string",
+          "name": "RealmName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>kdc地址</p>",
+          "example": "[\"10.0.128.208:88\"]",
+          "member": "string",
+          "name": "KdcHosts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据模式</p>",
+          "example": "USER_PROVIDED",
+          "member": "string",
+          "name": "CredentialMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>KAdmin地址</p>",
+          "example": "[\"10.0.128.208:749\"]",
+          "member": "string",
+          "name": "KAdminHosts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>KAdmin的principal</p>",
+          "example": "kadmin/admin@COMPANY.COM",
+          "member": "string",
+          "name": "KAdminPrincipal",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>KAdmin密码</p>",
+          "example": "test123",
+          "member": "string",
+          "name": "KAdminPassword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>凭据</p>",
+          "example": "无",
+          "member": "ServiceCredential",
+          "name": "ServiceCredentials",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>依赖HDFS服务</p>",
+          "example": "无",
+          "member": "ExternalHdfsInfo",
+          "name": "DependServicesHDFS",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>依赖zookeeper服务</p>",
+          "example": "无",
+          "member": "ExternalZkInfo",
+          "name": "DependServicesZooKeeper",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "usage": "in"
+    },
     "ExternalService": {
       "document": "共用组件信息",
       "members": [
@@ -13034,6 +13342,30 @@
           "member": "CustomServiceDefine",
           "name": "CustomServiceDefineList",
           "required": true,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
+    "ExternalZkInfo": {
+      "document": "外部zk信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否依赖外部</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Depend",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机ip端口</p>",
+          "example": "[\"10.0.128.53:2181\"]",
+          "member": "string",
+          "name": "Hosts",
+          "required": false,
           "type": "list"
         }
       ],
@@ -13088,7 +13420,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "字段名称",
+          "document": "<p>字段名称</p>",
           "example": "ComponentNames",
           "member": "string",
           "name": "Name",
@@ -13097,8 +13429,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤字段值",
-          "example": "[\"Presto-Coordinator\"]}]",
+          "document": "<p>过滤字段值</p>",
+          "example": "[\"AllFail\"]",
           "member": "string",
           "name": "Values",
           "required": true,
@@ -13162,7 +13494,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "参数key",
+          "document": "<p>参数key</p>",
           "example": "服务信息",
           "member": "string",
           "name": "PKey",
@@ -13172,11 +13504,21 @@
         },
         {
           "disabled": false,
-          "document": "参数value",
+          "document": "<p>参数value</p>",
           "example": "ranger-2.3.0",
           "member": "string",
           "name": "PValue",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>提示信息</p>",
+          "example": "销毁节点信息",
+          "member": "string",
+          "name": "Tips",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -13983,6 +14325,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名</p>",
+          "example": "cayo",
+          "member": "string",
+          "name": "UserName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -14595,6 +14948,24 @@
           "name": "MetaDBGroupInfo",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>kdc来源</p>",
+          "example": "EXTERNAL_KDC",
+          "member": "string",
+          "name": "KdcSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>外部kdc信息</p>",
+          "example": "无",
+          "member": "ExternalKdcInfo",
+          "name": "ExternalKdcInfo",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -17775,6 +18146,15 @@
           "name": "DiskSize",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>",
+          "example": "4c8g",
+          "member": "string",
+          "name": "NodeType",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -19249,6 +19629,16 @@
           "name": "AgentInstalled",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>弹性伸缩组名称</p>",
+          "example": "group-osufciol",
+          "member": "string",
+          "name": "AutoScaleGroupName",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -21481,8 +21871,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "脚本在COS上路径",
-          "example": "无",
+          "document": "<p>脚本在COS上路径</p>",
+          "example": "1",
           "member": "string",
           "name": "Path",
           "output_required": true,
@@ -21492,8 +21882,8 @@
         },
         {
           "disabled": false,
-          "document": "执行脚本参数",
-          "example": "无",
+          "document": "<p>执行脚本参数</p>",
+          "example": "1",
           "member": "string",
           "name": "Args",
           "output_required": true,
@@ -21503,8 +21893,8 @@
         },
         {
           "disabled": false,
-          "document": "COS的Bucket名称",
-          "example": "无",
+          "document": "<p>COS的Bucket名称</p>",
+          "example": "guangzhou-test-251233709",
           "member": "string",
           "name": "Bucket",
           "output_required": true,
@@ -21514,8 +21904,8 @@
         },
         {
           "disabled": false,
-          "document": "COS的Region名称",
-          "example": "无",
+          "document": "<p>COS的Region名称</p>",
+          "example": "1",
           "member": "string",
           "name": "Region",
           "output_required": true,
@@ -21525,8 +21915,8 @@
         },
         {
           "disabled": false,
-          "document": "COS的Domain数据",
-          "example": "无",
+          "document": "<p>COS的Domain数据</p>",
+          "example": "falda",
           "member": "string",
           "name": "Domain",
           "output_required": true,
@@ -21536,8 +21926,8 @@
         },
         {
           "disabled": false,
-          "document": "执行顺序",
-          "example": "无",
+          "document": "<p>执行顺序</p>",
+          "example": "5",
           "member": "int64",
           "name": "RunOrder",
           "output_required": true,
@@ -21547,8 +21937,8 @@
         },
         {
           "disabled": false,
-          "document": "resourceAfter 或 clusterAfter",
-          "example": "无",
+          "document": "<p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>",
+          "example": "clusterBefore",
           "member": "string",
           "name": "WhenRun",
           "output_required": true,
@@ -21558,8 +21948,8 @@
         },
         {
           "disabled": false,
-          "document": "脚本文件名",
-          "example": "无",
+          "document": "<p>脚本文件名</p>",
+          "example": "test22",
           "member": "string",
           "name": "CosFileName",
           "output_required": true,
@@ -21569,8 +21959,8 @@
         },
         {
           "disabled": false,
-          "document": "脚本的cos地址",
-          "example": "无",
+          "document": "<p>脚本的cos地址</p>",
+          "example": "https://gua33709.cos.ap-guangzhou.myqcloud.com/a_Script/hdfs_script.sh",
           "member": "string",
           "name": "CosFileURI",
           "output_required": true,
@@ -21580,8 +21970,8 @@
         },
         {
           "disabled": false,
-          "document": "cos的SecretId",
-          "example": "无",
+          "document": "<p>cos的SecretId</p>",
+          "example": "gbfynj",
           "member": "string",
           "name": "CosSecretId",
           "output_required": true,
@@ -21591,8 +21981,8 @@
         },
         {
           "disabled": false,
-          "document": "Cos的SecretKey",
-          "example": "无",
+          "document": "<p>Cos的SecretKey</p>",
+          "example": "fadlhfdahlda",
           "member": "string",
           "name": "CosSecretKey",
           "output_required": true,
@@ -21602,8 +21992,8 @@
         },
         {
           "disabled": false,
-          "document": "cos的appid",
-          "example": "无",
+          "document": "<p>cos的appid</p>",
+          "example": "fjadlsdfja",
           "member": "string",
           "name": "AppId",
           "output_required": true,
@@ -21613,10 +22003,32 @@
         },
         {
           "disabled": false,
-          "document": "备注",
-          "example": "无",
+          "document": "<p>备注</p>",
+          "example": "dsvf",
           "member": "string",
           "name": "Remark",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点类型</p>",
+          "example": "[\"MASTER\"]",
+          "member": "string",
+          "name": "NodeTypes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>脚本执行规则</p>",
+          "example": "STOP",
+          "member": "string",
+          "name": "FailurePolicy",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -24523,6 +24935,57 @@
       ],
       "usage": "both"
     },
+    "ServiceCredential": {
+      "document": "组件在kdc相关配置信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>服务</p>",
+          "example": "hdfs",
+          "member": "string",
+          "name": "Service",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>principal名称</p>",
+          "example": "hadoop/_HOST@REALM",
+          "member": "string",
+          "name": "Principal",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>keytab的下载地址</p>",
+          "example": "https://odin1-1300276268.cos.ap-guangzhou.myqcloud.com/timfzhang/zookeeper.keytab",
+          "member": "string",
+          "name": "KeyTabUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>下载文件的md5</p>",
+          "example": "b8a023075f661cb8a9fd1b3937df66ac",
+          "member": "string",
+          "name": "KeyTabMd5",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务的principal</p>",
+          "example": "HTTP/_HOST@MYCORP.LOCAL",
+          "member": "string",
+          "name": "HttpPrincipal",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
     "ServiceDeploy": {
       "document": "节点部署配置信息，给tf侧同学使用",
       "members": [
@@ -25270,7 +25733,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "步骤",
+          "document": "<p>步骤</p>",
           "example": "resizeDisk",
           "member": "string",
           "name": "Stage",
@@ -25280,7 +25743,7 @@
         },
         {
           "disabled": false,
-          "document": "步骤名",
+          "document": "<p>步骤名</p>",
           "example": "扩容云盘",
           "member": "string",
           "name": "Name",
@@ -25290,7 +25753,7 @@
         },
         {
           "disabled": false,
-          "document": "是否展示",
+          "document": "<p>是否展示</p>",
           "example": "true",
           "member": "bool",
           "name": "IsShow",
@@ -25300,7 +25763,7 @@
         },
         {
           "disabled": false,
-          "document": "是否子流程",
+          "document": "<p>是否子流程</p>",
           "example": "false",
           "member": "bool",
           "name": "IsSubFlow",
@@ -25310,7 +25773,7 @@
         },
         {
           "disabled": false,
-          "document": "子流程标签",
+          "document": "<p>子流程标签</p>",
           "example": "tag_test",
           "member": "string",
           "name": "SubFlowFlag",
@@ -25320,7 +25783,7 @@
         },
         {
           "disabled": false,
-          "document": "步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败",
+          "document": "<p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>",
           "example": "2",
           "member": "int64",
           "name": "Status",
@@ -25330,7 +25793,7 @@
         },
         {
           "disabled": false,
-          "document": "步骤运行状态描述",
+          "document": "<p>步骤运行状态描述</p>",
           "example": "已完成",
           "member": "string",
           "name": "Desc",
@@ -25340,7 +25803,7 @@
         },
         {
           "disabled": false,
-          "document": "运行进度",
+          "document": "<p>运行进度</p>",
           "example": "0",
           "member": "float",
           "name": "Progress",
@@ -25350,7 +25813,7 @@
         },
         {
           "disabled": false,
-          "document": "开始时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>结束时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2024-12-26 14:49:20",
           "member": "datetime",
           "name": "Starttime",
@@ -25360,7 +25823,7 @@
         },
         {
           "disabled": false,
-          "document": "结束时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>开始时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2024-12-26 14:49:24",
           "member": "datetime",
           "name": "Endtime",
@@ -25370,7 +25833,7 @@
         },
         {
           "disabled": false,
-          "document": "是否有详情信息",
+          "document": "<p>是否有详情信息</p>",
           "example": "false",
           "member": "bool",
           "name": "HadWoodDetail",
@@ -25380,7 +25843,7 @@
         },
         {
           "disabled": false,
-          "document": "Wood子流程Id",
+          "document": "<p>Wood子流程Id</p>",
           "example": "0",
           "member": "uint64",
           "name": "WoodJobId",
@@ -25390,7 +25853,7 @@
         },
         {
           "disabled": false,
-          "document": "多语言版本Key",
+          "document": "<p>多语言版本Key</p>",
           "example": "resizeDisk",
           "member": "string",
           "name": "LanguageKey",
@@ -25400,7 +25863,7 @@
         },
         {
           "disabled": false,
-          "document": "如果stage失败，失败原因",
+          "document": "<p>如果stage失败，失败原因</p>",
           "example": "\"FailedReason\"",
           "member": "string",
           "name": "FailedReason",
@@ -25410,7 +25873,7 @@
         },
         {
           "disabled": false,
-          "document": "步骤耗时",
+          "document": "<p>步骤耗时</p>",
           "example": "耗时4秒",
           "member": "string",
           "name": "TimeConsuming",
@@ -25420,12 +25883,32 @@
         },
         {
           "disabled": false,
-          "document": "id，前端用",
+          "document": "<p>id，前端用</p>",
           "example": "1",
           "member": "int64",
           "name": "Id",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间</p>",
+          "example": "2026-12-02T22:19:24+08:00",
+          "member": "datetime_iso",
+          "name": "EndTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间</p>",
+          "example": "2026-12-02T22:19:24+08:00",
+          "member": "datetime_iso",
+          "name": "StartTime",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -26009,6 +26492,56 @@
         }
       ],
       "type": "object"
+    },
+    "TCQASoftware": {
+      "document": "TcqaSoftware",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>软件名称</p>",
+          "example": "STARROCKS",
+          "member": "string",
+          "name": "SoftName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>加速空间ID</p>",
+          "example": "accel-space-ch1-3f308a4e",
+          "member": "string",
+          "name": "SpaceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>加速空间名称</p>",
+          "example": "wizzhou_test",
+          "member": "string",
+          "name": "SpaceName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容量大小</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "Capacity",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "TableSchemaItem": {
       "document": "表格schema信息",
@@ -27285,7 +27818,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户名",
+          "document": "<p>用户名</p>",
           "example": "user1",
           "member": "string",
           "name": "UserName",
@@ -27294,7 +27827,7 @@
         },
         {
           "disabled": false,
-          "document": "用户所属的组",
+          "document": "<p>用户所属的组</p>",
           "example": "group1",
           "member": "string",
           "name": "UserGroup",
@@ -27303,7 +27836,7 @@
         },
         {
           "disabled": false,
-          "document": "密码",
+          "document": "<p>密码</p>",
           "example": "PassWord_123",
           "member": "string",
           "name": "PassWord",
@@ -27312,7 +27845,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "提交mr任务",
           "member": "string",
           "name": "ReMark",
@@ -27321,12 +27854,30 @@
         },
         {
           "disabled": false,
-          "document": "用户副组",
-          "example": "groups",
+          "document": "<p>用户副组</p>",
+          "example": "[\"string\"]",
           "member": "string",
           "name": "Groups",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码</p>",
+          "example": "PassWord_123",
+          "member": "string",
+          "name": "Password",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备注</p>",
+          "example": "提交mr任务",
+          "member": "string",
+          "name": "Remark",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"

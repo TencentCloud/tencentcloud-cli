@@ -2572,6 +2572,26 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本音频的语种（仅用于 16k_auto_lang）</p>",
+          "example": "chinese",
+          "member": "string",
+          "name": "LangType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>",
+          "example": "16k_zh_en",
+          "member": "string",
+          "name": "EngineModelType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

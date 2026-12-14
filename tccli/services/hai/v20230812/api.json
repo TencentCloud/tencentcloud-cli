@@ -189,6 +189,13 @@
       "output": "TerminateInstancesResponse",
       "status": "online"
     },
+    "UpdateInferServiceRenewFlag": {
+      "document": "修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。",
+      "input": "UpdateInferServiceRenewFlagRequest",
+      "name": "修改推理服务自动续费开关",
+      "output": "UpdateInferServiceRenewFlagResponse",
+      "status": "online"
+    },
     "UpdateServiceConfigs": {
       "document": "本接口(UpdateServiceConfigs)用于更新服务配置。",
       "input": "UpdateServiceConfigsRequest",
@@ -3887,6 +3894,42 @@
     },
     "TerminateInstancesResponse": {
       "document": "TerminateInstances返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateInferServiceRenewFlagRequest": {
+      "document": "UpdateInferServiceRenewFlag请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>服务ID</p>",
+          "example": "svc-5gq7z93m",
+          "member": "string",
+          "name": "ServiceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动续费标识：NOTIFY_AND_AUTO_RENEW/NOTIFY_AND_MANUAL_RENEW/DISABLE_NOTIFY_AND_MANUAL_RENEW</p>",
+          "example": "NOTIFY_AND_MANUAL_RENEW",
+          "member": "string",
+          "name": "RenewFlag",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateInferServiceRenewFlagResponse": {
+      "document": "UpdateInferServiceRenewFlag返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

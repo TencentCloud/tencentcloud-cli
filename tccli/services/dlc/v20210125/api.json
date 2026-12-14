@@ -17479,7 +17479,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "DataEngine名称",
+          "document": "<p>DataEngine名称</p>",
           "example": "shared_presto",
           "member": "string",
           "name": "DataEngineName",
@@ -17490,7 +17490,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎类型 spark/presto",
+          "document": "<p>引擎类型 spark/presto</p>",
           "example": "presto",
           "member": "string",
           "name": "EngineType",
@@ -17501,7 +17501,7 @@
         },
         {
           "disabled": false,
-          "document": "集群资源类型 spark_private/presto_private/presto_cu/spark_cu",
+          "document": "<p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>",
           "example": "presto_private",
           "member": "string",
           "name": "ClusterType",
@@ -17512,7 +17512,7 @@
         },
         {
           "disabled": false,
-          "document": "引用ID",
+          "document": "<p>引用ID</p>",
           "example": "****",
           "member": "string",
           "name": "QuotaId",
@@ -17523,7 +17523,7 @@
         },
         {
           "disabled": false,
-          "document": "数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中",
+          "document": "<p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>",
           "example": "1",
           "member": "int64",
           "name": "State",
@@ -17534,7 +17534,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "1635320563",
           "member": "int64",
           "name": "CreateTime",
@@ -17545,7 +17545,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间",
+          "document": "<p>更新时间</p>",
           "example": "1635320563",
           "member": "int64",
           "name": "UpdateTime",
@@ -17556,7 +17556,7 @@
         },
         {
           "disabled": false,
-          "document": "集群规格\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群规格</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "64",
           "member": "int64",
           "name": "Size",
@@ -17567,7 +17567,7 @@
         },
         {
           "disabled": false,
-          "document": "计费模式 0共享模式 1按量计费 2包年包月",
+          "document": "<p>计费模式 0共享模式 1按量计费 2包年包月</p>",
           "example": "0",
           "member": "int64",
           "name": "Mode",
@@ -17578,7 +17578,7 @@
         },
         {
           "disabled": false,
-          "document": "最小集群数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>最小集群数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "MinClusters",
@@ -17589,7 +17589,7 @@
         },
         {
           "disabled": false,
-          "document": "最大集群数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>最大集群数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "MaxClusters",
@@ -17600,7 +17600,7 @@
         },
         {
           "disabled": false,
-          "document": "是否自动恢复\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否自动恢复</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "AutoResume",
@@ -17611,7 +17611,7 @@
         },
         {
           "disabled": false,
-          "document": "自动恢复时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>自动恢复时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "SpendAfter",
@@ -17622,7 +17622,7 @@
         },
         {
           "disabled": false,
-          "document": "集群网段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群网段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10.255.252.0/22",
           "member": "string",
           "name": "CidrBlock",
@@ -17633,7 +17633,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为默认引擎\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否为默认引擎</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "DefaultDataEngine",
@@ -17644,7 +17644,7 @@
         },
         {
           "disabled": false,
-          "document": "返回信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>返回信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "测试资源",
           "member": "string",
           "name": "Message",
@@ -17655,7 +17655,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎id",
+          "document": "<p>引擎id</p>",
           "example": "025495-cfe0-461c-8c3d-5715d03feda4",
           "member": "string",
           "name": "DataEngineId",
@@ -17666,7 +17666,7 @@
         },
         {
           "disabled": false,
-          "document": "操作者",
+          "document": "<p>操作者</p>",
           "example": "****",
           "member": "string",
           "name": "SubAccountUin",
@@ -17677,7 +17677,7 @@
         },
         {
           "disabled": false,
-          "document": "到期时间",
+          "document": "<p>到期时间</p>",
           "example": "2022-03-16 10:41:03",
           "member": "string",
           "name": "ExpireTime",
@@ -17688,7 +17688,7 @@
         },
         {
           "disabled": false,
-          "document": "隔离时间",
+          "document": "<p>隔离时间</p>",
           "example": "2022-03-16 10:41:03",
           "member": "string",
           "name": "IsolatedTime",
@@ -17699,7 +17699,7 @@
         },
         {
           "disabled": false,
-          "document": "冲正时间",
+          "document": "<p>冲正时间</p>",
           "example": "2022-03-16 10:41:03",
           "member": "string",
           "name": "ReversalTime",
@@ -17710,7 +17710,7 @@
         },
         {
           "disabled": false,
-          "document": "用户名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>用户名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "testname",
           "member": "string",
           "name": "UserAlias",
@@ -17721,7 +17721,7 @@
         },
         {
           "disabled": false,
-          "document": "标签对集合\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>标签对集合</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TagInfo",
           "name": "TagList",
@@ -17732,7 +17732,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎拥有的权限\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎拥有的权限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"USE\"]",
           "member": "string",
           "name": "Permissions",
@@ -17743,7 +17743,7 @@
         },
         {
           "disabled": false,
-          "document": "是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "AutoSuspend",
@@ -17754,7 +17754,7 @@
         },
         {
           "disabled": false,
-          "document": "定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "CrontabResumeSuspend",
@@ -17765,7 +17765,7 @@
         },
         {
           "disabled": false,
-          "document": "定时启停策略，复杂类型：包含启停时间、挂起集群策略\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CrontabResumeSuspendStrategy",
           "name": "CrontabResumeSuspendStrategy",
@@ -17776,7 +17776,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎执行任务类型，有效值：SQL/BATCH\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎执行任务类型，有效值：SQL/BATCH</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "SQL",
           "member": "string",
           "name": "EngineExecType",
@@ -17787,7 +17787,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "RenewFlag",
@@ -17798,7 +17798,7 @@
         },
         {
           "disabled": false,
-          "document": "集群自动挂起时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群自动挂起时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "10",
           "member": "int64",
           "name": "AutoSuspendTime",
@@ -17809,7 +17809,7 @@
         },
         {
           "disabled": false,
-          "document": "网络连接配置\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网络连接配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "NetworkConnection",
           "name": "NetworkConnectionSet",
@@ -17820,7 +17820,7 @@
         },
         {
           "disabled": false,
-          "document": "ui的跳转地址\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>ui的跳转地址</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "dlc-xxx.com",
           "member": "string",
           "name": "UiURL",
@@ -17831,7 +17831,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的资源类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎的资源类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "Standard_CU",
           "member": "string",
           "name": "ResourceType",
@@ -17842,7 +17842,7 @@
         },
         {
           "disabled": false,
-          "document": "集群镜像版本ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群镜像版本ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "7ac9cc78-bc95-440f-9768-4f4a79048755",
           "member": "string",
           "name": "ImageVersionId",
@@ -17853,7 +17853,7 @@
         },
         {
           "disabled": false,
-          "document": "集群镜像小版本ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群镜像小版本ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "772f03ca-92ed-4f02-aaa2-0c26b0818ec4",
           "member": "string",
           "name": "ChildImageVersionId",
@@ -17864,7 +17864,7 @@
         },
         {
           "disabled": false,
-          "document": "集群镜像版本名字\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群镜像版本名字</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "SuperSQL-S 1.0",
           "member": "string",
           "name": "ImageVersionName",
@@ -17875,7 +17875,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启备集群\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否开启备集群</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "StartStandbyCluster",
@@ -17886,7 +17886,7 @@
         },
         {
           "disabled": false,
-          "document": "spark jar 包年包月集群是否开启弹性\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>spark jar 包年包月集群是否开启弹性</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "ElasticSwitch",
@@ -17897,7 +17897,7 @@
         },
         {
           "disabled": false,
-          "document": "spark jar 包年包月集群弹性上限\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>spark jar 包年包月集群弹性上限</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "ElasticLimit",
@@ -17908,7 +17908,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为默认引擎\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否为默认引擎</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "DefaultHouse",
@@ -17919,7 +17919,7 @@
         },
         {
           "disabled": false,
-          "document": "单个集群任务最大并发数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>单个集群任务最大并发数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "5",
           "member": "int64",
           "name": "MaxConcurrency",
@@ -17930,7 +17930,7 @@
         },
         {
           "disabled": false,
-          "document": "任务排队上限时间\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>任务排队上限时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1000",
           "member": "int64",
           "name": "TolerableQueueTime",
@@ -17941,7 +17941,7 @@
         },
         {
           "disabled": false,
-          "document": "用户appid\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>用户appid</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "125111081",
           "member": "int64",
           "name": "UserAppId",
@@ -17952,7 +17952,7 @@
         },
         {
           "disabled": false,
-          "document": "用户uin\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>用户uin</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1000****4787",
           "member": "string",
           "name": "UserUin",
@@ -17963,7 +17963,7 @@
         },
         {
           "disabled": false,
-          "document": "SessionResourceTemplate\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>SessionResourceTemplate</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "SessionResourceTemplate",
           "name": "SessionResourceTemplate",
@@ -17974,7 +17974,7 @@
         },
         {
           "disabled": false,
-          "document": "自动授权开关\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>自动授权开关</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "AutoAuthorization",
@@ -17985,7 +17985,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎版本，支持Native/SuperSQL\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎版本，支持Native/SuperSQL</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "Native",
           "member": "string",
           "name": "EngineGeneration",
@@ -17996,7 +17996,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "SparkSQL",
           "member": "string",
           "name": "EngineTypeDetail",
@@ -18007,7 +18007,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎网络ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎网络ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "Engine-Network-xxx",
           "member": "string",
           "name": "EngineNetworkId",
@@ -18018,7 +18018,7 @@
         },
         {
           "disabled": false,
-          "document": "标准引擎关联的资源组个数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>标准引擎关联的资源组个数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "EngineResourceGroupCount",
@@ -18029,7 +18029,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎当前使用量（Cu）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎当前使用量（Cu）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "EngineResourceUsedCU",
@@ -18040,7 +18040,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎的访问信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎的访问信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AccessInfo",
           "name": "AccessInfos",
@@ -18051,7 +18051,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎所在网络名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>引擎所在网络名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "default-network",
           "member": "string",
           "name": "EngineNetworkName",
@@ -18062,7 +18062,7 @@
         },
         {
           "disabled": false,
-          "document": "是否使用预留池\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否使用预留池</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "string",
           "name": "IsPoolMode",
@@ -18073,7 +18073,7 @@
         },
         {
           "disabled": false,
-          "document": "是否支持AI，false: 不支持；true：支持\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否支持AI，false: 不支持；true：支持</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "IsSupportAI",
@@ -18084,7 +18084,7 @@
         },
         {
           "disabled": false,
-          "document": "网关id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网关id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "dataengine-xxx",
           "member": "string",
           "name": "GatewayId",
@@ -18095,7 +18095,7 @@
         },
         {
           "disabled": false,
-          "document": "网关状态\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网关状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "2",
           "member": "int64",
           "name": "GatewayState",
@@ -18106,7 +18106,7 @@
         },
         {
           "disabled": false,
-          "document": "是否能执行AI任务\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否能执行AI任务</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "IsAIGateway",
@@ -18117,7 +18117,7 @@
         },
         {
           "disabled": false,
-          "document": "1:AI引擎，0:非AI引擎\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>1:AI引擎，0:非AI引擎</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "IsAIEngine",
@@ -18128,7 +18128,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎资源弹性伸缩策略",
+          "document": "<p>引擎资源弹性伸缩策略</p>",
           "example": "无",
           "member": "ScheduleElasticityConf",
           "name": "ScheduleElasticityConf",
@@ -18139,7 +18139,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU 信息",
+          "document": "<p>GPU 信息</p>",
           "example": "无",
           "member": "GPUInfo",
           "name": "GPUInfo",
@@ -18150,7 +18150,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU 使用量",
+          "document": "<p>GPU 使用量</p>",
           "example": "1",
           "member": "int64",
           "name": "EngineResourceUsedGPU",
@@ -18161,7 +18161,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU 总规格",
+          "document": "<p>GPU 总规格</p>",
           "example": "1",
           "member": "int64",
           "name": "GPUTotalSize",
@@ -18172,7 +18172,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU 机型",
+          "document": "<p>GPU 机型</p>",
           "example": "sv",
           "member": "string",
           "name": "InstanceModel",
@@ -18183,7 +18183,7 @@
         },
         {
           "disabled": false,
-          "document": "节点数量",
+          "document": "<p>节点数量</p>",
           "example": "1",
           "member": "int64",
           "name": "NodeNum",
@@ -18194,7 +18194,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎规格，包含负载弹性或分时弹性",
+          "document": "<p>引擎规格，包含负载弹性或分时弹性</p>",
           "example": "16",
           "member": "uint64",
           "name": "SizeWithElastic",
@@ -18205,13 +18205,35 @@
         },
         {
           "disabled": false,
-          "document": "最大弹性值，包含负载弹性或分时弹性",
+          "document": "<p>最大弹性值，包含负载弹性或分时弹性</p>",
           "example": "16",
           "member": "uint64",
           "name": "MaxElasticSize",
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>",
+          "example": "2",
+          "member": "int64",
+          "name": "EngineTenantType",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否支持多租</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SupportTccMultiTenant",
+          "output_required": true,
+          "required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -19122,7 +19144,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据源数字Id",
+          "document": "<p>数据源数字Id</p>",
           "example": "42",
           "member": "int64",
           "name": "Id",
@@ -19133,7 +19155,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源字符串Id",
+          "document": "<p>数据源字符串Id</p>",
           "example": "datasource-xxx",
           "member": "string",
           "name": "DatasourceConnectionId",
@@ -19144,7 +19166,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源名称",
+          "document": "<p>数据源名称</p>",
           "example": "DataLakeCatalog",
           "member": "string",
           "name": "DatasourceConnectionName",
@@ -19155,7 +19177,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源描述",
+          "document": "<p>数据源描述</p>",
           "example": "测试数据源",
           "member": "string",
           "name": "DatasourceConnectionDesc",
@@ -19166,7 +19188,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs",
+          "document": "<p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>",
           "example": "DataLakeCatalog",
           "member": "string",
           "name": "DatasourceConnectionType",
@@ -19177,7 +19199,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源属性\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据源属性</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DatasourceConnectionConfig",
           "name": "DatasourceConnectionConfig",
@@ -19188,7 +19210,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）",
+          "document": "<p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>",
           "example": "0",
           "member": "int64",
           "name": "State",
@@ -19199,7 +19221,7 @@
         },
         {
           "disabled": false,
-          "document": "地域",
+          "document": "<p>地域</p>",
           "example": "ap-beijjing",
           "member": "string",
           "name": "Region",
@@ -19210,7 +19232,7 @@
         },
         {
           "disabled": false,
-          "document": "用户AppId",
+          "document": "<p>用户AppId</p>",
           "example": "123xxx789",
           "member": "string",
           "name": "AppId",
@@ -19221,7 +19243,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源创建时间",
+          "document": "<p>数据源创建时间</p>",
           "example": "1734570843",
           "member": "string",
           "name": "CreateTime",
@@ -19232,7 +19254,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源最近一次更新时间",
+          "document": "<p>数据源最近一次更新时间</p>",
           "example": "1734570843",
           "member": "string",
           "name": "UpdateTime",
@@ -19243,7 +19265,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源同步失败原因",
+          "document": "<p>数据源同步失败原因</p>",
           "example": "success",
           "member": "string",
           "name": "Message",
@@ -19254,7 +19276,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源绑定的计算引擎信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据源绑定的计算引擎信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "DataEngineInfo",
           "name": "DataEngines",
@@ -19265,7 +19287,7 @@
         },
         {
           "disabled": false,
-          "document": "创建人",
+          "document": "<p>创建人</p>",
           "example": "user",
           "member": "string",
           "name": "UserAlias",
@@ -19276,7 +19298,7 @@
         },
         {
           "disabled": false,
-          "document": "网络配置列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网络配置列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "NetworkConnection",
           "name": "NetworkConnectionSet",
@@ -19287,7 +19309,7 @@
         },
         {
           "disabled": false,
-          "document": "连通性状态：0（未测试，默认）、1（正常）、2（失败）",
+          "document": "<p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>",
           "example": "0",
           "member": "uint64",
           "name": "ConnectivityState",
@@ -19298,7 +19320,7 @@
         },
         {
           "disabled": false,
-          "document": "连通性测试提示信息",
+          "document": "<p>连通性测试提示信息</p>",
           "example": "测试成功",
           "member": "string",
           "name": "ConnectivityTips",
@@ -19309,7 +19331,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义参数",
+          "document": "<p>自定义参数</p>",
           "example": "无",
           "member": "CustomConfig",
           "name": "CustomConfig",
@@ -19320,11 +19342,33 @@
         },
         {
           "disabled": false,
-          "document": "是否允许回退",
+          "document": "<p>是否允许回退</p>",
           "example": "true",
           "member": "bool",
           "name": "AllowRollback",
           "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>",
+          "example": "2",
+          "member": "int64",
+          "name": "CatalogTenantType",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否支持多租</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SupportTccMultiTenant",
+          "output_required": true,
           "required": false,
           "type": "bool",
           "value_allowed_null": false

@@ -1190,6 +1190,20 @@
       "output": "DescribeAIAgentCredentialLocationListResponse",
       "status": "online"
     },
+    "DescribeAIAgentHostList": {
+      "document": "获取 AI Agent 主机列表，含主机标识、主机基础信息（机器类型、公网/内网 IP、标签、云主机唯一标识和地域）、主机上的 Agent 列表（名称/模型）、元数据风险、识别时间与识别方式、沙箱信息（插件状态、各模块规则生效状态/规则数/未处理告警数）、技能扫描未处理告警数与付费版本。筛选支持：InstanceID/InstanceId（精确）、InstanceName（模糊，按资产名搜索）、AgentName（精确，多值 OR）、Quuid（云主机唯一标识，多值 OR）、MachineType（机器类型，多值 OR）、Region（地域，精确）、TagList（资产标签名，多值 OR；出参为 TagItems 结构化标签列表）、PayStatus（付费版本，多值 OR，可选值与出参枚举一致：BASIC/PRO/ULTIMATE/CHEAP_PRO）；多维筛选之间为 AND",
+      "input": "DescribeAIAgentHostListRequest",
+      "name": "获取 AI Agent 主机列表",
+      "output": "DescribeAIAgentHostListResponse",
+      "status": "online"
+    },
+    "DescribeAIAgentOverview": {
+      "document": "获取 AI Agent 概览统计数据，含 AI Agent 资产统计、沙箱模块规则开启/生效覆盖与告警统计、技能扫描告警统计、资产凭据统计",
+      "input": "DescribeAIAgentOverviewRequest",
+      "name": "获取 AI Agent 概览统计数据",
+      "output": "DescribeAIAgentOverviewResponse",
+      "status": "online"
+    },
     "DescribeAIAgentSkillList": {
       "document": "获取 AI Agent skill 列表",
       "input": "DescribeAIAgentSkillListRequest",
@@ -5545,6 +5559,42 @@
     "serviceShortName": "csip"
   },
   "objects": {
+    "AIAgentAgentInfo": {
+      "document": "主机上的单个 AI Agent 信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>",
+          "example": "OpenClaw",
+          "member": "string",
+          "name": "AgentName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 使用的模型列表</p>",
+          "example": "[\"deepseek-v3\"]",
+          "member": "string",
+          "name": "AgentModel",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该 Agent 的发现时间（首次识别时间）</p>",
+          "example": "2026-05-12T16:49:59Z",
+          "member": "datetime_iso",
+          "name": "IdentityTimeFirst",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIAgentAsset": {
       "document": "Ai Agent 资产信息列表项",
       "members": [
@@ -5853,6 +5903,284 @@
       ],
       "usage": "out"
     },
+    "AIAgentHost": {
+      "document": "AI Agent 主机信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>主机 UUID</p>",
+          "example": "e10adc39-9ba3-4b2a-8f6c-0a1b2c3d4e5f",
+          "member": "string",
+          "name": "UUID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例 ID</p>",
+          "example": "ins-7xdsd8tg",
+          "member": "string",
+          "name": "InstanceID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例名称</p>",
+          "example": "web-server-01",
+          "member": "string",
+          "name": "InstanceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该主机上的 AI Agent 列表</p>",
+          "example": "无",
+          "member": "AIAgentAgentInfo",
+          "name": "AgentList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>",
+          "example": "[\"AK_TMP\"]",
+          "member": "string",
+          "name": "MetadataRiskList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次识别时间</p>",
+          "example": "2026-05-12T16:49:59Z",
+          "member": "datetime_iso",
+          "name": "IdentityTimeFirst",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近识别时间</p>",
+          "example": "2026-05-20T10:00:00Z",
+          "member": "datetime_iso",
+          "name": "IdentityTimeLast",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>",
+          "example": "ASSET",
+          "member": "string",
+          "name": "IdentityMethod",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>",
+          "example": "无",
+          "member": "AIAgentHostSandbox",
+          "name": "SandboxStat",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该主机的技能扫描统计</p>",
+          "example": "无",
+          "member": "SkillHostStat",
+          "name": "SkillStat",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>",
+          "example": "PRO",
+          "member": "string",
+          "name": "PayStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>",
+          "example": "无",
+          "member": "AIAgentMachineInfo",
+          "name": "MachineInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AIAgentHostSandbox": {
+      "document": "主机沙箱信息：插件状态为主机级，ModuleStat 为各沙箱模块统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>",
+          "example": "INSTALLED",
+          "member": "string",
+          "name": "TrafficPluginInstallStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>流量沙箱插件最近活跃时间</p>",
+          "example": "2026-11-10T08:00:00Z",
+          "member": "datetime_iso",
+          "name": "TrafficPluginActivityTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>",
+          "example": "SUCCESS",
+          "member": "string",
+          "name": "TrafficPluginStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>",
+          "example": "安装成功",
+          "member": "string",
+          "name": "TrafficPluginMessage",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>",
+          "example": "INSTALLED",
+          "member": "string",
+          "name": "CommandPluginInstallStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "AutoHookEnable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>",
+          "example": "无",
+          "member": "SandboxHostStat",
+          "name": "ModuleStat",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AIAgentMachineInfo": {
+      "document": "主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>",
+          "example": "CVM",
+          "member": "string",
+          "name": "MachineType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>",
+          "example": "OFFLINE",
+          "member": "string",
+          "name": "AgentStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网 IP</p>",
+          "example": "203.0.113.10",
+          "member": "string",
+          "name": "WanIP",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网 IP</p>",
+          "example": "10.0.0.12",
+          "member": "string",
+          "name": "PrivateIP",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>",
+          "example": "无",
+          "member": "MiniTagItem",
+          "name": "TagItems",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云主机唯一标识</p>",
+          "example": "5a3f2b8c-1d4e-4f6a-9b2c-0d8e7f6a5b4c",
+          "member": "string",
+          "name": "Quuid",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域数字 ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "RegionId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIAgentSkillInfo": {
       "document": "AI Agent 的 skill 详情",
       "members": [
@@ -5902,6 +6230,32 @@
         }
       ],
       "usage": "both"
+    },
+    "AIAgentStat": {
+      "document": "AI Agent 资产统计项（按主机资产 AgentName 分组）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 名称</p>",
+          "example": "OpenClaw",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该 AgentName 下的主机资产数</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "Count",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "AIAnalysisSession": {
       "document": "AI安全助手会话信息",
@@ -33383,6 +33737,32 @@
       ],
       "usage": "out"
     },
+    "CredStat": {
+      "document": "资产凭据统计（按凭据指纹去重的凭据组数）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>未托管的凭据组数（按凭据指纹去重）</p>",
+          "example": "6",
+          "member": "int64",
+          "name": "LocalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已托管的凭据组数（按凭据指纹去重）</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "EscrowCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "CredentialEffectScope": {
       "document": "生效机器范围，用于指定凭证在哪些机器上生效",
       "members": [
@@ -36677,6 +37057,129 @@
           "name": "TotalCount",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIAgentHostListRequest": {
+      "document": "DescribeAIAgentHostList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-90*************0\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>筛选器</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filter",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIAgentHostListResponse": {
+      "document": "DescribeAIAgentHostList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 主机列表</p>",
+          "example": "无",
+          "member": "AIAgentHost",
+          "name": "HostList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机总数</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIAgentOverviewRequest": {
+      "document": "DescribeAIAgentOverview请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-90*************0\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAIAgentOverviewResponse": {
+      "document": "DescribeAIAgentOverview返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>",
+          "example": "无",
+          "member": "AIAgentStat",
+          "name": "AIAgentStat",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>",
+          "example": "无",
+          "member": "SandboxStat",
+          "name": "SandboxStat",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>技能扫描统计</p>",
+          "example": "无",
+          "member": "SkillScanStat",
+          "name": "SkillScanStat",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产凭据统计（按凭据指纹去重的凭据组数）</p>",
+          "example": "无",
+          "member": "CredStat",
+          "name": "CredStat",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -109821,6 +110324,128 @@
       ],
       "usage": "out"
     },
+    "SandboxHostStat": {
+      "document": "主机列表中单台主机的沙箱模块统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>",
+          "example": "ACL",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>",
+          "example": "ON",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>覆盖该主机的主机规则数（未删除，含已关闭）</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "RuleCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该主机的未处理告警数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AlertCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "SandboxStat": {
+      "document": "概览页沙箱模块统计（资产口径仅主机）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>",
+          "example": "ACL",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已开启规则数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "RuleEnabledCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则总数，即未删除的自定义规则数</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "RuleCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>",
+          "example": "8",
+          "member": "int64",
+          "name": "AssetEnabledCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产总数，即 AI Agent 主机数</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "AssetCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>未处理告警数</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "AlertCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>今日新增告警数，按告警首次产生时间统计</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AlertNewCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "ScanBaselineAssetItemListRequest": {
       "document": "ScanBaselineAssetItemList请求参数结构体",
       "members": [
@@ -111704,6 +112329,22 @@
       ],
       "usage": "out"
     },
+    "SkillHostStat": {
+      "document": "主机列表中单台主机的技能扫描统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>该主机的技能扫描未处理告警数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "AlertCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "SkillRuleCatalogItem": {
       "document": "融合规则目录项",
       "members": [
@@ -112179,6 +112820,42 @@
           "name": "Description",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "SkillScanStat": {
+      "document": "技能扫描统计（租户维度）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>技能扫描未处理告警数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "AlertCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>今日新增告警数，按告警首次产生时间统计</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AlertNewCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AI Agent 主机总数</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "AssetCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

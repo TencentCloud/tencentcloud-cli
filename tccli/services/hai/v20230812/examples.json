@@ -216,6 +216,14 @@
         "title": "销毁hai实例"
       }
     ],
+    "UpdateInferServiceRenewFlag": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: hai.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateInferServiceRenewFlag\n<公共请求参数>\n\n{\n    \"ServiceId\": \"svc-6cd003da-d24d-487c-92dc-d31d0b8bc43a6cd003da-d24d-487c-92dc-d31d0b8bc43a\",\n    \"RenewFlag\": \"NOTIFY_AND_AUTO_RENEW\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6cd003da-d24d-487c-92dc-d31d0b8bc43a\"\n    }\n}",
+        "title": "UpdateInferServiceRenewFlag"
+      }
+    ],
     "UpdateServiceConfigs": [
       {
         "document": "",

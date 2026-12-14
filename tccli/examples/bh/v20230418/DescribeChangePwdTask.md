@@ -34,7 +34,7 @@ Output:
                 "NotifyEmails": [
                     "273****00@qq.com"
                 ],
-                "FilePassword": "bL69j2RbFoJyOD0UBIpygB3Gv22pM7nIsKlV9ff0LpM=",
+                "FilePassword": "bL69j2Rb*********************7nIsKlV9ff0LpM=",
                 "Type": 4,
                 "Period": 0,
                 "FirstTime": "2020-12-20T19:51:23+08:00",

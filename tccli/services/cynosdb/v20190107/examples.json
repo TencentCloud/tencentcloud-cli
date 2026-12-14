@@ -1608,6 +1608,14 @@
         "title": "ModifyResourcePackagesDeductionPriority"
       }
     ],
+    "ModifySSL": [
+      {
+        "document": "ModifySSL",
+        "input": "POST / HTTP/1.1\nHost: cynosdb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySSL\n<公共请求参数>\n\n{\n    \"ClusterId\": \"cynosdbmysql-or36zk9b\",\n    \"InstanceId\": \"cynosdbmysql-ins-94jnwnkq\",\n    \"CertType\": \"custom\",\n    \"CertId\": \"bcLI2t1W\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": 11375,\n        \"RequestId\": \"38d90ad1-bc94-493c-ac7f-34c5938c35c4\"\n    }\n}",
+        "title": "ModifySSL"
+      }
+    ],
     "ModifyServerlessStrategy": [
       {
         "document": "修改serverless策略",

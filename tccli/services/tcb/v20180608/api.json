@@ -3233,6 +3233,15 @@
           "name": "ServiceNameList",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同时过滤多种类型资源</p>",
+          "example": "[\"statis-hosting\"]",
+          "member": "string",
+          "name": "DeployTypes",
+          "required": false,
+          "type": "list"
         }
       ],
       "usage": "in"

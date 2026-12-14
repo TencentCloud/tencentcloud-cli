@@ -40,6 +40,22 @@
         "title": "创建构建"
       }
     ],
+    "CreateEnvironment": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEnvironment\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"ProjectId\": \"makers-a******zqqi\",\n    \"Name\": \"staging\",\n    \"Slug\": \"staging\",\n    \"Branches\": [\n        \"release/*\"\n    ],\n    \"AutoDeploy\": true,\n    \"EnvVars\": [\n        {\n            \"Key\": \"API_BASE_URL\",\n            \"Value\": \"https://api.example.com\",\n            \"Comment\": \"接口地址\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Slug\": \"staging\",\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "创建项目环境"
+      }
+    ],
+    "CreateEventSubscriptions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateEventSubscriptions\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"ProjectIds\": [\n        \"makers-a******zqqi\"\n    ],\n    \"EventTypes\": [\n        \"deployment.succeeded\",\n        \"deployment.failed\"\n    ],\n    \"NotificationType\": \"webhook\",\n    \"TargetUrl\": \"https://hooks.example.com/makers\",\n    \"IsActive\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"SubscriptionId\": \"128\",\n        \"WebhookToken\": \"a3f9c2******8e1d\",\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "创建事件订阅"
+      }
+    ],
     "CreateProject": [
       {
         "document": "",
@@ -70,6 +86,22 @@
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\"\n}",
         "output": "{\n    \"Response\": {\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"Status\": \"DELETED\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
         "title": "删除数据库"
+      }
+    ],
+    "DeleteEnvironment": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEnvironment\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"ProjectId\": \"makers-a******zqqi\",\n    \"Slug\": \"staging\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "删除项目环境"
+      }
+    ],
+    "DeleteEventSubscriptions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEventSubscriptions\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"SubscriptionIds\": [\n        \"128\",\n        \"129\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "删除事件订阅"
       }
     ],
     "DeleteProject": [
@@ -208,6 +240,14 @@
         "title": "查询环境列表"
       }
     ],
+    "DescribeEventSubscriptions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEventSubscriptions\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"PageNumber\": 1,\n    \"PageSize\": 20,\n    \"NotificationType\": \"webhook\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"SubscriptionList\": [\n            {\n                \"SubscriptionId\": \"128\",\n                \"ZoneId\": \"zone-3******04hz8\",\n                \"ProjectIds\": [\n                    \"makers-a******zqqi\"\n                ],\n                \"EventTypes\": [\n                    \"deployment.succeeded\",\n                    \"deployment.failed\"\n                ],\n                \"NotificationType\": \"webhook\",\n                \"TargetUrl\": \"https://hooks.example.com/makers\",\n                \"IsActive\": true,\n                \"CreatedAt\": \"2026-12-08T06:30:00.000Z\",\n                \"UpdatedAt\": \"2026-12-08T06:30:00.000Z\"\n            }\n        ],\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "查询事件订阅列表"
+      }
+    ],
     "DescribeProjectDatabases": [
       {
         "document": "按绑定时间降序返回数据库，不含已删除的库。",
@@ -286,6 +326,22 @@
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDatabaseBinding\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\",\n    \"ProjectId\": \"makers-cs*****dc\",\n    \"Alias\": \"APP_PG\"\n}",
         "output": "{\n    \"Response\": {\n        \"BindingId\": \"pgbind-vi*****4k\",\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"ProjectId\": \"makers-cs*****dc\",\n        \"Alias\": \"APP_PG\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
         "title": "修改绑定别名"
+      }
+    ],
+    "ModifyEnvironment": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEnvironment\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"ProjectId\": \"makers-a******zqqi\",\n    \"Slug\": \"staging\",\n    \"Name\": \"staging-v2\",\n    \"Branches\": [\n        \"release/*\",\n        \"hotfix/*\"\n    ],\n    \"AutoDeploy\": false,\n    \"EnvVars\": [\n        {\n            \"Id\": 1024,\n            \"Key\": \"API_BASE_URL\",\n            \"Value\": \"https://api-v2.example.com\",\n            \"Comment\": \"接口地址\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "修改项目环境"
+      }
+    ],
+    "ModifyEventSubscriptions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEventSubscriptions\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"SubscriptionId\": \"128\",\n    \"EventTypes\": [\n        \"deployment.succeeded\",\n        \"deployment.failed\",\n        \"deployment.promoted\"\n    ],\n    \"TargetUrl\": \"https://hooks.example.com/makers-v2\",\n    \"IsActive\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"SubscriptionId\": \"128\",\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
+        "title": "修改事件订阅"
       }
     ],
     "ModifyProject": [

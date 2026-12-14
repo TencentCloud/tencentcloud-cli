@@ -1386,6 +1386,13 @@
       "output": "ModifyResourcePackagesDeductionPriorityResponse",
       "status": "online"
     },
+    "ModifySSL": {
+      "document": "更换SSL证书",
+      "input": "ModifySSLRequest",
+      "name": "更换SSL证书",
+      "output": "ModifySSLResponse",
+      "status": "online"
+    },
     "ModifyServerlessStrategy": {
       "document": "修改serverless策略",
       "input": "ModifyServerlessStrategyRequest",
@@ -28448,6 +28455,70 @@
     "ModifyResourcePackagesDeductionPriorityResponse": {
       "document": "ModifyResourcePackagesDeductionPriority返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySSLRequest": {
+      "document": "ModifySSL请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群ID</p>",
+          "example": "cynosdbmysql-or36zk9b",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "cynosdbmysql-ins-94jnwnkq",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书类型</p><p>枚举值：</p><ul><li>platform： 云端证书</li><li>custom： 自定义证书</li></ul>",
+          "example": "custom",
+          "member": "string",
+          "name": "CertType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书ID，CertType=custom 时必传</p>",
+          "example": "bcLI2t1W",
+          "member": "string",
+          "name": "CertId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySSLResponse": {
+      "document": "ModifySSL返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务id</p>",
+          "example": "11375",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

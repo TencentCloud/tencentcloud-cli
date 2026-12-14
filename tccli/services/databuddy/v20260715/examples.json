@@ -3,8 +3,8 @@
     "AddConsoleUsers": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddConsoleUsers\n<公共请求参数>\n\n{\n    \"UserUins\": [\n        \"700002692363\"\n    ],\n    \"RoleIds\": [\n        \"2002\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"5412bd73-9874-44be-955a-077d92a4f94a\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddConsoleUsers\n<公共请求参数>\n\n{\n    \"RoleIds\": [\n        \"2001\"\n    ],\n    \"UserNames\": [\n        \"coo*****@tencent.com\"\n    ],\n    \"CamRoleId\": \"461************5406\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"3973283a-8bdb-4d5f-a375-c0f9b1fb14bb\"\n    }\n}",
         "title": "示例1"
       }
     ],

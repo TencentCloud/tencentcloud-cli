@@ -1097,6 +1097,95 @@
       ],
       "usage": "both"
     },
+    "CapabilityBlock": {
+      "document": "能力介绍的内容块，按 Type 取用对应字段：text 用 Text；image 用 URL/Alt；video 用 URL/Poster/Alt/DurationSeconds",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>块类型：text / image / video，其他取值拒绝</p>",
+          "example": "text",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文字块正文；Type=text 时必填，最多 2000 字符，不得携带 URL/Poster</p>",
+          "example": "文字介绍",
+          "member": "string",
+          "name": "Text",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Url</p>",
+          "example": "http://show.com",
+          "member": "string",
+          "name": "Url",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片替代文本 / 视频标题，最多 120 字符</p>",
+          "example": "标题",
+          "member": "string",
+          "name": "Alt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频封面；Type=video 时 URL 与 Poster 至少一个，只有 Poster 表示仅封面预览</p>",
+          "example": "封面",
+          "member": "string",
+          "name": "Poster",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频时长（秒），仅展示用，0 表示未知，不能为负</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "DurationSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CapabilityIntro": {
+      "document": "Agent 的能力介绍，有序块数组；未配置时不返回该字段，客户端回退 Agent 的 Description",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>",
+          "example": "无",
+          "member": "CapabilityBlock",
+          "name": "Blocks",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ChatEndpoint": {
       "document": "聊天接入点。EndpointType 现在就引入枚举：当前仅返回一个 PUBLIC 元素，将来新增私网端点与 VPC 属性为纯增量。",
       "members": [
@@ -1756,7 +1845,7 @@
         {
           "disabled": false,
           "document": "<p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>",
-          "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
+          "example": "{\"version\": \"2.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
           "required": false,
@@ -1788,6 +1877,15 @@
           "name": "MemoryEnabled",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>",
+          "example": "无",
+          "member": "CapabilityIntro",
+          "name": "CapabilityIntro",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -7380,7 +7478,7 @@
         {
           "disabled": false,
           "document": "<p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>",
-          "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
+          "example": "{\"version\": \"2.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
           "required": false,
@@ -7491,7 +7589,7 @@
         {
           "disabled": false,
           "document": "<p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>",
-          "example": "{\"version\": \"1.0\", \"entry\": \"main\"}",
+          "example": "{\"version\": \"2.0\", \"entry\": \"main\"}",
           "member": "string",
           "name": "Manifest",
           "output_required": false,
@@ -8276,7 +8374,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）",
+          "document": "<p>技能来源：builtin、custom</p>",
           "example": "authorized",
           "member": "string",
           "name": "Source",
@@ -8375,7 +8473,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）",
+          "document": "<p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>",
           "example": "2026-08-11T09:23:10Z",
           "member": "string",
           "name": "CreateTime",
@@ -8386,10 +8484,32 @@
         },
         {
           "disabled": false,
-          "document": "更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）",
+          "document": "<p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>",
           "example": "2026-09-15T06:51:26Z",
           "member": "string",
           "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启停状态：enabled、disabled</p>",
+          "example": "ENABLED",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>",
+          "example": "CHECKING",
+          "member": "string",
+          "name": "ScanStatus",
           "output_required": false,
           "required": false,
           "type": "string",

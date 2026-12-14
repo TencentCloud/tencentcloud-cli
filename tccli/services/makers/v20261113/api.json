@@ -35,6 +35,20 @@
       "output": "CreateDeploymentResponse",
       "status": "online"
     },
+    "CreateEnvironment": {
+      "document": "为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。",
+      "input": "CreateEnvironmentRequest",
+      "name": "创建项目环境",
+      "output": "CreateEnvironmentResponse",
+      "status": "online"
+    },
+    "CreateEventSubscriptions": {
+      "document": "在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。",
+      "input": "CreateEventSubscriptionsRequest",
+      "name": "创建事件订阅",
+      "output": "CreateEventSubscriptionsResponse",
+      "status": "online"
+    },
     "CreateProject": {
       "document": "创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。",
       "input": "CreateProjectRequest",
@@ -61,6 +75,20 @@
       "input": "DeleteDatabaseRequest",
       "name": "删除数据库",
       "output": "DeleteDatabaseResponse",
+      "status": "online"
+    },
+    "DeleteEnvironment": {
+      "document": "删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。",
+      "input": "DeleteEnvironmentRequest",
+      "name": "删除项目环境",
+      "output": "DeleteEnvironmentResponse",
+      "status": "online"
+    },
+    "DeleteEventSubscriptions": {
+      "document": "批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。",
+      "input": "DeleteEventSubscriptionsRequest",
+      "name": "删除事件订阅",
+      "output": "DeleteEventSubscriptionsResponse",
       "status": "online"
     },
     "DeleteProject": {
@@ -182,6 +210,13 @@
       "output": "DescribeEnvironmentsResponse",
       "status": "online"
     },
+    "DescribeEventSubscriptions": {
+      "document": "分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。",
+      "input": "DescribeEventSubscriptionsRequest",
+      "name": "查询事件订阅列表",
+      "output": "DescribeEventSubscriptionsResponse",
+      "status": "online"
+    },
     "DescribeProjectDatabases": {
       "document": "列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。",
       "input": "DescribeProjectDatabasesRequest",
@@ -250,6 +285,20 @@
       "input": "ModifyDatabaseBindingRequest",
       "name": "修改数据库绑定",
       "output": "ModifyDatabaseBindingResponse",
+      "status": "online"
+    },
+    "ModifyEnvironment": {
+      "document": "修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。",
+      "input": "ModifyEnvironmentRequest",
+      "name": "修改项目环境",
+      "output": "ModifyEnvironmentResponse",
+      "status": "online"
+    },
+    "ModifyEventSubscriptions": {
+      "document": "修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。",
+      "input": "ModifyEventSubscriptionsRequest",
+      "name": "修改事件订阅",
+      "output": "ModifyEventSubscriptionsResponse",
       "status": "online"
     },
     "ModifyProject": {
@@ -1767,6 +1816,198 @@
       ],
       "type": "object"
     },
+    "CreateEnvironmentRequest": {
+      "document": "CreateEnvironment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境名称，2~32 个字符</p>",
+          "example": "staging",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>",
+          "example": "staging",
+          "member": "string",
+          "name": "Slug",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>",
+          "example": "[\"release/*\"]",
+          "member": "string",
+          "name": "Branches",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>推送关联分支时是否自动部署，默认 false</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AutoDeploy",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境专属环境变量，创建后作用域固定为当前环境</p>",
+          "example": "无",
+          "member": "EnvironmentVariableInput",
+          "name": "EnvVars",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateEnvironmentResponse": {
+      "document": "CreateEnvironment返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建成功的环境标识</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "staging",
+          "member": "string",
+          "name": "Slug",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateEventSubscriptionsRequest": {
+      "document": "CreateEventSubscriptions请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>",
+          "example": "[\"deployment.succeeded\",\"deployment.failed\"]",
+          "member": "string",
+          "name": "EventTypes",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>",
+          "example": "webhook",
+          "member": "string",
+          "name": "NotificationType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>",
+          "example": "[\"makers-a******zqqi\"]",
+          "member": "string",
+          "name": "ProjectIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>",
+          "example": "https://hooks.example.com/makers",
+          "member": "string",
+          "name": "TargetUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>",
+          "example": "a3f9c2******8e1d",
+          "member": "string",
+          "name": "WebhookToken",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用订阅，默认 true</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsActive",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateEventSubscriptionsResponse": {
+      "document": "CreateEventSubscriptions返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>订阅 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "128",
+          "member": "string",
+          "name": "SubscriptionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "a3f9c2******8e1d",
+          "member": "string",
+          "name": "WebhookToken",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateProjectRequest": {
       "document": "CreateProject请求参数结构体",
       "members": [
@@ -2517,6 +2758,87 @@
           "type": "string",
           "value_allowed_null": true
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEnvironmentRequest": {
+      "document": "DeleteEnvironment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要删除的环境标识（不区分大小写）</p>",
+          "example": "staging",
+          "member": "string",
+          "name": "Slug",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEnvironmentResponse": {
+      "document": "DeleteEnvironment返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEventSubscriptionsRequest": {
+      "document": "DeleteEventSubscriptions请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>",
+          "example": "[\"128\",\"129\"]",
+          "member": "string",
+          "name": "SubscriptionIds",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEventSubscriptionsResponse": {
+      "document": "DeleteEventSubscriptions返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -4097,6 +4419,107 @@
       ],
       "type": "object"
     },
+    "DescribeEventSubscriptionsRequest": {
+      "document": "DescribeEventSubscriptions请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页码，从 1 开始</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页条数，取值 1~100</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "PageSize",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>",
+          "example": "deployment.succeeded",
+          "member": "string",
+          "name": "EventType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>",
+          "example": "webhook",
+          "member": "string",
+          "name": "NotificationType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按启用状态筛选</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsActive",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeEventSubscriptionsResponse": {
+      "document": "DescribeEventSubscriptions返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>符合条件的订阅总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "EventSubscription",
+          "name": "SubscriptionList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectDatabasesRequest": {
       "document": "DescribeProjectDatabases请求参数结构体",
       "members": [
@@ -5041,6 +5464,144 @@
       ],
       "usage": "out"
     },
+    "EnvironmentVariableInput": {
+      "document": "环境专属环境变量",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>",
+          "example": "1024",
+          "member": "int64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量名，最长 255 个字符，同一请求内不可重复</p>",
+          "example": "API_BASE_URL",
+          "member": "string",
+          "name": "Key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量值，最长 1000 个字符</p>",
+          "example": "https://api.example.com",
+          "member": "string",
+          "name": "Value",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备注，最长 255 个字符</p>",
+          "example": "接口地址",
+          "member": "string",
+          "name": "Comment",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "EventSubscription": {
+      "document": "事件订阅详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>订阅 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "128",
+          "member": "string",
+          "name": "SubscriptionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>站点 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"makers-a******zqqi\"]",
+          "member": "string",
+          "name": "ProjectIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的事件类型列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"deployment.succeeded\",\"deployment.failed\"]",
+          "member": "string",
+          "name": "EventTypes",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "webhook",
+          "member": "string",
+          "name": "NotificationType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 推送地址；非 webhook 方式为 null</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "https://hooks.example.com/makers",
+          "member": "string",
+          "name": "TargetUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "IsActive",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间，ISO 8601 格式（UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-08T06:30:00.000Z",
+          "member": "string",
+          "name": "CreatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间，ISO 8601 格式（UTC）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-12-08T06:30:00.000Z",
+          "member": "string",
+          "name": "UpdatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "ExecuteDatabaseStatementRequest": {
       "document": "ExecuteDatabaseStatement请求参数结构体",
       "members": [
@@ -5461,6 +6022,178 @@
           "example": "APP_PG",
           "member": "string",
           "name": "Alias",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyEnvironmentRequest": {
+      "document": "ModifyEnvironment请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>",
+          "example": "makers-a******zqqi",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>",
+          "example": "staging",
+          "member": "string",
+          "name": "Slug",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境名称，2~32 个字符；内置环境不允许修改</p>",
+          "example": "staging-v2",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>",
+          "example": "[\"release/*\",\"hotfix/*\"]",
+          "member": "string",
+          "name": "Branches",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>推送关联分支时是否自动部署；对 Production 环境不生效</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "AutoDeploy",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>",
+          "example": "无",
+          "member": "EnvironmentVariableInput",
+          "name": "EnvVars",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyEnvironmentResponse": {
+      "document": "ModifyEnvironment返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyEventSubscriptionsRequest": {
+      "document": "ModifyEventSubscriptions请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Makers 站点 ID</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>",
+          "example": "128",
+          "member": "string",
+          "name": "SubscriptionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>",
+          "example": "[\"makers-a******zqqi\"]",
+          "member": "string",
+          "name": "ProjectIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>",
+          "example": "[\"deployment.succeeded\",\"deployment.failed\",\"deployment.promoted\"]",
+          "member": "string",
+          "name": "EventTypes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>",
+          "example": "https://hooks.example.com/makers-v2",
+          "member": "string",
+          "name": "TargetUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>",
+          "example": "b7e1d4******2c9a",
+          "member": "string",
+          "name": "WebhookToken",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用订阅；不传则保持不变</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsActive",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyEventSubscriptionsResponse": {
+      "document": "ModifyEventSubscriptions返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>被修改的订阅 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "128",
+          "member": "string",
+          "name": "SubscriptionId",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true

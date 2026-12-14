@@ -6,30 +6,39 @@ Input:
 
 ```
 tccli bh SearchFileBySid --cli-unfold-argument  \
-    --FileName 1.txt \
-    --Offset 1 \
-    --Sid bh-test-sid-1a2b3c \
-    --Limit 5 \
-    --AuditLog True
+    --Sid d051b95b-aad7-45d8-9130-8aaa5c7f8293 \
+    --AuditLog True \
+    --Limit 20 \
+    --Offset 0
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "TotalCount": 10,
-        "RequestId": "b8ebf0b3-ecf5-49bf-9f9d-86341c4072f1",
         "SearchFileBySidResult": [
             {
-                "Time": "2020-01-02T01:01:01Z",
-                "Method": 1,
-                "Size": 100,
+                "Account": "root",
                 "Action": 1,
+                "DeviceDepartmentId": "1",
+                "DeviceDepartmentName": "腾讯云",
+                "FileCurr": "",
+                "FileNew": "/data/net-6c56i112.sh",
+                "FromIp": "111.206.96.148",
+                "InstanceId": "ins-qyt83lho",
+                "Method": 1,
                 "Protocol": "SFTP",
-                "FileCurr": "/home/1.txt",
-                "FileNew": "/home/2.txt"
+                "Sid": "d051b95b-aad7-45d8-9130-8aaa5c7f8293",
+                "SignValue": "6d7bea2eb24*************************************fde7d9ff0d8ddaae",
+                "Size": 11383,
+                "Time": "2026-12-10T15:57:50.025989533+08:00",
+                "UserDepartmentId": "1",
+                "UserDepartmentName": "腾讯云",
+                "UserName": "testUserName"
             }
-        ]
+        ],
+        "TotalCount": 1,
+        "RequestId": "b17e3d3a-cc58-41ab-b06f-55652734617f"
     }
 }
 ```

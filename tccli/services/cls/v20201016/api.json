@@ -3377,6 +3377,34 @@
       ],
       "usage": "out"
     },
+    "AppendFieldConfigInfo": {
+      "document": "日志附加信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>",
+          "example": "[\"uin\"]",
+          "member": "string",
+          "name": "SourceFields",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>",
+          "example": "无",
+          "member": "CustomField",
+          "name": "CustomFields",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ApplyConfigToMachineGroupRequest": {
       "document": "ApplyConfigToMachineGroup请求参数结构体",
       "members": [
@@ -3650,6 +3678,16 @@
           "name": "UpdateTime",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志附加信息配置</p>",
+          "example": "无",
+          "member": "AppendFieldConfigInfo",
+          "name": "AppendFieldConfig",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -6865,6 +6903,15 @@
           "name": "HasServicesLog",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志附加信息配置</p>",
+          "example": "无",
+          "member": "AppendFieldConfigInfo",
+          "name": "AppendFieldConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -11031,6 +11078,34 @@
       ],
       "usage": "both"
     },
+    "CustomField": {
+      "document": "自定义字段键值对",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>",
+          "example": "env",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CustomKmsInfo": {
       "document": "自定义 KMS 密钥",
       "members": [
@@ -13473,12 +13548,34 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>",
+          "document": "<p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>",
           "example": "1",
           "member": "uint64",
           "name": "DataScope",
           "output_required": false,
           "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>",
+          "example": "1796745600",
+          "member": "uint64",
+          "name": "StartTime",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "EndTime",
+          "output_required": false,
+          "required": false,
           "type": "int",
           "value_allowed_null": false
         }
@@ -24390,6 +24487,15 @@
           "name": "HasServicesLog",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志附加信息配置</p>",
+          "example": "无",
+          "member": "AppendFieldConfigInfo",
+          "name": "AppendFieldConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
