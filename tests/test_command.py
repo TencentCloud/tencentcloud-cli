@@ -726,23 +726,15 @@ def test_D14_create_parser_returns_cliarg_parser():
 
 
 def test_D15_clicommand_call_with_as_alias():
-    """D15: __call__ 时第一个参数是 'as' → 替换为 'autoscaling'（如果该 service 存在）。"""
+    """D15: 'as' 作为命令别名直接映射到 autoscaling ServiceCommand。"""
     cli = CLICommand()
     avail = cli._cli_data.get_available_services()
     if "autoscaling" not in avail:
         pytest.skip("autoscaling service not available")
-    # 模拟 args=["as", "help"]
-    args = ["as", "help"]
-    try:
-        cli(args)
-    except SystemExit:
-        # help 命令通常以 SystemExit 收尾
-        pass
-    except Exception:
-        # 其他异常也允许 —— 我们只验证 'as' 被改写为 'autoscaling'
-        pass
-    # 验证副作用：args[0] 已被替换
-    assert args[0] == "autoscaling"
+    cmap = cli._get_command_map()
+    assert "as" in cmap
+    assert cmap["as"] is cmap["autoscaling"]
+    assert cmap["as"]._service_name == "autoscaling"
 
 
 # ============================================================

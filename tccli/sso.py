@@ -6,6 +6,7 @@ import uuid
 
 import requests
 
+from tccli import debug
 from tccli.utils import Utils
 
 _API_ENDPOINT = "https://cli.cloud.tencent.com"
@@ -31,6 +32,10 @@ def maybe_refresh_credential(profile):
 
         expires_at = cred["expiresAt"]
         if expires_at - now > _CRED_REFRESH_SAFE_DUR:
+            debug.debug_log(
+                "Credential check: type=sso, expires in %ds (threshold=%ds, skip refresh)"
+                % (int(expires_at - now), _CRED_REFRESH_SAFE_DUR)
+            )
             return
 
         sso_info = cred["sso"]
@@ -39,8 +44,16 @@ def maybe_refresh_credential(profile):
         sso_remaining = int(sso_expires - time.time())
         if sso_remaining < _SKEY_REFRESH_SAFE_DUR:
             # sso can't issue a credential with the minimum duration, re-login is required
+            debug.debug_log(
+                "Credential check: type=sso, login session remaining %ds < %ds, re-login required"
+                % (sso_remaining, _SKEY_REFRESH_SAFE_DUR)
+            )
             return
 
+        debug.debug_log(
+            "Credential check: type=sso, expires in %ds <= %ds, refreshing temporary credential..."
+            % (int(expires_at - now), _CRED_REFRESH_SAFE_DUR)
+        )
         saml_resp = gen_saml_response(
             sso_info["token"], "RoleSAML", sso_info["uin"], "", sso_info["roleConfigurationId"],
             sso_info["site"]
@@ -52,6 +65,7 @@ def maybe_refresh_credential(profile):
         cred = assume_role_with_saml(
             saml_resp["SAMLResponse"], principal_arn, role_arn, "ses-%s" % uuid.uuid4(), refresh_dur, site)
         save_credential(cred, sso_info, profile)
+        debug.debug_log("SSO temporary credential refreshed and saved to %s" % cred_path)
 
     except KeyError as e:
         print("failed to refresh credential, your credential file(%s) is corrupted, %s" % (cred_path, e))
@@ -68,7 +82,7 @@ def verify_login_skey(token, site):
         "Site": site,
         "LoginSkey": token,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -93,7 +107,7 @@ def list_accounts_for_access_assignment(token, site):
             "PageNum": page_num,
             "PageSize": page_size,
         }
-        http_response = requests.post(api_endpoint, json=body)
+        http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
         resp = http_response.json()
         if "Error" in resp:
             raise ValueError(http_response.content)
@@ -126,7 +140,7 @@ def list_role_configurations_for_account(uin, token, site):
             "MaxResults": page_size,
             "NextToken": next_token,
         }
-        http_response = requests.post(api_endpoint, json=body)
+        http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
         try:
             resp = http_response.json()
 
@@ -157,7 +171,7 @@ def gen_saml_response(token, login_type, uin, user_id, conf_id, site):
         "UserId": user_id,
         "RoleConfigurationId": conf_id,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -181,7 +195,7 @@ def assume_role_with_saml(saml_assertion, principal_arn, role_arn, role_ses_name
         "RoleSessionName": role_ses_name,
         "DurationSeconds": dur,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -226,7 +240,7 @@ def check_login_state(state):
         "TraceId": str(uuid.uuid4()),
         "State": state,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, fold_poll=True, json=body)
     try:
         return http_response.json()
     except Exception:
