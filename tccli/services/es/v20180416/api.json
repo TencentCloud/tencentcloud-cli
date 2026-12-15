@@ -609,6 +609,13 @@
       "output": "UpdateRequestTargetNodeTypesResponse",
       "status": "online"
     },
+    "UpdateServerlessDi": {
+      "document": "更新serverless数据接入",
+      "input": "UpdateServerlessDiRequest",
+      "name": "更新serverless数据接入",
+      "output": "UpdateServerlessDiResponse",
+      "status": "online"
+    },
     "UpdateServerlessInstance": {
       "document": "更新Serverless索引",
       "input": "UpdateServerlessInstanceRequest",
@@ -7005,12 +7012,28 @@
       ],
       "usage": "out"
     },
+    "DiSinkServerless": {
+      "document": "数据接入serverless目的端",
+      "members": [
+        {
+          "disabled": false,
+          "document": "serverless实例ID",
+          "example": "index-xxxx",
+          "member": "string",
+          "name": "ServerlessId",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "in"
+    },
     "DiSourceCvm": {
       "document": "数据接入cvm数据源",
       "members": [
         {
           "disabled": false,
-          "document": "数据源所属vpc id，创建后不允许修改",
+          "document": "<p>数据源所属vpc id，创建后不允许修改</p>",
           "example": "vpc-xxxxxxxx",
           "member": "string",
           "name": "VpcId",
@@ -7019,8 +7042,8 @@
         },
         {
           "disabled": false,
-          "document": "cvm列表",
-          "example": "[ins-xxxx, ins-xxxx]",
+          "document": "<p>cvm列表</p>",
+          "example": "[\"ins-xxxx\", \"ins-xxxx\"]",
           "member": "string",
           "name": "CvmIds",
           "required": false,
@@ -7028,8 +7051,8 @@
         },
         {
           "disabled": false,
-          "document": "采集路径列表，支持通配符",
-          "example": "[/test, /tmp]",
+          "document": "<p>采集路径列表，支持通配符</p>",
+          "example": "[\"/test\", \"/tmp\"]",
           "member": "string",
           "name": "LogPaths",
           "required": false,
@@ -7043,7 +7066,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据源所属vpc id，创建后不允许修改",
+          "document": "<p>数据源所属vpc id，创建后不允许修改</p>",
           "example": "vpc-xxxx",
           "member": "string",
           "name": "VpcId",
@@ -7052,7 +7075,7 @@
         },
         {
           "disabled": false,
-          "document": "tke实例id，创建后不允许修改",
+          "document": "<p>tke实例id，创建后不允许修改</p>",
           "example": "cls-xxxx",
           "member": "string",
           "name": "TkeId",
@@ -7061,7 +7084,7 @@
         },
         {
           "disabled": false,
-          "document": "tke包含的命名空间",
+          "document": "<p>tke包含的命名空间</p>",
           "example": "[\"default\"]",
           "member": "string",
           "name": "IncludeNamespaces",
@@ -7070,7 +7093,7 @@
         },
         {
           "disabled": false,
-          "document": "tke不包含的命名空间",
+          "document": "<p>tke不包含的命名空间</p>",
           "example": "[\"default\"]",
           "member": "string",
           "name": "ExcludeNamespaces",
@@ -7079,7 +7102,7 @@
         },
         {
           "disabled": false,
-          "document": "tke容器名称",
+          "document": "<p>tke容器名称</p>",
           "example": "tke",
           "member": "string",
           "name": "ContainerName",
@@ -7088,8 +7111,8 @@
         },
         {
           "disabled": false,
-          "document": "tke日志内容过滤",
-          "example": "无使用",
+          "document": "<p>tke日志内容过滤</p>",
+          "example": "\"/data\"",
           "member": "string",
           "name": "LogFilters",
           "required": false,
@@ -7097,7 +7120,7 @@
         },
         {
           "disabled": false,
-          "document": "tke beats配置项",
+          "document": "<p>tke beats配置项</p>",
           "example": "\"\\nprocessors:\\n - decode_json_fields:\\n fields: [\\\"message\\\"]\\n process_array: false\\n max_depth: 1\\n target: \\\"\\\"\\n overwrite_keys: false\\n add_error_key: true\\n - drop_fields:\\n fields: [\\\"field1\\\", \\\"field2\\\"]\\n ignore_missing: false\\n\"",
           "member": "string",
           "name": "ConfigContent",
@@ -7106,8 +7129,8 @@
         },
         {
           "disabled": false,
-          "document": "tke pod标签",
-          "example": "[{\"Key\":\"logCollect\",\"Value\":\"index-fafafaff\"}]",
+          "document": "<p>tke pod标签</p>",
+          "example": "无",
           "member": "DiSourceTkePodLabel",
           "name": "PodLabel",
           "required": false,
@@ -7115,7 +7138,7 @@
         },
         {
           "disabled": false,
-          "document": "/",
+          "document": "<p>/</p>",
           "example": "log",
           "member": "string",
           "name": "InputType",
@@ -7124,7 +7147,7 @@
         },
         {
           "disabled": false,
-          "document": "tke 日志采集路径",
+          "document": "<p>tke 日志采集路径</p>",
           "example": "/var/log/*.log",
           "member": "string",
           "name": "InputPath",
@@ -17732,6 +17755,69 @@
     },
     "UpdateRequestTargetNodeTypesResponse": {
       "document": "UpdateRequestTargetNodeTypes返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateServerlessDiRequest": {
+      "document": "UpdateServerlessDi请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "数据接入id",
+          "example": "sdi-xxxx",
+          "member": "string",
+          "name": "DiId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "变更cvm数据源配置",
+          "example": "无",
+          "member": "DiSourceCvm",
+          "name": "DiSourceCvm",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "变更tke数据源配置",
+          "example": "无",
+          "member": "DiSourceTke",
+          "name": "DiSourceTke",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "目的端serverless",
+          "example": "无",
+          "member": "DiSinkServerless",
+          "name": "DiSinkServerless",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "目的端serverless索引id",
+          "example": "index-xxxxxxxx",
+          "member": "string",
+          "name": "ServerlessId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateServerlessDiResponse": {
+      "document": "UpdateServerlessDi返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

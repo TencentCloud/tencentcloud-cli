@@ -8,8 +8,8 @@ Input:
 tccli waf DeleteIpAccessControlV2 --cli-unfold-argument  \
     --Domain www.qcloudwaf.com \
     --DeleteAll True \
-    --SourceType log \
-    --ActionType 1 \
+    --SourceType batch \
+    --ActionType 42 \
     --RuleIds 55102222 55562222
 ```
 

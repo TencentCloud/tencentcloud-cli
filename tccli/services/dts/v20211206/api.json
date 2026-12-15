@@ -1118,12 +1118,40 @@
       ],
       "usage": "out"
     },
+    "CompareKeyValuePairOpt": {
+      "document": "一致性校验任务额外参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "选项key",
+          "example": "key1",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "选项value",
+          "example": "value1",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CompareObject": {
       "document": "一致性对比对象配置",
       "members": [
         {
           "disabled": false,
-          "document": "对象模式 整实例-all,部分对象-partial",
+          "document": "<p>对象模式 整实例-all,部分对象-partial</p>",
           "example": "all",
           "member": "string",
           "name": "ObjectMode",
@@ -1134,7 +1162,7 @@
         },
         {
           "disabled": false,
-          "document": "对象列表",
+          "document": "<p>对象列表</p>",
           "example": "无",
           "member": "CompareObjectItem",
           "name": "ObjectItems",
@@ -1145,14 +1173,25 @@
         },
         {
           "disabled": false,
-          "document": "高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "index",
+          "document": "<p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"index\"]",
           "member": "string",
           "name": "AdvancedObjects",
           "output_required": true,
           "required": false,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;[\"prefix-1\",\"prefix-2\"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;[\"prefix-1\",\"prefix-2\",\"prefix-3\",\"prefix-4\"]&quot;    //key前缀值，值为array字符串<br>}</p>",
+          "example": "无",
+          "member": "CompareKeyValuePairOpt",
+          "name": "ExtraAttr",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

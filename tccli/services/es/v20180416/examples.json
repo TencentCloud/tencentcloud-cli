@@ -726,6 +726,14 @@
         "title": "更新接收客户端请求的节点类型"
       }
     ],
+    "UpdateServerlessDi": [
+      {
+        "document": "更新serverless数据接入",
+        "input": "POST / HTTP/1.1\nHost: es.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateServerlessDi\n<公共请求参数>\n\n{\n    \"DiId\": \"diid-xx\",\n    \"DiSourceCvm\": {\n        \"VpcId\": \"vpc-xx\",\n        \"CvmIds\": [\n            \"ins-xx\"\n        ],\n        \"LogPaths\": [\n            \"/data\"\n        ]\n    },\n    \"DiSourceTke\": {\n        \"VpcId\": \"vpc-xx\",\n        \"TkeId\": \"tke-xx\"\n    },\n    \"DiSinkServerless\": {\n        \"ServerlessId\": \"index-xx\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"xx-xx-xx\"\n    }\n}",
+        "title": "更新serverless数据接入"
+      }
+    ],
     "UpdateServerlessInstance": [
       {
         "document": "更新索引元数据---- 添加ResourceInUse.IsolatedStatus错误码",

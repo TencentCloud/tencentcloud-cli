@@ -4398,8 +4398,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)",
-          "example": "无",
+          "document": "<p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>",
+          "example": "[\"trackLog\"]",
           "member": "string",
           "name": "Operations",
           "output_required": false,
@@ -4409,7 +4409,7 @@
         },
         {
           "disabled": false,
-          "document": "条件列表",
+          "document": "<p>条件列表</p>",
           "example": "无",
           "member": "ConditionInfo",
           "name": "Conditions",
@@ -6226,7 +6226,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "攻击日志的详情内容",
+          "document": "<p>攻击日志的详情内容</p>",
           "example": "cont",
           "member": "string",
           "name": "Content",
@@ -6236,7 +6236,7 @@
         },
         {
           "disabled": false,
-          "document": "CLS返回内容",
+          "document": "<p>日志文件名称</p>",
           "example": "name",
           "member": "string",
           "name": "FileName",
@@ -6246,7 +6246,7 @@
         },
         {
           "disabled": false,
-          "document": "CLS返回内容",
+          "document": "<p>日志来源</p>",
           "example": "src",
           "member": "string",
           "name": "Source",
@@ -6256,7 +6256,7 @@
         },
         {
           "disabled": false,
-          "document": "CLS返回内容",
+          "document": "<p>日志时间</p>",
           "example": "2023-11-15 19:23:06",
           "member": "datetime",
           "name": "TimeStamp",
@@ -11037,7 +11037,7 @@
         {
           "disabled": false,
           "document": "ip参数列表",
-          "example": "[\"192.16.8.1.1\",\"192.168.2.1\"]",
+          "example": "[\"192.168.1.1\",\"192.168.2.1\"]",
           "member": "string",
           "name": "IpList",
           "required": true,
@@ -11164,7 +11164,7 @@
         {
           "disabled": false,
           "document": "规则匹配策略列表",
-          "example": "[{\"Field\": \"URL\",\"Arg\": \"\",\"CompareFunc\": \"eq\",\"Content\": \"/acl\"}]",
+          "example": "无",
           "member": "Strategy",
           "name": "Strategies",
           "required": true,
@@ -11200,7 +11200,7 @@
         {
           "disabled": false,
           "document": "定时任务配置",
-          "example": "{\"Timed\":[{\"StartDateTime\":1711618518,\"EndDateTime\":1711918518}],\"Cron\":[{\"Day\":12,\"WDay\":2,\"StartTime\":\"12:11\",\"EndTime\":\"21:00\"}],\"TimeTZone\":\"UTC+8\"}",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "required": true,
@@ -11227,7 +11227,7 @@
         {
           "disabled": false,
           "document": "匹配条件的逻辑关系，支持and、or，分别表示多个逻辑匹配条件是与、或的关系",
-          "example": "",
+          "example": "and",
           "member": "string",
           "name": "LogicalOp",
           "required": false,
@@ -12161,7 +12161,7 @@
         {
           "disabled": false,
           "document": "筛选条件",
-          "example": "[{ \t\t\t\"Name\": \"ActionType\", // 执行动作 \t\t\t\"Values\": [\"1\"],      // \"1\"-阻断、\"2\"-人机识别、\"3\"-观察、\"4\"-重定向 \t\t\t\"ExactMatch\": true \t\t}, { \t\t\t\"Name\": \"Status\",  // 开关状态 全部不用传该值 \t\t\t\"Values\": [\"1\"], // \"0\"-全部、\"1\"-开启、\"2\"-关闭 \t\t\t\"ExactMatch\": true \t\t}, { \t\t\t\"Name\": \"ValidStatus\",  // 生效状态 全部不用传该值 \t\t\t\"Values\": [\"0\"], // \"0\"-全部、\"1\"-生效中、\"2\"-已过期 \t\t\t\"ExactMatch\": true \t\t}, { \t\t\t\"Name\": \"Name\",  // 规则名称 \t\t\t\"Values\": [\"xxxx\"],            \"ExactMatch\": false \t\t}, { \t\t\t\"Name\": \"RuleId\",  // 规则Id \t\t\t\"Values\": [\"123344\"],            \"ExactMatch\": true \t\t}, { \t\t\t\"Name\": \"Domains\",  // 生效域名 \t\t\t\"Values\": [\"baidu.com\"],            \"ExactMatch\": false \t\t}]",
+          "example": "无",
           "member": "FiltersItemNew",
           "name": "Filters",
           "required": true,
@@ -12224,7 +12224,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则ID列表，支持批量删除",
+          "document": "规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看",
           "example": "[552091011,552091010]",
           "member": "uint64",
           "name": "Ids",
@@ -12348,8 +12348,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "一般为null",
-          "example": "\"null\"",
+          "document": "删除结果信息，正常情况下为null",
+          "example": "null",
           "member": "string",
           "name": "Data",
           "output_required": true,
@@ -12389,7 +12389,7 @@
         },
         {
           "disabled": false,
-          "document": "删除的规则ID\n说明：支持批量删除，多个规则ID用英文逗号分隔\n与DomainRuleIdList二选一，优先使用DomainRuleIdList",
+          "document": "删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看\n说明：支持批量删除，多个规则ID用英文逗号分隔\n与DomainRuleIdList二选一，优先使用DomainRuleIdList",
           "example": "1001",
           "member": "string",
           "name": "RuleId",
@@ -12500,7 +12500,7 @@
         {
           "disabled": false,
           "document": "需要删除的白名单规则",
-          "example": "0",
+          "example": "[10000001,10000002]",
           "member": "uint64",
           "name": "Ids",
           "required": false,
@@ -12514,8 +12514,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "出参",
-          "example": "\"null\"",
+          "document": "删除结果信息，正常情况下为null",
+          "example": "null",
           "member": "string",
           "name": "Data",
           "output_required": true,
@@ -12719,7 +12719,7 @@
         },
         {
           "disabled": false,
-          "document": "数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则",
+          "document": "数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则",
           "example": "batch",
           "member": "string",
           "name": "SourceType",
@@ -13045,7 +13045,7 @@
         },
         {
           "disabled": false,
-          "document": "clb-waf 或者 sprta-waf",
+          "document": "clb-waf 或者 sparta-waf",
           "example": "clb-waf",
           "member": "string",
           "name": "Edition",
@@ -15312,7 +15312,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作成功",
+          "document": "批量自定义规则列表数据",
           "example": "无",
           "member": "BatchCustomRuleListData",
           "name": "Data",
@@ -23700,7 +23700,7 @@
         },
         {
           "disabled": false,
-          "document": "Id",
+          "document": "防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看",
           "example": "1110111",
           "member": "uint64",
           "name": "Id",
@@ -26404,8 +26404,8 @@
         },
         {
           "disabled": false,
-          "document": "55000001",
-          "example": "规则ID",
+          "document": "黑白名单规则ID",
+          "example": "55000001",
           "member": "uint64",
           "name": "RuleId",
           "output_required": false,
@@ -26455,7 +26455,7 @@
         {
           "disabled": false,
           "document": "定时任务配置详情",
-          "example": "{                                 \"Timed\": [                                     {                                         \"StartDateTime\": 0,                                         \"EndDateTime\": 1719630832                                     }                                 ],                                 \"Cron\": null,                                 \"TimeTZone\": \"UTC+8\"                             }",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "output_required": false,
@@ -28766,7 +28766,7 @@
         {
           "disabled": false,
           "document": "日志Key",
-          "example": "",
+          "example": "host",
           "member": "string",
           "name": "Key",
           "output_required": true,
@@ -28776,7 +28776,7 @@
         {
           "disabled": false,
           "document": "日志Value",
-          "example": "",
+          "example": "www.example.com",
           "member": "string",
           "name": "Value",
           "output_required": true,
@@ -29339,7 +29339,7 @@
         },
         {
           "disabled": false,
-          "document": "防篡改规则状态，0表示关闭，1表示开启",
+          "document": "防篡改规则状态，0或2表示关闭，1或3表示开启",
           "example": "0",
           "member": "uint64",
           "name": "Status",
@@ -30059,7 +30059,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则总数",
+          "document": "被修改的规则ID",
           "example": "1",
           "member": "uint64",
           "name": "RuleId",
@@ -32092,7 +32092,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空",
+          "document": "数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单",
           "example": "batch",
           "member": "string",
           "name": "SourceType",
@@ -33320,7 +33320,7 @@
         {
           "disabled": false,
           "document": "规则匹配策略列表",
-          "example": "[{\"Field\": \"URL\",\"Arg\": \"\",\"CompareFunc\": \"eq\",\"Content\": \"/acl\"}]",
+          "example": "无",
           "member": "Strategy",
           "name": "Strategies",
           "required": true,
@@ -33356,7 +33356,7 @@
         {
           "disabled": false,
           "document": "定时任务配置",
-          "example": "{\"Timed\":[{\"StartDateTime\":1711618518,\"EndDateTime\":1711918518}],\"Cron\":[{\"Day\":12,\"WDay\":2,\"StartTime\":\"12:11\",\"EndTime\":\"21:00\"}],\"TimeTZone\":\"UTC+8\"}",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "required": true,
@@ -33383,7 +33383,7 @@
         {
           "disabled": false,
           "document": "匹配条件的逻辑关系，支持and、or，分别表示多个逻辑匹配条件是与、或的关系",
-          "example": "",
+          "example": "and",
           "member": "string",
           "name": "LogicalOp",
           "required": false,
@@ -34259,7 +34259,7 @@
         {
           "disabled": false,
           "document": "下发修改的规则列表",
-          "example": "100000001",
+          "example": "无",
           "member": "ReqUserRule",
           "name": "RuleID",
           "required": false,
@@ -34337,7 +34337,7 @@
         {
           "disabled": false,
           "document": "成功的状态码，需要JSON解码后再使用，返回的格式是{\"域名\":\"状态\"}，成功的状态码为Success，其它的为失败的状态码（yunapi定义的错误码）",
-          "example": "{\"Code\":\"0\",\"Message\":\"success\"}",
+          "example": "无",
           "member": "ResponseCode",
           "name": "Success",
           "output_required": true,
@@ -34562,7 +34562,7 @@
         {
           "disabled": false,
           "document": "威胁等级，0：未知，100：低危，200：中危，300：高危，400：危急",
-          "example": "1",
+          "example": "200",
           "member": "int64",
           "name": "VulLevel",
           "output_required": false,
@@ -34592,7 +34592,7 @@
         {
           "disabled": false,
           "document": "创建时间",
-          "example": "2021-11-24 19:55:55",
+          "example": "2021-11-24T19:55:55+08:00",
           "member": "datetime_iso",
           "name": "CreateTime",
           "output_required": true,
@@ -34602,7 +34602,7 @@
         {
           "disabled": false,
           "document": "更新时间",
-          "example": "2021-11-24 19:55:55",
+          "example": "2021-11-24T19:55:55+08:00",
           "member": "datetime_iso",
           "name": "ModifyTime",
           "output_required": false,
@@ -34612,7 +34612,7 @@
         {
           "disabled": false,
           "document": "是否被锁定",
-          "example": "0 1",
+          "example": "0",
           "member": "int64",
           "name": "Locked",
           "output_required": true,
@@ -34793,7 +34793,7 @@
         {
           "disabled": false,
           "document": "规则匹配策略列表",
-          "example": "[{\"Field\": \"URL\",\"Arg\": \"\",\"CompareFunc\": \"eq\",\"Content\": \"/acl\"}]",
+          "example": "无",
           "member": "Strategy",
           "name": "Strategies",
           "output_required": true,
@@ -34833,7 +34833,7 @@
         {
           "disabled": false,
           "document": "定时任务配置",
-          "example": "{\"Timed\":[{\"StartDateTime\":1711618518,\"EndDateTime\":1711918518}],\"Cron\":[{\"Day\":12,\"WDay\":2,\"StartTime\":\"12:11\",\"EndTime\":\"21:00\"}],\"TimeTZone\":\"UTC+8\"}",
+          "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
           "output_required": false,
@@ -34863,7 +34863,7 @@
         {
           "disabled": false,
           "document": "匹配条件的逻辑关系，支持and、or，分别表示多个逻辑匹配条件是与、或的关系",
-          "example": "",
+          "example": "and",
           "member": "string",
           "name": "LogicalOp",
           "output_required": false,
@@ -38660,7 +38660,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "日志集ID",
+          "document": "<p>日志集ID</p>",
           "example": "57f5808c-4a55-11eb-b378-0242ac130002",
           "member": "string",
           "name": "LogsetId",
@@ -38670,7 +38670,7 @@
         },
         {
           "disabled": false,
-          "document": "主题ID",
+          "document": "<p>主题ID</p>",
           "example": "57f5808c-4a55-11eb-b378-0242ac130002",
           "member": "string",
           "name": "TopicId",
@@ -38680,8 +38680,8 @@
         },
         {
           "disabled": false,
-          "document": "主题名称",
-          "example": "test",
+          "document": "<p>主题名称</p>",
+          "example": "waf-access-log-topic",
           "member": "string",
           "name": "TopicName",
           "output_required": true,
@@ -38690,7 +38690,7 @@
         },
         {
           "disabled": false,
-          "document": "主题分区个数",
+          "document": "<p>主题分区个数</p>",
           "example": "1",
           "member": "int64",
           "name": "PartitionCount",
@@ -38700,7 +38700,7 @@
         },
         {
           "disabled": false,
-          "document": "主题是否开启索引（主题类型需为日志主题）",
+          "document": "<p>主题是否开启索引（主题类型需为日志主题）</p>",
           "example": "true",
           "member": "bool",
           "name": "Index",
@@ -38710,8 +38710,8 @@
         },
         {
           "disabled": false,
-          "document": "云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "test",
+          "document": "<p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "WAF",
           "member": "string",
           "name": "AssumerName",
           "output_required": true,
@@ -38720,8 +38720,8 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
-          "example": "无",
+          "document": "<p>创建时间</p>",
+          "example": "2025-10-17 10:40:08",
           "member": "string",
           "name": "CreateTime",
           "output_required": true,
@@ -38730,7 +38730,7 @@
         },
         {
           "disabled": false,
-          "document": "主题是否开启采集，true：开启采集；false：关闭采集。\n创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。\n控制台目前不支持修改此参数。",
+          "document": "<p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>",
           "example": "true",
           "member": "bool",
           "name": "Status",
@@ -38740,7 +38740,7 @@
         },
         {
           "disabled": false,
-          "document": "主题绑定的标签信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>主题绑定的标签信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -38750,7 +38750,7 @@
         },
         {
           "disabled": false,
-          "document": "该主题是否开启自动分裂\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>该主题是否开启自动分裂</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "true",
           "member": "bool",
           "name": "AutoSplit",
@@ -38760,7 +38760,7 @@
         },
         {
           "disabled": false,
-          "document": "若开启自动分裂的话，该主题能够允许的最大分区数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>若开启自动分裂的话，该主题能够允许的最大分区数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "50",
           "member": "int64",
           "name": "MaxSplitPartitions",
@@ -38770,7 +38770,7 @@
         },
         {
           "disabled": false,
-          "document": "主题的存储类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>主题的存储类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "hot",
           "member": "string",
           "name": "StorageType",
@@ -38780,7 +38780,7 @@
         },
         {
           "disabled": false,
-          "document": "生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "30",
           "member": "int64",
           "name": "Period",
@@ -38790,7 +38790,7 @@
         },
         {
           "disabled": false,
-          "document": "云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "TKE-Audio",
           "member": "string",
           "name": "SubAssumerName",
@@ -38800,7 +38800,7 @@
         },
         {
           "disabled": false,
-          "document": "主题描述\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>主题描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "xx部门xx业务topic",
           "member": "string",
           "name": "Describes",
@@ -38810,7 +38810,7 @@
         },
         {
           "disabled": false,
-          "document": "开启日志沉降，标准存储的生命周期， hotPeriod < Period。\n标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）\nHotPeriod=0为没有开启日志沉降。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "HotPeriod",
@@ -38820,7 +38820,7 @@
         },
         {
           "disabled": false,
-          "document": "主题类型。\n- 0: 日志主题 \n- 1: 指标主题\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "BizType",
@@ -38830,7 +38830,7 @@
         },
         {
           "disabled": false,
-          "document": "免鉴权开关。 false：关闭； true：开启。\n开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href=\"https://cloud.tencent.com/document/product/614/41035\">日志主题</a>。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "IsWebTracking",
@@ -38840,7 +38840,7 @@
         },
         {
           "disabled": false,
-          "document": "日志主题扩展信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>日志主题扩展信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "TopicExtendInfo",
           "name": "Extends",
@@ -38850,8 +38850,8 @@
         },
         {
           "disabled": false,
-          "document": "异步迁移任务ID\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>异步迁移任务ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\"53221\"",
           "member": "string",
           "name": "TopicAsyncTaskID",
           "output_required": false,
@@ -38860,8 +38860,8 @@
         },
         {
           "disabled": false,
-          "document": "异步迁移状态\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>异步迁移状态</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
           "member": "uint64",
           "name": "MigrationStatus",
           "output_required": false,
@@ -38870,8 +38870,8 @@
         },
         {
           "disabled": false,
-          "document": "异步迁移完成后，预计生效日期\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>异步迁移完成后，预计生效日期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\"2026-06-01 00:00:00\"",
           "member": "string",
           "name": "EffectiveDate",
           "output_required": false,
@@ -38994,7 +38994,7 @@
         {
           "disabled": false,
           "document": "大类规则ID",
-          "example": "[010000000,020000000]",
+          "example": "[\"010000000\",\"020000000\"]",
           "member": "string",
           "name": "TypeIDs",
           "required": true,
@@ -39018,7 +39018,7 @@
         {
           "disabled": false,
           "document": "操作结果",
-          "example": "{\"Code\":0, \"Msg\":\"success\"}",
+          "example": "无",
           "member": "CommonRspData",
           "name": "CommonRsp",
           "output_required": false,
@@ -39385,7 +39385,7 @@
         },
         {
           "disabled": false,
-          "document": "版本：clb-waf, spart-waf",
+          "document": "版本：clb-waf, sparta-waf",
           "example": "clb-waf",
           "member": "string",
           "name": "Edition",
@@ -39647,7 +39647,7 @@
         },
         {
           "disabled": false,
-          "document": "forever",
+          "document": "定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）",
           "example": "forever",
           "member": "string",
           "name": "JobType",
@@ -39656,7 +39656,7 @@
         },
         {
           "disabled": false,
-          "document": "无",
+          "document": "定时或周期任务时间配置",
           "example": "无",
           "member": "JobDateTime",
           "name": "JobDateTime",
@@ -39665,7 +39665,7 @@
         },
         {
           "disabled": false,
-          "document": "0",
+          "document": "规则过期时间（秒级Unix时间戳），0表示永不过期",
           "example": "0",
           "member": "uint64",
           "name": "ExpireTime",
@@ -40244,7 +40244,7 @@
         {
           "disabled": false,
           "document": "子类ID",
-          "example": "000000000",
+          "example": "010100000",
           "member": "string",
           "name": "SubClassID",
           "output_required": true,
@@ -40264,7 +40264,7 @@
         {
           "disabled": false,
           "document": "创建时间",
-          "example": "2021-11-24 19:55:55",
+          "example": "2021-11-24T19:55:55+08:00",
           "member": "datetime_iso",
           "name": "CreateTime",
           "output_required": true,
@@ -40274,7 +40274,7 @@
         {
           "disabled": false,
           "document": "更新时间",
-          "example": "2021-11-24 19:55:55",
+          "example": "2021-11-24T19:55:55+08:00",
           "member": "datetime_iso",
           "name": "ModifyTime",
           "output_required": true,
@@ -40314,7 +40314,7 @@
         {
           "disabled": false,
           "document": "0/1",
-          "example": "reason",
+          "example": "0",
           "member": "int64",
           "name": "Reason",
           "output_required": true,
@@ -40800,7 +40800,7 @@
         {
           "disabled": false,
           "document": "批量cc",
-          "example": "",
+          "example": "100",
           "member": "uint64",
           "name": "BatchCC",
           "output_required": false,
@@ -40810,7 +40810,7 @@
         {
           "disabled": false,
           "document": "批量session",
-          "example": "",
+          "example": "50",
           "member": "uint64",
           "name": "BatchSession",
           "output_required": false,
@@ -40826,7 +40826,7 @@
         {
           "disabled": false,
           "document": "封禁属性标签",
-          "example": "tags",
+          "example": "[\"scanner\",\"bot\"]",
           "member": "string",
           "name": "Tags",
           "output_required": true,
@@ -40837,7 +40837,7 @@
         {
           "disabled": false,
           "document": "封禁模组启用状态",
-          "example": "[11101,1109]",
+          "example": "1",
           "member": "int64",
           "name": "DefenseStatus",
           "output_required": true,

@@ -1730,15 +1730,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>手机号国际区号，国内为86</p>",
-          "example": "86",
-          "member": "string",
-          "name": "CountryCode",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>邮箱，例如：57<strong>*</strong>@qq.com</p>",
           "example": "5732*****@qq.com",
           "member": "string",
@@ -1748,11 +1739,20 @@
         },
         {
           "disabled": false,
+          "document": "<p>手机号国际区号，国内为86</p>",
+          "example": "86",
+          "member": "string",
+          "name": "CountryCode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>手机号码, 例如：132****2492</p>",
           "example": "132****3769",
           "member": "string",
           "name": "PhoneNumber",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {

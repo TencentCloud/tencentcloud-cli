@@ -427,6 +427,13 @@
       "output": "DescribeNoPrimaryKeyTablesResponse",
       "status": "online"
     },
+    "DescribeProcessListV2": {
+      "document": "实时会话查询（融合接口，多产品统一入口）。支持产品：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）、sqlserver（云数据库 SQL Server）。各产品特有参数通过产品隔离的嵌套结构（Mysql/Mongodb/Postgres/Redis/Sqlserver）传递；返回值根据产品类型只填充对应结果字段（MysqlResult/MongodbResult/PostgresResult/RedisResult/SqlserverResult）。",
+      "input": "DescribeProcessListV2Request",
+      "name": "查询实时会话列表接口",
+      "output": "DescribeProcessListV2Response",
+      "status": "online"
+    },
     "DescribeProxyProcessStatistics": {
       "document": "获取当前实例下的单个proxy的会话统计详情信息， 返回数据为单个 proxy 的会话统计信息。【注意】该接口仅限部分环境调用。",
       "input": "DescribeProxyProcessStatisticsRequest",
@@ -617,7 +624,7 @@
       "status": "online"
     },
     "DescribeTopSpaceSchemasV2": {
-      "document": "库级空间 Top 对象查询（融合接口，多产品统一入口），按 SortBy 指定的排序字段返回实例内空间占用 Top N 的数据库。支持产品：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、mongodb（云数据库 MongoDB）、postgres（云数据库 PostgreSQL）、dcdb（TDSQL MySQL 版）、tdsql（TDSQL）、mariadb（云数据库 MariaDB）。返回值根据产品类型返回对应字段：MySQL 系列返回 MysqlObjects（库级返回项中不包含 TableName/Engine 字段），PostgreSQL 返回 PostgresObjects（PG 的 relation/bloat 字段与 MySQL 语义不同），MongoDB 返回 MongodbObjects。",
+      "document": "库级空间 Top 对象查询（融合接口，多产品统一入口），按 SortBy 指定的排序字段返回实例内空间占用 Top N 的数据库。支持产品：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、mongodb（云数据库 MongoDB）、postgres（云数据库 PostgreSQL）、dcdb（TDSQL MySQL 版）、tdsql（TDSQL）、mariadb（云数据库 MariaDB）、sqlserver（云数据库 SQL Server）。返回值根据产品类型返回对应字段：MySQL 系列返回 MysqlObjects（库级返回项中不包含 TableName/Engine 字段），PostgreSQL 返回 PostgresObjects（PG 的 relation/bloat 字段与 MySQL 语义不同），MongoDB 返回 MongodbObjects，SQL Server 返回 SqlServerObjects（库级额外返回 LogLength 日志空间）。",
       "input": "DescribeTopSpaceSchemasV2Request",
       "name": "查询库级空间 Top 对象接口",
       "output": "DescribeTopSpaceSchemasV2Response",
@@ -638,7 +645,7 @@
       "status": "online"
     },
     "DescribeTopSpaceTablesV2": {
-      "document": "表级空间 Top 对象查询（融合接口，多产品统一入口），按 SortBy 指定的排序字段返回实例内空间占用 Top N 的表/集合。支持产品：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、mongodb（云数据库 MongoDB）、postgres（云数据库 PostgreSQL）、dcdb（TDSQL MySQL 版）、tdsql（TDSQL）、mariadb（云数据库 MariaDB）。返回值根据产品类型返回对应字段：MySQL 系列返回 MysqlObjects，PostgreSQL 返回 PostgresObjects（PG 的 relation/bloat 字段与 MySQL 语义不同），MongoDB 返回 MongodbObjects。",
+      "document": "表级空间 Top 对象查询（融合接口，多产品统一入口），按 SortBy 指定的排序字段返回实例内空间占用 Top N 的表/集合。支持产品：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、mongodb（云数据库 MongoDB）、postgres（云数据库 PostgreSQL）、dcdb（TDSQL MySQL 版）、tdsql（TDSQL）、mariadb（云数据库 MariaDB）、sqlserver（云数据库 SQL Server）。返回值根据产品类型返回对应字段：MySQL 系列返回 MysqlObjects，PostgreSQL 返回 PostgresObjects（PG 的 relation/bloat 字段与 MySQL 语义不同），MongoDB 返回 MongodbObjects，SQL Server 返回 SqlServerObjects（TableName 为库内限定名 schema.table）。",
       "input": "DescribeTopSpaceTablesV2Request",
       "name": "查询表级空间 Top 对象（融合接口）",
       "output": "DescribeTopSpaceTablesV2Response",
@@ -9167,6 +9174,491 @@
       ],
       "type": "object"
     },
+    "DescribeProcessListMongodbParams": {
+      "document": "MongoDB 产品会话查询特有参数。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>线程的ID，用于筛选线程列表。</p>",
+          "example": "1001",
+          "member": "int64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作主机地址，用于筛选线程列表。</p>",
+          "example": "10.0.0.14",
+          "member": "string",
+          "name": "Host",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作数据库，用于筛选线程列表，如果是多个使用 &#39;,&#39; 分割。</p>",
+          "example": "postgres",
+          "member": "string",
+          "name": "Db",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令过滤条件（本地扩展参数，非 v1 官方入参）。</p>",
+          "example": "select",
+          "member": "string",
+          "name": "Command",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作时长最小值，单位秒，用于筛选操作时长大于该值的线程列表。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Time",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令类型，如果是多个使用 &#39;,&#39; 分割。</p>",
+          "example": "find",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "DescribeProcessListMysqlParams": {
+      "document": "MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）会话查询特有参数。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户名过滤条件。</p>",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机地址过滤条件。</p>",
+          "example": "10.0.0.46:40216",
+          "member": "string",
+          "name": "Host",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名过滤条件。</p>",
+          "example": "sbtest",
+          "member": "string",
+          "name": "Db",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>",
+          "example": "Query",
+          "member": "string",
+          "name": "Command",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行时间阈值（秒）过滤条件。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Time",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话ID过滤条件。</p>",
+          "example": "1004869",
+          "member": "int64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话状态过滤条件。</p>",
+          "example": "executing",
+          "member": "string",
+          "name": "State",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL信息过滤条件。</p>",
+          "example": "foo",
+          "member": "string",
+          "name": "Info",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话统计维度，目前仅支持 SqlTag。示例：[{&quot;Dimension&quot;:&quot;SqlTag&quot;,&quot;Data&quot;:[&quot;p=position&quot;,&quot;c=idCard&quot;]}]。</p>",
+          "example": "无",
+          "member": "StatDimension",
+          "name": "StatDimensions",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
+    "DescribeProcessListPostgresParams": {
+      "document": "PostgreSQL 产品会话查询特有参数。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话状态过滤条件。</p>",
+          "example": "active",
+          "member": "string",
+          "name": "State",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>进程ID过滤条件。</p>",
+          "example": "29035",
+          "member": "int64",
+          "name": "Pid",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机地址过滤条件。</p>",
+          "example": "10.0.0.14",
+          "member": "string",
+          "name": "Host",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名过滤条件。</p>",
+          "example": "postgres",
+          "member": "string",
+          "name": "DbName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名过滤条件。</p>",
+          "example": "admin",
+          "member": "string",
+          "name": "UserName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL信息过滤条件。</p>",
+          "example": "foo",
+          "member": "string",
+          "name": "Info",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用名过滤条件。</p>",
+          "example": "psql2",
+          "member": "string",
+          "name": "AppName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>语句开始时间过滤条件。</p>",
+          "example": "2020-12-12 00:00:00",
+          "member": "string",
+          "name": "StatementStart",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "DescribeProcessListRedisParams": {
+      "document": "Redis 产品会话查询特有参数。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>偏移量，默认为0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "usage": "in"
+    },
+    "DescribeProcessListSqlServerParams": {
+      "document": "SQL Server 产品会话查询特有参数。列名与 PAAS ExecuteDBBrainQuery SqlNo=2 模板 Filter 白名单对齐（id/user/host/db/command/state/time/info）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话ID过滤条件。</p>",
+          "example": "1001",
+          "member": "int64",
+          "name": "SessionId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机名过滤条件，模糊匹配。</p>",
+          "example": "13.42.121.4",
+          "member": "string",
+          "name": "HostName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录名过滤条件。</p>",
+          "example": "user",
+          "member": "string",
+          "name": "LoginName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名过滤条件。</p>",
+          "example": "foo",
+          "member": "string",
+          "name": "DbName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话状态过滤条件，如 running / sleeping / suspended。</p>",
+          "example": "running",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令类型过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>",
+          "example": "Not Sleep",
+          "member": "string",
+          "name": "Command",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL 文本模糊过滤条件。</p>",
+          "example": "select",
+          "member": "string",
+          "name": "SqlText",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行时长阈值（秒）过滤条件，仅返回执行时长不小于该值的会话。</p>",
+          "example": "12",
+          "member": "int64",
+          "name": "Time",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "usage": "in"
+    },
+    "DescribeProcessListV2Request": {
+      "document": "DescribeProcessListV2请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>",
+          "example": "postgres",
+          "member": "string",
+          "name": "Product",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID。</p>",
+          "example": "postgres-gq5k0y66",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例节点ID。</p>",
+          "example": "24cd0d39bce4",
+          "member": "string",
+          "name": "InstanceNodeId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点ID列表。</p>",
+          "example": "[\"qrcr\"]",
+          "member": "string",
+          "name": "NodeIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>查询数目，默认为20。</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否返回统计信息。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Statistics",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>",
+          "example": "无",
+          "member": "DescribeProcessListMysqlParams",
+          "name": "Mysql",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MongoDB特有参数。</p>",
+          "example": "无",
+          "member": "DescribeProcessListMongodbParams",
+          "name": "Mongodb",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>PostgreSQL特有参数。</p>",
+          "example": "无",
+          "member": "DescribeProcessListPostgresParams",
+          "name": "Postgres",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Redis特有参数。</p>",
+          "example": "无",
+          "member": "DescribeProcessListRedisParams",
+          "name": "Redis",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL Server特有参数。</p>",
+          "example": "无",
+          "member": "DescribeProcessListSqlServerParams",
+          "name": "Sqlserver",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeProcessListV2Response": {
+      "document": "DescribeProcessListV2返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MySQL系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。当产品为 mysql/cynosdb/tdstore/dcdb/mariadb 时返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MysqlProcessResult",
+          "name": "MysqlResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>MongoDB产品的会话列表结果。当产品为 mongodb 时返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MongodbProcessResult",
+          "name": "MongodbResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>PostgreSQL产品的会话列表结果。当产品为 postgres 时返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PostgresProcessResult",
+          "name": "PostgresResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Redis产品的会话列表结果。当产品为 redis 时返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "RedisProcessResult",
+          "name": "RedisResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL Server产品的会话列表结果。当产品为 sqlserver 时返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlServerProcessResult",
+          "name": "SqlserverResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProxyProcessStatisticsRequest": {
       "document": "DescribeProxyProcessStatistics请求参数结构体",
       "members": [
@@ -11840,6 +12332,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>SQL Server 产品库级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构，库级查询额外返回 LogLength（日志空间，MB）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlServerSpaceObjectItem",
+          "name": "SqlServerObjects",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>数据采集时间戳（秒）。</p>",
           "example": "1787587210",
           "member": "int64",
@@ -12093,6 +12595,16 @@
           "example": "无",
           "member": "MongoDBTableSpaceItem",
           "name": "MongodbObjects",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlServerSpaceObjectItem",
+          "name": "SqlServerObjects",
           "output_required": false,
           "type": "list",
           "value_allowed_null": true
@@ -14813,7 +15325,7 @@
       "usage": "both"
     },
     "MongoDBTableSpaceItem": {
-      "document": "MongoDB 产品集合级空间对象项，包含顶层标识字段与嵌套 Collection 明细。",
+      "document": "MongoDB 产品表级（集合级）空间对象项，描述单个集合的空间使用统计信息。",
       "members": [
         {
           "disabled": false,
@@ -14883,6 +15395,22 @@
         }
       ],
       "usage": "both"
+    },
+    "MongodbProcessResult": {
+      "document": "MongoDB 产品的会话列表结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话列表数据。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MongoDBProcessList",
+          "name": "ProcessList",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
     },
     "MongodbSpaceObjectItem": {
       "document": "MongoDB 产品表空间数据对象。对应 V1 底层返回的顶层包装结构，包含集合级空间明细数组 SpaceSchemas 与外层采集时间戳 Timestamp。",
@@ -15132,6 +15660,148 @@
       ],
       "usage": "out"
     },
+    "MySqlProcessItem": {
+      "document": "MySQL 系列产品单个会话项。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>线程ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "12964439",
+          "member": "string",
+          "name": "ID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作账号名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作主机地址。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "169.254.128.1:54148",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作数据库。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "dbbrain",
+          "member": "string",
+          "name": "DB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作状态。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "User sleep",
+          "member": "string",
+          "name": "State",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的执行类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Sleep",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作时长，单位秒。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "88",
+          "member": "string",
+          "name": "Time",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>线程的操作语句。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/*p=dmc,o=100048511793,i=5b7fcd6c-e158-4b32-96b4-cdbee960b906*/select sleep(600)",
+          "member": "string",
+          "name": "Info",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL 类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SELECT",
+          "member": "string",
+          "name": "SqlType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点ID（仅 TDStore 产品返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "faw7yfwaf",
+          "member": "string",
+          "name": "NodeId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "MysqlProcessResult": {
+      "document": "MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时线程列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MySqlProcessItem",
+          "name": "ProcessList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL 会话统计信息。仅当请求参数中包含 StatDimensions 时可能返回。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProcessStatisticInfo",
+          "name": "Statistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProcessStatistics",
+          "name": "ProcessStatistics",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "MysqlSpaceObjectItem": {
       "document": "MySQL 系列产品空间对象项（单表明细）。",
       "members": [
@@ -15259,6 +15929,42 @@
       ],
       "usage": "both"
     },
+    "NodeStatItem": {
+      "document": "节点维度的会话统计项（仅 TDStore 产品返回）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>节点ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "da1231",
+          "member": "string",
+          "name": "NodeId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Count",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>活跃数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Running",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "OpenAuditServiceRequest": {
       "document": "OpenAuditService请求参数结构体",
       "members": [
@@ -15374,6 +16080,174 @@
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "PostgresProcessItem": {
+      "document": "PostgreSQL 单个会话详情，列名全大写（对齐 v1 handler upperNames）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>进程ID（后端进程 pid）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "29035",
+          "member": "string",
+          "name": "PID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端 IP。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10.0.0.14",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端端口。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "35088",
+          "member": "string",
+          "name": "ClientPort",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "postgres",
+          "member": "string",
+          "name": "DB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "admin",
+          "member": "string",
+          "name": "User",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL 语句。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "DO $$DECLARE    j INT;",
+          "member": "string",
+          "name": "Info",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "psql",
+          "member": "string",
+          "name": "AppName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>语句开始时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2026-08-27T09:27:08.088971+08:00",
+          "member": "string",
+          "name": "StatementStart",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话状态。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "active",
+          "member": "string",
+          "name": "State",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL ID（模板 ID）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "-3688696628780506600",
+          "member": "string",
+          "name": "SqlId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行时间，单位秒。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "6844.880237",
+          "member": "string",
+          "name": "TimeSec",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "PostgresProcessList": {
+      "document": "PostgreSQL 会话列表数据结构：{\"Names\":[...], \"Data\":[{...}, ...]}。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>列名字段。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"PID\"]",
+          "member": "string",
+          "name": "Names",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>接口返回数据详情。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PostgresProcessItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "PostgresProcessResult": {
+      "document": "PostgreSQL 产品的会话列表结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话列表数据。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PostgresProcessList",
+          "name": "ProcessList",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProcessStatistics",
+          "name": "ProcessStatistics",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -15612,6 +16486,88 @@
           "required": true,
           "type": "int",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ProcessStatisticInfo": {
+      "document": "会话统计信息（按指定维度聚合，维度值由 Dimension 字段标识，如 SqlTag）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>统计分析的维度，如 SqlTag。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SqlTag",
+          "member": "string",
+          "name": "Dimension",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>统计分析的维度下的统计数据详情。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "StatisticDataInfo",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "ProcessStatistics": {
+      "document": "会话统计信息（仅在请求 Statistics=true 时返回）。按 User/Host/DB/SqlTpl/Node 维度返回。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>按用户维度的统计列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "StatItem",
+          "name": "UserStatistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按主机维度的统计列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "StatItem",
+          "name": "HostStatistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按数据库维度的统计列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "StatItem",
+          "name": "DBStatistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按SQL模板维度的统计列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlTplStatItem",
+          "name": "SqlTplStatistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>按节点维度的统计列表（仅TDStore产品返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "NodeStatItem",
+          "name": "NodeStatistics",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -16180,6 +17136,138 @@
           "required": true,
           "type": "int",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "RedisProcessItem": {
+      "document": "Redis 单个会话详情。ProxyId 与 NodeId 二选一：proxy 模式下返回 ProxyId，直连模式下返回 NodeId。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话 ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1021",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问来源，IP 地址和端口号。格式：IP:Port。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "121.2.1.2",
+          "member": "string",
+          "name": "Address",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件描述符。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100",
+          "member": "int64",
+          "name": "FileDescriptor",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话名称，使用 CLIENT SETNAME 命令设置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "claw-abe",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次执行的命令。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "string",
+          "name": "LastCommand",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话存活时间，单位：秒。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Age",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次执行命令后空闲的时间，单位：秒。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Idle",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话所属的 Proxy 节点 ID（仅在 proxy 模式下返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "312",
+          "member": "string",
+          "name": "ProxyId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话所属的 Node 节点 ID（仅在直连模式下返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4212",
+          "member": "string",
+          "name": "NodeId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "RedisProcessResult": {
+      "document": "Redis 产品的会话列表结果。Proxy 模式返回 Processes + ProxyCount；直连模式返回 Processes + NodeCount。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时会话详情列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "RedisProcessItem",
+          "name": "Processes",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该实例的 Proxy 节点数量，可用于分页查询（仅在 proxy 模式下返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "6",
+          "member": "int64",
+          "name": "ProxyCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该实例的 Node 节点数量，可用于分页查询（仅在直连模式下返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "6",
+          "member": "int64",
+          "name": "NodeCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -17370,12 +18458,150 @@
       ],
       "usage": "out"
     },
-    "SqlServerSpaceObjectItem": {
-      "document": "SQL Server 产品空间对象项（单表明细）。字段命名与 MySQL 同构（TableSchema/TableName/Engine/TableRows/TotalLength/DataLength/IndexLength/DataFree，单位 MB），无 FragRatio / PhysicalFileSize。",
+    "SqlServerProcessItem": {
+      "document": "SQL Server 单个会话详情，字段与前端会话列表页面保持精简 8 列结构，来源于 sys.dm_exec_sessions + sys.dm_exec_requests + sys.dm_exec_sql_text。",
       "members": [
         {
           "disabled": false,
-          "document": "<p>数据库名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>会话ID。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1412",
+          "member": "string",
+          "name": "ID",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录用户名。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端主机名或 IP。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8.24.13.42",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>所在数据库。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "foo",
+          "member": "string",
+          "name": "DB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "select",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话状态，如 running / sleeping / suspended。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "running",
+          "member": "string",
+          "name": "State",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行时间，单位秒。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\"1\"",
+          "member": "string",
+          "name": "TimeSec",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前执行的 SQL 文本。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "foo",
+          "member": "string",
+          "name": "Info",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "SqlServerProcessList": {
+      "document": "SQL Server 会话列表数据结构：{\"Names\":[...], \"Data\":[{...}, ...]}。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>列名字段。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"ID\"]",
+          "member": "string",
+          "name": "Names",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>接口返回数据详情。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlServerProcessItem",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "SqlServerProcessResult": {
+      "document": "SQL Server 产品的会话列表结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>会话列表数据。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SqlServerProcessList",
+          "name": "ProcessList",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProcessStatistics",
+          "name": "ProcessStatistics",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "SqlServerSpaceObjectItem": {
+      "document": "SQL Server 产品空间对象项。字段结构与 MysqlSpaceObjectItem 同构，无 FragRatio / PhysicalFileSize。库级查询额外返回 LogLength（日志空间，MB），恒等式：DataLength + LogLength = TotalLength。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "数据库名。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "test_lock",
           "member": "string",
           "name": "TableSchema",
@@ -17386,7 +18612,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>表名（库内限定名 schema.table，如 dbo.users）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "表名（Level=TABLE 时返回），库内限定名 schema.table。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "dbo.dl_b",
           "member": "string",
           "name": "TableName",
@@ -17397,7 +18623,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>存储引擎标识，固定为 SqlServer。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "SqlServer",
           "member": "string",
           "name": "Engine",
@@ -17408,7 +18634,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "TableStatus",
@@ -17419,7 +18645,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>行数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "行数。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "TableRows",
@@ -17430,7 +18656,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>总使用空间（MB）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "总使用空间（MB）。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.1",
           "member": "float",
           "name": "TotalLength",
@@ -17441,7 +18667,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据空间（MB）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "数据空间（MB）。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "float",
           "name": "DataLength",
@@ -17452,7 +18678,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>索引空间（MB）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "索引空间（MB）。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "float",
           "name": "IndexLength",
@@ -17463,7 +18689,18 @@
         },
         {
           "disabled": false,
-          "document": "<p>碎片空间（MB），对应保留空洞 reserved-used。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "",
+          "member": "float",
+          "name": "LogLength",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "碎片空间（MB），对应保留空洞 reserved-used。\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.1",
           "member": "float",
           "name": "DataFree",
@@ -17475,12 +18712,108 @@
       ],
       "usage": "both"
     },
-    "StatDimension": {
-      "document": "会话统计的维度信息,可以多个维度",
+    "SqlTplStatItem": {
+      "document": "SQL 模板维度的会话统计项。",
       "members": [
         {
           "disabled": false,
-          "document": "维度名称，目前仅支持：SqlTag。",
+          "document": "<p>SQL模板。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "select sleep(?)",
+          "member": "string",
+          "name": "SqlTpl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL类型。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "SELECT",
+          "member": "string",
+          "name": "SqlType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL示例。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/*p=dmc,o=100048511793,i=5b7fcd6c-e158-4b32-96b4-cdbee960b906*/select sleep(600)",
+          "member": "string",
+          "name": "SqlExample",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Schema示例。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "dbbrain",
+          "member": "string",
+          "name": "SchemaExample",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "16",
+          "member": "int64",
+          "name": "Count",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>活跃数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "16",
+          "member": "int64",
+          "name": "Running",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总执行时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "345",
+          "member": "int64",
+          "name": "TimeSum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大执行时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "88",
+          "member": "int64",
+          "name": "TimeMax",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平均执行时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "86",
+          "member": "int64",
+          "name": "TimeAvg",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "StatDimension": {
+      "document": "会话统计维度定义。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>维度名称，目前仅支持：SqlTag。</p>",
           "example": "SqlTag",
           "member": "string",
           "name": "Dimension",
@@ -17489,8 +18822,8 @@
         },
         {
           "disabled": false,
-          "document": "SQL 标签过滤与统计信息\n示例：\n\n示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。\n示例 2：[p] 统计包含 p 标签的 SQL 会话。\n示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。",
-          "example": "p=postion1",
+          "document": "<p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>",
+          "example": "[\"10.0.0.46\"]",
           "member": "string",
           "name": "Data",
           "required": false,
@@ -17498,6 +18831,82 @@
         }
       ],
       "usage": "in"
+    },
+    "StatItem": {
+      "document": "会话统计基础项，按 User/Host/DB 维度使用。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户名（按用户维度统计时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "root",
+          "member": "string",
+          "name": "User",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机地址（按主机维度统计时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "169.254.128.1",
+          "member": "string",
+          "name": "Host",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库名（按数据库维度统计时返回）。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "dbbrain",
+          "member": "string",
+          "name": "DB",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "int64",
+          "name": "Count",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>活跃数。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "4",
+          "member": "int64",
+          "name": "Running",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>总执行时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "344",
+          "member": "int64",
+          "name": "TimeSum",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>平均执行时间。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "86",
+          "member": "int64",
+          "name": "TimeAvg",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
     },
     "StatisticDataInfo": {
       "document": "统计分析维度下的统计数据详情。",

@@ -1,4 +1,4 @@
-**Example 1: 示例1**
+**Example 1: 资源绑定连接器**
 
 
 
@@ -6,15 +6,15 @@ Input:
 
 ```
 tccli ioa BindBusinessResourceConnectorGroup --cli-unfold-argument  \
-    --ServiceId 981 \
-    --ConnectorGroupId ccbiulcd58kci8p7jk00
+    --ServiceId 7 \
+    --ConnectorGroupId vpcd771mkthn2nku63nvlpg
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "63c2ccb8-a88b-4084-8db9-804ffecfa911"
+        "RequestId": "5d531b36-8db7-49f1-b688-805b87c2879e"
     }
 }
 ```

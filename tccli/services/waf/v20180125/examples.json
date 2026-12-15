@@ -263,8 +263,8 @@
     "DeleteBatchCustomRule": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBatchCustomRule\n<公共请求参数>\n\n{\n    \"DataType\": \"abc\",\n    \"IsDeleteAll\": 0,\n    \"Ids\": [\n        1\n    ],\n    \"Filters\": [\n        {\n            \"Name\": \"abc\",\n            \"Values\": [\n                \"abc\"\n            ],\n            \"ExactMatch\": true\n        }\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"Res\": \"abc\",\n        \"RequestId\": \"abc\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBatchCustomRule\n<公共请求参数>\n\n{\n    \"DataType\": \"custom-rule\",\n    \"IsDeleteAll\": 0,\n    \"Ids\": [\n        1\n    ],\n    \"Filters\": [\n        {\n            \"Name\": \"Domain\",\n            \"Values\": [\n                \"www.example.com\"\n            ],\n            \"ExactMatch\": true\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Res\": \"success\",\n        \"RequestId\": \"91334a5a-1d24-42b9-998e-57e1490f9608\"\n    }\n}",
         "title": "[自定义规则]-批量删除接口"
       }
     ],
@@ -351,7 +351,7 @@
     "DeleteIpAccessControlV2": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteIpAccessControlV2\n<公共请求参数>\n\n{\n    \"Domain\": \"www.qcloudwaf.com\",\n    \"DeleteAll\": true,\n    \"SourceType\": \"log\",\n    \"ActionType\": 1,\n    \"RuleIds\": [\n        55102222,\n        55562222\n    ]\n}",
+        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteIpAccessControlV2\n<公共请求参数>\n\n{\n    \"Domain\": \"www.qcloudwaf.com\",\n    \"DeleteAll\": true,\n    \"SourceType\": \"batch\",\n    \"ActionType\": 42,\n    \"RuleIds\": [\n        55102222,\n        55562222\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"FailedCount\": 0,\n        \"RequestId\": \"46757c6e-786c-48ca-b5c4-9fa29ece1c9e\"\n    }\n}",
         "title": "删除IP黑白名单"
       }
@@ -1939,7 +1939,7 @@
     "ModifyWafAutoDenyRules": [
       {
         "document": "修改ip惩罚配置",
-        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyWafAutoDenyRules\n<公共请求参数>\n\n{\n    \"Domain\": \"test.test.com\",\n    \"TimeThreshold\": 0,\n    \"DenyTimeThreshold\": 0,\n    \"AttackThreshold\": 0,\n    \"DefenseStatus\": 0\n}",
+        "input": "POST / HTTP/1.1\nHost: waf.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyWafAutoDenyRules\n<公共请求参数>\n\n{\n    \"Domain\": \"test.test.com\",\n    \"TimeThreshold\": 60,\n    \"DenyTimeThreshold\": 120,\n    \"AttackThreshold\": 100,\n    \"DefenseStatus\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"Success\": {\n            \"Code\": \"Success\",\n            \"Message\": \"Success\"\n        },\n        \"RequestId\": \"eac6b301-a322-493a-8e36-83b295459397\"\n    }\n}",
         "title": "修改ip惩罚配置"
       }

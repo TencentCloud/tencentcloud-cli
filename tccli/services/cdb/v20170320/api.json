@@ -805,6 +805,13 @@
       "output": "IsolateDBInstanceResponse",
       "status": "online"
     },
+    "LockAccount": {
+      "document": "本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。",
+      "input": "LockAccountRequest",
+      "name": "锁定云数据库账号",
+      "output": "LockAccountResponse",
+      "status": "online"
+    },
     "ModifyAccountDescription": {
       "document": "本接口(ModifyAccountDescription)用于修改云数据库账户的备注信息。",
       "input": "ModifyAccountDescriptionRequest",
@@ -1225,6 +1232,13 @@
       "output": "SwitchForUpgradeResponse",
       "status": "online"
     },
+    "UnlockAccount": {
+      "document": "本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持",
+      "input": "UnlockAccountRequest",
+      "name": "解锁云数据库账号",
+      "output": "UnlockAccountResponse",
+      "status": "online"
+    },
     "UpgradeCDBProxyVersion": {
       "document": "本接口（UpgradeCDBProxyVersion）用于升级数据库代理版本。",
       "input": "UpgradeCDBProxyVersionRequest",
@@ -1377,6 +1391,16 @@
           "name": "OpenCam",
           "output_required": true,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>",
+          "example": "normal",
+          "member": "string",
+          "name": "AccountLockStatus",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -16167,6 +16191,23 @@
       ],
       "usage": "out"
     },
+    "LockAccountRequest": {
+      "document": "LockAccount请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "LockAccountResponse": {
+      "document": "LockAccount返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "LogRuleTemplateInfo": {
       "document": "审计日志命中规则模板的基本信息",
       "members": [
@@ -23103,6 +23144,23 @@
         }
       ],
       "usage": "both"
+    },
+    "UnlockAccountRequest": {
+      "document": "UnlockAccount请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "UnlockAccountResponse": {
+      "document": "UnlockAccount返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "UpgradeAnalysisInstanceVersionInfo": {
       "document": "分析引擎实例版本升级信息",

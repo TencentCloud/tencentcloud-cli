@@ -19584,7 +19584,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CUDA版本信息",
+          "document": "<p>CUDA版本信息</p>",
           "example": "无",
           "member": "DriverVersion",
           "name": "CUDA",
@@ -19595,7 +19595,7 @@
         },
         {
           "disabled": false,
-          "document": "cuDNN版本信息",
+          "document": "<p>cuDNN版本信息</p>",
           "example": "无",
           "member": "CUDNN",
           "name": "CUDNN",
@@ -19606,7 +19606,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义GPU驱动信息",
+          "document": "<p>自定义GPU驱动信息</p>",
           "example": "无",
           "member": "CustomDriver",
           "name": "CustomDriver",
@@ -19617,7 +19617,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU驱动版本信息",
+          "document": "<p>GPU驱动版本信息</p>",
           "example": "无",
           "member": "DriverVersion",
           "name": "Driver",
@@ -19628,7 +19628,7 @@
         },
         {
           "disabled": false,
-          "document": "是否启用MIG特性",
+          "document": "<p>是否启用MIG特性</p>",
           "example": "false",
           "member": "bool",
           "name": "MIGEnable",

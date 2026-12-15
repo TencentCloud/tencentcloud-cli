@@ -6,11 +6,11 @@ Input:
 
 ```
 tccli waf DeleteBatchCustomRule --cli-unfold-argument  \
-    --DataType abc \
+    --DataType custom-rule \
     --IsDeleteAll 0 \
     --Ids 1 \
-    --Filters.0.Name abc \
-    --Filters.0.Values abc \
+    --Filters.0.Name Domain \
+    --Filters.0.Values www.example.com \
     --Filters.0.ExactMatch True
 ```
 
@@ -18,8 +18,8 @@ Output:
 ```
 {
     "Response": {
-        "Res": "abc",
-        "RequestId": "abc"
+        "Res": "success",
+        "RequestId": "91334a5a-1d24-42b9-998e-57e1490f9608"
     }
 }
 ```

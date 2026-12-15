@@ -968,6 +968,14 @@
         "title": "隔离云数据库实例"
       }
     ],
+    "LockAccount": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cdb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: LockAccount\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5dd8b6f3-4613-4fd1-b517-ba623d5c56c3\"\n    }\n}",
+        "title": "锁定账号"
+      }
+    ],
     "ModifyAccountDescription": [
       {
         "document": "",
@@ -1452,6 +1460,14 @@
         "input": "https://cdb.tencentcloudapi.com/?Action=SwitchForUpgrade\n&InstanceId=cdb-eb2w7dto\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"1a42feb9-82087f71-6a0031ac-699a92a8\"\n    }\n}",
         "title": "切换访问新实例"
+      }
+    ],
+    "UnlockAccount": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cdb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnlockAccount\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b3dff056-520e-4f07-bb7e-fec2ff98e291\"\n    }\n}",
+        "title": "解锁账号"
       }
     ],
     "UpgradeCDBProxyVersion": [

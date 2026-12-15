@@ -33988,6 +33988,16 @@
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启查询记录日志</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableClsAuditLog",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

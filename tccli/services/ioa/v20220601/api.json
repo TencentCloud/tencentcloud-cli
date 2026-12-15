@@ -1,7 +1,7 @@
 {
   "actions": {
     "BindBusinessResourceConnectorGroup": {
-      "document": "saas版本，创建/修改业务资源后，调用绑定连接器接口,私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup",
+      "document": "saas版本，创建/修改业务资源后，调用绑定连接器接口，私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup",
       "input": "BindBusinessResourceConnectorGroupRequest",
       "name": "绑定业务资源连接器",
       "output": "BindBusinessResourceConnectorGroupResponse",
@@ -823,8 +823,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递",
-          "example": "无",
+          "document": "<p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>",
+          "example": "7",
           "member": "int64",
           "name": "ServiceId",
           "required": true,
@@ -832,8 +832,8 @@
         },
         {
           "disabled": false,
-          "document": "业务资源要绑定的连接器id",
-          "example": "无",
+          "document": "<p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>",
+          "example": "vpcd771mkthn2nku63nvlpg",
           "member": "string",
           "name": "ConnectorGroupId",
           "required": true,
@@ -1886,7 +1886,7 @@
         {
           "disabled": false,
           "document": "账户组Id(只支持32位)",
-          "example": "无",
+          "example": "1",
           "member": "uint64",
           "name": "AccountGroupId",
           "required": true,
@@ -2051,7 +2051,7 @@
         {
           "disabled": false,
           "document": "资源类型 ,1:资源 2:资源组(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "1",
           "member": "uint64",
           "name": "ResourceType",
           "required": true,
@@ -2061,7 +2061,7 @@
         {
           "disabled": false,
           "document": "资源或资源组Id(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "10001",
           "member": "uint64",
           "name": "ResourceId",
           "required": true,
@@ -2209,7 +2209,7 @@
         {
           "disabled": false,
           "document": "<p>Kafka sasl密码</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "gaeq0cK**imtG*******Vr0FXY9YkZEjWdseJea*e*Mt5p8xZj**mnswhLezoDbf7PZWlHb**cc8LILfY8SKBgSdF+4sG7Mh50xYPX*VnsTOh13nvAs0c7Ydeb",
+          "example": "your_password",
           "member": "string",
           "name": "KafkaSaslPassword",
           "output_required": false,
@@ -2689,7 +2689,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "账户分响应对象集合",
+          "document": "<p>账户分组响应对象集合</p>",
           "example": "无",
           "member": "DescribeAccountGroupsData",
           "name": "Items",
@@ -2796,7 +2796,7 @@
         {
           "disabled": false,
           "document": "资源组id(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "10001",
           "member": "uint64",
           "name": "AreaId",
           "required": false,
@@ -2806,7 +2806,7 @@
         {
           "disabled": false,
           "document": "描述\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "示例资源描述",
           "member": "string",
           "name": "Description",
           "required": false,
@@ -2816,7 +2816,7 @@
         {
           "disabled": false,
           "document": "资源类型(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "1",
           "member": "uint64",
           "name": "ResourceType",
           "required": false,
@@ -2826,7 +2826,7 @@
         {
           "disabled": false,
           "document": "资源id(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "10001",
           "member": "uint64",
           "name": "ResourceId",
           "required": false,
@@ -2836,7 +2836,7 @@
         {
           "disabled": false,
           "document": "一般同id字段相同(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "10001",
           "member": "uint64",
           "name": "FromSourceId",
           "required": false,
@@ -2846,7 +2846,7 @@
         {
           "disabled": false,
           "document": "是否继承过来的资源\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "true",
           "member": "bool",
           "name": "IsInherited",
           "required": false,
@@ -2856,7 +2856,7 @@
         {
           "disabled": false,
           "document": "资源过期时间(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "1735689600",
           "member": "int64",
           "name": "ExpireTime",
           "required": false,
@@ -2866,7 +2866,7 @@
         {
           "disabled": false,
           "document": "账户组的namepath\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "全网终端.未分组终端",
           "member": "string",
           "name": "NamePath",
           "required": false,
@@ -2876,7 +2876,7 @@
         {
           "disabled": false,
           "document": "访问类型:0-NGN 1-web(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "0",
           "member": "int64",
           "name": "AccessType",
           "required": false,
@@ -2886,7 +2886,7 @@
         {
           "disabled": false,
           "document": "资源名称\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "示例资源",
           "member": "string",
           "name": "ResourceName",
           "required": false,
@@ -2896,7 +2896,7 @@
         {
           "disabled": false,
           "document": "继承开关状态(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "1",
           "member": "uint64",
           "name": "IsInheritedSwitch",
           "required": false,
@@ -2906,7 +2906,7 @@
         {
           "disabled": false,
           "document": "关系id(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "example": "10001",
           "member": "uint64",
           "name": "Id",
           "required": false,
@@ -2915,8 +2915,8 @@
         },
         {
           "disabled": false,
-          "document": "资源名称\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "document": "<p>所属资源组名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "示例资源组",
           "member": "string",
           "name": "AreaName",
           "required": false,
@@ -4788,7 +4788,7 @@
         },
         {
           "disabled": false,
-          "document": "    FileAbstract:文件摘要\n    FileAttr:文件属性\n    FileCategory:命中分级分类 array\n    FileContent:命中信息json(array)\n\t            RuleId:规则Id\n\t\t\t\tRuleName:规则名称\n\t\t\t\tRuleLevel:规则等级\n\t\t\t\tHits：命中词库内容\n\t\t\t\t    LibraryId：词库Id\n\t\t\t\t\tLibraryType:词库类型\n\t\t\t\t\tLibraryName:词库名称\n\t\t\t\t\tAttribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型\n\t\t\t\t\tString  待匹配内容\n\t\t\t\t\tContent 命中内容\n                HitsTotal 规则命中次数\n    FileMd5 文件ND5\n    FileName 文件名\n    FileSize 文件大小\n    FileType 文件后缀\n    FileTypeName 文件类型名称\n    FinalDataLevel 命中最高等级\n    NodeId 节点唯一Id\n    NodeIp 节点IP\n    NodeName 节点名称\n    OperateTime 文件操作时间\n    Url 文件下载Url",
+          "document": "<p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>",
           "example": "（内容过长:见示例）",
           "member": "string",
           "name": "DetectResult",
@@ -4814,7 +4814,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -7114,7 +7114,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>关联服务器名称(只支持32位)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>账户 ID（只支持 32 位）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1212",
           "member": "uint64",
           "name": "AccountId",
@@ -10537,7 +10537,7 @@
         },
         {
           "disabled": false,
-          "document": "管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -10936,7 +10936,7 @@
         {
           "disabled": false,
           "document": "内容，v2多值版本使用",
-          "example": "    {\"Values\": [                                     \"Company assets\"                                 ] }",
+          "example": "[\"Company assets\"]",
           "member": "string",
           "name": "Values",
           "output_required": false,
@@ -10980,69 +10980,69 @@
       "members": [
         {
           "disabled": false,
-          "document": "字段Key\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>",
           "example": "LocalIpList",
           "member": "string",
           "name": "FieldKey",
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>",
           "example": "ilike",
           "member": "string",
           "name": "Option",
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>",
           "example": "[\"VMware-Win11x\"]",
           "member": "string",
           "name": "Value",
           "output_required": false,
           "required": false,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "嵌套条件组\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>",
           "example": "无",
           "member": "RulePayloadItem",
           "name": "Groups",
           "output_required": false,
           "required": false,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "RelateOption 关系操作符（and/or），用于根级别条件关系\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>",
           "example": "and",
           "member": "string",
           "name": "RelateOption",
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "值类型\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>",
           "example": "string",
           "member": "string",
           "name": "ValueType",
           "output_required": false,
           "required": false,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

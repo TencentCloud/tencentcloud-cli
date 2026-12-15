@@ -176,9 +176,9 @@
       "status": "online"
     },
     "DescribeDataRepositoryTasks": {
-      "document": "列出所有的数据流通任务",
+      "document": "列出所有的数据流动任务",
       "input": "DescribeDataRepositoryTasksRequest",
-      "name": "列出数据流通任务",
+      "name": "列出数据流动任务",
       "output": "DescribeDataRepositoryTasksResponse",
       "status": "online"
     },
@@ -1898,7 +1898,7 @@
       "usage": "out"
     },
     "DataRepositoryTaskAttribute": {
-      "document": "数据流通任务属性",
+      "document": "数据流动任务属性",
       "members": [
         {
           "disabled": false,
@@ -2149,6 +2149,26 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "FilePerSec",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BytesPerSec",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -2598,7 +2618,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "文件系统ID",
+          "document": "<p>文件系统ID</p>",
           "example": "x_c60_r3c4fa1f",
           "member": "string",
           "name": "FileSystemId",
@@ -2607,7 +2627,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2616,7 +2636,7 @@
         },
         {
           "disabled": false,
-          "document": "最大返回数量",
+          "document": "<p>最大返回数量</p>",
           "example": "20",
           "member": "uint64",
           "name": "Limit",
@@ -2631,21 +2651,21 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据流通任务列表",
+          "document": "<p>数据流动任务列表</p>",
           "example": "无",
           "member": "DataRepositoryTaskAttribute",
           "name": "DataRepositoryTaskList",
-          "required": true,
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "任务总数",
+          "document": "<p>任务总数</p>",
           "example": "50",
           "member": "uint64",
           "name": "TotalCount",
-          "required": true,
+          "output_required": true,
           "type": "int",
           "value_allowed_null": false
         },

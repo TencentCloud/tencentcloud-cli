@@ -7,9 +7,9 @@ Input:
 ```
 tccli waf ModifyWafAutoDenyRules --cli-unfold-argument  \
     --Domain test.test.com \
-    --TimeThreshold 0 \
-    --DenyTimeThreshold 0 \
-    --AttackThreshold 0 \
+    --TimeThreshold 60 \
+    --DenyTimeThreshold 120 \
+    --AttackThreshold 100 \
     --DefenseStatus 0
 ```
 
