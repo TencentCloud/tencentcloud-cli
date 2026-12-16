@@ -2008,7 +2008,7 @@
         {
           "disabled": false,
           "document": "<p>Agent 业务 ID</p>",
-          "example": "01M2YYX05YE46QG88E1SEPMZ9J",
+          "example": "736918300000000001",
           "member": "string",
           "name": "AgentId",
           "required": true,
@@ -2017,7 +2017,7 @@
         {
           "disabled": false,
           "document": "<p>指定版本 ID（可选）。非空且合法时固定使用该版本，跳过 routing_config 权重挑选；指定版本需归属同一 Agent 且未被废弃</p>",
-          "example": "2101589342229893121",
+          "example": "2087791755109965825",
           "member": "string",
           "name": "VersionId",
           "required": false,
@@ -2031,6 +2031,15 @@
           "name": "MetricEntry",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。",
+          "example": "无",
+          "member": "SessionConfig",
+          "name": "SessionConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -8199,6 +8208,380 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfig": {
+      "document": "会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "会话级 Skill 声明集合；不传=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigSkillSet",
+          "name": "Skills",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "会话级专家声明集合；不传=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigExpertSet",
+          "name": "Experts",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigMCPSet",
+          "name": "Mcp",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "会话级系统提示词调整；不传=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigSystemPrompt",
+          "name": "SystemPrompt",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "glm-5",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "会话级环境变量集合；不传=不动\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigEnvSet",
+          "name": "Envs",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigEnv": {
+      "document": "一条会话级环境变量",
+      "members": [
+        {
+          "disabled": false,
+          "document": "环境变量名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MY_FLAG",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "环境变量值\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "on",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigEnvSet": {
+      "document": "会话级环境变量集合",
+      "members": [
+        {
+          "disabled": false,
+          "document": "append（默认）| override；env 仅同 key 覆盖\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPEND",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "环境变量条目列表；缺省=不动，[]=按 mode 执行\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigEnv",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigExpert": {
+      "document": "一条会话级专家声明",
+      "members": [
+        {
+          "disabled": false,
+          "document": "专家标识（必填）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "expert_xxx",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "专家来源：market（市场/内置）| custom（本企业自建），空=market\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "MARKET",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigExpertSet": {
+      "document": "会话级专家声明集合",
+      "members": [
+        {
+          "disabled": false,
+          "document": "append（默认）追加 | override 覆盖\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPEND",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "专家条目列表；缺省=不动，[]=按 mode 执行\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigExpert",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigMCP": {
+      "document": "一条会话级 MCP 声明，connectorId 与 name+mcpJson 二选一",
+      "members": [
+        {
+          "disabled": false,
+          "document": "连接器 id（简写形态必填，与 mcpJson 互斥）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "enterprise_key-ad6ece796283",
+          "member": "string",
+          "name": "ConnectorId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "条目名（自定义形态必填）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "crm",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "自定义 MCP 配置原文（对象形态，≤64KB，{\"mcpServers\":{...}}）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigMCPJson",
+          "name": "McpJson",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigMCPJson": {
+      "document": "自定义 MCP 配置原文（JSON 对象，仅允许 mcpServers，形如 {\"mcpServers\":{...}}）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\"crm\":{\"type\":\"http\",\"url\":\"https://crm.example.com/mcp\",\"headers\":{\"Authorization\":\"Bearer <TOKEN>\"}}}",
+          "member": "string",
+          "name": "McpServers",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigMCPSet": {
+      "document": "会话级 MCP 声明集合",
+      "members": [
+        {
+          "disabled": false,
+          "document": "append（默认）追加 | override 覆盖\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPEND",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "MCP 条目列表；缺省=不动，[]=按 mode 执行\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigMCP",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigSkill": {
+      "document": "一条会话级 Skill 声明",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源来源：builtin（平台内置/市场）| custom（本企业自建）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "BUILTIN",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "资源标识（必填）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "skill_xxx",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "期望版本（可选，空=最新可用）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1.0.0",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "授权方企业 ID（仅 authorized 使用，本期保留字段）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ent_xxx",
+          "member": "string",
+          "name": "AuthEnterpriseId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigSkillSet": {
+      "document": "会话级 Skill 声明集合",
+      "members": [
+        {
+          "disabled": false,
+          "document": "append（默认）追加 | override 覆盖\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPEND",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "Skill 条目列表；缺省=不动，[]=按 mode 执行\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfigSkill",
+          "name": "Items",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionConfigSystemPrompt": {
+      "document": "会话级系统提示词调整",
+      "members": [
+        {
+          "disabled": false,
+          "document": "append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "APPEND",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "追加或替换的内容\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "回答尽量简短。",
+          "member": "string",
+          "name": "Content",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"

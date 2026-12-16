@@ -42,6 +42,13 @@
       "output": "CheckFreeCertificateVerificationResponse",
       "status": "online"
     },
+    "CheckResource": {
+      "document": "检查资源是否存在",
+      "input": "CheckResourceRequest",
+      "name": "检查资源是否存在",
+      "output": "CheckResourceResponse",
+      "status": "online"
+    },
     "ConfirmMultiPathGatewayOriginACL": {
       "document": "本接口用于多通道安全加速网关回源 IP 网段发生变更时，确认已将最新回源 IP 网段更新至源站防火墙。",
       "input": "ConfirmMultiPathGatewayOriginACLRequest",
@@ -217,6 +224,13 @@
       "output": "CreateLogAnalysisDownloadTaskResponse",
       "status": "online"
     },
+    "CreateLogStore": {
+      "document": "通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。\n同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。",
+      "input": "CreateLogStoreRequest",
+      "name": "创建日志库",
+      "output": "CreateLogStoreResponse",
+      "status": "online"
+    },
     "CreateMultiPathGateway": {
       "document": "通过本接口创建多通道安全加速网关，包括云上网关（腾讯云创建和管理的网关）和自有网关（用户部署的私有网关），需要通过接口 DescribeMultiPathGateway，查询状态为 online 即创建成功。",
       "input": "CreateMultiPathGatewayRequest",
@@ -274,7 +288,7 @@
       "status": "online"
     },
     "CreateRealtimeLogDeliveryTask": {
-      "document": "本接口用于创建实时日志投递任务。\n\n**限制规则**\n\n同一实体（七层域名、四层代理实例、边缘函数实例）在同一 `LogType` + `Area` 组合下，每种 `TaskType` 仅允许创建一个任务。不同 `LogType` 的互斥规则如下：\n\n| LogType | 互斥的 TaskType |\n| --- | --- |\n| 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |\n\n当 `TaskType` 为 `log_analysis` 时：\n\n- 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。\n- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。\n\n**建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。",
+      "document": "本接口用于创建实时日志投递任务。\n\n**限制规则**\n\n同一实体（七层域名、四层代理实例、边缘函数实例）在同一 `LogType` + `Area` 组合下，每种 `TaskType` 仅允许创建一个任务。不同 `LogType` 的互斥规则如下：\n\n| LogType | 互斥的 TaskType |\n| --- | --- |\n| 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |\n\n当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：\n\n- 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。\n- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。\n\n**建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。",
       "input": "CreateRealtimeLogDeliveryTaskRequest",
       "name": "创建实时日志投递任务",
       "output": "CreateRealtimeLogDeliveryTaskResponse",
@@ -467,6 +481,13 @@
       "input": "DeleteLoadBalancerRequest",
       "name": "删除负载均衡实例",
       "output": "DeleteLoadBalancerResponse",
+      "status": "online"
+    },
+    "DeleteLogStore": {
+      "document": "通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。\n删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。\n若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。",
+      "input": "DeleteLogStoreRequest",
+      "name": "删除日志库",
+      "output": "DeleteLogStoreResponse",
       "status": "online"
     },
     "DeleteMultiPathGateway": {
@@ -908,6 +929,13 @@
       "input": "DescribeLogAnalysisStatisticsRequest",
       "name": "查询日志分析统计结果",
       "output": "DescribeLogAnalysisStatisticsResponse",
+      "status": "online"
+    },
+    "DescribeLogStores": {
+      "document": "通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。",
+      "input": "DescribeLogStoresRequest",
+      "name": "查询日志库列表",
+      "output": "DescribeLogStoresResponse",
       "status": "online"
     },
     "DescribeMultiPathGateway": {
@@ -1517,6 +1545,13 @@
       "input": "ModifyLoadBalancerRequest",
       "name": "修改负载均衡实例",
       "output": "ModifyLoadBalancerResponse",
+      "status": "online"
+    },
+    "ModifyLogStore": {
+      "document": "通过本接口修改日志库。\n根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。\n当前可支持修改日志库内日志留存时长（RetentionDays）。",
+      "input": "ModifyLogStoreRequest",
+      "name": "修改日志库",
+      "output": "ModifyLogStoreResponse",
       "status": "online"
     },
     "ModifyMultiPathGateway": {
@@ -5856,6 +5891,33 @@
       ],
       "usage": "out"
     },
+    "CheckResourceRequest": {
+      "document": "CheckResource请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "CheckResourceResponse": {
+      "document": "CheckResource返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源是否存在</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsExistsResource",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ClientAttestationRule": {
       "document": "客户端认证规则",
       "members": [
@@ -8798,6 +8860,70 @@
       ],
       "type": "object"
     },
+    "CreateLogStoreRequest": {
+      "document": "CreateLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志库所属站点 ID 。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>",
+          "example": "web-attack",
+          "member": "string",
+          "name": "LogType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Area",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLogStoreResponse": {
+      "document": "CreateLogStore返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>本次创建出的日志库 ID 。</p>",
+          "example": "06b54125-f624-421c-b577-dcf12fa077f8",
+          "member": "string",
+          "name": "LogStoreId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateMultiPathGatewayLineRequest": {
       "document": "CreateMultiPathGatewayLine请求参数结构体",
       "members": [
@@ -9417,7 +9543,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href=\"https://cloud.tencent.com/document/product/1552/124661\"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>",
+          "document": "<p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href=\"https://cloud.tencent.com/document/product/1552/124661\"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>",
           "example": "cls",
           "member": "string",
           "name": "TaskType",
@@ -12099,6 +12225,42 @@
     },
     "DeleteLoadBalancerResponse": {
       "document": "DeleteLoadBalancer返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLogStoreRequest": {
+      "document": "DeleteLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>待删除的日志库所属站点 ID 。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待删除的日志库 ID 。</p>",
+          "example": "06b54125-f624-421c-b577-dcf12fa077f8",
+          "member": "string",
+          "name": "LogStoreId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLogStoreResponse": {
+      "document": "DeleteLogStore返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -16622,6 +16784,80 @@
           "name": "Records",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogStoresRequest": {
+      "document": "DescribeLogStores请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>[\"*\"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>",
+          "example": "[\"*\"]",
+          "member": "string",
+          "name": "ZoneIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>",
+          "example": "无",
+          "member": "AdvancedFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询限制数目，默认值：20，最大值 100。</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询偏移量，默认为 0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogStoresResponse": {
+      "document": "DescribeLogStores返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>符合条件的日志库列表。</p>",
+          "example": "无",
+          "member": "LogStore",
+          "name": "LogStores",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>符合条件的日志库总数。</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -26760,6 +26996,128 @@
       ],
       "usage": "out"
     },
+    "LogStore": {
+      "document": "日志分析日志库。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志库所属站点 ID 。</p>",
+          "example": "zone-3x0dzc4lashq",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库 ID 。</p>",
+          "example": "961e2791-3227-4393-bc3e-13e4e847db31",
+          "member": "string",
+          "name": "LogStoreId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>",
+          "example": "l7-access-logs",
+          "member": "string",
+          "name": "LogType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Area",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库当前存储量，单位：<code>Byte</code> 。</p>",
+          "example": "8816539",
+          "member": "int64",
+          "name": "UsedStorageSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志来源明细列表。</p>",
+          "example": "无",
+          "member": "LogStoreDataSource",
+          "name": "DataSources",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p>",
+          "example": "2026-11-10T12:51:52Z",
+          "member": "datetime_iso",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间。</p>",
+          "example": "2026-11-10T09:15:08Z",
+          "member": "datetime_iso",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "LogStoreDataSource": {
+      "document": "日志库内日志来源，当前支持的日志来源为实时日志投递任务。\n可通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询对应实时日志投递任务详情。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时日志投递任务归属站点 ID 。</p>",
+          "example": "zone-3x1re9lqcrem",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写入本日志库的实时日志投递任务 ID 。</p>",
+          "example": "cb9c2068-171f-4614-9819-e46ccd7174ae",
+          "member": "string",
+          "name": "RealtimeLogDeliveryTaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "LogStoreDeliveryInfo": {
       "document": "投递到 EdgeOne 日志库的配置信息，可通过 DescribeLogStores 接口查询可配置的日志库。",
       "members": [
@@ -28938,6 +29296,51 @@
     },
     "ModifyLoadBalancerResponse": {
       "document": "ModifyLoadBalancer返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogStoreRequest": {
+      "document": "ModifyLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>待修改的日志库所属站点 ID。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待修改的日志库 ID 。</p>",
+          "example": "035d6960-3ee3-4132-9768-57b19f544193",
+          "member": "string",
+          "name": "LogStoreId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogStoreResponse": {
+      "document": "ModifyLogStore返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

@@ -72,6 +72,14 @@
         "title": "发起转录任务"
       }
     ],
+    "CreateImageModerationSync": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: trtc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageModerationSync\n<公共请求参数>\n\n{\n    \"Sdkappid\": 1400706048,\n    \"BizType\": \"3_1_2_1400706048\",\n    \"DataId\": \"132werqwerwqerwe\",\n    \"FileUrl\": \"https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CheckDetail\": [\n            {\n                \"Desc\": \"违禁-烟相关\",\n                \"Keywords\": [],\n                \"Label\": \"Illegal\",\n                \"LibName\": \"\",\n                \"Scene\": \"\",\n                \"Score\": 90,\n                \"Severity\": 0,\n                \"SeverityDesc\": \"\",\n                \"SubLabel\": \"illegal_img_tobacco\",\n                \"Suggest\": 2\n            }\n        ],\n        \"DataId\": \"132werqwerwqerwe\",\n        \"FileName\": \"\",\n        \"Image\": \"https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png\",\n        \"ImageOcr\": \"\",\n        \"Label\": \"Polity\",\n        \"MediaType\": 2,\n        \"Rate\": 81,\n        \"SubLabel\": \"politics_img_national_leader\",\n        \"Suggest\": 2,\n        \"TaskId\": \"650584411837832899\",\n        \"RequestId\": \"ef5c27ae-4922-4a3a-82cf-f729f2ed6f9f\"\n    }\n}",
+        "title": "图片内容理解同步接口"
+      }
+    ],
     "CreateLiveStreamModeration": [
       {
         "document": "",

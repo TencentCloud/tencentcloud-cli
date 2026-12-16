@@ -4502,6 +4502,15 @@
           "name": "DecisionModelConfig",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>",
+          "example": "0.5",
+          "member": "float",
+          "name": "DecisionThreshold",
+          "required": false,
+          "type": "float"
         }
       ],
       "type": "object"
@@ -12205,6 +12214,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>",
+          "example": "0.5",
+          "member": "float",
+          "name": "DecisionThreshold",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -12264,10 +12283,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default： 默认</li><li>general_chat： 通用对话</li><li>transformation_rewrite： 转换与改写</li><li>knowledge_qa： 知识问答</li><li>summarization： 摘要</li><li>extraction_structuring： 抽取与结构化输出</li><li>content_generation： 内容生成</li><li>coding_technical： 编码与技术</li><li>data_math_analysis： 数据、数学与分析</li><li>reasoning_planning： 推理与规划</li><li>tool_agentic_workflow： 工具与智能体工作流</li></ul>",
-          "example": "SIMPLE",
+          "document": "<p>Tier 标识。</p>",
+          "example": "default",
           "member": "string",
           "name": "TierName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>",
+          "example": "回答事实、概念、技术原理、原因或当前任务进度；交付物是解释或事实答案，不要求实际改动系统",
+          "member": "string",
+          "name": "TierDescription",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -16905,6 +16935,15 @@
           "name": "DecisionModelConfig",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>",
+          "example": "0.7",
+          "member": "float",
+          "name": "DecisionThreshold",
+          "required": false,
+          "type": "float"
         }
       ],
       "type": "object"
@@ -22981,7 +23020,7 @@
       "type": "object"
     },
     "TierItem": {
-      "document": "意图路由分层配置对象。支持两种分层协议（二选一，不可混用）：① 复杂度分层——必须包含全部 4 个固定分层：SIMPLE/MEDIUM/COMPLEX/REASONING；② 语义分层——包含 default 及各语义 Tier。TierName 取值见下。",
+      "document": "意图路由分层配置对象。",
       "members": [
         {
           "disabled": false,
@@ -22994,11 +23033,20 @@
         },
         {
           "disabled": false,
-          "document": "<p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default：默认</li><li>general_chat：通用对话</li><li>transformation_rewrite：转换与改写</li><li>knowledge_qa：知识问答</li><li>summarization：摘要</li><li>extraction_structuring：抽取与结构化输出</li><li>content_generation：内容生成</li><li>coding_technical：编码与技术</li><li>data_math_analysis：数据、数学与分析</li><li>reasoning_planning：推理与规划</li><li>tool_agentic_workflow：工具与智能体工作流</li></ul>",
+          "document": "<p>Tier 标识。</p>",
           "example": "default",
           "member": "string",
           "name": "TierName",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>",
+          "example": "寒暄、日常闲聊、简短确认或对话控制；没有其他具体交付物",
+          "member": "string",
+          "name": "TierDescription",
+          "required": false,
           "type": "string"
         }
       ],

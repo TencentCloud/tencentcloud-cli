@@ -63,6 +63,13 @@
       "output": "CreateCloudTranscriptionResponse",
       "status": "online"
     },
+    "CreateImageModerationSync": {
+      "document": "图片同步内容理解接口",
+      "input": "CreateImageModerationSyncRequest",
+      "name": "图片内容理解同步接口",
+      "output": "CreateImageModerationSyncResponse",
+      "status": "online"
+    },
     "CreateLiveStreamModeration": {
       "document": "启动一路直播流审核。服务端异步拉流、定频截帧、音频切片、送审，通过回调返回结果。一次一个任务（一路流）。您可以通过此接口实现如下目标：\n●指定内容参数（LiveModerationParams）来指定内容理解需要的详细参数。\n●指定存储参数（LiveModerationStorageParams）将命中的切片文件指定上传到您希望的云存储，目前支持腾讯云（对象存储COS）以及第三方AWS（S3）和阿里云（OSS）",
       "input": "CreateLiveStreamModerationRequest",
@@ -1181,6 +1188,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>",
+          "example": "AZR",
+          "member": "string",
+          "name": "ModelType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>",
           "example": "1000",
           "member": "uint64",
@@ -1241,6 +1257,15 @@
           "name": "FilterPunc",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ASR模型扩展参数。</p>",
+          "example": "{\"lang_id_mode\": 0}",
+          "member": "string",
+          "name": "AsrExtendParams",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"
@@ -2645,6 +2670,197 @@
           "name": "TaskId",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageModerationSyncRequest": {
+      "document": "CreateImageModerationSync请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>sdkappid app账号</p>",
+          "example": "1400706048",
+          "member": "uint64",
+          "name": "Sdkappid",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>",
+          "example": "3_1_2_1400706048",
+          "member": "string",
+          "name": "BizType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>",
+          "example": "132werqwerwqerwe",
+          "member": "string",
+          "name": "DataId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>",
+          "example": "png",
+          "member": "string",
+          "name": "FileFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>",
+          "example": "clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>",
+          "example": "3u2tAwY1AaIeldhwCB3VBIh9yDnt5yk5Ymno02SIEiBqWQkS1a",
+          "member": "string",
+          "name": "FileContent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>",
+          "example": "https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileUrl",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageModerationSyncResponse": {
+      "document": "CreateImageModerationSync返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回传入的DataId</p>",
+          "example": "132werqwerwqerwe",
+          "member": "string",
+          "name": "DataId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核返回的任务id</p>",
+          "example": "650584411837832899",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件名</p>",
+          "example": "clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>1：语音。 2：图片。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "MediaType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Suggest",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>",
+          "example": "81",
+          "member": "int64",
+          "name": "Rate",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>",
+          "example": "Polity",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子标签</p>",
+          "example": "politics_img_national_leader",
+          "member": "string",
+          "name": "SubLabel",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片链接地址</p>",
+          "example": "https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "Image",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片ocr识别文字</p>",
+          "example": "号13156792342",
+          "member": "string",
+          "name": "ImageOcr",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核明细</p>",
+          "example": "无",
+          "member": "ModerationCheckDetail",
+          "name": "CheckDetail",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {

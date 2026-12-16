@@ -1050,6 +1050,14 @@
         "title": "请求示例"
       }
     ],
+    "DescribeDomainBlackWhiteIpList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDomainBlackWhiteIpList\n<公共请求参数>\n\n{\n    \"Domain\": \"xx.com\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Action\": \"open\",\n        \"Ips\": \"117.28.168.117\",\n        \"Type\": 0,\n        \"RequestId\": \"xx-requestid\",\n        \"Status\": \"stop\"\n    }\n}",
+        "title": "获取域名访问控制ip信息"
+      }
+    ],
     "DescribeGroupProIspPlayInfoList": [
       {
         "document": "省份和运营商参考： [映射表](/document/api/267/34019)",

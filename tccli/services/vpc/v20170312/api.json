@@ -19242,7 +19242,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：`2019-03-24T10:51:23+08:00`。",
+          "document": "<p>时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：<code>2019-03-24T10:51:23+08:00</code>。</p>",
           "example": "2019-03-24T10:51:23+08:00",
           "member": "datetime_iso",
           "name": "TimePoint",
@@ -19251,7 +19251,7 @@
         },
         {
           "disabled": false,
-          "document": "NAT网关的ID，形如：`nat-ig8xpno8`。",
+          "document": "<p>NAT网关的ID，形如：<code>nat-ig8xpno8</code>。</p>",
           "example": "nat-ig8xpno8",
           "member": "string",
           "name": "NatGatewayId",
@@ -19260,7 +19260,7 @@
         },
         {
           "disabled": false,
-          "document": "展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。",
+          "document": "<p>展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。</p>",
           "example": "10",
           "member": "int64",
           "name": "TopN",
@@ -19269,7 +19269,16 @@
         },
         {
           "disabled": false,
-          "document": "排序字段。支持：入包量`InPkg`、出包量`OutPkg`、入流量`InTraffic`、出流量`OutTraffic`，标准型nat额外支持 并发连接数`ConcurrentConnectionCount` 、新建连接速率`NewConnectionRate`。默认值`OutTraffic`。",
+          "document": "<p>VPC内部IPv4地址，精确匹配</p>",
+          "example": "10.0.1.2",
+          "member": "string",
+          "name": "PrivateIpAddress",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序字段。支持：入包量<code>InPkg</code>、出包量<code>OutPkg</code>、入流量<code>InTraffic</code>、出流量<code>OutTraffic</code>，标准型nat额外支持 并发连接数<code>ConcurrentConnectionCount</code> 、新建连接速率<code>NewConnectionRate</code>。默认值<code>OutTraffic</code>。</p>",
           "example": "InTraffic",
           "member": "string",
           "name": "OrderField",
@@ -19278,7 +19287,7 @@
         },
         {
           "disabled": false,
-          "document": "聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。",
+          "document": "<p>聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。</p>",
           "example": "60",
           "member": "int64",
           "name": "AggregationTimeRange",
@@ -19287,8 +19296,8 @@
         },
         {
           "disabled": false,
-          "document": "是否查询全部指标。默认值：True，表示查询全部指标。",
-          "example": "True",
+          "document": "<p>是否查询全部指标。默认值：True，表示查询全部指标。</p>",
+          "example": "true",
           "member": "bool",
           "name": "AllMetricMode",
           "required": false,
@@ -19302,7 +19311,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "符合条件的对象数。",
+          "document": "<p>符合条件的对象数。</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -19312,7 +19321,7 @@
         },
         {
           "disabled": false,
-          "document": "网关流量监控明细。",
+          "document": "<p>网关流量监控明细。</p>",
           "example": "无",
           "member": "NatGatewayFlowMonitorDetail",
           "name": "NatGatewayFlowMonitorDetailSet",
@@ -33670,7 +33679,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "来源`IP`。",
+          "document": "<p>来源<code>IP</code>。</p>",
           "example": "192.168.1.21",
           "member": "string",
           "name": "PrivateIpAddress",
@@ -33680,7 +33689,7 @@
         },
         {
           "disabled": false,
-          "document": "入包量。",
+          "document": "<p>入包量。</p>",
           "example": "1400",
           "member": "uint64",
           "name": "InPkg",
@@ -33690,7 +33699,7 @@
         },
         {
           "disabled": false,
-          "document": "出包量。",
+          "document": "<p>出包量。</p>",
           "example": "1527",
           "member": "uint64",
           "name": "OutPkg",
@@ -33700,7 +33709,7 @@
         },
         {
           "disabled": false,
-          "document": "入流量，单位：`Byte`。",
+          "document": "<p>入流量，单位：<code>Byte</code>。</p>",
           "example": "32876",
           "member": "uint64",
           "name": "InTraffic",
@@ -33710,7 +33719,7 @@
         },
         {
           "disabled": false,
-          "document": "出流量，单位：`Byte`。",
+          "document": "<p>出流量，单位：<code>Byte</code>。</p>",
           "example": "65428",
           "member": "uint64",
           "name": "OutTraffic",
@@ -33720,7 +33729,7 @@
         },
         {
           "disabled": false,
-          "document": "并发连接数。仅标准型nat支持此参数。",
+          "document": "<p>并发连接数。仅标准型nat支持此参数。</p>",
           "example": "1000",
           "member": "uint64",
           "name": "ConcurrentConnectionCount",
@@ -33730,12 +33739,32 @@
         },
         {
           "disabled": false,
-          "document": "新建连接速率。仅标准型nat支持此参数。",
+          "document": "<p>新建连接速率。仅标准型nat支持此参数。</p>",
           "example": "100",
           "member": "uint64",
           "name": "NewConnectionRate",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>",
+          "example": "50",
+          "member": "float",
+          "name": "InBandwidthLimit",
+          "output_required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>",
+          "example": "50",
+          "member": "float",
+          "name": "OutBandwidthLimit",
+          "output_required": false,
+          "type": "float",
           "value_allowed_null": false
         }
       ],

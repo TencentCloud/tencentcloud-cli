@@ -1,6 +1,6 @@
 **Example 1: 创建推送目的地为 EdgeOne 日志库的日志投递任务**
 
-创建目的地为 EdgeOne 日志库 的日志投递任务，投递数据范围为 domain.example.com 在中国大陆境内产生的七层访问日志，包含字段有 RequestID、ClientIP、RequestTime，配置采样比例为 60.5%。
+创建目的地为 EdgeOne 日志库 的日志投递任务，推送目的地为另一站点(ZoneId = zone-3qcox8or8ccl) 下的日志库(LogStoreId = 29b7e673-ce4a-4014-897f-a1ad06120a5d)， 投递数据范围为 domain.example.com 在中国大陆境内产生的七层访问日志，包含字段有 RequestID、ClientIP、RequestTime，配置采样比例为 60.5%。
 
 Input: 
 
@@ -13,6 +13,8 @@ tccli teo CreateRealtimeLogDeliveryTask --cli-unfold-argument  \
     --LogType l7-access-logs \
     --Area mainland \
     --Fields RequestID ClientIP RequestTime \
+    --LogStoreDeliveryInfo.ZoneId zone-3qcox8or8ccl \
+    --LogStoreDeliveryInfo.LogStoreId 29b7e673-ce4a-4014-897f-a1ad06120a5d \
     --Sample 605
 ```
 

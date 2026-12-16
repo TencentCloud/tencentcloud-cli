@@ -50,7 +50,7 @@
       "status": "online"
     },
     "CreateExperiment": {
-      "document": "创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf 与 TrainingData。",
+      "document": "创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf、TrainingData 与 ResourceGroupId。",
       "input": "CreateExperimentRequest",
       "name": "创建实验",
       "output": "CreateExperimentResponse",
@@ -2392,12 +2392,12 @@
       "usage": "both"
     },
     "AutoMlConf": {
-      "document": "AutoML配置",
+      "document": "AutoML配置（仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要）。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 的默认值见字段说明",
       "members": [
         {
           "disabled": false,
-          "document": "评估指标：acc/auc/f1/mse/mae/rmse",
-          "example": "auc",
+          "document": "评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）",
+          "example": "auto",
           "member": "string",
           "name": "EvaluationMetric",
           "output_required": false,
@@ -2407,8 +2407,8 @@
         },
         {
           "disabled": false,
-          "document": "搜索空间列表",
-          "example": "[\"lr:0.01-0.1\"]",
+          "document": "搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法",
+          "example": "[\"sklearn\",\"xgboost\",\"lightgbm\"]",
           "member": "string",
           "name": "SearchSpace",
           "output_required": false,
@@ -3901,7 +3901,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>",
+          "document": "<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>",
           "example": "17678671667189298",
           "member": "string",
           "name": "WorkspaceId",
@@ -3937,7 +3937,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>",
+          "document": "<p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>",
           "example": "842713669035552768",
           "member": "string",
           "name": "StudioId",
@@ -3946,7 +3946,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>实验标签列表（可选），key/value 均为字符串</p>",
+          "document": "<p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>",
           "example": "无",
           "member": "ExperimentTag",
           "name": "Tags",
@@ -3955,7 +3955,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>",
+          "document": "<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>",
           "example": "无",
           "member": "AutoMlConf",
           "name": "AutoMlConf",
@@ -3964,7 +3964,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>",
+          "document": "<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>",
           "example": "无",
           "member": "TrainingData",
           "name": "TrainingData",
@@ -3973,7 +3973,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>",
+          "document": "<p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>",
           "example": "rg-1",
           "member": "string",
           "name": "ResourceGroupId",
@@ -7676,11 +7676,11 @@
       "usage": "both"
     },
     "ExperimentTag": {
-      "document": "实验标签",
+      "document": "实验标签（调用方自定义的 key/value 键值对，非数据资产标签）",
       "members": [
         {
           "disabled": false,
-          "document": "标签键",
+          "document": "标签键（调用方自定义，系统保留 key 会被忽略）",
           "example": "env",
           "member": "string",
           "name": "Key",
@@ -7691,7 +7691,7 @@
         },
         {
           "disabled": false,
-          "document": "标签值",
+          "document": "标签值（调用方自定义）",
           "example": "prod",
           "member": "string",
           "name": "Value",
@@ -7895,7 +7895,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "特征表全名",
+          "document": "特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取",
           "example": "cat.schema.table",
           "member": "string",
           "name": "TableName",
@@ -7906,7 +7906,7 @@
         },
         {
           "disabled": false,
-          "document": "关联键",
+          "document": "关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致",
           "example": "[\"user_id\"]",
           "member": "string",
           "name": "LookupKey",
@@ -7917,7 +7917,7 @@
         },
         {
           "disabled": false,
-          "document": "时间戳关联键",
+          "document": "时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn",
           "example": "ts",
           "member": "string",
           "name": "TimestampLookupKey",
@@ -7928,7 +7928,7 @@
         },
         {
           "disabled": false,
-          "document": "特征列名列表",
+          "document": "特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "[\"feature1\"]",
           "member": "string",
           "name": "FeatureNames",
@@ -12918,7 +12918,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "列名",
+          "document": "列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "target",
           "member": "string",
           "name": "ColumnName",
@@ -23861,6 +23861,36 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）",
+          "example": "false",
+          "member": "bool",
+          "name": "IsDeleted",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "删除人 UIN（仅 IsDeleted=true 时有值）",
+          "example": "100000000001",
+          "member": "string",
+          "name": "DeletedBy",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）",
+          "example": "1735689600000",
+          "member": "string",
+          "name": "DeletedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -24409,7 +24439,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Catalog名称",
+          "document": "Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）",
           "example": "my_catalog",
           "member": "string",
           "name": "Catalog",
@@ -24420,7 +24450,7 @@
         },
         {
           "disabled": false,
-          "document": "Schema名称",
+          "document": "Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）",
           "example": "my_schema",
           "member": "string",
           "name": "Schema",
@@ -24431,7 +24461,7 @@
         },
         {
           "disabled": false,
-          "document": "Table名称",
+          "document": "Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）",
           "example": "my_table",
           "member": "string",
           "name": "Table",
@@ -24442,7 +24472,7 @@
         },
         {
           "disabled": false,
-          "document": "目标标签列",
+          "document": "目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列",
           "example": "无",
           "member": "Label",
           "name": "TargetLabel",
@@ -24453,7 +24483,7 @@
         },
         {
           "disabled": false,
-          "document": "忽略的列",
+          "document": "忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "DiscardedLabels",
@@ -24464,7 +24494,7 @@
         },
         {
           "disabled": false,
-          "document": "预测列",
+          "document": "时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "PredictionLabel",
@@ -24497,7 +24527,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Catalog名称",
+          "document": "结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）",
           "example": "my_catalog",
           "member": "string",
           "name": "StorageCatalog",
@@ -24508,7 +24538,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Schema名称",
+          "document": "结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）",
           "example": "my_schema",
           "member": "string",
           "name": "StorageSchema",
@@ -24519,7 +24549,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Table名称",
+          "document": "结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）",
           "example": "result_table",
           "member": "string",
           "name": "StorageTable",
@@ -24530,7 +24560,7 @@
         },
         {
           "disabled": false,
-          "document": "选中的列",
+          "document": "选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "SelectedLabels",

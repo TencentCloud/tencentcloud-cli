@@ -5182,7 +5182,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "设备通道ID",
+          "document": "<p>设备通道ID</p>",
           "example": "32525dd7-c3fc-********-d5beb4acd1e1",
           "member": "string",
           "name": "ChannelId",
@@ -5191,7 +5191,7 @@
         },
         {
           "disabled": false,
-          "document": "回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天",
+          "document": "<p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>",
           "example": "1687677795",
           "member": "uint64",
           "name": "StartTime",
@@ -5200,7 +5200,7 @@
         },
         {
           "disabled": false,
-          "document": "回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天",
+          "document": "<p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>",
           "example": "1687688595",
           "member": "uint64",
           "name": "EndTime",
@@ -5209,7 +5209,7 @@
         },
         {
           "disabled": false,
-          "document": "是否获取内网地址",
+          "document": "<p>是否获取内网地址</p>",
           "example": "false",
           "member": "bool",
           "name": "IsInternal",
@@ -5218,12 +5218,21 @@
         },
         {
           "disabled": false,
-          "document": "云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放",
+          "document": "<p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>",
           "example": "false",
           "member": "bool",
           "name": "CorrectTimestamp",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>",
+          "example": "2",
+          "member": "float",
+          "name": "Scale",
+          "required": false,
+          "type": "float"
         }
       ],
       "type": "object"
@@ -5233,7 +5242,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "返回结果",
+          "document": "<p>返回结果</p>",
           "example": "无",
           "member": "RecordPlaybackUrl",
           "name": "Data",

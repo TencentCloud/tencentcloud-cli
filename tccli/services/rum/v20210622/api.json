@@ -23069,6 +23069,16 @@
           "output_required": true,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>原始URL</p>",
+          "example": "https://cdn.137-e2e.example.com/assets/app.js?v=2",
+          "member": "string",
+          "name": "RawResourceUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -23532,6 +23542,16 @@
           "name": "Tags",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>原始URL</p>",
+          "example": "https://cdn.137-e2e.example.com/assets/app.js?v=2",
+          "member": "string",
+          "name": "RawResourceUrl",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

@@ -2420,6 +2420,14 @@
         "title": "验证域名解析"
       }
     ],
+    "VideoCharacterSwap": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: VideoCharacterSwap\n<公共请求参数>\n\n{\n    \"Url\": \"https://*************************************************************************************************e-7889614e-0e2c-463f-ba3f-e58059a348ea_460724538.mp4\",\n    \"CharacterUrl\": \"https://*****************************************************************************.jpg\",\n    \"SubAppId\": 221073,\n    \"OutputConfig\": {\n        \"StorageMode\": \"Permanent\",\n        \"MediaName\": \"myMedia\",\n        \"ClassId\": 0,\n        \"ExpireTime\": \"2027-01-01T00:00:00Z\"\n    },\n    \"SessionId\": \"mySessionId********\",\n    \"SessionContext\": \"mySessionContext\",\n    \"TasksPriority\": 10,\n    \"ExtInfo\": \"myExtInfo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"2*****-VideoCharacte**************************************t\",\n        \"RequestId\": \"cc9080bc-d305-4d8b-83c5-a1e2ab0f89fa\"\n    }\n}",
+        "title": "编辑视频角色"
+      }
+    ],
     "VideoDepthEstimation": [
       {
         "document": "对公网视频做深度估计，产物临时存储 7 天。",
@@ -2432,6 +2440,14 @@
         "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: VideoDepthEstimation\n<公共请求参数>\n\n{\n    \"SubAppId\": 1490012345,\n    \"Url\": \"vod://5285890799710678156\",\n    \"OutputConfig\": {\n        \"StorageMode\": \"Permanent\",\n        \"MediaName\": \"my-depth-video\",\n        \"ExpireTime\": \"2026-12-31T00:00:00+08:00\"\n    },\n    \"SessionId\": \"SessionId\",\n    \"SessionContext\": \"SessionContext\",\n    \"TasksPriority\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6d8e9a03-5c01-4a2b-8f3d-7e6c5b4a3d2e\",\n        \"TaskId\": \"1490012345-VideoDepthEstimation-bffb15f07530b57bc1aabb01fac74bcat\"\n    }\n}",
         "title": "视频深度估计示例（永久存储）"
+      }
+    ],
+    "VideoFaceSwap": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: VideoFaceSwap\n<公共请求参数>\n\n{\n    \"Url\": \"https://************************************************************************************************************C591E7B6659432A6_1795165817843.mp4\",\n    \"Persons\": [\n        {\n            \"SrcImages\": [\n                \"https://*****************************************************************************.jpg\"\n            ],\n            \"DstImage\": \"https://******************************************************************************.png\"\n        }\n    ],\n    \"SubAppId\": 221000,\n    \"OutputConfig\": {\n        \"StorageMode\": \"Temporary\",\n        \"MediaName\": \"myMedia\",\n        \"ClassId\": 0,\n        \"ExpireTime\": \"2027-01-01T00:00:00Z\"\n    },\n    \"SessionContext\": \"mySessionContext\",\n    \"TasksPriority\": 10,\n    \"ExtInfo\": \"myExtInfo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"2*****-VideoFaceSwap-********************************t\",\n        \"RequestId\": \"6b012999-0194-4cd5-a1a7-c10dc9bff724\"\n    }\n}",
+        "title": "编辑角色"
       }
     ],
     "WeChatMiniProgramPublish": [

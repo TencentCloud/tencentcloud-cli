@@ -72,6 +72,14 @@
         "title": "检查免费证书申请结果，免费证书申请成功"
       }
     ],
+    "CheckResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CheckResource\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"IsExistsResource\": false,\n        \"RequestId\": \"eab60b8e-df20-4ef1-b952-3c220fab8035\"\n    }\n}",
+        "title": "查询资源是否存在。"
+      }
+    ],
     "ConfirmMultiPathGatewayOriginACL": [
       {
         "document": "确认 ZoneId 为 'zone-27q0p0bal192' ，GatewayId 为 'mpgw-lbxuhk1oh' 的实例已将最新的回源 IP 网段更新至源站防火墙。",
@@ -350,6 +358,14 @@
         "title": "创建日志分析日志下载任务"
       }
     ],
+    "CreateLogStore": [
+      {
+        "document": "为指定站点创建国内托管规则日志类型的日志库，日志留存时间为 31天。",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLogStore\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3qcox8or8ccl\",\n    \"LogType\": \"web-attack\",\n    \"Area\": \"mainland\",\n    \"RetentionDays\": 31\n}",
+        "output": "{\n    \"Response\": {\n        \"LogStoreId\": \"06b54125-f624-421c-b577-dcf12fa077f8\",\n        \"RequestId\": \"ff696fdb-a8b8-48b3-9556-972e46f1e5b9\"\n    }\n}",
+        "title": "创建日志库"
+      }
+    ],
     "CreateMultiPathGateway": [
       {
         "document": "在指定站点（ ZoneId 为 zone-27q0p0bal192 ）下，创建云上网关，地域（RegionId）是北京（ap-beijing），端口（GatewayPort）为 8080。",
@@ -470,8 +486,8 @@
     ],
     "CreateRealtimeLogDeliveryTask": [
       {
-        "document": "创建目的地为 EdgeOne 日志库 的日志投递任务，投递数据范围为 domain.example.com 在中国大陆境内产生的七层访问日志，包含字段有 RequestID、ClientIP、RequestTime，配置采样比例为 60.5%。",
-        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRealtimeLogDeliveryTask\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-2z55fgysdtmc\",\n    \"TaskName\": \"test_log_task\",\n    \"TaskType\": \"edgeone_logstore\",\n    \"EntityList\": [\n        \"domain.example.com\"\n    ],\n    \"LogType\": \"l7-access-logs\",\n    \"Area\": \"mainland\",\n    \"Fields\": [\n        \"RequestID\",\n        \"ClientIP\",\n        \"RequestTime\"\n    ],\n    \"Sample\": 605\n}",
+        "document": "创建目的地为 EdgeOne 日志库 的日志投递任务，推送目的地为另一站点(ZoneId = zone-3qcox8or8ccl) 下的日志库(LogStoreId = 29b7e673-ce4a-4014-897f-a1ad06120a5d)， 投递数据范围为 domain.example.com 在中国大陆境内产生的七层访问日志，包含字段有 RequestID、ClientIP、RequestTime，配置采样比例为 60.5%。",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRealtimeLogDeliveryTask\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-2z55fgysdtmc\",\n    \"TaskName\": \"test_log_task\",\n    \"TaskType\": \"edgeone_logstore\",\n    \"EntityList\": [\n        \"domain.example.com\"\n    ],\n    \"LogType\": \"l7-access-logs\",\n    \"Area\": \"mainland\",\n    \"Fields\": [\n        \"RequestID\",\n        \"ClientIP\",\n        \"RequestTime\"\n    ],\n    \"LogStoreDeliveryInfo\": {\n        \"ZoneId\": \"zone-3qcox8or8ccl\",\n        \"LogStoreId\": \"29b7e673-ce4a-4014-897f-a1ad06120a5d\"\n    },\n    \"Sample\": 605\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"26580056-1187-43ed-b2c7-ecdb5bae0b46\",\n        \"RequestId\": \"5e0a2b4e-df6d-4d2a-ac39-1706cbf8a703\"\n    }\n}",
         "title": "创建推送目的地为 EdgeOne 日志库的日志投递任务"
       },
@@ -756,6 +772,14 @@
         "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLoadBalancer\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-2ju9lrnqaxol\",\n    \"InstanceId\": \"lb-23sw25sziowm\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"669724a7-65b1-4a13-b130-0ebccdb76ecd\"\n    }\n}",
         "title": "删除负载均衡实例"
+      }
+    ],
+    "DeleteLogStore": [
+      {
+        "document": "删除指定站点 ZoneId = zone-3qcox8or8ccl 下的日志库 LogStoreId = 06b54125-f624-421c-b577-dcf12fa077f8 。",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLogStore\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3qcox8or8ccl\",\n    \"LogStoreId\": \"06b54125-f624-421c-b577-dcf12fa077f8\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bb3af5d4-a8a5-4108-9742-9acc921a8748\"\n    }\n}",
+        "title": "删除日志库"
       }
     ],
     "DeleteMultiPathGateway": [
@@ -1308,6 +1332,14 @@
         "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisStatistics\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3qcox8or8ccl\",\n    \"Area\": \"mainland\",\n    \"LogType\": \"l7-access-logs\",\n    \"StartTime\": \"2026-07-14T00:00:00Z\",\n    \"EndTime\": \"2026-07-18T00:00:00Z\",\n    \"Query\": \"* | select count(*) as cnt\"\n}",
         "output": "{\n    \"Response\": {\n        \"Columns\": [\n            \"cnt\"\n        ],\n        \"Records\": [\n            {\n                \"Record\": [\n                    \"5\"\n                ]\n            }\n        ],\n        \"RequestId\": \"d3c0b5e3-b3fa-433e-97e5-9274c5d3167f\"\n    }\n}",
         "title": "查询指定站点一段时间范围内日志分析日志总数"
+      }
+    ],
+    "DescribeLogStores": [
+      {
+        "document": "查询当前账号全部站点下的日志库列表，分页展示，本次查询第 1 页前 20 条。",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogStores\n<公共请求参数>\n\n{\n    \"ZoneIds\": [\n        \"*\"\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"LogStores\": [\n            {\n                \"Area\": \"overseas\",\n                \"CreateTime\": \"2026-11-03T11:10:51Z\",\n                \"DataSources\": [\n                    {\n                        \"RealtimeLogDeliveryTaskId\": \"c1594971-849a-46db-ac4e-01ba207ac5d3\",\n                        \"ZoneId\": \"zone-3qcox8or8ccl\"\n                    }\n                ],\n                \"LogStoreId\": \"c1594971-849a-46db-ac4e-01ba207ac5d3\",\n                \"LogType\": \"web-attack\",\n                \"RetentionDays\": 183,\n                \"UpdateTime\": \"2026-11-03T11:10:51Z\",\n                \"UsedStorageSize\": 7666535,\n                \"ZoneId\": \"zone-3qcox8or8ccl\"\n            }\n        ],\n        \"TotalCount\": 5,\n        \"RequestId\": \"6b47fa6d-b771-4363-8975-0a951acfb98a\"\n    }\n}",
+        "title": "查询日志库列表"
       }
     ],
     "DescribeMultiPathGateway": [
@@ -2184,6 +2216,14 @@
         "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLoadBalancer\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-2ju9lrnpaxol\",\n    \"Name\": \"HTTP-LB\",\n    \"OriginGroups\": [\n        {\n            \"Priority\": \"priority_1\",\n            \"OriginGroupId\": \"og-30l5kv5z2bse\"\n        },\n        {\n            \"Priority\": \"priority_2\",\n            \"OriginGroupId\": \"oog-30l3kv5z2bse\"\n        },\n        {\n            \"Priority\": \"priority_3\",\n            \"OriginGroupId\": \"og-30l5kv5z22e9\"\n        }\n    ],\n    \"HealthChecker\": {\n        \"Type\": \"HTTP\",\n        \"Path\": \"www.qq.com/test111\",\n        \"Port\": 80,\n        \"Interval\": 30,\n        \"Method\": \"HEAD\",\n        \"ExpectedCodes\": [\n            \"200\",\n            \"400\",\n            \"401\",\n            \"402\",\n            \"403\",\n            \"404\",\n            \"405\",\n            \"406\",\n            \"408\",\n            \"409\",\n            \"410\",\n            \"411\",\n            \"412\",\n            \"413\",\n            \"414\",\n            \"415\",\n            \"416\",\n            \"417\",\n            \"418\",\n            \"421\",\n            \"423\",\n            \"424\",\n            \"426\",\n            \"429\",\n            \"431\",\n            \"433\",\n            \"434\",\n            \"444\",\n            \"451\",\n            \"499\"\n        ],\n        \"FollowRedirect\": \"false\",\n        \"Headers\": [\n            {\n                \"Key\": \"header1\",\n                \"Value\": \"header1\"\n            },\n            {\n                \"Key\": \"header2\",\n                \"Value\": \"header2\"\n            }\n        ],\n        \"Timeout\": 5,\n        \"HealthThreshold\": 3,\n        \"CriticalThreshold\": 2\n    },\n    \"SteeringPolicy\": \"Pritory\",\n    \"FailoverPolicy\": \"OtherRecordInOriginGroup\",\n    \"InstanceId\": \"lb-2sswjr6gnfy2\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a66b1739-9f63-4c2b-bad2-8ef0ca714d56\"\n    }\n}",
         "title": "修改负载均衡实例的检查策略"
+      }
+    ],
+    "ModifyLogStore": [
+      {
+        "document": "修改指定日志库 LogStoreId = 035d6960-3ee3-4132-9768-57b19f544193 的日志留存天数为 31 天。",
+        "input": "POST / HTTP/1.1\nHost: teo.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogStore\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3qcox8or8ccl\",\n    \"LogStoreId\": \"035d6960-3ee3-4132-9768-57b19f544193\",\n    \"RetentionDays\": 31\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"0bab6c3c-0732-4615-8164-52ef1a560c9d\"\n    }\n}",
+        "title": "修改日志库日志留存时长"
       }
     ],
     "ModifyMultiPathGateway": [

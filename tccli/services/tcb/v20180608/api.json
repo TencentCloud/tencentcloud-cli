@@ -899,7 +899,7 @@
     "PurgePlatformHTTPServiceCache": {
       "document": "本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。",
       "input": "PurgePlatformHTTPServiceCacheRequest",
-      "name": "清除平台下HTTP服务域名缓存",
+      "name": "清除平台HTTP服务域名缓存",
       "output": "PurgePlatformHTTPServiceCacheResponse",
       "status": "online"
     },
@@ -18833,7 +18833,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>磁盘大小</p><p>单位：GB</p>",
+          "document": "<p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>",
           "example": "20",
           "member": "int64",
           "name": "PGStorage",

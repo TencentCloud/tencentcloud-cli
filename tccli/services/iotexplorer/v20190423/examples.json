@@ -580,6 +580,14 @@
         "title": "删除云存某一事件"
       }
     ],
+    "DeleteCloudStorageVideo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: iotexplorer.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudStorageVideo\n<公共请求参数>\n\n{\n    \"ProductId\": \"**ZRTPMCUG\",\n    \"DeviceName\": \"*******test\",\n    \"StartTime\": \"1796895809\",\n    \"EndTime\": \"1796895833\",\n    \"ChannelId\": \"2\",\n    \"FileId\": \"5001834832218957***\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"df519555-cde1-441a-95d0-60e5763acf1d\"\n    }\n}",
+        "title": "成功示例"
+      }
+    ],
     "DeleteDevice": [
       {
         "document": "删除设备",

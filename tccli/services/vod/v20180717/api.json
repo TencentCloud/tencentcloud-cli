@@ -1687,11 +1687,25 @@
       "output": "VerifyDomainRecordResponse",
       "status": "online"
     },
+    "VideoCharacterSwap": {
+      "document": "该接口用于视频重制，接口调用会产生实际费用。",
+      "input": "VideoCharacterSwapRequest",
+      "name": "视频人物重制",
+      "output": "VideoCharacterSwapResponse",
+      "status": "online"
+    },
     "VideoDepthEstimation": {
       "document": "视频深度估计接口。输入视频，输出灰度深度视频，白色为近、黑色为远。深度值为单视频内归一化的相对深度。输出存储由 OutputConfig 控制，默认临时存储 7 天后过期。任务提交成功后返回任务 ID，可通过 DescribeTaskDetail 查询结果",
       "input": "VideoDepthEstimationRequest",
       "name": "视频深度估计",
       "output": "VideoDepthEstimationResponse",
+      "status": "online"
+    },
+    "VideoFaceSwap": {
+      "document": "该接口用于视频形象重制，接口调用会产生实际费用。",
+      "input": "VideoFaceSwapRequest",
+      "name": "视频形象重制",
+      "output": "VideoFaceSwapResponse",
       "status": "online"
     },
     "WeChatMiniProgramPublish": {
@@ -57833,6 +57847,106 @@
       ],
       "usage": "out"
     },
+    "VideoCharacterSwapRequest": {
+      "document": "VideoCharacterSwap请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>需编辑的输入视频 URL。</p>",
+          "example": "https://*************************************************************************************************e-7889614e-0e2c-463f-ba3f-e58059a348ea_460724538.mp4",
+          "member": "string",
+          "name": "Url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>新角色图片 URL。</p>",
+          "example": "https://*****************************************************************************.jpg",
+          "member": "string",
+          "name": "CharacterUrl",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p><b>点播<a href=\"https://cloud.tencent.com/document/product/266/14574\">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>",
+          "example": "221073",
+          "member": "uint64",
+          "name": "SubAppId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑任务的输出媒体文件配置。</p>",
+          "example": "无",
+          "member": "VideoCharacterSwapOutputConfig",
+          "name": "OutputConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>",
+          "example": "mySessionId********",
+          "member": "string",
+          "name": "SessionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>",
+          "example": "mySessionContext",
+          "member": "string",
+          "name": "SessionContext",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "TasksPriority",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>保留字段，特殊用途时使用。</p>",
+          "example": "myExtInfo",
+          "member": "string",
+          "name": "ExtInfo",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "VideoCharacterSwapResponse": {
+      "document": "VideoCharacterSwap返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务 ID。</p>",
+          "example": "2*****-VideoCharacte**************************************t",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "VideoConfigureInfo": {
       "document": "即时转码视频模板配置。",
       "members": [
@@ -58918,6 +59032,106 @@
         }
       ],
       "usage": "out"
+    },
+    "VideoFaceSwapRequest": {
+      "document": "VideoFaceSwap请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>需编辑的输入视频 URL。</p>",
+          "example": "https://************************************************************************************************************C591E7B6659432A6_1795165817843.mp4",
+          "member": "string",
+          "name": "Url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需编辑的角色。</p>",
+          "example": "无",
+          "member": "FaceSwapPerson",
+          "name": "Persons",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p><b>点播<a href=\"https://cloud.tencent.com/document/product/266/14574\">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>",
+          "example": "221000",
+          "member": "uint64",
+          "name": "SubAppId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑任务的输出媒体文件配置。</p>",
+          "example": "无",
+          "member": "VideoFaceSwapOutputConfig",
+          "name": "OutputConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>",
+          "example": "mySessionId1",
+          "member": "string",
+          "name": "SessionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>",
+          "example": "mySessionContext",
+          "member": "string",
+          "name": "SessionContext",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "TasksPriority",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>保留字段，特殊用途时使用。</p>",
+          "example": "myExtInfo",
+          "member": "string",
+          "name": "ExtInfo",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "VideoFaceSwapResponse": {
+      "document": "VideoFaceSwap返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务 ID。</p>",
+          "example": "2*****-VideoFaceSwap-********************************t",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "VideoFrameInterpolationInfo": {
       "document": "智能插帧控制参数",
