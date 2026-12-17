@@ -1132,6 +1132,14 @@
         "title": "开启日志"
       }
     ],
+    "PauseDBInstance": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PauseDBInstance\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-jxi6f1gp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 1008360,\n        \"RequestId\": \"9b5af888-5477-43fe-9c1a-6020836092cc\"\n    }\n}",
+        "title": "暂停实例"
+      }
+    ],
     "QueryMigrationCheckProcess": [
       {
         "document": "",
@@ -1226,6 +1234,14 @@
         "input": "https://sqlserver.tencentcloudapi.com/?Action=StartBackupMigration\n&InstanceId=mssql-rdc0gajn\n&BackupMigrationId=mssql-backup-migration-kpl74n9l\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"FlowId\": 1001399,\n        \"RequestId\": \"551b4694-5f0b-43e7-a62d-94afb2af4d3d\"\n    }\n}",
         "title": "启动全量迁移任务"
+      }
+    ],
+    "StartDBInstance": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StartDBInstance\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssqlcustom-cxf925xr\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 0,\n        \"RequestId\": \"36485b46-d546-42aa-9eb9-3fb97b85b5d9\"\n    }\n}",
+        "title": "启动实例"
       }
     ],
     "StartIncrementalMigration": [

@@ -19,8 +19,8 @@
     "AddOrganizationMemberEmail": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: organization.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddOrganizationMemberEmail\n<公共请求参数>\n\n{\n    \"MemberUin\": 111111111111,\n    \"Email\": \"12***@qq.com\",\n    \"CountryCode\": \"86\",\n    \"Phone\": \"18***11\"\n}",
-        "output": "{\n    \"Response\": {\n        \"BindId\": 1,\n        \"RequestId\": \"b46d2afe-6893-4529-bc96-2c82d9214957\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: organization.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddOrganizationMemberEmail\n<公共请求参数>\n\n{\n    \"MemberUin\": 700003426393,\n    \"Email\": \"yuyang*********3.com\",\n    \"CountryCode\": \"86\",\n    \"Phone\": \"187******36\",\n    \"IsSyncReceiver\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"BindId\": 903,\n        \"RequestId\": \"d31b89e3-4762-4893-801d-13804fc545f4\"\n    }\n}",
         "title": "添加组织成员邮箱"
       }
     ],
@@ -1019,8 +1019,8 @@
     "UpdateOrganizationMemberEmailBind": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: organization.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateOrganizationMemberEmailBind\n<公共请求参数>\n\n{\n    \"MemberUin\": 111111111111,\n    \"BindId\": 12,\n    \"Email\": \"12***@qq.com\",\n    \"CountryCode\": \"86\",\n    \"Phone\": \"18***32\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b46d2afe-6893-4529-bc96-2c82d9214957\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: organization.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateOrganizationMemberEmailBind\n<公共请求参数>\n\n{\n    \"MemberUin\": 700003426393,\n    \"BindId\": 903,\n    \"Email\": \"yuyan************om\",\n    \"CountryCode\": \"86\",\n    \"Phone\": \"135******46\",\n    \"IsSyncReceiver\": true\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d8b8a928-67a9-4943-9a62-94d7a61b0091\"\n    }\n}",
         "title": "修改绑定成员邮箱"
       }
     ],

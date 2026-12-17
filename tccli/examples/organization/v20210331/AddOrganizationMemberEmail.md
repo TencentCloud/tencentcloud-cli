@@ -6,18 +6,19 @@ Input:
 
 ```
 tccli organization AddOrganizationMemberEmail --cli-unfold-argument  \
-    --MemberUin 111111111111 \
-    --Email 12***@qq.com \
+    --MemberUin 700003426393 \
+    --Email yuyang*********3.com \
     --CountryCode 86 \
-    --Phone 18***11
+    --Phone 187******36 \
+    --IsSyncReceiver True
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "BindId": 1,
-        "RequestId": "b46d2afe-6893-4529-bc96-2c82d9214957"
+        "BindId": 903,
+        "RequestId": "d31b89e3-4762-4893-801d-13804fc545f4"
     }
 }
 ```

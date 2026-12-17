@@ -959,6 +959,13 @@
       "output": "OpenLogResponse",
       "status": "online"
     },
+    "PauseDBInstance": {
+      "document": "暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）",
+      "input": "PauseDBInstanceRequest",
+      "name": "暂停实例",
+      "output": "PauseDBInstanceResponse",
+      "status": "online"
+    },
     "QueryMigrationCheckProcess": {
       "document": "本接口（QueryMigrationCheckProcess）的作用是查询迁移检查任务的进度，适用于迁移源的类型为TencentDB for SQLServer 的迁移方式",
       "input": "QueryMigrationCheckProcessRequest",
@@ -1041,6 +1048,13 @@
       "input": "StartBackupMigrationRequest",
       "name": "启动备份导入任务",
       "output": "StartBackupMigrationResponse",
+      "status": "online"
+    },
+    "StartDBInstance": {
+      "document": "启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）",
+      "input": "StartDBInstanceRequest",
+      "name": "启动实例",
+      "output": "StartDBInstanceResponse",
       "status": "online"
     },
     "StartIncrementalMigration": {
@@ -17233,6 +17247,52 @@
       ],
       "usage": "out"
     },
+    "PauseDBInstanceRequest": {
+      "document": "PauseDBInstance请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "mssql-jxi6f1gp",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>暂停设置，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "WaitSwitch",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "PauseDBInstanceResponse": {
+      "document": "PauseDBInstance返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务id</p>",
+          "example": "1008360",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "Price": {
       "document": "参考价格，该价格为CPU、内存规格价格，不包括磁盘用量，实际价格以询价接口为准。",
       "members": [
@@ -19565,6 +19625,52 @@
           "member": "uint64",
           "name": "FlowId",
           "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "StartDBInstanceRequest": {
+      "document": "StartDBInstance请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "mssql-jxi6f1gp",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>暂停设置，0-立刻暂停，1-维护时间窗口内暂停，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "WaitSwitch",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "StartDBInstanceResponse": {
+      "document": "StartDBInstance返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务id</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         },

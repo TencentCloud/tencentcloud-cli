@@ -7,6 +7,13 @@
       "output": "BindDatabaseResponse",
       "status": "online"
     },
+    "BindKVNamespaceToProject": {
+      "document": "将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。",
+      "input": "BindKVNamespaceToProjectRequest",
+      "name": "将 KV 命名空间绑定到项目",
+      "output": "BindKVNamespaceToProjectResponse",
+      "status": "online"
+    },
     "BlockProject": {
       "document": "封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。",
       "input": "BlockProjectRequest",
@@ -49,6 +56,13 @@
       "output": "CreateEventSubscriptionsResponse",
       "status": "online"
     },
+    "CreateKVNamespace": {
+      "document": "在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。",
+      "input": "CreateKVNamespaceRequest",
+      "name": "创建 KV 命名空间",
+      "output": "CreateKVNamespaceResponse",
+      "status": "online"
+    },
     "CreateProject": {
       "document": "创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。",
       "input": "CreateProjectRequest",
@@ -89,6 +103,20 @@
       "input": "DeleteEventSubscriptionsRequest",
       "name": "删除事件订阅",
       "output": "DeleteEventSubscriptionsResponse",
+      "status": "online"
+    },
+    "DeleteKVNamespace": {
+      "document": "删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。",
+      "input": "DeleteKVNamespaceRequest",
+      "name": "删除 KV 命名空间",
+      "output": "DeleteKVNamespaceResponse",
+      "status": "online"
+    },
+    "DeleteKVRecord": {
+      "document": "按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。",
+      "input": "DeleteKVRecordRequest",
+      "name": "删除 KV 记录",
+      "output": "DeleteKVRecordResponse",
       "status": "online"
     },
     "DeleteProject": {
@@ -217,6 +245,34 @@
       "output": "DescribeEventSubscriptionsResponse",
       "status": "online"
     },
+    "DescribeKVBindings": {
+      "document": "查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。",
+      "input": "DescribeKVBindingsRequest",
+      "name": "查询 KV 绑定列表",
+      "output": "DescribeKVBindingsResponse",
+      "status": "online"
+    },
+    "DescribeKVKeys": {
+      "document": "在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。",
+      "input": "DescribeKVKeysRequest",
+      "name": "分页查询 KV 键名",
+      "output": "DescribeKVKeysResponse",
+      "status": "online"
+    },
+    "DescribeKVNamespaces": {
+      "document": "查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。",
+      "input": "DescribeKVNamespacesRequest",
+      "name": "查询 KV 命名空间列表",
+      "output": "DescribeKVNamespacesResponse",
+      "status": "online"
+    },
+    "DescribeKVRecord": {
+      "document": "按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。",
+      "input": "DescribeKVRecordRequest",
+      "name": "查询 KV 记录",
+      "output": "DescribeKVRecordResponse",
+      "status": "online"
+    },
     "DescribeProjectDatabases": {
       "document": "列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。",
       "input": "DescribeProjectDatabasesRequest",
@@ -322,6 +378,13 @@
       "output": "ModifyZoneCustomDomainEnvResponse",
       "status": "online"
     },
+    "PutKVRecord": {
+      "document": "写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。",
+      "input": "PutKVRecordRequest",
+      "name": "写入 KV 记录",
+      "output": "PutKVRecordResponse",
+      "status": "online"
+    },
     "RevealDatabaseCredential": {
       "document": "下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。",
       "input": "RevealDatabaseCredentialRequest",
@@ -348,6 +411,13 @@
       "input": "UnbindDatabaseRequest",
       "name": "解除数据库绑定",
       "output": "UnbindDatabaseResponse",
+      "status": "online"
+    },
+    "UnbindKVNamespaceFromProject": {
+      "document": "解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。",
+      "input": "UnbindKVNamespaceFromProjectRequest",
+      "name": "解除 KV 命名空间与项目的绑定",
+      "output": "UnbindKVNamespaceFromProjectResponse",
       "status": "online"
     }
   },
@@ -690,6 +760,60 @@
           "type": "string",
           "value_allowed_null": true
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindKVNamespaceToProjectRequest": {
+      "document": "BindKVNamespaceToProject请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同一站点下的项目 ID，至少包含一个非空白字符</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>",
+          "example": "CAPI_KV_TEST",
+          "member": "string",
+          "name": "VarName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "BindKVNamespaceToProjectResponse": {
+      "document": "BindKVNamespaceToProject返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -2008,6 +2132,52 @@
       ],
       "type": "object"
     },
+    "CreateKVNamespaceRequest": {
+      "document": "CreateKVNamespace请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateKVNamespaceResponse": {
+      "document": "CreateKVNamespace返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>新创建命名空间的 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateProjectRequest": {
       "document": "CreateProject请求参数结构体",
       "members": [
@@ -2838,6 +3008,87 @@
     },
     "DeleteEventSubscriptionsResponse": {
       "document": "DeleteEventSubscriptions返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVNamespaceRequest": {
+      "document": "DeleteKVNamespace请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVNamespaceResponse": {
+      "document": "DeleteKVNamespace返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVRecordRequest": {
+      "document": "DeleteKVRecord请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>",
+          "example": "capi/kv/test2",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteKVRecordResponse": {
+      "document": "DeleteKVRecord返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -4520,6 +4771,320 @@
       ],
       "type": "object"
     },
+    "DescribeKVBindingsRequest": {
+      "document": "DescribeKVBindings请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确筛选命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确筛选本站项目 ID，至少包含一个非空白字符</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVBindingsResponse": {
+      "document": "DescribeKVBindings返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>本页的绑定列表；本页无结果时为空数组</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "KVBindingItem",
+          "name": "Bindings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVKeysRequest": {
+      "document": "DescribeKVKeys请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>",
+          "example": "capi/",
+          "member": "string",
+          "name": "Prefix",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "Cursor",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页最多返回的键数；省略时为 20；范围 1–1000</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVKeysResponse": {
+      "document": "DescribeKVKeys返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>匹配的键名列表，不含值；没有匹配项时为空数组</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"capi/kv/test2\"]",
+          "member": "string",
+          "name": "Keys",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "NextCursor",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVNamespacesRequest": {
+      "document": "DescribeKVNamespaces请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>精确筛选命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVNamespacesResponse": {
+      "document": "DescribeKVNamespaces返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>本页的命名空间列表；本页无结果时为空数组</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "KVNamespaceItem",
+          "name": "Namespaces",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVRecordRequest": {
+      "document": "DescribeKVRecord请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>",
+          "example": "capi/kv/test",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeKVRecordResponse": {
+      "document": "DescribeKVRecord返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>键存在时为 true；仅在已确认该键不存在时为 false</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "Found",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "hello-kv",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectDatabasesRequest": {
       "document": "DescribeProjectDatabases请求参数结构体",
       "members": [
@@ -5869,6 +6434,68 @@
       ],
       "usage": "out"
     },
+    "KVBindingItem": {
+      "document": "KV 命名空间与项目的绑定关系",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>命名空间 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目中绑定此命名空间的变量名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CAPI_KV_TEST",
+          "member": "string",
+          "name": "VarName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "KVNamespaceItem": {
+      "document": "KV 命名空间元数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>命名空间 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>命名空间名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "capi-kv-1215a",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "L7AnalysisDataItem": {
       "document": "L7 或边缘函数时序数据块",
       "members": [
@@ -7083,6 +7710,60 @@
       ],
       "usage": "in"
     },
+    "PutKVRecordRequest": {
+      "document": "PutKVRecord请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>",
+          "example": "capi/kv/test2",
+          "member": "string",
+          "name": "Key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>",
+          "example": "second-kv",
+          "member": "string",
+          "name": "Value",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "PutKVRecordResponse": {
+      "document": "PutKVRecord返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "Regions": {
       "document": "项目部署地域",
       "members": [
@@ -7518,6 +8199,51 @@
           "type": "string",
           "value_allowed_null": true
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindKVNamespaceFromProjectRequest": {
+      "document": "UnbindKVNamespaceFromProject请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符</p>",
+          "example": "zone-3******04hz8",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>",
+          "example": "pns-i0*****im6s8",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同一站点下的项目 ID，至少包含一个非空白字符</p>",
+          "example": "makers-******vmdfmg",
+          "member": "string",
+          "name": "ProjectId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UnbindKVNamespaceFromProjectResponse": {
+      "document": "UnbindKVNamespaceFromProject返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

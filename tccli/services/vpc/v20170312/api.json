@@ -13074,7 +13074,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "服务商，可选值：`UNICOM`。",
+          "document": "<p>服务商，可选值：<code>UNICOM</code>。</p>",
           "example": "UNICOM",
           "member": "string",
           "name": "ServiceProvider",
@@ -13084,7 +13084,7 @@
         },
         {
           "disabled": false,
-          "document": "合规化审批单`ID`。",
+          "document": "<p>合规化审批单<code>ID</code>。</p>",
           "example": "13144",
           "member": "uint64",
           "name": "ComplianceId",
@@ -13094,7 +13094,7 @@
         },
         {
           "disabled": false,
-          "document": "公司全称。",
+          "document": "<p>公司全称。</p>",
           "example": "腾讯云产品测试公司",
           "member": "string",
           "name": "Company",
@@ -13104,7 +13104,7 @@
         },
         {
           "disabled": false,
-          "document": "统一社会信用代码。",
+          "document": "<p>统一社会信用代码。</p>",
           "example": "451xxxxxxxxx365K",
           "member": "string",
           "name": "UniformSocialCreditCode",
@@ -13114,7 +13114,7 @@
         },
         {
           "disabled": false,
-          "document": "法定代表人。",
+          "document": "<p>法定代表人。</p>",
           "example": "张三",
           "member": "string",
           "name": "LegalPerson",
@@ -13124,7 +13124,7 @@
         },
         {
           "disabled": false,
-          "document": "发证机关。",
+          "document": "<p>发证机关。</p>",
           "example": "B机关",
           "member": "string",
           "name": "IssuingAuthority",
@@ -13134,7 +13134,7 @@
         },
         {
           "disabled": false,
-          "document": "营业执照。",
+          "document": "<p>营业执照。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "BusinessLicense",
@@ -13144,7 +13144,7 @@
         },
         {
           "disabled": false,
-          "document": "营业执照住所。",
+          "document": "<p>营业执照住所。</p>",
           "example": "中国xxx省xxx市xxx",
           "member": "string",
           "name": "BusinessAddress",
@@ -13154,8 +13154,8 @@
         },
         {
           "disabled": false,
-          "document": "邮编。",
-          "example": "0123013",
+          "document": "<p>邮编。</p>",
+          "example": "123013",
           "member": "uint64",
           "name": "PostCode",
           "output_required": true,
@@ -13164,7 +13164,7 @@
         },
         {
           "disabled": false,
-          "document": "经办人。",
+          "document": "<p>经办人。</p>",
           "example": "张三",
           "member": "string",
           "name": "Manager",
@@ -13174,7 +13174,7 @@
         },
         {
           "disabled": false,
-          "document": "经办人身份证号。",
+          "document": "<p>经办人身份证号。</p>",
           "example": "33077xxxxxxxxxxxx1",
           "member": "string",
           "name": "ManagerId",
@@ -13184,7 +13184,7 @@
         },
         {
           "disabled": false,
-          "document": "经办人身份证。",
+          "document": "<p>经办人身份证。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "ManagerIdCard",
@@ -13194,7 +13194,7 @@
         },
         {
           "disabled": false,
-          "document": "经办人身份证地址。",
+          "document": "<p>经办人身份证地址。</p>",
           "example": "中国xxx省xxx市xxx",
           "member": "string",
           "name": "ManagerAddress",
@@ -13204,7 +13204,7 @@
         },
         {
           "disabled": false,
-          "document": "经办人联系电话。",
+          "document": "<p>经办人联系电话。</p>",
           "example": "176xxxxxxx80",
           "member": "string",
           "name": "ManagerTelephone",
@@ -13214,7 +13214,7 @@
         },
         {
           "disabled": false,
-          "document": "电子邮箱。",
+          "document": "<p>电子邮箱。</p>",
           "example": "xxx@xxx.com",
           "member": "string",
           "name": "Email",
@@ -13224,7 +13224,7 @@
         },
         {
           "disabled": false,
-          "document": "服务受理单。",
+          "document": "<p>服务受理单。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "ServiceHandlingForm",
@@ -13234,7 +13234,7 @@
         },
         {
           "disabled": false,
-          "document": "授权函。",
+          "document": "<p>授权函。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "AuthorizationLetter",
@@ -13244,7 +13244,7 @@
         },
         {
           "disabled": false,
-          "document": "信息安全承诺书。",
+          "document": "<p>信息安全承诺书。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "SafetyCommitment",
@@ -13254,7 +13254,7 @@
         },
         {
           "disabled": false,
-          "document": "服务开始时间。",
+          "document": "<p>服务开始时间。</p>",
           "example": "2020-10-01",
           "member": "date",
           "name": "ServiceStartDate",
@@ -13264,7 +13264,7 @@
         },
         {
           "disabled": false,
-          "document": "服务截止时间。",
+          "document": "<p>服务截止时间。</p>",
           "example": "2023-09-30",
           "member": "date",
           "name": "ServiceEndDate",
@@ -13274,7 +13274,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。",
+          "document": "<p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>",
           "example": "APPROVED",
           "member": "string",
           "name": "State",
@@ -13284,7 +13284,7 @@
         },
         {
           "disabled": false,
-          "document": "审批单创建时间。",
+          "document": "<p>审批单创建时间。</p>",
           "example": "2020-10-01 15:00:00",
           "member": "datetime",
           "name": "CreatedTime",
@@ -13294,7 +13294,7 @@
         },
         {
           "disabled": false,
-          "document": "法定代表人身份证号。",
+          "document": "<p>法定代表人身份证号。</p>",
           "example": "330xxxxxxxxxxxxxx1",
           "member": "string",
           "name": "LegalPersonId",
@@ -13304,7 +13304,7 @@
         },
         {
           "disabled": false,
-          "document": "法定代表人身份证。",
+          "document": "<p>法定代表人身份证。</p>",
           "example": "https://xxxx.com/xxxx",
           "member": "string",
           "name": "LegalPersonIdCard",
@@ -13314,12 +13314,22 @@
         },
         {
           "disabled": false,
-          "document": "白名单开关是否开启",
-          "example": "True",
+          "document": "<p>白名单开关是否开启</p>",
+          "example": "true",
           "member": "bool",
           "name": "WhiteListFlag",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>",
+          "example": "DOMESTIC",
+          "member": "string",
+          "name": "AccountType",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -16591,7 +16601,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "云联网 ID",
+          "document": "<p>云联网 ID</p>",
           "example": "ccn-7bw2xi31",
           "member": "string",
           "name": "CcnId",
@@ -16600,7 +16610,16 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>过滤条件</p>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -16609,7 +16628,7 @@
         },
         {
           "disabled": false,
-          "document": "返回数量",
+          "document": "<p>返回数量</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -16624,7 +16643,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "云联网策略路由下一跳信息",
+          "document": "<p>云联网策略路由下一跳信息</p>",
           "example": "无",
           "member": "CcnPolicyBasedRoutingRule",
           "name": "CcnPolicyBasedRoutingRuleSet",
@@ -16634,7 +16653,7 @@
         },
         {
           "disabled": false,
-          "document": "符合条件的对象数",
+          "document": "<p>符合条件的对象数</p>",
           "example": "2",
           "member": "int64",
           "name": "TotalCount",

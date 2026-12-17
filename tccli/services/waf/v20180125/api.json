@@ -42,6 +42,13 @@
       "output": "AddBatchCustomWhiteRuleResponse",
       "status": "online"
     },
+    "AddBlockPage": {
+      "document": "添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。",
+      "input": "AddBlockPageRequest",
+      "name": "添加自定义拦截页面",
+      "output": "AddBlockPageResponse",
+      "status": "online"
+    },
     "AddBypassAllRule": {
       "document": "添加一键bypass能力支持,直接添加APPID",
       "input": "AddBypassAllRuleRequest",
@@ -75,6 +82,13 @@
       "input": "AddLLMSdkAccessRequest",
       "name": "创建服务id接口",
       "output": "AddLLMSdkAccessResponse",
+      "status": "online"
+    },
+    "AddResponsePage": {
+      "document": "添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。",
+      "input": "AddResponsePageRequest",
+      "name": "添加自定义响应页面",
+      "output": "AddResponsePageResponse",
       "status": "online"
     },
     "AddSpartaProtection": {
@@ -238,6 +252,13 @@
       "output": "DeleteBatchIpAccessControlResponse",
       "status": "online"
     },
+    "DeleteBlockPage": {
+      "document": "删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。",
+      "input": "DeleteBlockPageRequest",
+      "name": "删除自定义拦截页面",
+      "output": "DeleteBlockPageResponse",
+      "status": "online"
+    },
     "DeleteBotSceneUCBRule": {
       "document": "场景化后删除Bot的UCB自定义规则",
       "input": "DeleteBotSceneUCBRuleRequest",
@@ -355,6 +376,13 @@
       "input": "DeleteRateLimitsV2Request",
       "name": "删除自研版限流规则列表",
       "output": "DeleteRateLimitsV2Response",
+      "status": "online"
+    },
+    "DeleteResponsePage": {
+      "document": "删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。",
+      "input": "DeleteResponsePageRequest",
+      "name": "删除自定义响应页面",
+      "output": "DeleteResponsePageResponse",
       "status": "online"
     },
     "DeleteSession": {
@@ -593,6 +621,20 @@
       "input": "DescribeCiphersDetailRequest",
       "name": "查询加密套件信息",
       "output": "DescribeCiphersDetailResponse",
+      "status": "online"
+    },
+    "DescribeCustomPage": {
+      "document": "展示自定义页面",
+      "input": "DescribeCustomPageRequest",
+      "name": "展示自定义页面",
+      "output": "DescribeCustomPageResponse",
+      "status": "online"
+    },
+    "DescribeCustomPageRule": {
+      "document": "展示自定义页面的引用规则",
+      "input": "DescribeCustomPageRuleRequest",
+      "name": "展示自定义页面的引用规则",
+      "output": "DescribeCustomPageRuleResponse",
       "status": "online"
     },
     "DescribeCustomRuleList": {
@@ -2733,6 +2775,106 @@
       ],
       "type": "object"
     },
+    "AddBlockPageRequest": {
+      "document": "AddBlockPage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>展示的名称，长度不能超过30个字符</p>",
+          "example": "拦截页面",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP状态码，可选的为2XX、4XX、624（CLB-WAF类型的域名只允许应用状态码为624的自定义拦截页面）</p>",
+          "example": "403",
+          "member": "uint64",
+          "name": "Status",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>",
+          "example": "text/html",
+          "member": "string",
+          "name": "ContentType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义页面的HTML代码，长度不能超过10240个字符</p>",
+          "example": "<html>forbidden</html>",
+          "member": "string",
+          "name": "Html",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义头部信息</p>",
+          "example": "无",
+          "member": "CustomHeader",
+          "name": "CustomHeaders",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>记录ID，新增传空；编辑则传对应ID接口</p>",
+          "example": "\"12\"",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页面描述</p>",
+          "example": "拦截页面",
+          "member": "string",
+          "name": "Desc",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签信息</p>",
+          "example": "无",
+          "member": "TagInfo",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddBlockPageResponse": {
+      "document": "AddBlockPage返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>页面id</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "AddBypassAllRuleRequest": {
       "document": "AddBypassAllRule请求参数结构体",
       "members": [],
@@ -3195,6 +3337,106 @@
           "name": "Domain",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "AddResponsePageRequest": {
+      "document": "AddResponsePage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>展示的名称，长度不能超过30个字符</p>",
+          "example": "拦截页面",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP状态码，可选的为5XX</p>",
+          "example": "502",
+          "member": "uint64",
+          "name": "Status",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>",
+          "example": "text/html",
+          "member": "string",
+          "name": "ContentType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义页面的HTML代码，长度不能超过10240个字符</p>",
+          "example": "<html>forbidden</html>",
+          "member": "string",
+          "name": "Html",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义头部信息</p>",
+          "example": "无",
+          "member": "CustomHeader",
+          "name": "CustomHeaders",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>记录ID，新增传空；编辑则传对应ID接口</p>",
+          "example": "\"17\"",
+          "member": "string",
+          "name": "Id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页面描述</p>",
+          "example": "响应页面",
+          "member": "string",
+          "name": "Desc",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签信息</p>",
+          "example": "无",
+          "member": "TagInfo",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddResponsePageResponse": {
+      "document": "AddResponsePage返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>页面id</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -11816,6 +12058,244 @@
       ],
       "usage": "both"
     },
+    "CustomHeader": {
+      "document": "自定义拦截页面的自定义头部信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "自定义头部Key信息",
+          "example": "uuid",
+          "member": "string",
+          "name": "Key",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "自定义头部Value信息",
+          "example": "value",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "自定义头部类型：default: 内置; custom: 自定义",
+          "example": "default",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CustomPageItem": {
+      "document": "自定义页面信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义页面ID</p>",
+          "example": "95001",
+          "member": "string",
+          "name": "ID",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>页面名</p>",
+          "example": "系统拦截页面",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>拦截或响应</p>",
+          "example": "拦截",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>系统默认或自定义</p>",
+          "example": "自定义",
+          "member": "string",
+          "name": "Source",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>响应码</p>",
+          "example": "200",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>",
+          "example": "text/html",
+          "member": "string",
+          "name": "ContentType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义页面的HTML代码，长度不能超过10240个字符</p>",
+          "example": "<html>forbidden</html>",
+          "member": "string",
+          "name": "Html",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义头部信息</p>",
+          "example": "无",
+          "member": "CustomHeader",
+          "name": "CustomHeaders",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>0待审核，1审核通过，2审核拒绝</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Mode",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>页面描述</p>",
+          "example": "这是页面的描述",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>页面的引用次数</p>",
+          "example": "14",
+          "member": "uint64",
+          "name": "PageRuleCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>插入时间</p>",
+          "example": "2025-09-12 00:00:00",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签信息</p>",
+          "example": "无",
+          "member": "TagInfo",
+          "name": "TagInfos",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CustomPageRuleItem": {
+      "document": "拦截页面或响应页面的引用规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "域名",
+          "example": "q.cloud.testwaf.com",
+          "member": "string",
+          "name": "Domain",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "规则属于哪个模块，可选值为：domain、bot、api_limit、applet、acl、cc",
+          "example": "bot",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "规则ID，为空表示应用在整个域名",
+          "example": "330000001",
+          "member": "string",
+          "name": "RuleID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "场景ID，如果是bot自定义规则，则返回场景ID用于跳转查询",
+          "example": "300000001",
+          "member": "string",
+          "name": "SceneID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "DealData": {
       "document": "计费下单响应实体",
       "members": [
@@ -12236,6 +12716,33 @@
     },
     "DeleteBatchIpAccessControlResponse": {
       "document": "DeleteBatchIpAccessControl返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteBlockPageRequest": {
+      "document": "DeleteBlockPage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>拦截页面的Id</p>",
+          "example": "2133113",
+          "member": "uint64",
+          "name": "Id",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteBlockPageResponse": {
+      "document": "DeleteBlockPage返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -13022,6 +13529,33 @@
           "type": "object",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteResponsePageRequest": {
+      "document": "DeleteResponsePage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "响应页面的Id",
+          "example": "17",
+          "member": "uint64",
+          "name": "Id",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteResponsePageResponse": {
+      "document": "DeleteResponsePage返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -16339,6 +16873,145 @@
           "name": "Ciphers",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomPageRequest": {
+      "document": "DescribeCustomPage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>过滤条件，支持Type、Source、ContentType、Mode进行过滤</p>",
+          "example": "无",
+          "member": "FiltersItemNew",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容量</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomPageResponse": {
+      "document": "DescribeCustomPage返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户自定义页面</p>",
+          "example": "无",
+          "member": "CustomPageItem",
+          "name": "Pages",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>此appid支持的自定义拦截页面数量上限</p>",
+          "example": "12",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomPageRuleRequest": {
+      "document": "DescribeCustomPageRule请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "自定义页面ID",
+          "example": "95001",
+          "member": "string",
+          "name": "PageId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "支持Domain、RuleID进行过滤",
+          "example": "无",
+          "member": "FiltersItemNew",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "偏移",
+          "example": "1",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "容量",
+          "example": "10",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCustomPageRuleResponse": {
+      "document": "DescribeCustomPageRule返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "页面引用的规则列表",
+          "example": "无",
+          "member": "CustomPageRuleItem",
+          "name": "RuleList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "规则条数",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {

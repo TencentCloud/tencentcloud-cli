@@ -8,6 +8,14 @@
         "title": "绑定数据库"
       }
     ],
+    "BindKVNamespaceToProject": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BindKVNamespaceToProject\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"VarName\": \"CAPI_KV_TEST\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9d203074-0a89-4a42-8d6e-c19ea8a35b33\"\n    }\n}",
+        "title": "将 KV 命名空间绑定到项目"
+      }
+    ],
     "BlockProject": [
       {
         "document": "封禁或解封项目及 Preset、Custom、Deployment 域名。",
@@ -56,6 +64,14 @@
         "title": "创建事件订阅"
       }
     ],
+    "CreateKVNamespace": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateKVNamespace\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"Name\": \"capi-kv-1215a\"\n}",
+        "output": "{\n    \"Response\": {\n        \"NamespaceId\": \"pns-i0*****im6s8\",\n        \"RequestId\": \"214cd108-a6e3-4472-910a-f13b82b184c9\"\n    }\n}",
+        "title": "创建 KV 命名空间"
+      }
+    ],
     "CreateProject": [
       {
         "document": "",
@@ -102,6 +118,22 @@
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEventSubscriptions\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"SubscriptionIds\": [\n        \"128\",\n        \"129\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"192c2f22-5646-4c78-a2e1-e5d5d4ad8ccd\"\n    }\n}",
         "title": "删除事件订阅"
+      }
+    ],
+    "DeleteKVNamespace": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteKVNamespace\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fbe6a3aa-4c6e-4580-8e0c-bfdb181c0c3a\"\n    }\n}",
+        "title": "删除 KV 命名空间"
+      }
+    ],
+    "DeleteKVRecord": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteKVRecord\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"Key\": \"capi/kv/test2\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8d0c0f84-b08c-4dc1-b424-e42ae5f3edbc\"\n    }\n}",
+        "title": "删除 KV 记录"
       }
     ],
     "DeleteProject": [
@@ -248,6 +280,38 @@
         "title": "查询事件订阅列表"
       }
     ],
+    "DescribeKVBindings": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeKVBindings\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"ProjectId\": \"makers-******vmdfmg\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Bindings\": [\n            {\n                \"NamespaceId\": \"pns-i0*****im6s8\",\n                \"ProjectId\": \"makers-******vmdfmg\",\n                \"VarName\": \"CAPI_KV_TEST\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"dd635c5e-2b67-4544-9990-cfd7739e7d15\"\n    }\n}",
+        "title": "查询 KV 绑定列表"
+      }
+    ],
+    "DescribeKVKeys": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeKVKeys\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"Prefix\": \"capi/\",\n    \"Cursor\": \"capi/kv/test\",\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Keys\": [\n            \"capi/kv/test2\"\n        ],\n        \"NextCursor\": \"\",\n        \"RequestId\": \"8875aba0-5591-4ca4-bd77-375d33742d04\"\n    }\n}",
+        "title": "分页查询 KV 键名"
+      }
+    ],
+    "DescribeKVNamespaces": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeKVNamespaces\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"Name\": \"capi-kv-1215a\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Namespaces\": [\n            {\n                \"Name\": \"capi-kv-1215a\",\n                \"NamespaceId\": \"pns-i0*****im6s8\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"f47b64ed-b934-475d-b66a-8cd0a70d115c\"\n    }\n}",
+        "title": "查询 KV 命名空间列表"
+      }
+    ],
+    "DescribeKVRecord": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeKVRecord\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"Key\": \"capi/kv/test\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Found\": true,\n        \"Value\": \"hello-kv\",\n        \"RequestId\": \"8ab04e70-3846-4186-8216-aac8d8527ca1\"\n    }\n}",
+        "title": "查询 KV 记录"
+      }
+    ],
     "DescribeProjectDatabases": [
       {
         "document": "按绑定时间降序返回数据库，不含已删除的库。",
@@ -368,6 +432,14 @@
         "title": "修改自定义域名环境"
       }
     ],
+    "PutKVRecord": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PutKVRecord\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"Key\": \"capi/kv/test2\",\n    \"Value\": \"second-kv\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e9421105-76b5-4871-a056-f40ef9743f1e\"\n    }\n}",
+        "title": "写入 KV 记录"
+      }
+    ],
     "RevealDatabaseCredential": [
       {
         "document": "仅展示凭据形状，不包含可用密钥或数据库密码。",
@@ -398,6 +470,14 @@
         "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnbindDatabase\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-sd*****se23\",\n    \"DatabaseId\": \"makers-xf*****zu\",\n    \"ProjectId\": \"makers-cs*****dc\"\n}",
         "output": "{\n    \"Response\": {\n        \"BindingId\": \"pgbind-vi*****4k\",\n        \"DatabaseId\": \"makers-xf*****zu\",\n        \"ProjectId\": \"makers-cs*****dc\",\n        \"RequestId\": \"00000000-0000-4000-8000-000000000001\"\n    }\n}",
         "title": "解绑数据库"
+      }
+    ],
+    "UnbindKVNamespaceFromProject": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UnbindKVNamespaceFromProject\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******04hz8\",\n    \"NamespaceId\": \"pns-i0*****im6s8\",\n    \"ProjectId\": \"makers-******vmdfmg\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"39bfd3e3-235a-4404-98fc-1544bb96df82\"\n    }\n}",
+        "title": "解除 KV 命名空间与项目的绑定"
       }
     ]
   },

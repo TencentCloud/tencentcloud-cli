@@ -69615,8 +69615,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户Id，和子用户uin相同",
-          "example": "12345678",
+          "document": "<p>用户Id，和子用户uin相同</p>",
+          "example": "600000563084",
           "member": "string",
           "name": "UserId",
           "output_required": true,
@@ -69625,7 +69625,7 @@
         },
         {
           "disabled": false,
-          "document": "用户描述信息，方便区分不同用户",
+          "document": "<p>用户描述信息，方便区分不同用户</p>",
           "example": "测试用户",
           "member": "string",
           "name": "UserDescription",
@@ -69635,7 +69635,7 @@
         },
         {
           "disabled": false,
-          "document": "单独给用户绑定的权限集合\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>单独给用户绑定的权限集合</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Policy",
           "name": "PolicySet",
@@ -69645,7 +69645,7 @@
         },
         {
           "disabled": false,
-          "document": "当前用户的创建者",
+          "document": "<p>当前用户的创建者</p>",
           "example": "Administrator",
           "member": "string",
           "name": "Creator",
@@ -69655,7 +69655,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，格式如2021-07-28 16:19:32",
+          "document": "<p>创建时间，格式如2021-07-28 16:19:32</p>",
           "example": "2021-07-28 16:19:32",
           "member": "string",
           "name": "CreateTime",
@@ -69665,7 +69665,7 @@
         },
         {
           "disabled": false,
-          "document": "关联的工作组集合\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>关联的工作组集合</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "WorkGroupMessage",
           "name": "WorkGroupSet",
@@ -69675,7 +69675,7 @@
         },
         {
           "disabled": false,
-          "document": "是否是主账号",
+          "document": "<p>是否是主账号</p>",
           "example": "false",
           "member": "bool",
           "name": "IsOwner",
@@ -69685,7 +69685,7 @@
         },
         {
           "disabled": false,
-          "document": "用户类型。ADMIN：管理员 COMMON：普通用户。",
+          "document": "<p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>",
           "example": "ADMIN",
           "member": "string",
           "name": "UserType",
@@ -69695,7 +69695,7 @@
         },
         {
           "disabled": false,
-          "document": "用户别名",
+          "document": "<p>用户别名</p>",
           "example": "username",
           "member": "string",
           "name": "UserAlias",
@@ -69705,12 +69705,32 @@
         },
         {
           "disabled": false,
-          "document": "账号类型",
+          "document": "<p>账号类型</p>",
           "example": "UserAccount",
           "member": "string",
           "name": "AccountType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "PolicySetLength",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "WorkGroupSetLength",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

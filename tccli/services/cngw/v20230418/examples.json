@@ -90,6 +90,14 @@
         "title": "引用已配置审核服务，创建 A2A 双向审核与输出改写"
       }
     ],
+    "CreateAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWMAG\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Name\": \"claude-mag\",\n    \"ModelNames\": [\n        \"claude-haiku-4-5\"\n    ],\n    \"Description\": \"Claude 模型访问组\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"mag-05ea3f4452bb51bc\",\n            \"Success\": true\n        },\n        \"RequestId\": \"9dd1d841-1512-44a5-8221-b83d0930105f\"\n    }\n}",
+        "title": "创建MAG示例"
+      }
+    ],
     "CreateCloudNativeAPIGatewayAIQuota": [
       {
         "document": "全部模型纬度的配额规则，并支持超量百分比的设置",
@@ -146,6 +154,20 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelAPI\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"Name\": \"modelapi\",\n    \"SceneType\": \"Chat\",\n    \"RequestProtocol\": \"openai\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"RouteList\": [\n        {\n            \"Name\": \"base\",\n            \"Methods\": [\n                \"POST\"\n            ],\n            \"Paths\": [\n                \"/v1/chat/completions\"\n            ]\n        }\n    ],\n    \"BasePath\": \"/basepath\",\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n        \"Result\": true,\n        \"RequestId\": \"19c52064-af4e-477e-8353-9fc2cc6a0df7\"\n    }\n}",
         "title": "创建模型API"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelPrice\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n    \"CatalogVersion\": 2,\n    \"Provider\": \"vidu\",\n    \"ModelName\": \"viduq2\",\n    \"SceneType\": \"Video\",\n    \"PriceType\": \"Fixed\",\n    \"PriceUnit\": \"PerCredit\",\n    \"Currency\": \"CNY\",\n    \"PriceItems\": [\n        {\n            \"ItemCode\": \"output_credits\",\n            \"Price\": \"0.03125\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Success\": true,\n            \"ModelPriceId\": \"22222222222242228222222222222222\"\n        }\n    }\n}",
+        "title": "创建按积分计价的视频模型单价"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelPrice\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-f634c3b0\",\n    \"Provider\": \"custom\",\n    \"ModelName\": \"test-model\",\n    \"PriceType\": \"Tiered\",\n    \"PriceUnit\": \"Per1MTokens\",\n    \"Currency\": \"CNY\",\n    \"CustomProviderName\": \"my_custom_service\",\n    \"Tiers\": [\n        {\n            \"TierIndex\": 1,\n            \"MinPromptTokens\": 0,\n            \"InputPrice\": \"1.0\",\n            \"OutputPrice\": \"2.0\",\n            \"MaxPromptTokens\": 100,\n            \"CachedInputPrice\": \"0.5\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ModelPriceId\": \"29e9f2bcd5084f83b034f296c631a987\",\n            \"Success\": true\n        },\n        \"RequestId\": \"7c413090-94ba-409d-a046-93825a66cd4a\"\n    }\n}",
+        "title": "创建模型单价配置成功"
       }
     ],
     "CreateCloudNativeAPIGatewayLLMModelService": [
@@ -234,6 +256,14 @@
         "title": "删除策略及其插件投影"
       }
     ],
+    "DeleteAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWMAG\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-05ea3f4452bb51bc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b92ed082-d4ff-4029-9794-e2b71a727ec2\"\n    }\n}",
+        "title": "删除MAG示例"
+      }
+    ],
     "DeleteCloudNativeAPIGatewayAIQuota": [
       {
         "document": "",
@@ -288,6 +318,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelAPI\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelAPIId\": \"9ab0f08a1bab42699c85839fda1461c1\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"810f49bf-aad4-4380-9be3-7b90045f375c\",\n        \"Result\": true\n    }\n}",
         "title": "删除 LLM 模型 API 信息"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelPrice\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-a7a69551\",\n    \"ModelPriceId\": \"c0abd916ef69452a969ab54fd924be51\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a10e6c21-b42e-427a-a12d-74a81f956672\"\n    }\n}",
+        "title": "删除模型单价配置成功"
       }
     ],
     "DeleteCloudNativeAPIGatewayLLMModelService": [
@@ -420,6 +458,36 @@
         "title": "查询未配置黑白名单的模型 API"
       }
     ],
+    "DescribeAIGWLLMModelBillingCatalogs": [
+      {
+        "document": "尚无已验收并启用的目录时返回空列表；启用后包含PriceUnits及PriceItemDefinitions。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelBillingCatalogs\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Provider\": \"qwen\",\n    \"SceneTypes\": [\n        \"Embedding\"\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Items\": [],\n            \"TotalCount\": 0\n        }\n    }\n}",
+        "title": "查询已启用的向量模型计费目录"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWLLMModelBillingCatalogs\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Provider\": \"vidu\",\n    \"SceneTypes\": [\n        \"Video\"\n    ],\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"Items\": [\n                {\n                    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n                    \"CatalogVersion\": 2,\n                    \"Provider\": \"vidu\",\n                    \"ModelName\": \"viduq2\",\n                    \"SceneType\": \"Video\",\n                    \"DisplayName\": \"viduq2\",\n                    \"PriceUnits\": [\n                        \"PerCredit\"\n                    ],\n                    \"SupportedOperations\": [\n                        \"text2video\",\n                        \"reference2video\"\n                    ],\n                    \"PriceItemDefinitions\": [\n                        {\n                            \"ItemCode\": \"output_credits\",\n                            \"DisplayName\": \"任务消耗积分\"\n                        }\n                    ],\n                    \"MinGatewayVersion\": \"3.9.9\",\n                    \"Available\": true\n                }\n            ],\n            \"TotalCount\": 1\n        }\n    }\n}",
+        "title": "查询支持按积分计价的视频模型目录"
+      }
+    ],
+    "DescribeAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWMAG\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-ba1a8bd0bada106d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MagInfo\": {\n                \"CreatedAt\": \"2026-08-02T16:38:53+08:00\",\n                \"Description\": \"Claude 模型访问组\",\n                \"MagId\": \"mag-ba1a8bd0bada106d\",\n                \"ModelCount\": 2,\n                \"ModelNames\": [\n                    \"claude-haiku-4-5\"\n                ],\n                \"Name\": \"claude-mag\",\n                \"ReferencedByCount\": 0,\n                \"UpdatedAt\": \"2026-08-02T16:38:53+08:00\"\n            }\n        },\n        \"RequestId\": \"558a2dd7-86ec-4746-98f3-29e5c16f5eef\"\n    }\n}",
+        "title": "查询MAG示例"
+      }
+    ],
+    "DescribeAIGWMAGList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIGWMAGList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"MagList\": [\n                {\n                    \"CreatedAt\": \"2026-08-02T16:38:53+08:00\",\n                    \"Description\": \"Claude 模型访问组\",\n                    \"MagId\": \"mag-ba1a8bd0bada106d\",\n                    \"ModelCount\": 2,\n                    \"ModelNames\": [\n                        \"claude-haiku-4-5\"\n                    ],\n                    \"Name\": \"claude-mag\",\n                    \"ReferencedByCount\": 0,\n                    \"UpdatedAt\": \"2026-08-02T16:38:53+08:00\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"1349390d-1626-491e-a114-93e15ae4f73f\"\n    }\n}",
+        "title": "查询MAG列表示例"
+      }
+    ],
     "DescribeCNGWServicesWithRoutes": [
       {
         "document": "",
@@ -514,6 +582,20 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelAPIs\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"SecretKeyId\": \"secret-8fe776ce194dab\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"BasePath\": \"/x\",\n                    \"CreateTime\": \"2026-08-14 21:29:19\",\n                    \"Description\": \"\",\n                    \"EnableCrossServiceFallback\": false,\n                    \"Id\": \"c733a200d1c14f53b9fa81a3bb6008fa\",\n                    \"LogConfig\": {\n                        \"EnableRequestLogPayloads\": false,\n                        \"EnableResponseLogPayloads\": false,\n                        \"RequestLogPayloadMaxSize\": 8192,\n                        \"RequestLogPayloadMode\": \"raw\",\n                        \"RequestLogPayloadTruncationPolicy\": \"Bounded\",\n                        \"ResponseLogPayloadMaxSize\": 8192,\n                        \"ResponseLogPayloadMode\": \"raw\",\n                        \"ResponseLogPayloadTruncationPolicy\": \"Bounded\"\n                    },\n                    \"MaxDocumentsConfig\": {\n                        \"EnableMaxDocuments\": false,\n                        \"MaxDocumentValue\": 0\n                    },\n                    \"ModelServiceId\": \"c7e480f4bea0437085b224d1b7db23d2\",\n                    \"ModelServiceName\": \"deep-x02\",\n                    \"ModelServiceRoute\": {\n                        \"SelectedTypes\": [\n                            \"Weighted\"\n                        ],\n                        \"WeightedConfig\": [\n                            {\n                                \"ModelServiceId\": \"5168ae1f1ba440e396251a95ea61e4e9\",\n                                \"Weight\": 30\n                            }\n                        ]\n                    },\n                    \"ModifyTime\": \"2026-08-14 21:33:16\",\n                    \"Name\": \"deep-x\",\n                    \"RequestProtocol\": \"openai\",\n                    \"RouteList\": [\n                        {\n                            \"Methods\": [\n                                \"POST\"\n                            ],\n                            \"Name\": \"base\",\n                            \"Paths\": [\n                                \"/v1/chat/completions\"\n                            ]\n                        }\n                    ],\n                    \"SceneType\": \"Chat\",\n                    \"SecretKeyModelScopes\": [\n                        {\n                            \"EffectiveModelNames\": [\n                                \"deepseek-v4-flash\"\n                            ],\n                            \"ModelScope\": {\n                                \"AllowList\": [\n                                    \"deepseek-v4-flash\"\n                                ],\n                                \"ScopeType\": \"ALLOWLIST\"\n                            },\n                            \"PrincipalId\": \"secret-8fe776ce194dab\",\n                            \"PrincipalName\": \"deep-sk\"\n                        }\n                    ],\n                    \"StripPath\": true\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"4d827ae9-c629-42f2-9992-f00c1d83c722\"\n    }\n}",
         "title": "查询 LLM 模型 API 列表"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMModelPriceList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelPriceList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"Filters\": [\n        {\n            \"Name\": \"SceneType\",\n            \"Values\": [\n                \"Video\"\n            ]\n        }\n    ],\n    \"OnlyApplicableOfficialPrice\": false,\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\",\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"CatalogId\": \"6370f585f0c24310875d77de83aafd53\",\n                    \"CatalogVersion\": 2,\n                    \"Provider\": \"vidu\",\n                    \"ModelName\": \"viduq2\",\n                    \"SceneType\": \"Video\",\n                    \"PriceType\": \"Fixed\",\n                    \"PriceUnit\": \"PerCredit\",\n                    \"Currency\": \"CNY\",\n                    \"PriceItems\": [\n                        {\n                            \"ItemCode\": \"output_credits\",\n                            \"Price\": \"0.03125\"\n                        }\n                    ],\n                    \"ModelPriceId\": \"22222222222242228222222222222222\",\n                    \"ProviderName\": \"Vidu\",\n                    \"InputPrice\": \"\",\n                    \"OutputPrice\": \"\",\n                    \"CreateTime\": \"2026-11-04 10:00:00\",\n                    \"UpdateTime\": \"2026-11-04 10:00:00\"\n                }\n            ],\n            \"TotalCount\": 1,\n            \"ProviderList\": [\n                {\n                    \"Provider\": \"vidu\",\n                    \"ProviderName\": \"Vidu\"\n                }\n            ]\n        }\n    }\n}",
+        "title": "按场景查询视频模型单价"
+      },
+      {
+        "document": "输入模型供应商的type值进行过滤",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelPriceList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"Filters\": [\n        {\n            \"Name\": \"Provider\",\n            \"Values\": [\n                \"openai\"\n            ]\n        }\n    ],\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ModelPriceId\": \"modelprice-id\",\n                    \"CachedInputPrice\": null,\n                    \"CreateTime\": \"2026-05-13 10:39:49\",\n                    \"Currency\": \"CNY\",\n                    \"InputPrice\": \"0.036000\",\n                    \"ModelName\": \"gpt-3.5-turbo\",\n                    \"OutputPrice\": \"0.107000\",\n                    \"PriceType\": \"Fixed\",\n                    \"PriceUnit\": \"Per1KTokens\",\n                    \"ProviderName\": \"OpenAI\",\n                    \"UpdateTime\": \"2026-05-13 10:39:49\"\n                }\n            ],\n            \"TotalCount\": 4\n        },\n        \"RequestId\": \"de73cd9c-dd76-4605-b49a-8918ae247cc7\"\n    }\n}",
+        "title": "根据模型供应商过滤"
       }
     ],
     "DescribeCloudNativeAPIGatewayLLMModelService": [
@@ -752,6 +834,14 @@
         "title": "修改"
       }
     ],
+    "ModifyAIGWMAG": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAIGWMAG\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"MagId\": \"mag-05ea3f4452bb51bc\",\n    \"Name\": \"claude-mag-v2\",\n    \"ModelNames\": [\n        \"claude-haiku-4-5\"\n    ],\n    \"Description\": \"更新后的 Claude 模型访问组\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3f913edc-7e98-473a-8bf5-cb1d9c06972d\"\n    }\n}",
+        "title": " 修改MAG示例"
+      }
+    ],
     "ModifyCloudNativeAPIGatewayAIQuota": [
       {
         "document": "",
@@ -808,6 +898,20 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelAPI\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n    \"Name\": \"modelapi\",\n    \"BasePath\": \"/basepath2\",\n    \"Description\": \"\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"a8f3bd5a-253a-45c8-b208-e8e13d96f580\"\n    }\n}",
         "title": "修改模型API"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayLLMModelPrice": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelPrice\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-demo0001\",\n    \"ModelPriceId\": \"22222222222242228222222222222222\",\n    \"PriceItems\": [\n        {\n            \"ItemCode\": \"output_credits\",\n            \"Price\": \"0.035\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"11111111-1111-4111-8111-111111111111\"\n    }\n}",
+        "title": "修改视频模型的积分单价"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelPrice\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9cbe2ff0\",\n    \"ModelPriceId\": \"36df308a83e942599faa61c3a9a40f81\",\n    \"InputPrice\": \"1\",\n    \"OutputPrice\": \"2\",\n    \"PriceType\": \"Fixed\",\n    \"PriceUnit\": \"Per1MTokens\",\n    \"Currency\": \"CNY\",\n    \"Provider\": \"custom\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2859e53e-1f19-46d4-92aa-b1d877edc853\"\n    }\n}",
+        "title": "编辑模型单价成功"
       }
     ],
     "ModifyCloudNativeAPIGatewayLLMModelService": [

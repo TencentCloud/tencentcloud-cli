@@ -1059,7 +1059,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "成员Uin。",
+          "document": "<p>成员Uin。</p>",
           "example": "111111111111",
           "member": "int64",
           "name": "MemberUin",
@@ -1068,7 +1068,7 @@
         },
         {
           "disabled": false,
-          "document": "邮箱地址。",
+          "document": "<p>邮箱地址。</p>",
           "example": "12***@qq.com",
           "member": "string",
           "name": "Email",
@@ -1077,7 +1077,7 @@
         },
         {
           "disabled": false,
-          "document": "国际区号。",
+          "document": "<p>国际区号。</p>",
           "example": "86",
           "member": "string",
           "name": "CountryCode",
@@ -1086,12 +1086,21 @@
         },
         {
           "disabled": false,
-          "document": "手机号。",
+          "document": "<p>手机号。</p>",
           "example": "18***11",
           "member": "string",
           "name": "Phone",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsSyncReceiver",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -1101,7 +1110,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "绑定Id",
+          "document": "<p>绑定Id</p>",
           "example": "1",
           "member": "uint64",
           "name": "BindId",
@@ -13023,7 +13032,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "成员Uin。",
+          "document": "<p>成员Uin。</p>",
           "example": "111111111111",
           "member": "int64",
           "name": "MemberUin",
@@ -13032,7 +13041,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取",
+          "document": "<p>绑定ID。可以通过<a href=\"https://cloud.tencent.com/document/product/850/93332\">DescribeOrganizationMemberEmailBind</a>获取</p>",
           "example": "12",
           "member": "int64",
           "name": "BindId",
@@ -13041,7 +13050,7 @@
         },
         {
           "disabled": false,
-          "document": "邮箱地址。",
+          "document": "<p>邮箱地址。</p>",
           "example": "12***@qq.com",
           "member": "string",
           "name": "Email",
@@ -13050,7 +13059,7 @@
         },
         {
           "disabled": false,
-          "document": "国际区号。",
+          "document": "<p>国际区号。</p>",
           "example": "86",
           "member": "string",
           "name": "CountryCode",
@@ -13059,12 +13068,21 @@
         },
         {
           "disabled": false,
-          "document": "手机号。",
+          "document": "<p>手机号。</p>",
           "example": "18***32",
           "member": "string",
           "name": "Phone",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsSyncReceiver",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

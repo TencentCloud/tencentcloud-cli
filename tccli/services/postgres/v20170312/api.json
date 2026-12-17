@@ -3323,11 +3323,20 @@
         },
         {
           "disabled": false,
+          "document": "<p>实例所属主可用区， 如：ap-guangzhou-3；若需要支持多可用区，在DBNodeSet.N字段中进行添加主可用区和备可用区信息；<br>可用区信息可以通过调用 <a href=\"https://cloud.tencent.com/document/api/409/16769\">DescribeZones</a> 接口的返回值中的Zone字段来获取。</p>",
+          "example": "ap-guangzhou-6",
+          "member": "string",
+          "name": "Zone",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>实例根账号用户名，具体规范如下：</p><li>用户名需要1-16个字符，只能由字母、数字或下划线组成</li><li>不能为postgres</li><li>不能由数字和pg_开头</li><li>所有规则均不区分大小写</li>",
           "example": "pgadmin1",
           "member": "string",
           "name": "AdminName",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -3336,16 +3345,7 @@
           "example": "A8b!C2d#E4f&",
           "member": "string",
           "name": "AdminPassword",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>实例所属主可用区， 如：ap-guangzhou-3；若需要支持多可用区，在DBNodeSet.N字段中进行添加主可用区和备可用区信息；<br>可用区信息可以通过调用 <a href=\"https://cloud.tencent.com/document/api/409/16769\">DescribeZones</a> 接口的返回值中的Zone字段来获取。</p>",
-          "example": "ap-guangzhou-6",
-          "member": "string",
-          "name": "Zone",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {

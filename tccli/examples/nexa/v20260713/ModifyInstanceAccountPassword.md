@@ -7,7 +7,7 @@ Input:
 ```
 tccli nexa ModifyInstanceAccountPassword --cli-unfold-argument  \
     --InstanceId tdsqlnexa-4m0uyqqyy2 \
-    --Name root \
+    --Name test1 \
     --Password Yunfan@2026 \
     --Host %
 ```

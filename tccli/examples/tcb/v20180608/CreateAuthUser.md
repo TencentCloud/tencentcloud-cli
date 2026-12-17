@@ -34,6 +34,7 @@ Output:
                     "UserId": "f4733a9f-7378-4894-b2b0-8879776a9569"
                 }
             ],
+            "IsAnonymous": false,
             "Phone": "86169****3739",
             "PhoneConfirmedAt": "2026-08-21T06:31:37Z",
             "Role": "authenticated",
@@ -84,6 +85,7 @@ Output:
                     "UserId": "35aed415-db6b-4213-9114-532db1bcd6da"
                 }
             ],
+            "IsAnonymous": false,
             "Phone": "",
             "Role": "authenticated",
             "UpdatedAt": "2026-08-17T13:16:46Z",

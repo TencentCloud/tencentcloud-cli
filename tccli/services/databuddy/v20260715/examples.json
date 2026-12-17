@@ -48,6 +48,32 @@
         "title": "创建数据目录"
       }
     ],
+    "CreateCompute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17697667906247629\",\n    \"ResourceName\": \"openapi-bugfix-0827-03\",\n    \"ResourceType\": 2,\n    \"BillType\": \"postpaid\",\n    \"Config\": {\n        \"ClusterType\": \"SPARK\",\n        \"ComputeType\": 1,\n        \"MLEnabled\": false,\n        \"MaxCU\": 16,\n        \"MaxConcurrency\": 1,\n        \"MinCU\": 1\n    },\n    \"CreateType\": 1,\n    \"EngineVersion\": \"Standard-S 1.1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ResourceId\": \"res-df6e6207\",\n            \"ComputeResourceId\": \"res-df6e6207\"\n        },\n        \"RequestId\": \"ee385e15-ff2e-4517-bb96-40de44fb62a2\"\n    }\n}",
+        "title": "创建DLC计算资源"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17678671667189298\",\n    \"BillType\": \"postpaid\",\n    \"Config\": {\n        \"ClusterType\": \"DORIS\",\n        \"ComputeType\": 1,\n        \"Spec\": \"{\\\"FeSpec\\\":{\\\"SpecName\\\":\\\"S_4_16_H\\\",\\\"Count\\\":3,\\\"DiskSize\\\":200},\\\"BeSpec\\\":{\\\"SpecName\\\":\\\"S_4_16_H\\\",\\\"Count\\\":1,\\\"DiskSize\\\":800}}\",\n        \"SubnetId\": \"subnet-1pyzqrn6\",\n        \"VpcId\": \"vpc-86lyyzkd\"\n    },\n    \"CreateType\": 2,\n    \"Description\": \"TCHouse-D按量计费-0819\",\n    \"EngineVersion\": \"4.1\",\n    \"ResourceName\": \"TCHouse-Dsql查询勿删0820\",\n    \"ResourceType\": 3\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ResourceId\": \"res-08f8f345\",\n            \"ComputeResourceId\": \"res-08f8f345\"\n        },\n        \"RequestId\": \"f8816444-7518-4617-be92-a77be3f87b90\"\n    }\n}",
+        "title": "创建DORIS计算资源"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17625100163628872\",\n    \"ResourceName\": \"api_debug_realtime_001\",\n    \"ResourceType\": 4,\n    \"BillType\": \"postpaid\",\n    \"Config\": {\n        \"MaxCU\": 4,\n        \"SubnetId\": \"subnet-nfidmj74\",\n        \"VpcId\": \"vpc-rp4vs2x1\"\n    },\n    \"Description\": \"云API调测-实时集群\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ResourceId\": \"res-00700685\",\n            \"ComputeResourceId\": \"res-00700685\"\n        },\n        \"RequestId\": \"790638e0-fac6-42ca-b209-4bf6a566aed9\"\n    }\n}",
+        "title": "创建实时集群"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"17625100163628872\",\n    \"ResourceName\": \"api_debug_platform_001\",\n    \"ResourceType\": 1,\n    \"BillType\": \"postpaid\",\n    \"Config\": {\n        \"AutoStartStop\": true,\n        \"AutoStopSeconds\": 1800,\n        \"MaxCU\": 8,\n        \"MinCU\": 1\n    },\n    \"CreateType\": 2,\n    \"Description\": \"云API调测-平台集群\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"ResourceId\": \"res-9829d2c2\",\n            \"ComputeResourceId\": \"res-9829d2c2\"\n        },\n        \"RequestId\": \"4c813f94-7e43-4387-a1ad-4043c90cbef0\"\n    }\n}",
+        "title": "创建平台集群"
+      }
+    ],
     "CreateConsoleGroup": [
       {
         "document": "",
@@ -408,6 +434,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetCatalog\n<公共请求参数>\n\n{\n    \"CatalogName\": \"capi_no_delete_table\",\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Catalog\": {\n                \"AssetGuid\": \"tccatalog.v1.uid3425580874683096126@251436191_ap-guangzhou_CATALOG\",\n                \"Audit\": {\n                    \"CreatedAt\": \"1778825232449\",\n                    \"Creator\": \"wedata30-dev@tencent.com\",\n                    \"CreatorName\": \"wedata30-dev@tencent.com\",\n                    \"LastModifiedAt\": \"1778825232449\",\n                    \"LastModifier\": \"wedata30-dev@tencent.com\",\n                    \"LastModifierName\": \"wedata30-dev@tencent.com\"\n                },\n                \"Comment\": \"\",\n                \"CurrentWorkspacePermissionLevel\": 0,\n                \"Id\": \"0c4b0b0f-522c-4039-9d7a-63473f85b779\",\n                \"Identifier\": \"tccatalog.v1.uid3425580874683096126\",\n                \"IsExternal\": false,\n                \"MetaOwner\": {\n                    \"FullName\": \"capi_no_delete_table\",\n                    \"Owner\": \"700002164618\",\n                    \"OwnerName\": \"wedata30-dev@tencent.com\",\n                    \"OwnerType\": \"user\"\n                },\n                \"Name\": \"capi_no_delete_table\",\n                \"Operator\": \"wedata30-dev@tencent.com\",\n                \"Properties\": [\n                    {\n                        \"Key\": \"spark.bypass.hive.metastore.jars\",\n                        \"Value\": \"/opt/spark/hive312/*\"\n                    }\n                ],\n                \"Status\": \"2\",\n                \"Tags\": [],\n                \"Type\": \"TABLE\"\n            }\n        },\n        \"RequestId\": \"81b00993-d97c-4dc7-a6f6-c44055b39b1b\"\n    }\n}",
         "title": "获取数据目录详情"
+      }
+    ],
+    "GetCompute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: wedata.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"ws-001\",\n    \"ComputeResourceId\": \"res-001\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"BasicInfo\": {\n                \"ResourceId\": \"res-c319c0a4\",\n                \"ResourceName\": \"studio\",\n                \"ResourceType\": 2,\n                \"ResourceStatus\": 3,\n                \"ExecAvailableStatus\": 1,\n                \"ClusterType\": \"SPARK\",\n                \"EngineId\": \"DataEngine-ls9gctqk\",\n                \"FlinkSQLStatus\": 0,\n                \"ComputeResourceId\": \"res-c319c0a4\"\n            },\n            \"BillType\": \"prepaid\",\n            \"Creator\": \"100000000001\",\n            \"CreateTime\": \"1784017618630\",\n            \"UpdateTime\": \"1784018282114\",\n            \"ExpirationTime\": \"1815553618630\",\n            \"Description\": \"交互式分析集群\",\n            \"ResourceConfig\": {\n                \"MinCU\": 1,\n                \"MaxCU\": 64,\n                \"AutoStartStop\": true,\n                \"AutoStopSeconds\": 600,\n                \"MaxInstances\": 1,\n                \"MinInstances\": 1,\n                \"SingleInstanceQuota\": 64,\n                \"MaxConcurrency\": 1,\n                \"InstanceType\": \"\",\n                \"InstanceCount\": 0,\n                \"ComputeType\": 1,\n                \"MLEnabled\": false,\n                \"ClusterType\": \"SPARK\",\n                \"VpcId\": \"vpc-mbwxhwfp\",\n                \"SubnetId\": \"subnet-2apfr2g6\",\n                \"Spec\": \"\",\n                \"SpecSnapshot\": \"\",\n                \"Ext\": \"{\\\"source\\\":\\\"\\\"}\",\n                \"BoundResourceId\": \"\",\n                \"BoundComputeResourceId\": \"\"\n            },\n            \"EngineId\": \"DataEngine-ls9gctqk\",\n            \"EngineRegion\": \"ap-guangzhou\",\n            \"Capabilities\": [\n                \"read\",\n                \"edit\",\n                \"manage\",\n                \"run\",\n                \"stop\",\n                \"use\",\n                \"delete\"\n            ],\n            \"AccessInfos\": [\n                {\n                    \"AccessType\": 1,\n                    \"AccessConnectionDetail\": \"jdbc:dlc:dlc.tencentcloudapi.com?task_type=SparkSQLTask&database_name=default&datasource_connection_name=DataLakeCatalog&region=ap-guangzhou&data_engine_name=studio\"\n                }\n            ],\n            \"PayInfo\": {\n                \"TimeSpan\": 1,\n                \"TimeUnit\": \"m\",\n                \"AutoRenew\": 1\n            }\n        },\n        \"RequestId\": \"d28b4aa5-262a-4fb3-87d8-87c036b6341a\"\n    }\n}",
+        "title": "查询计算资源详情"
       }
     ],
     "GetFile": [
@@ -1026,6 +1060,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateCatalog\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"NewComment\": \"updated catalog comment\",\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Result\": true\n        },\n        \"RequestId\": \"d10bdfbd-8f87-4ce4-9172-023775de61f9\"\n    }\n}",
         "title": "修改数据目录信息"
+      }
+    ],
+    "UpdateCompute": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: wedata.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateCompute\n<公共请求参数>\n\n{\n    \"WorkspaceId\": \"ws-001\",\n    \"ComputeResourceId\": \"res-001\",\n    \"ResourceName\": \"name\",\n    \"UpdateFields\": []\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Status\": true\n        },\n        \"RequestId\": \"d28b4aa5-262a-4fb3-87d8-87c036b6341a\"\n    }\n}",
+        "title": "更新计算资源"
       }
     ],
     "UpdateConsoleGroup": [

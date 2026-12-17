@@ -2734,7 +2734,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "套餐 ID。可通过 DescribeTokenPlanList 接口获取。",
+          "document": "<p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -2749,7 +2749,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "套餐 ID。",
+          "document": "<p>套餐 ID。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -2759,7 +2759,7 @@
         },
         {
           "disabled": false,
-          "document": "套餐名称。",
+          "document": "<p>套餐名称。</p>",
           "example": "生产环境套餐",
           "member": "string",
           "name": "Name",
@@ -2769,7 +2769,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 APP ID。",
+          "document": "<p>主账号 APP ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -2779,7 +2779,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 UIN。",
+          "document": "<p>主账号 UIN。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -2789,7 +2789,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。取值：enable（启用）、disable（停用）。",
+          "document": "<p>状态。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -2799,7 +2799,7 @@
         },
         {
           "disabled": false,
-          "document": "关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。",
+          "document": "<p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>",
           "example": "none",
           "member": "string",
           "name": "StopReason",
@@ -2809,7 +2809,7 @@
         },
         {
           "disabled": false,
-          "document": "可创建APIKey 上限。",
+          "document": "<p>可创建APIKey 上限。</p>",
           "example": "1000",
           "member": "int64",
           "name": "ApiKeyMax",
@@ -2819,7 +2819,7 @@
         },
         {
           "disabled": false,
-          "document": "云计费预付费资源包 ID。",
+          "document": "<p>云计费预付费资源包 ID。</p>",
           "example": "pre-abc12345",
           "member": "string",
           "name": "PrepayResourceID",
@@ -2829,7 +2829,7 @@
         },
         {
           "disabled": false,
-          "document": "创建人，子账号创建的套餐将展示子账号UIN。",
+          "document": "<p>创建人，子账号创建的套餐将展示子账号UIN。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "Creator",
@@ -2839,7 +2839,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。",
+          "document": "<p>创建时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "CreatedAt",
@@ -2849,7 +2849,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。",
+          "document": "<p>更新时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "UpdatedAt",
@@ -2859,7 +2859,7 @@
         },
         {
           "disabled": false,
-          "document": "套餐包基本信息",
+          "document": "<p>套餐包基本信息</p>",
           "example": "无",
           "member": "TokenPlanPackageInfo",
           "name": "PackageInfo",
@@ -2869,7 +2869,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。",
+          "document": "<p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>",
           "example": "1",
           "member": "int64",
           "name": "AutoRenewFlag",
@@ -2879,7 +2879,17 @@
         },
         {
           "disabled": false,
-          "document": "当前已创建的 API Key 数量",
+          "document": "<p>降配预检信息</p>",
+          "example": "无",
+          "member": "TokenPlanDowngradeSpec",
+          "name": "DowngradeSpec",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前已创建的 API Key 数量</p>",
           "example": "5",
           "member": "int64",
           "name": "ApiKeyCount",
@@ -2889,7 +2899,7 @@
         },
         {
           "disabled": false,
-          "document": "当前周期 Token 用量明细",
+          "document": "<p>当前周期 Token 用量明细</p>",
           "example": "无",
           "member": "TokenSummary",
           "name": "TokenSummary",
@@ -2899,12 +2909,42 @@
         },
         {
           "disabled": false,
-          "document": "套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）",
+          "document": "<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>",
           "example": "enterprise",
           "member": "string",
           "name": "ProductType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>",
+          "example": "locked",
+          "member": "string",
+          "name": "SpecRuleStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>",
+          "example": "50000",
+          "member": "int64",
+          "name": "SpecChargeMin",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>",
+          "example": "50000",
+          "member": "int64",
+          "name": "SpecChargeStep",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -4902,11 +4942,11 @@
       "type": "object"
     },
     "RequestFilter": {
-      "document": "过滤条件",
+      "document": "<p>过滤条件</p>",
       "members": [
         {
           "disabled": false,
-          "document": "过滤字段名称。",
+          "document": "<p>过滤字段名称。</p>",
           "example": "ResourceType",
           "member": "string",
           "name": "Name",
@@ -4915,7 +4955,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。",
+          "document": "<p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>",
           "example": "EXACT",
           "member": "string",
           "name": "Op",
@@ -4924,7 +4964,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤值列表。最多支持 10 个。",
+          "document": "<p>过滤值列表。最多支持 10 个。</p>",
           "example": "[\"model\"]",
           "member": "string",
           "name": "Values",
@@ -4935,11 +4975,11 @@
       "usage": "in"
     },
     "RequestSort": {
-      "document": "排序条件",
+      "document": "<p>排序条件</p>",
       "members": [
         {
           "disabled": false,
-          "document": "排序字段名称。",
+          "document": "<p>排序字段名称。</p>",
           "example": "CreatedAt",
           "member": "string",
           "name": "Name",
@@ -4948,7 +4988,7 @@
         },
         {
           "disabled": false,
-          "document": "排序方向。取值：ASC（升序）、DESC（降序）。",
+          "document": "<p>排序方向。取值：ASC（升序）、DESC（降序）。</p>",
           "example": "DESC",
           "member": "string",
           "name": "Order",
@@ -5411,6 +5451,52 @@
           "name": "OverageEnabled",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "TokenPlanDowngradeSpec": {
+      "document": "Token Plan企业版降配预检信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否可降配</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>",
+          "example": "100000",
+          "member": "int64",
+          "name": "MinDowngradeSpec",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>降配预检结果原因说明</p>",
+          "example": "no prepay resource",
+          "member": "string",
+          "name": "Message",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>不可降配原因码列表</p>",
+          "example": "[1]",
+          "member": "int64",
+          "name": "ReasonCodes",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
