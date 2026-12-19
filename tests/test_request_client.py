@@ -103,7 +103,8 @@ class TestParseGlobalArgRequestClient(unittest.TestCase):
         self.tmp_home = tempfile.mkdtemp(prefix="tccli_test_home_")
         self.cli_path = os.path.join(self.tmp_home, ".tccli")
         os.makedirs(self.cli_path)
-        self._home_patcher = mock.patch.dict(os.environ, {"HOME": self.tmp_home})
+        self._home_patcher = mock.patch.dict(
+            os.environ, {"HOME": self.tmp_home, "TCCLI_CONFIG_HOME": self.cli_path})
         self._home_patcher.start()
         # `os.path.expanduser` honours $HOME on POSIX. Force expanduser to use
         # tmp_home regardless of platform.
@@ -128,6 +129,7 @@ class TestParseGlobalArgRequestClient(unittest.TestCase):
         self._write_configure(cfg)
 
     def tearDown(self):
+        self._home_patcher.stop()
         self._expand_patcher.stop()
         self._home_patcher.stop()
         shutil.rmtree(self.tmp_home, ignore_errors=True)
@@ -209,6 +211,9 @@ class TestProfileRequestClientAssembly(unittest.TestCase):
         self.tmp_home = tempfile.mkdtemp(prefix="tccli_test_home_")
         self.cli_path = os.path.join(self.tmp_home, ".tccli")
         os.makedirs(self.cli_path)
+        self._env_patcher = mock.patch.dict(
+            os.environ, {"TCCLI_CONFIG_HOME": self.cli_path})
+        self._env_patcher.start()
         self._expand_patcher = mock.patch(
             "os.path.expanduser", lambda p: p.replace("~", self.tmp_home)
         )
@@ -245,6 +250,7 @@ class TestProfileRequestClientAssembly(unittest.TestCase):
     def tearDown(self):
         self._format_patcher.stop()
         self._client_map_patcher.stop()
+        self._env_patcher.stop()
         self._expand_patcher.stop()
         shutil.rmtree(self.tmp_home, ignore_errors=True)
 
@@ -272,6 +278,9 @@ class TestConfigureCommands(unittest.TestCase):
         self.tmp_home = tempfile.mkdtemp(prefix="tccli_test_home_")
         self.cli_path = os.path.join(self.tmp_home, ".tccli")
         os.makedirs(self.cli_path)
+        self._env_patcher = mock.patch.dict(
+            os.environ, {"TCCLI_CONFIG_HOME": self.cli_path})
+        self._env_patcher.start()
         self._expand_patcher = mock.patch(
             "os.path.expanduser", lambda p: p.replace("~", self.tmp_home)
         )
@@ -280,6 +289,7 @@ class TestConfigureCommands(unittest.TestCase):
         self.profile = "rc_unittest_conf"
 
     def tearDown(self):
+        self._env_patcher.stop()
         self._expand_patcher.stop()
         shutil.rmtree(self.tmp_home, ignore_errors=True)
 

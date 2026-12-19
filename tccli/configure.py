@@ -9,6 +9,8 @@ from tccli.exceptions import ConfigurationError, ParamError, UnknownArgumentErro
 from tccli.help_command import BaseHelpCommand
 from tccli.utils import Utils
 from tccli.loaders import Loader
+from tccli.config_path import (get_legacy_tccli_home, get_tccli_home,
+                               migrate_legacy_config)
 
 
 def mask_secret(value):
@@ -40,7 +42,7 @@ class BasicConfigure(BasicCommand):
             OptionsDefine.SecretId, OptionsDefine.SecretKey, OptionsDefine.Token
         }
         self.conf_service_list = [OptionsDefine.Version, OptionsDefine.Endpoint]
-        self.cli_path = os.path.join(os.path.expanduser("~"), ".tccli")
+        self.cli_path = get_tccli_home()
         self._cli_data = Loader()
 
     def _run_main(self, parsed_args, parsed_globals):
@@ -396,11 +398,43 @@ class ConfigureRemoveCommand(BasicConfigure):
             self._error_stream.write("profile `%s` is not exist\n" % credential_name)
 
 
+class ConfigureMigrateLegacyCommand(BasicConfigure):
+    NAME = 'migrate-legacy'
+    DESCRIPTION = 'copy configuration files from the legacy ~/.tccli directory.'
+    USEAGE = 'tccli configure migrate-legacy'
+    EXAMPLES = "$ tccli configure migrate-legacy\n"
+
+    def __init__(self, stream=sys.stdout, error_stream=sys.stderr):
+        super(ConfigureMigrateLegacyCommand, self).__init__()
+        self._stream = stream
+        self._error_stream = error_stream
+
+    def _run_main(self, args, parsed_globals):
+        legacy_home = get_legacy_tccli_home()
+        target_home = get_tccli_home()
+        if not os.path.isdir(legacy_home):
+            self._error_stream.write("legacy config directory does not exist: %s\n" % legacy_home)
+            return 0
+
+        try:
+            result = migrate_legacy_config(legacy_home, target_home)
+        except ValueError as e:
+            raise ConfigurationError(str(e))
+
+        for path in result['copied']:
+            self._stream.write("copied: %s\n" % path)
+        for path in result['skipped']:
+            self._stream.write("skipped: %s\n" % path)
+        self._stream.write("migrated %d file(s), skipped %d file(s)\n"
+                           % (len(result['copied']), len(result['skipped'])))
+        return 0
+
+
 class ConfigureCommand(BasicConfigure):
     NAME = "configure"
     DESCRIPTION = "configure your profile(eg:secretId, secretKey, region, output)."
     USEAGE = "tccli configure [--profile profile-name]"
-    AVAILABLESUBCOMMAND = ["set", 'get', 'list', 'remove']
+    AVAILABLESUBCOMMAND = ["set", 'get', 'list', 'remove', 'migrate-legacy']
     EXAMPLES = "To create a new configuration::\n" \
                "    $ tccli configure\n" \
                "    TencentCloud API secretId [None]: secretId\n" \
@@ -420,6 +454,7 @@ class ConfigureCommand(BasicConfigure):
         {'name': 'set', 'command_class': ConfigureSetCommand},
         {'name': 'remove', 'command_class': ConfigureRemoveCommand},
         {'name': 'set-root-domain', 'command_class': ConfigureSetRootDomainCommand},
+        {'name': 'migrate-legacy', 'command_class': ConfigureMigrateLegacyCommand},
     ]
 
     VALUES_TO_PROMPT = [
