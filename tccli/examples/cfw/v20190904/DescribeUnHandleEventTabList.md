@@ -28,11 +28,12 @@ Output:
             ],
             "BaseLineUser": 1,
             "BaseLineInSwitch": 1,
-            "BaseLineOutSwitch": 1
+            "BaseLineOutSwitch": 1,
+            "VpcFwCount": 1
         },
         "RequestId": "0752de63-570c-4c2e-bbd2-78574e22a1ae",
         "ReturnCode": 0,
-        "ReturnMsg": "sccuess"
+        "ReturnMsg": "success"
     }
 }
 ```

@@ -86316,7 +86316,7 @@
       "usage": "both"
     },
     "ImageAssociatedContainer": {
-      "document": "镜像关联主机资产",
+      "document": "镜像关联容器资产",
       "members": [
         {
           "disabled": false,
@@ -86456,6 +86456,17 @@
           "example": "814fe1612b3df5b197bf9129471e26ae",
           "member": "string",
           "name": "ClusterCaMd5",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>",
+          "example": "RUNNING",
+          "member": "string",
+          "name": "ContainerStatus",
           "output_required": false,
           "required": false,
           "type": "string",

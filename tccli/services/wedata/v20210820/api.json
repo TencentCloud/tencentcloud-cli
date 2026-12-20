@@ -1967,6 +1967,13 @@
       "output": "ReportTaskLineageResponse",
       "status": "online"
     },
+    "RestoreRecycleBinFiles": {
+      "document": "批量恢复回收站中文件",
+      "input": "RestoreRecycleBinFilesRequest",
+      "name": "批量恢复回收站文件",
+      "output": "RestoreRecycleBinFilesResponse",
+      "status": "online"
+    },
     "ResumeIntegrationTask": {
       "document": "继续集成任务",
       "input": "ResumeIntegrationTaskRequest",
@@ -49642,6 +49649,93 @@
       ],
       "usage": "out"
     },
+    "RecycleFileReq": {
+      "document": "回收站文件通用请求",
+      "members": [
+        {
+          "disabled": false,
+          "document": "文件id",
+          "example": "agsfdg-ags",
+          "member": "string",
+          "name": "ItemId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "文件名",
+          "example": "a.ipynb",
+          "member": "string",
+          "name": "ItemName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "文件类型",
+          "example": "file/notebook/dir",
+          "member": "string",
+          "name": "ItemType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "业务来源类型",
+          "example": "code_studio/code_studio_git",
+          "member": "string",
+          "name": "SourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "工作空间id",
+          "example": "asgsd-agsdg-asgd",
+          "member": "string",
+          "name": "CodeStudioWorkspaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "权限范围",
+          "example": "private",
+          "member": "string",
+          "name": "AccessScope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "父目录ID",
+          "example": "parent-folder-id",
+          "member": "string",
+          "name": "ParentFolderId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "回收站中的路径",
+          "example": "/folder",
+          "member": "string",
+          "name": "TrashPath",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "恢复：目标文件夹来源类型",
+          "example": "code_studio/code_studio_git",
+          "member": "string",
+          "name": "TargetSourceType",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
     "RegisterDsEventListenerRequest": {
       "document": "RegisterDsEventListener请求参数结构体",
       "members": [
@@ -51592,6 +51686,113 @@
         }
       ],
       "usage": "in"
+    },
+    "RestoreFileDto": {
+      "document": "恢复文件结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "文件/文件夹ID",
+          "example": "uuid",
+          "member": "string",
+          "name": "ItemId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否恢复成功",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "父文件夹是否存在\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "ParentExist",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "是否有权限修改父目录\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "HasPermission",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "文件名是否唯一\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "NameUnique",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "RestoreRecycleBinFilesRequest": {
+      "document": "RestoreRecycleBinFiles请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "项目id",
+          "example": "12351",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "文件列表",
+          "example": "无",
+          "member": "RecycleFileReq",
+          "name": "RecycleFiles",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "RestoreRecycleBinFilesResponse": {
+      "document": "RestoreRecycleBinFiles返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "恢复状态",
+          "example": "无",
+          "member": "RestoreFileDto",
+          "name": "Data",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ResumeIntegrationTaskRequest": {
       "document": "ResumeIntegrationTask请求参数结构体",

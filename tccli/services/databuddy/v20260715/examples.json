@@ -154,6 +154,14 @@
         "title": "创建Schema"
       }
     ],
+    "CreateSemanticModel": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateSemanticModel\n<公共请求参数>\n\n{\n    \"YamlContent\": \"version: 1.0\\nmodel:\\n  name: wintersliu0902\\n  label:\\n    - wintersliu0902\\n  description: wintersliu0902\\n  type: DEF\\n  source: c4.wedata_dev.customer2\\n  filter: ''\\n  joins:\\n    - name: customer\\n      source: c4.wedata_dev.customer\\n      filter: ''\\n      on:\\n        - customer_id = customer_id\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Dimensions\": [],\n            \"Message\": \"操作成功，共处理1个配置项\",\n            \"Metrics\": [],\n            \"Model\": {\n                \"ErrorMessage\": \"\",\n                \"Id\": \"418\",\n                \"ItemType\": \"MODEL\",\n                \"Name\": \"wintersliu0902\",\n                \"OperationType\": \"CREATE\",\n                \"Success\": true\n            },\n            \"Success\": true,\n            \"Summary\": {\n                \"FailedCount\": 0,\n                \"OperationType\": \"CREATE\",\n                \"SuccessCount\": 1,\n                \"TotalItems\": 1\n            },\n            \"TaskId\": \"0\",\n            \"TaskStatus\": \"\",\n            \"ErrorMessage\": \"\",\n            \"Models\": [\n                {\n                    \"Id\": \"418\",\n                    \"ItemType\": \"MODEL\",\n                    \"Name\": \"dim_user\",\n                    \"OperationType\": \"CREATE\",\n                    \"Success\": true,\n                    \"ErrorMessage\": \"\"\n                }\n            ],\n            \"Entities\": [\n                {\n                    \"Id\": \"620\",\n                    \"ItemType\": \"ENTITY\",\n                    \"Name\": \"user_entity\",\n                    \"OperationType\": \"CREATE\",\n                    \"Success\": true,\n                    \"ErrorMessage\": \"\"\n                }\n            ]\n        },\n        \"RequestId\": \"3503e241-fc14-4c85-886d-0df0e2f5d41d\"\n    }\n}",
+        "title": "CreateSemanticModel"
+      }
+    ],
     "CreateTags": [
       {
         "document": "创建标签",
@@ -1170,6 +1178,14 @@
         "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateSchema\n<公共请求参数>\n\n{\n    \"CatalogName\": \"my_catalog\",\n    \"SchemaName\": \"my_schema\",\n    \"NewComment\": \"updated schema comment\",\n    \"WorkspaceId\": \"17697667906247629\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Schema\": {\n                \"Name\": \"my_schema\",\n                \"Comment\": \"updated schema comment\"\n            }\n        },\n        \"RequestId\": \"4a28103f-b91d-4cc9-b359-7fa6ec0e058d\"\n    }\n}",
         "title": "修改Schema信息"
+      }
+    ],
+    "UpdateSemanticModel": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: databuddy.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: UpdateSemanticModel\n<公共请求参数>\n\n{\n    \"YamlContent\": \"version: 1.0\\nmodel:\\n  name: wintersliu0902\\n  label:\\n    - wintersliu0902\\n  description: wintersliu0902\\n  type: DEF\\n  source: c4.wedata_dev.customer2\\n  filter: ''\\n  joins:\\n    - name: customer\\n      source: c4.wedata_dev.customer\\n      filter: ''\\n      on:\\n        - customer_id = customer_id\",\n    \"WorkspaceId\": \"17697410068842890\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"Dimensions\": [],\n            \"Message\": \"操作成功，共处理1个配置项\",\n            \"Metrics\": [],\n            \"Model\": {\n                \"ErrorMessage\": \"\",\n                \"Id\": \"418\",\n                \"ItemType\": \"MODEL\",\n                \"Name\": \"wintersliu0902\",\n                \"OperationType\": \"UPDATE\",\n                \"Success\": true\n            },\n            \"Success\": true,\n            \"Summary\": {\n                \"FailedCount\": 0,\n                \"OperationType\": \"UPDATE\",\n                \"SuccessCount\": 1,\n                \"TotalItems\": 1\n            },\n            \"TaskId\": \"0\",\n            \"TaskStatus\": \"\",\n            \"ErrorMessage\": \"\",\n            \"Models\": [\n                {\n                    \"Id\": \"418\",\n                    \"ItemType\": \"MODEL\",\n                    \"Name\": \"dim_user\",\n                    \"OperationType\": \"UPDATE\",\n                    \"Success\": true,\n                    \"ErrorMessage\": \"\"\n                }\n            ],\n            \"Entities\": [\n                {\n                    \"Id\": \"620\",\n                    \"ItemType\": \"ENTITY\",\n                    \"Name\": \"user_entity\",\n                    \"OperationType\": \"UPDATE\",\n                    \"Success\": true,\n                    \"ErrorMessage\": \"\"\n                }\n            ]\n        },\n        \"RequestId\": \"51ac568a-0c58-49b2-807e-0c974558023f\"\n    }\n}",
+        "title": "UpdateSemanticModel"
       }
     ],
     "UpdateTable": [

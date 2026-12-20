@@ -1688,7 +1688,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "合同流程ID，为32位字符串。",
+          "document": "<p>合同流程ID，为32位字符串。</p>",
           "example": "yDwFdUUckps******uzcbXwoXbRF6ja3",
           "member": "string",
           "name": "FlowId",
@@ -1698,7 +1698,7 @@
         },
         {
           "disabled": false,
-          "document": "合同经办人名称\n如果有多个经办人用分号隔开。",
+          "document": "<p>合同经办人名称<br>如果有多个经办人用分号隔开。</p>",
           "example": "典子谦;张三",
           "member": "string",
           "name": "OperatorName",
@@ -1708,7 +1708,7 @@
         },
         {
           "disabled": false,
-          "document": "发起方组织机构名称",
+          "document": "<p>发起方组织机构名称</p>",
           "example": "典子谦示例企业",
           "member": "string",
           "name": "CreateOrganizationName",
@@ -1718,7 +1718,7 @@
         },
         {
           "disabled": false,
-          "document": "合同流程的名称。",
+          "document": "<p>合同流程的名称。</p>",
           "example": "典子谦示例合同",
           "member": "string",
           "name": "FlowName",
@@ -1728,7 +1728,7 @@
         },
         {
           "disabled": false,
-          "document": "合同流程当前的签署状态, 会存在下列的状态值\n<ul>\n<li>**INIT**: 合同创建</li>\n<li>**PART**: 合同签署中(至少有一个签署方已经签署)</li>\n<li>**REJECT**: 合同拒签</li>\n<li>**ALL**: 合同签署完成</li>\n<li>**DEADLINE**: 合同流签(合同过期)</li>\n<li>**CANCEL**: 合同撤回</li>\n<li>**RELIEVED**: 解除协议（已解除）</li>\n<li>**WILLEXPIRE**: 合同即将过期</li>\n<li>**EXCEPTION**: 合同异常</li>\n</ul>",
+          "document": "<p>合同流程当前的签署状态, 会存在下列的状态值</p><ul><li>**INIT**: 合同创建</li><li>**PART**: 合同签署中(至少有一个签署方已经签署)</li><li>**REJECT**: 合同拒签</li><li>**ALL**: 合同签署完成</li><li>**DEADLINE**: 合同流签(合同过期)</li><li>**CANCEL**: 合同撤回</li><li>**RELIEVED**: 解除协议（已解除）</li><li>**WILLEXPIRE**: 合同即将过期</li><li>**EXCEPTION**: 合同异常</li></ul>",
           "example": "ALL",
           "member": "string",
           "name": "FlowStatus",
@@ -1738,7 +1738,7 @@
         },
         {
           "disabled": false,
-          "document": "查询的套餐类型\n对应关系如下:\n<ul>\n<li>**CloudEnterprise**: 企业版合同</li>\n<li>**SingleSignature**: 单方签章</li>\n<li>**CloudProve**: 签署报告</li>\n<li>**CloudOnlineSign**: 腾讯会议在线签约</li>\n<li>**ChannelWeCard**: 微工卡</li>\n<li>**SignFlow**: 合同套餐</li>\n<li>**SignFace**: 签署意愿（人脸识别）</li>\n<li>**SignPassword**: 签署意愿（密码）</li>\n<li>**SignSMS**: 签署意愿（短信）</li>\n<li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>\n<li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>\n<li>**OrgEssAuth**: 签署企业实名</li>\n<li>**FlowNotify**: 短信通知</li>\n<li>**AuthService**: 企业工商信息查询</li>\n</ul>",
+          "document": "<p>查询的套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>",
           "example": "CloudEnterprise",
           "member": "string",
           "name": "QuotaType",
@@ -1748,7 +1748,7 @@
         },
         {
           "disabled": false,
-          "document": "合同使用量\n注: `如果消耗类型是撤销返还，此值为负值代表返还的合同数量`",
+          "document": "<p>合同使用量<br>注: <code>如果消耗类型是撤销返还，此值为负值代表返还的合同数量</code></p>",
           "example": "1",
           "member": "int64",
           "name": "UseCount",
@@ -1758,7 +1758,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗的时间戳，格式为Unix标准时间戳（秒）。",
+          "document": "<p>消耗的时间戳，格式为Unix标准时间戳（秒）。</p>",
           "example": "1680162193",
           "member": "int64",
           "name": "CostTime",
@@ -1768,7 +1768,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗的套餐名称",
+          "document": "<p>消耗的套餐名称</p>",
           "example": "企业版运营礼包",
           "member": "string",
           "name": "QuotaName",
@@ -1778,7 +1778,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗类型\n**1**.扣费 \n**2**.撤销返还",
+          "document": "<p>消耗类型<br><strong>1</strong>.扣费<br><strong>2</strong>.撤销返还</p>",
           "example": "1",
           "member": "int64",
           "name": "CostType",
@@ -1788,7 +1788,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "用户计费使用情况详情备注",
           "member": "string",
           "name": "Remark",
@@ -2602,7 +2602,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>嵌入的web链接，5分钟有效</p>",
+          "document": "<p>嵌入的web链接，24小时有效</p>",
           "example": "https://test.ess.com/seal-create?embed=1&code=testcode&channel=PROXYCHANNEL",
           "member": "string",
           "name": "WebUrl",
@@ -5112,7 +5112,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li></ul>",
+          "document": "<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>",
           "example": "CloudEnterprise",
           "member": "string",
           "name": "QuotaType",
@@ -7803,6 +7803,15 @@
           "name": "BusinessLicenseId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定企业认证时超管（经办人）的实名认证方式，支持多选: 注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式  <img src=\"https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png\" alt=\"image\"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>",
+          "example": "[1,11,3]",
+          "member": "uint64",
+          "name": "AdminVerifyTypes",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -13096,7 +13105,7 @@
           "example": "yDCNIUUckpv809ikUuxOPaXRjLuPnGvS",
           "member": "string",
           "name": "BizLicenseResourceId",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {

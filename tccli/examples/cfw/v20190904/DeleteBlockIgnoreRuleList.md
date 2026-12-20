@@ -9,7 +9,7 @@ tccli cfw DeleteBlockIgnoreRuleList --cli-unfold-argument  \
     --Rules.0.IP 1.1.1.1 \
     --Rules.0.Direction 0 \
     --Rules.0.Domain www.doamin.com \
-    --RuleType 0
+    --RuleType 2
 ```
 
 Output: 

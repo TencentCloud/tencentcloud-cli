@@ -6620,7 +6620,7 @@
           "example": "https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png",
           "member": "string",
           "name": "ImageUrl",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -6638,6 +6638,42 @@
           "example": "rtmp://*************.myqcloud.com/live/*******_editing_test1?txSecret=********************************&txTime=********",
           "member": "string",
           "name": "PublishCdnUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑所需要的源图片</p>",
+          "example": "[\"https://************************************.myqcloud.com/change/2.png\"]",
+          "member": "string",
+          "name": "ImageUrls",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>想编辑的内容提示词</p>",
+          "example": "把源视频中的人物，衣服换成本次传入的图片",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>",
+          "example": "true",
+          "member": "string",
+          "name": "Enhance",
           "required": false,
           "type": "string"
         }
@@ -6711,7 +6747,7 @@
         {
           "disabled": false,
           "document": "<p>各种编辑场景的参考图</p>",
-          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
+          "example": "https://************************************.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
           "member": "string",
           "name": "ImageUrl",
           "required": true,
@@ -6719,7 +6755,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>",
+          "document": "<p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>",
           "example": "true",
           "member": "bool",
           "name": "ActionEnabled",
@@ -6728,7 +6773,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>",
+          "document": "<p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>",
           "example": "0",
           "member": "string",
           "name": "ActionLibraryId",
@@ -6737,7 +6782,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>",
+          "document": "<p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>",
           "example": "disabled",
           "member": "string",
           "name": "Moderation",
@@ -6756,9 +6801,18 @@
         {
           "disabled": false,
           "document": "<p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>",
-          "example": "rtmp://5000.livepush.myqcloud.com/live/vidu_s2_avatar_test?txSecret=3f935d243a3ee2f49cf5784d68b9b43f&txTime=6c05602e",
+          "example": "rtmp://**************myqcloud.com/live/*******_avatar_test?txSecret=********************************&txTime=********",
           "member": "string",
           "name": "PublishCdnUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>",
+          "example": "你是一个暖心的邻家小妹妹",
+          "member": "string",
+          "name": "Persona",
           "required": false,
           "type": "string"
         }
@@ -29918,7 +29972,7 @@
         {
           "disabled": false,
           "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
-          "example": "vidu_s2_editing_test_2",
+          "example": "*******_editing_test_2",
           "member": "string",
           "name": "ChannelId",
           "required": true,
@@ -29936,9 +29990,45 @@
         {
           "disabled": false,
           "document": "<p>各种编辑场景的参考图</p>",
-          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png",
+          "example": "https://************************************.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png",
           "member": "string",
           "name": "ImageUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>想编辑的内容提示词</p>",
+          "example": "把源视频中的人物，衣服换成本次传入的图片",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑所需要的源图片</p>",
+          "example": "[\"https://************************************.myqcloud.com/change/1.png\"]",
+          "member": "string",
+          "name": "ImageUrls",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>",
+          "example": "true",
+          "member": "string",
+          "name": "Enhance",
           "required": false,
           "type": "string"
         }
@@ -29964,6 +30054,26 @@
           "example": "1008224608114978816",
           "member": "string",
           "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>",
+          "example": "06a30c4e-f505-49c5-a609-ce1bc05f28f5",
+          "member": "string",
+          "name": "SwitchId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>",
+          "example": "pending",
+          "member": "string",
+          "name": "Status",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

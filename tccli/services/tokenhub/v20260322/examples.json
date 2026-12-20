@@ -32,6 +32,14 @@
         "title": "CreateGlossaryEntries"
       }
     ],
+    "CreateLogUsageDetailExport": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLogUsageDetailExport\n<公共请求参数>\n\n{\n    \"From\": \"2026-10-01T00:00:00+08:00\",\n    \"To\": \"2026-10-02T00:00:00+08:00\",\n    \"ServiceType\": \"tokenhub\",\n    \"Sort\": \"desc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"EffectiveFrom\": \"\",\n        \"EstimatedRows\": 12500000,\n        \"ExportId\": \"lexp-mock-dmm8s4i9mfug\",\n        \"RetentionDays\": 30,\n        \"ShardCount\": 4,\n        \"Status\": \"pending\",\n        \"Truncated\": false,\n        \"RequestId\": \"0b4da9ba-a6f0-4636-9b4b-5061e07ddc0b\"\n    }\n}",
+        "title": "CreateLogUsageDetailExport 集成用例"
+      }
+    ],
     "CreateTokenPlanApiKeys": [
       {
         "document": "",

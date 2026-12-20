@@ -153,23 +153,35 @@
     "CreateAvatarEditingLive": [
       {
         "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test_2\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\",\n    \"ImageUrls\": [\n        \"https://************************************.myqcloud.com/change/2.png\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"0c104bce-d2f4-4363-b463-cf46fab5519e\"\n    }\n}",
+        "title": "不带PublishCdnUrl测试用例"
+      },
+      {
+        "document": "",
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\",\n    \"PublishCdnUrl\": \"rtmp://*************.myqcloud.com/live/*******_editing_test1?txSecret=********************************&txTime=********\"\n}",
         "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_editing_test\",\n        \"LiveId\": \"1027369565031514112\",\n        \"RelayTaskId\": \"****r***s*********9EpAkYLSOgJm4f********************FOpOYkgdM****kI********************CulnMbgA.\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"e2a6f4a7-9b78-43f6-b341-68eb9e365422\"\n    }\n}",
         "title": "带有PublishCdnUrl测试用例"
       },
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test_2\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png\",\n    \"EditingType\": \"virtual_tryon\"\n}",
-        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"0c104bce-d2f4-4363-b463-cf46fab5519e\"\n    }\n}",
-        "title": "不带PublishCdnUrl测试用例"
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_editing_s3_test\",\n    \"Model\": \"V-avatar-s3\",\n    \"ImageUrls\": [\n        \"https://********************c**.*************myqcloud.com/change/2.png\"\n    ],\n    \"Prompt\": \"把源视频中的人物，衣服换成本次传入的图片\",\n    \"Enhance\": \"true\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_editing_s3_test\",\n        \"LiveId\": \"1031835427209744384\",\n        \"RelayTaskId\": \"*****************************q***e***7**T*****************g*******I********************kNWWnBwA.\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"f7f6a008-4318-4016-bb2e-707c3061a7fa\"\n    }\n}",
+        "title": "V-avatar-s3模型测试"
       }
     ],
     "CreateAvatarRealtimeSession": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png\",\n    \"ActionEnabled\": true,\n    \"ActionLibraryId\": \"0\",\n    \"Moderation\": \"disabled\",\n    \"IdleMotionEnabled\": \"false\",\n    \"PublishCdnUrl\": \"rtmp://5000.livepush.myqcloud.com/live/vidu_s2_avatar_test?txSecret=3f935d243a3ee2f49cf5784d68b9b43f&txTime=6c05602e\"\n}",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_avatar_test\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png\",\n    \"ActionEnabled\": true,\n    \"ActionLibraryId\": \"0\",\n    \"Moderation\": \"disabled\",\n    \"IdleMotionEnabled\": \"false\",\n    \"PublishCdnUrl\": \"rtmp://**************myqcloud.com/live/*******_avatar_test?txSecret=********************************&txTime=********\"\n}",
         "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_avatar_test\",\n        \"LiveId\": \"1017622645455200256\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"f1f1a27d-9e5f-4670-a9ba-0d74985cedfb\"\n    }\n}",
         "title": "创建实时会话数字人"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAvatarRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_avatar_s3_test\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show1.png\",\n    \"Model\": \"V-avatar-s3\",\n    \"Persona\": \"你是一个暖心的邻家小妹妹\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_avatar_s3_test\",\n        \"LiveId\": \"1031798224286912512\",\n        \"Status\": \"waiting\",\n        \"RequestId\": \"23b80cd4-9dd3-4d87-95ee-461d0155f911\"\n    }\n}",
+        "title": "V-avatar-s3模型测试用例"
       }
     ],
     "CreateCaster": [
@@ -2275,9 +2287,15 @@
     "SwitchAvatarEditingScene": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SwitchAvatarEditingScene\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\",\n    \"EditingType\": \"virtual_tryon\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png\"\n}",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SwitchAvatarEditingScene\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_editing_test_2\",\n    \"EditingType\": \"virtual_tryon\",\n    \"ImageUrl\": \"https://************************************.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png\",\n    \"ImageUrls\": [\n        \"https://************************************.myqcloud.com/change/1.png\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"LiveId\": \"1008224608114978816\",\n        \"RequestId\": \"3bee3e96-48ab-46b8-ac6a-238467576596\"\n    }\n}",
         "title": "切换实时编辑场景"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SwitchAvatarEditingScene\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_editing_s3_test\",\n    \"Model\": \"V-avatar-s3\",\n    \"Prompt\": \"把源视频中的人物，衣服换成本次传入的图片\",\n    \"ImageUrls\": [\n        \"https://************************************.myqcloud.com/change/1.png\"\n    ],\n    \"Enhance\": \"true\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_editing_s3_test\",\n        \"LiveId\": \"1031835427209744384\",\n        \"Status\": \"pending\",\n        \"SwitchId\": \"06a30c4e-f505-49c5-a609-ce1bc05f28f5\",\n        \"RequestId\": \"5ab70e17-6949-4f03-9b2e-aa2c725c10e7\"\n    }\n}",
+        "title": "V-avatar-s3模型测试"
       }
     ],
     "SwitchAvatarRealtimePrompt": [
