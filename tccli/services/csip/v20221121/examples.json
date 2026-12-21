@@ -1918,6 +1918,14 @@
         "title": "获取弱口令配置"
       }
     ],
+    "DescribeBruteAttackConfigEDR": [
+      {
+        "document": "查询密码破解配置",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBruteAttackConfigEDR\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"BanBlackIp\": 1,\n        \"BanByRule\": 1,\n        \"BanTtl\": 4500,\n        \"BanVulIp\": 1,\n        \"CustomExcludeQuuids\": [],\n        \"CustomQuuids\": [],\n        \"CustomScope\": 1,\n        \"CustomTagIds\": [],\n        \"IsDefault\": false,\n        \"ModifyTime\": \"2026-09-20T10:51:48+08:00\",\n        \"OpenSmartMode\": 1,\n        \"Rules\": [\n            {\n                \"LoginFailTimes\": 10,\n                \"TimeRange\": 10\n            }\n        ],\n        \"SystemExcludeQuuids\": [],\n        \"SystemQuuids\": [],\n        \"SystemScope\": 1,\n        \"SystemTagIds\": [],\n        \"RequestId\": \"a9f61032-7220-4f7f-9215-3e460fa21892\"\n    }\n}",
+        "title": "查询密码破解配置"
+      }
+    ],
     "DescribeBruteAttackRules": [
       {
         "document": "",
@@ -4436,6 +4444,14 @@
         "title": "获取风险项视角列表"
       }
     ],
+    "DescribeRiskLoginDetectConfigEDR": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskLoginDetectConfigEDR\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AutoLearnEnable\": 1,\n        \"ExcludeQuuids\": [],\n        \"IsDefault\": false,\n        \"ModifyTime\": \"2026-09-16T16:29:33+08:00\",\n        \"OffWorkTimeEnable\": 1,\n        \"OffWorkTimeLevel\": 1,\n        \"OverseasIPEnable\": 1,\n        \"OverseasIPLevel\": 1,\n        \"Quuids\": [],\n        \"Scope\": 1,\n        \"TagIds\": [],\n        \"UnusualAreaEnable\": 1,\n        \"UnusualAreaLevel\": 1,\n        \"WorkDays\": \"1,2,3,4,5\",\n        \"WorkTimeEnd\": \"18:00\",\n        \"WorkTimeStart\": \"08:00\",\n        \"RequestId\": \"289a4b2e-7d60-40ea-bd07-516b3f77dadd\"\n    }\n}",
+        "title": "查询异常登陆配置"
+      }
+    ],
     "DescribeRiskRuleDetail": [
       {
         "document": "",
@@ -5308,6 +5324,14 @@
         "title": "设置暴力破解阻断开关状态"
       }
     ],
+    "ModifyBruteAttackConfigEDR": [
+      {
+        "document": "修改密码破解配置",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBruteAttackConfigEDR\n<公共请求参数>\n\n{\n    \"Rules\": [\n        {\n            \"TimeRange\": 10,\n            \"LoginFailTimes\": 10\n        }\n    ],\n    \"BanByRule\": 1,\n    \"BanBlackIp\": 1,\n    \"BanVulIp\": 1,\n    \"BanTtl\": 4500,\n    \"CustomScope\": 1,\n    \"SystemScope\": 1,\n    \"OpenSmartMode\": 1,\n    \"MemberId\": [\n        \"mem-tencent-e74488e0ba0cd8fe\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f91131f0-ec6e-4d96-be0c-cc750ddfd19e\"\n    }\n}",
+        "title": "修改密码破解配置"
+      }
+    ],
     "ModifyBruteAttackRules": [
       {
         "document": "",
@@ -6020,6 +6044,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskCenterScanTask\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-fe191feeedcc2567\"\n    ],\n    \"TaskName\": \"asset scan task\",\n    \"Assets\": [\n        {\n            \"AssetName\": \"cvm-t1\",\n            \"InstanceType\": \"CVM\",\n            \"AssetType\": \"Instance\",\n            \"Asset\": \"ins-mx19k3r4\",\n            \"Region\": \"guangzhou\"\n        }\n    ],\n    \"ScanAssetType\": 0,\n    \"ScanItem\": [\n        \"port\"\n    ],\n    \"ScanPlanType\": 0,\n    \"ScanPlanContent\": \"38 53 11 */1 * * *\",\n    \"SelfDefiningAssets\": [\n        \"120.53.53.53\"\n    ],\n    \"TaskId\": \"rmis-112hq236\",\n    \"TaskAdvanceCFG\": {\n        \"PortRisk\": [\n            {\n                \"PortSets\": \"80\",\n                \"CheckType\": 0,\n                \"Detail\": \"port info\",\n                \"Enable\": 0\n            }\n        ],\n        \"VulRisk\": [\n            {\n                \"RiskId\": \"fc41d3fb24eb96a6dfb12c68e20ebf4b\",\n                \"Enable\": 0\n            }\n        ],\n        \"WeakPwdRisk\": [\n            {\n                \"CheckItemId\": 151,\n                \"Enable\": 0\n            }\n        ],\n        \"CFGRisk\": [\n            {\n                \"ItemId\": \"161\",\n                \"Enable\": 0,\n                \"ResourceType\": \"CentOS7\"\n            }\n        ]\n    },\n    \"TaskMode\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"rmis-112hq236\",\n        \"Status\": 0,\n        \"RequestId\": \"f9184c15-9721-456d-8ca0-4263967b5ead\"\n    }\n}",
         "title": "修改风险中心扫描任务"
+      }
+    ],
+    "ModifyRiskLoginDetectConfigEDR": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskLoginDetectConfigEDR\n<公共请求参数>\n\n{\n    \"OverseasIPEnable\": 1,\n    \"OverseasIPLevel\": 1,\n    \"UnusualAreaEnable\": 1,\n    \"UnusualAreaLevel\": 1,\n    \"OffWorkTimeEnable\": 1,\n    \"OffWorkTimeLevel\": 1,\n    \"WorkTimeStart\": \"08:00\",\n    \"WorkTimeEnd\": \"18:00\",\n    \"AutoLearnEnable\": 1,\n    \"Scope\": 1,\n    \"MemberId\": [\n        \"mem-tencent-e74488e0ba0cd8fe\"\n    ],\n    \"WorkDays\": \"1,2,3,4,5\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bdcc5b3f-7b38-4e65-beb8-b994d81e3fb0\"\n    }\n}",
+        "title": "修改异常登陆配置"
       }
     ],
     "ModifyRiskScanCronConfig": [

@@ -16,6 +16,14 @@
         "title": "关联字幕"
       }
     ],
+    "CloneViral": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CloneViral\n<公共请求参数>\n\n{\n    \"SubAppId\": 250000002,\n    \"FileInfos\": [\n        {\n            \"Type\": \"Url\",\n            \"Url\": \"https://1500013788.vod2.myqcloud.com/6cab4d43vodcq1500013788/*d**5*****************70359/f0.mp4\"\n        }\n    ],\n    \"Product\": {\n        \"Description\": \"all optional defaults with url inputs\",\n        \"Images\": [\n            {\n                \"Type\": \"Url\",\n                \"Url\": \"https://1500013788.vod2.myqcloud.com/6cab4d43vodcq1500013788/*******************49849592/f0.png\"\n            }\n        ]\n    },\n    \"Content\": {\n        \"UserPrompt\": \"商品展示短视频\",\n        \"Language\": \"en\",\n        \"Market\": \"north_america\",\n        \"FissionLevel\": \"medium\"\n    },\n    \"Persona\": {\n        \"Gender\": \"female\",\n        \"Age\": \"youth\",\n        \"Ethnicity\": \"asian\",\n        \"BodyType\": \"standard\",\n        \"Images\": [\n            {\n                \"Type\": \"Url\",\n                \"Url\": \"https://1500013788.vod2.myqcloud.com/6cab4d43vodcq1500013788/**********************04073/a2qURISOJfQA.png\"\n            }\n        ]\n    },\n    \"OutputConfig\": {},\n    \"SessionId\": \"clone-viral********************\",\n    \"SessionContext\": \"clone-viral******************\",\n    \"ExtInfo\": \"*********\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"25****502-CloneViral-********fa87a5a7d43e0e321cfa1ad4t\",\n        \"RequestId\": \"e37c1915-c919-427b-aa49-ee414ef7717f\"\n    }\n}",
+        "title": "生成脚本级爆款复刻。"
+      }
+    ],
     "CloneVoiceAsync": [
       {
         "document": "音色克隆",

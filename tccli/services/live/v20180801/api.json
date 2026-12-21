@@ -1820,6 +1820,13 @@
       "output": "ResumeLiveStreamResponse",
       "status": "online"
     },
+    "SendAvatarRealtimeCommand": {
+      "document": "调用该接口，用于临时驱动数字人播报。",
+      "input": "SendAvatarRealtimeCommandRequest",
+      "name": "发送实时会话时操作命令",
+      "output": "SendAvatarRealtimeCommandResponse",
+      "status": "online"
+    },
     "SendAvatarRealtimeText": {
       "document": "调用该接口，用于临时驱动数字人播报。",
       "input": "SendAvatarRealtimeTextRequest",
@@ -28050,6 +28057,119 @@
         }
       ],
       "usage": "out"
+    },
+    "SendAvatarRealtimeCommandRequest": {
+      "document": "SendAvatarRealtimeCommand请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流ID</p>",
+          "example": "*******_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换形象时的形象图</p>",
+          "example": "https://*s******-**************.a*-**a*******myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
+          "member": "string",
+          "name": "ImageUrl",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话切换形象命令</p><p>枚举值：</p><ul><li>switch_avatar： 切换形象</li><li>baseline_reset： 复位</li></ul>",
+          "example": "switch_avatar",
+          "member": "string",
+          "name": "Command",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否形象准备好就切</p><p>枚举值：</p><ul><li>false： 转场视频播完再切</li><li>true： 形象准备就绪就切</li></ul><p>默认值：false</p>",
+          "example": "true",
+          "member": "string",
+          "name": "SwitchOnReady",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>转场视频</p><p>最大支持十个转场视频</p>",
+          "example": "[\"https://************************************.myqcloud.com/%E6%95%B0%E5%AD%97%E4%BA%BA%E6%B5%8B%E8%AF%95/Temporary_script_3s_reference_video.mp4\"]",
+          "member": "string",
+          "name": "SwitchVideos",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "SendAvatarRealtimeCommandResponse": {
+      "document": "SendAvatarRealtimeCommand返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "*******_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1031850097501016064",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作ID</p>",
+          "example": "7f9fd837a4d84ae58b74220f75034620",
+          "member": "string",
+          "name": "OperationId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令类型</p>",
+          "example": "SwitchAvatar",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>preparing： 准备中</li><li>running： 运行中</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 没找到频道</li></ul>",
+          "example": "pending",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "SendAvatarRealtimeTextRequest": {
       "document": "SendAvatarRealtimeText请求参数结构体",

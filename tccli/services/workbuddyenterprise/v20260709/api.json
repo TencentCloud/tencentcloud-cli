@@ -287,6 +287,13 @@
       "output": "ModifyAgentRoutingResponse",
       "status": "online"
     },
+    "ModifyAgentSession": {
+      "document": "修改会话名称、更新会话级配置，或两者同时进行。",
+      "input": "ModifyAgentSessionRequest",
+      "name": "修改 Agent 会话",
+      "output": "ModifyAgentSessionResponse",
+      "status": "online"
+    },
     "ModifyAgentVersion": {
       "document": "原地更新 default 或 test 版本的 Manifest / Model / Description / SandboxTemplateId / ConnectorSet，五个可选字段至少提供一个。ConnectorSet 为全量覆盖语义：缺省表示不改动连接器绑定；空数组表示解绑全部连接器。\nManifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。",
       "input": "ModifyAgentVersionRequest",
@@ -4931,6 +4938,26 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>调度类型：CRON（周期）/ ONCE（单次）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CRON",
+          "member": "string",
+          "name": "FrequencyType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "每天 20:30",
+          "member": "string",
+          "name": "ScheduleDesc",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -7463,6 +7490,90 @@
       ],
       "type": "object"
     },
+    "ModifyAgentSessionRequest": {
+      "document": "ModifyAgentSession请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "会话 ID（必填）",
+          "example": "736918300000000002",
+          "member": "string",
+          "name": "SessionId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致",
+          "example": "736918300000000001",
+          "member": "string",
+          "name": "AgentId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填",
+          "example": "季度报表答疑",
+          "member": "string",
+          "name": "SessionName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。",
+          "example": "无",
+          "member": "SessionConfig",
+          "name": "SessionConfig",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentSessionResponse": {
+      "document": "ModifyAgentSession返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "会话 ID",
+          "example": "736918300000000002",
+          "member": "string",
+          "name": "SessionId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称",
+          "example": "季度报表答疑",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省",
+          "example": "true",
+          "member": "bool",
+          "name": "SessionConfigProcessed",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyAgentVersionRequest": {
       "document": "ModifyAgentVersion请求参数结构体",
       "members": [
@@ -7965,6 +8076,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700003634152",
+          "member": "string",
+          "name": "Creator",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -8080,6 +8202,50 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "一个任务",
+          "member": "string",
+          "name": "Description",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>调度类型：CRON（周期）/ ONCE（单次）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CRON",
+          "member": "string",
+          "name": "FrequencyType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "每天 09:00",
+          "member": "string",
+          "name": "ScheduleDesc",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700003479801",
+          "member": "string",
+          "name": "Creator",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],

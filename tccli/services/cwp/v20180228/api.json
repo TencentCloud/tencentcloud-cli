@@ -15341,8 +15341,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "漏洞对应要修复的主机列表",
-          "example": "[{\"FixMethod\": 0, \"Quuids\": [\"b93a35d2-f398-4cd1-b12d-7e129f66****\"], \"VulId\": 1407}]",
+          "document": "<p>漏洞对应要修复的主机列表</p>",
+          "example": "无",
           "member": "CreateVulFixTaskQuuids",
           "name": "CreateVulFixTaskQuuids",
           "required": true,
@@ -15350,7 +15350,7 @@
         },
         {
           "disabled": false,
-          "document": "快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复",
+          "document": "<p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>",
           "example": "7",
           "member": "uint64",
           "name": "SaveDays",
@@ -15359,12 +15359,21 @@
         },
         {
           "disabled": false,
-          "document": "快照名称",
+          "document": "<p>快照名称</p>",
           "example": "快照1",
           "member": "string",
           "name": "SnapshotName",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机跳过快照并直接修复</p>",
+          "example": "[\"xax\"]",
+          "member": "string",
+          "name": "SnapshotExceptionQuuids",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -15374,7 +15383,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "任务id",
+          "document": "<p>任务id</p>",
           "example": "1",
           "member": "uint64",
           "name": "FixId",

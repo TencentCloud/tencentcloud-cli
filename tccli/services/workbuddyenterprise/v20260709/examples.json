@@ -364,6 +364,20 @@
         "title": "修改 Agent 路由配置"
       }
     ],
+    "ModifyAgentSession": [
+      {
+        "document": "只传 SessionConfig、不传 SessionName，不改会话名称，响应回显当前名称与 SessionConfigProcessed。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSession\n<公共请求参数>\n\n{\n    \"SessionId\": \"736918300000000002\",\n    \"AgentId\": \"736918300000000001\",\n    \"SessionConfig\": {\n        \"Mcp\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"ConnectorId\": \"enterprise_key-ad6ece796283\"\n                }\n            ]\n        },\n        \"Model\": \"glm-5\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SessionId\": \"736918300000000002\",\n        \"SessionName\": \"季度报表答疑\",\n        \"SessionConfigProcessed\": true,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "仅更新会话级配置"
+      },
+      {
+        "document": "同时传 SessionName 与 SessionConfig：先改名，再应用会话级配置（非原子操作，配置失败时改名已生效）。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSession\n<公共请求参数>\n\n{\n    \"SessionId\": \"736918300000000002\",\n    \"AgentId\": \"736918300000000001\",\n    \"SessionName\": \"季度报表答疑\",\n    \"SessionConfig\": {\n        \"SystemPrompt\": {\n            \"Mode\": \"APPEND\",\n            \"Content\": \"回答结尾必须带上标记 SPNEW\"\n        },\n        \"Envs\": {\n            \"Mode\": \"OVERRIDE\",\n            \"Items\": [\n                {\n                    \"Key\": \"MY_FLAG\",\n                    \"Value\": \"on\"\n                }\n            ]\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SessionId\": \"736918300000000002\",\n        \"SessionName\": \"季度报表答疑\",\n        \"SessionConfigProcessed\": true,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "修改会话名称并更新会话级配置"
+      }
+    ],
     "ModifyAgentVersion": [
       {
         "document": "",

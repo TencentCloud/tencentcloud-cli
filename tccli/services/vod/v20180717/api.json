@@ -14,6 +14,13 @@
       "output": "AttachMediaSubtitlesResponse",
       "status": "online"
     },
+    "CloneViral": {
+      "document": "创建爆款复刻任务。",
+      "input": "CloneViralRequest",
+      "name": "创建爆款复刻任务",
+      "output": "CloneViralResponse",
+      "status": "online"
+    },
     "CloneVoiceAsync": {
       "document": "发起音色克隆任务，基于参考音频克隆生成专属音色，生成的音色可供后续语音合成使用。音色克隆为异步任务，音色 ID 及试听音频在任务完成后产出。",
       "input": "CloneVoiceAsyncRequest",
@@ -13218,6 +13225,142 @@
         }
       ],
       "usage": "both"
+    },
+    "CloneViralRequest": {
+      "document": "CloneViral请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p><b>点播<a href=\"/document/product/266/14574\">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>",
+          "example": "250000002",
+          "member": "uint64",
+          "name": "SubAppId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>参考视频，有且只能有一个。</p>",
+          "example": "无",
+          "member": "CloneViralInputFileInfo",
+          "name": "FileInfos",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>",
+          "example": "motion",
+          "member": "string",
+          "name": "Mode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>产品信息。当生成模式 为 script 和 motion 时必填。</p>",
+          "example": "无",
+          "member": "CloneViralProduct",
+          "name": "Product",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内容/风格相关参数。</p>",
+          "example": "无",
+          "member": "CloneViralContent",
+          "name": "Content",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模特形象相关参数。</p>",
+          "example": "无",
+          "member": "CloneViralPersona",
+          "name": "Persona",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>其他参考素材（如背景、服装）。</p>",
+          "example": "无",
+          "member": "CloneViralReference",
+          "name": "Reference",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出配置信息。</p>",
+          "example": "无",
+          "member": "CloneViralOutputConfig",
+          "name": "OutputConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>",
+          "example": "clone-viral********************",
+          "member": "string",
+          "name": "SessionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>",
+          "example": "clone-viral******************",
+          "member": "string",
+          "name": "SessionContext",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "TasksPriority",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>保留字段，特殊用途时使用。</p>",
+          "example": "*********",
+          "member": "string",
+          "name": "ExtInfo",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CloneViralResponse": {
+      "document": "CloneViral返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务 ID。</p>",
+          "example": "25****502-CloneViral-********fa87a5a7d43e0e321cfa1ad4t",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CloneViralTask": {
       "document": "爆款复刻任务信息。",

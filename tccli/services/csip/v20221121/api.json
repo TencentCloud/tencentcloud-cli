@@ -1673,6 +1673,13 @@
       "output": "DescribeBaselineUserWeakPasswordConfResponse",
       "status": "online"
     },
+    "DescribeBruteAttackConfigEDR": {
+      "document": "查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）",
+      "input": "DescribeBruteAttackConfigEDRRequest",
+      "name": "查询密码破解配置",
+      "output": "DescribeBruteAttackConfigEDRResponse",
+      "status": "online"
+    },
     "DescribeBruteAttackRules": {
       "document": "获取爆破破解规则",
       "input": "DescribeBruteAttackRulesRequest",
@@ -3808,6 +3815,13 @@
       "output": "DescribeRiskItemListResponse",
       "status": "online"
     },
+    "DescribeRiskLoginDetectConfigEDR": {
+      "document": "查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）",
+      "input": "DescribeRiskLoginDetectConfigEDRRequest",
+      "name": "EDR查询异常登录检测设置",
+      "output": "DescribeRiskLoginDetectConfigEDRResponse",
+      "status": "online"
+    },
     "DescribeRiskRuleDetail": {
       "document": "查询风险规则详情示例",
       "input": "DescribeRiskRuleDetailRequest",
@@ -4550,6 +4564,13 @@
       "output": "ModifyBruteAttackBanStatusResponse",
       "status": "online"
     },
+    "ModifyBruteAttackConfigEDR": {
+      "document": "修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系",
+      "input": "ModifyBruteAttackConfigEDRRequest",
+      "name": "修改密码破解配置",
+      "output": "ModifyBruteAttackConfigEDRResponse",
+      "status": "online"
+    },
     "ModifyBruteAttackRules": {
       "document": "修改暴力破解规则",
       "input": "ModifyBruteAttackRulesRequest",
@@ -5157,6 +5178,13 @@
       "input": "ModifyRiskCenterScanTaskRequest",
       "name": "修改风险中心扫描任务",
       "output": "ModifyRiskCenterScanTaskResponse",
+      "status": "online"
+    },
+    "ModifyRiskLoginDetectConfigEDR": {
+      "document": "修改异常登录检测设置，按AppId全量覆盖保存配置",
+      "input": "ModifyRiskLoginDetectConfigEDRRequest",
+      "name": "EDR修改异常登录检测设置",
+      "output": "ModifyRiskLoginDetectConfigEDRResponse",
       "status": "online"
     },
     "ModifyRiskScanCronConfig": {
@@ -8292,6 +8320,26 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>",
+          "example": "HUNT",
+          "member": "string",
+          "name": "ScheduleType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>",
+          "example": "b1c2...",
+          "member": "string",
+          "name": "ConfigId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -8461,6 +8509,16 @@
           "example": "生成云安全中心周报",
           "member": "string",
           "name": "Prompts",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>",
+          "example": "SELFDEF",
+          "member": "string",
+          "name": "ScheduleType",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -17221,6 +17279,56 @@
         }
       ],
       "usage": "out"
+    },
+    "BruteAttackConfigRuleEDR": {
+      "document": "密码破解判定规则（出参）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>判定时长，单位分钟</p>",
+          "example": "5",
+          "member": "uint64",
+          "name": "TimeRange",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>判定阈值，登录失败（爆破）次数，大于0</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "LoginFailTimes",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "BruteAttackConfigRuleEDRInput": {
+      "document": "密码破解判定规则（入参）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TimeRange",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>判定阈值，登录失败（爆破）次数，大于0</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "LoginFailTimes",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "usage": "in"
     },
     "BruteAttackRule": {
       "document": "标准阻断模式规则",
@@ -33297,6 +33405,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-6f**************\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
           "document": "<p>最大修复时间<br>单位：秒<br>默认值：3600</p>",
           "example": "3600",
           "member": "int64",
@@ -33333,10 +33450,10 @@
         },
         {
           "disabled": false,
-          "document": "集团账号的成员id",
-          "example": "[\"mem-tencent-6f**************\"]",
+          "document": "<p>不打快照的实例ID</p>",
+          "example": "[\"lhins-normal\"]",
           "member": "string",
-          "name": "MemberId",
+          "name": "SkipSnapshotInstanceIds",
           "required": false,
           "type": "list"
         }
@@ -41990,6 +42107,193 @@
           "name": "UserConf",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBruteAttackConfigEDRRequest": {
+      "document": "DescribeBruteAttackConfigEDR请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e74488e0ba0cd8fe\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBruteAttackConfigEDRResponse": {
+      "document": "DescribeBruteAttackConfigEDR返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>",
+          "example": "无",
+          "member": "BruteAttackConfigRuleEDR",
+          "name": "Rules",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanByRule",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置黑IP阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanBlackIp",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置漏洞IP阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanVulIp",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>",
+          "example": "4500",
+          "member": "uint64",
+          "name": "BanTtl",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "CustomScope",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df3\"]",
+          "member": "string",
+          "name": "CustomQuuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df4\"]",
+          "member": "string",
+          "name": "CustomExcludeQuuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>",
+          "example": "[\"15\"]",
+          "member": "string",
+          "name": "CustomTagIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SystemScope",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df3\"]",
+          "member": "string",
+          "name": "SystemQuuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df4\"]",
+          "member": "string",
+          "name": "SystemExcludeQuuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>",
+          "example": "[\"56\"]",
+          "member": "string",
+          "name": "SystemTagIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsDefault",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>",
+          "example": "2026-09-20T10:51:48+08:00",
+          "member": "string",
+          "name": "ModifyTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "OpenSmartMode",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -66654,6 +66958,193 @@
           "name": "Total",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRiskLoginDetectConfigEDRRequest": {
+      "document": "DescribeRiskLoginDetectConfigEDR请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e74488e0ba0cd8fe\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRiskLoginDetectConfigEDRResponse": {
+      "document": "DescribeRiskLoginDetectConfigEDR返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>海外IP登录开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OverseasIPEnable",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OverseasIPLevel",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP非常用登录地开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "UnusualAreaEnable",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "UnusualAreaLevel",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>非工作时间登录开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OffWorkTimeEnable",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OffWorkTimeLevel",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>合法工作时段起，HH:MM（00:00-23:59）</p>",
+          "example": "08:00",
+          "member": "string",
+          "name": "WorkTimeStart",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>合法工作时段止，HH:MM（00:00-23:59）</p>",
+          "example": "18:00",
+          "member": "string",
+          "name": "WorkTimeEnd",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>",
+          "example": "1,2,3,4,5",
+          "member": "string",
+          "name": "WorkDays",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录基线自动学习开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "AutoLearnEnable",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自选主机QUUID列表（Scope=0时有效）</p>",
+          "example": "[\"1cce100a-fa9e-41ca-a58b-5f24b359a546\"]",
+          "member": "string",
+          "name": "Quuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>",
+          "example": "[\"1cce100a-fa9e-41ca-a58b-5f24b359a546\"]",
+          "member": "string",
+          "name": "ExcludeQuuids",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>",
+          "example": "[\"36\"]",
+          "member": "string",
+          "name": "TagIds",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsDefault",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>",
+          "example": "2026-09-16T16:29:33+08:00",
+          "member": "string",
+          "name": "ModifyTime",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -97224,6 +97715,159 @@
       ],
       "type": "object"
     },
+    "ModifyBruteAttackConfigEDRRequest": {
+      "document": "ModifyBruteAttackConfigEDR请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>",
+          "example": "无",
+          "member": "BruteAttackConfigRuleEDRInput",
+          "name": "Rules",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanByRule",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置黑IP阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanBlackIp",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置漏洞IP阻断开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "BanVulIp",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>阻断时长，单位秒，最小300</p>",
+          "example": "4500",
+          "member": "uint64",
+          "name": "BanTtl",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "CustomScope",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "SystemScope",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "OpenSmartMode",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e74488e0ba0cd8fe\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df3\"]",
+          "member": "string",
+          "name": "CustomQuuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df4\"]",
+          "member": "string",
+          "name": "CustomExcludeQuuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>",
+          "example": "[\"37\"]",
+          "member": "string",
+          "name": "CustomTagIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df3\"]",
+          "member": "string",
+          "name": "SystemQuuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>",
+          "example": "[\"8ee92bec-54c2-42be-96da-a3cf8a4c9df4\"]",
+          "member": "string",
+          "name": "SystemExcludeQuuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>",
+          "example": "[\"58\"]",
+          "member": "string",
+          "name": "SystemTagIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBruteAttackConfigEDRResponse": {
+      "document": "ModifyBruteAttackConfigEDR返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyBruteAttackRulesRequest": {
       "document": "ModifyBruteAttackRules请求参数结构体",
       "members": [
@@ -103581,6 +104225,159 @@
           "type": "list",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyRiskLoginDetectConfigEDRRequest": {
+      "document": "ModifyRiskLoginDetectConfigEDR请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>海外IP登录开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OverseasIPEnable",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OverseasIPLevel",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP非常用登录地开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "UnusualAreaEnable",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "UnusualAreaLevel",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>非工作时间登录开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OffWorkTimeEnable",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OffWorkTimeLevel",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>合法工作时段起，格式HH:MM，如08:00</p>",
+          "example": "08:00",
+          "member": "string",
+          "name": "WorkTimeStart",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>合法工作时段止，格式HH:MM，如18:00</p>",
+          "example": "18:00",
+          "member": "string",
+          "name": "WorkTimeEnd",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录基线自动学习开关：0-关 1-开</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "AutoLearnEnable",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Scope",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e74488e0ba0cd8fe\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>",
+          "example": "1,2,3,4,5",
+          "member": "string",
+          "name": "WorkDays",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自选主机QUUID列表（Scope=0时有效）</p>",
+          "example": "[\"1cce100a-fa9e-41ca-a58b-5f24b359a546\"]",
+          "member": "string",
+          "name": "Quuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>",
+          "example": "[\"1cce100a-fa9e-41ca-a58b-5f24b359a546\"]",
+          "member": "string",
+          "name": "ExcludeQuuids",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>",
+          "example": "[\"36\"]",
+          "member": "string",
+          "name": "TagIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyRiskLoginDetectConfigEDRResponse": {
+      "document": "ModifyRiskLoginDetectConfigEDR返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -120357,12 +121154,12 @@
       "usage": "out"
     },
     "VulFixItem": {
-      "document": "漏洞修复项，指定一个漏洞/KB补丁及其需要修复的目标主机",
+      "document": "漏洞修复项，指定一个漏洞或KB补丁及其目标主机",
       "members": [
         {
           "disabled": false,
-          "document": "<p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>",
-          "example": "[\"ins-a1b2c3d4\",\"ins-e5f6g7h8\"]",
+          "document": "需要修复的主机实例ID列表\n入参限制：单项最多3000个实例ID",
+          "example": "[\"lhins-a1b2c3d4\",\"ins-e5f6g7h8\"]",
           "member": "string",
           "name": "InstanceIds",
           "output_required": true,
@@ -120372,7 +121169,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>漏洞ID，VulId和KBId二选一</p>",
+          "document": "漏洞ID，与KBId二选一",
           "example": "10001",
           "member": "int64",
           "name": "VulId",
@@ -120383,7 +121180,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>KB补丁ID，VulId和KBId二选一</p>",
+          "document": "KB补丁ID，与VulId二选一",
           "example": "0",
           "member": "int64",
           "name": "KBId",

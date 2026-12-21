@@ -3969,6 +3969,15 @@
           "name": "DeploymentConfigs",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务名称</p>",
+          "example": "hai_infer_name",
+          "member": "string",
+          "name": "ServiceName",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"

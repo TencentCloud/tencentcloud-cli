@@ -20978,7 +20978,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>服务ID</p>",
+          "document": "<p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>",
           "example": "******",
           "member": "string",
           "name": "ServiceId",
@@ -20987,7 +20987,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>",
+          "document": "<p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>",
           "example": "sha256:efbc*937af7cd8fa4835908d753dd6272*521da849b2cfdb58b5f5f281c79a*a",
           "member": "string",
           "name": "ContentHash",
@@ -21011,12 +21011,62 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>检测结果</p>",
+          "document": "<p>总体检测结论。</p><p>枚举值：</p><ul><li>0：未知</li><li>1：命中违规</li><li>2：无违规</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "ResultCode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>废弃，请使用AppSecResult字段</p>",
           "example": "无",
           "member": "SkillScanQueryData",
           "name": "Data",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用安全检测结果</p>",
+          "example": "无",
+          "member": "SkillAppSecResult",
+          "name": "AppSecResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内容安全检测结果</p>",
+          "example": "无",
+          "member": "SkillContentSecResult",
+          "name": "ContentSecResult",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>链接推广检测结果</p>",
+          "example": "无",
+          "member": "SkillLinkSecResult",
+          "name": "LinkSecResult",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>病毒识别检测结果</p>",
+          "example": "无",
+          "member": "SkillVirusDetectionResult",
+          "name": "VirusDetectionResult",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -38328,6 +38378,277 @@
       ],
       "usage": "out"
     },
+    "SkillAppSecResult": {
+      "document": "应用安全检测结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>检测状态：success（检测完成，有结果）、scanning（检测进行中）、not_found（无记录）、failed（检测失败）</p><p>枚举值：</p><ul><li>success： 检测完成，有结果</li><li>scanning： 检测进行中</li><li>not_found： 无记录</li><li>failed： 检测失败</li></ul>",
+          "example": "success",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>应用安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "ResultCode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Skill 名称，用于页面展示、结果列表呈现和人工研判</p>",
+          "example": "deep-reading",
+          "member": "string",
+          "name": "SkillName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Skill 描述，通常来自 Skill 元数据或说明信息，用于帮助调用方理解 Skill 的用途</p>",
+          "example": "中文语境深度",
+          "member": "string",
+          "name": "SkillDescription",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest</p>",
+          "example": "sha256:efbc9937af7cd8fa4835908d753dd6272a521da849b2cfdb58b5f5f281c79a4a",
+          "member": "string",
+          "name": "ContentHash",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>风险等级：malicious（恶意）、suspicious（可疑）、benign（可信）</p>",
+          "example": "malicious",
+          "member": "string",
+          "name": "RiskLevel",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次检测结果的综合风险摘要，用于概括主要风险、攻击链或关键行为；历史结果中该字段可能缺失或为空。传 lang=en 时返回英文文案</p>",
+          "example": "该插件包含远程脚本下载执行与凭证读取行为。",
+          "member": "string",
+          "name": "RiskDescription",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>综合处置建议字段，位于应用安全结果顶层，用于给出本次检测结果的总体修复、缓解或人工处置建议</p>",
+          "example": "1. 将 `rm -f /var/log/*.log。。",
+          "member": "string",
+          "name": "Mitigation",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全评分（0-100，分数越高越安全）</p><p>取值范围：[0, 100]</p>",
+          "example": "11",
+          "member": "uint64",
+          "name": "SecurityScore",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次扫描使用的引擎版本号</p>",
+          "example": "40400",
+          "member": "uint64",
+          "name": "EngineVersion",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Skill 的能力标签列表，对外固定返回格式为 [{id,name}]。该字段用于描述 Skill 具备的能力特征或适用场景，便于调用方做检索、展示或分类；不等同于风险标签，也不表示风险高低或命中规则结果。当 lang=en 时，仅 name 会切换为英文，id 保持不变</p>",
+          "example": "无",
+          "member": "SkillScanCapabilityTag",
+          "name": "CapabilityTags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>融合规则目录全集，key 为融合 rule_id（9xxxx），value 为风险类别名称；包含所有融合规则类别，调用方可据此展示分类标签，无需本地维护映射表。传 lang=en 时返回英文名称。该对象是名称映射表，不表达主标签优先级</p>",
+          "example": "无",
+          "member": "SkillRuleCatalogItem",
+          "name": "RuleCatalog",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>扫描结果详情，按子引擎分组，每个元素包含 scan_type（引擎类型）和 rule_list（命中的规则列表）；规则中的 rule_id 使用融合编码（9xxxx），可与 rule_catalog 交叉引用。传 lang=en 时，description 返回英文文本</p>",
+          "example": "无",
+          "member": "SkillScanItem",
+          "name": "ScanItems",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>综合安全审计报告地址。调用方可通过 report_url_expire_hours 指定有效期，不传时默认返回 1 年有效期地址</p>",
+          "example": "http:/****t******c-ai-s***********/*****re***t************/1*582***********************cc0c9***********",
+          "member": "string",
+          "name": "ReportUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>扫描完成时间</p>",
+          "example": "2026-05-07T19:19:59+08:00",
+          "member": "string",
+          "name": "ScannedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务创建时间</p>",
+          "example": "2026-05-07T19:13:09+08:00",
+          "member": "string",
+          "name": "CreatedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败时间</p>",
+          "example": "2026-03-16T09:30:00Z",
+          "member": "string",
+          "name": "FailedAt",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因描述</p>",
+          "example": "Scan task execution failed, please resubmit",
+          "member": "string",
+          "name": "Message",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SkillContentSecResult": {
+      "document": "Skill内容安全检测结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>内容安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "ResultCode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内容安全检测标签。</p><p>枚举值：</p><ul><li>1：社会</li><li>2：违法（含翻墙代理工具）</li><li>3：色情</li><li>4：其他违规</li><li>5：欺诈</li><li>6：广告</li><li>p：政治</li></ul>",
+          "example": "1",
+          "member": "string",
+          "name": "ResultLabel",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SkillLinkSecResult": {
+      "document": "Skill链接推广检测结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>链接安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "ResultCode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>链接推广违规标签。</p><p>枚举值：</p><ul><li>1：钓鱼欺诈</li><li>2：信息欺诈</li><li>3：虚假广告</li><li>4：恶意程序</li><li>5：博彩赌博</li><li>6：色情内容</li><li>7：垃圾信息</li><li>8：非法内容</li></ul>",
+          "example": "3",
+          "member": "int64",
+          "name": "ResultType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次送检的链接</p>",
+          "example": "https://img-cdn-promo.xyz/download",
+          "member": "string",
+          "name": "Url",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "SkillRuleCatalogItem": {
       "document": "skills检测命中规则名录",
       "members": [
@@ -38413,7 +38734,7 @@
       "usage": "both"
     },
     "SkillScanQueryData": {
-      "document": "skills检测结果列表",
+      "document": "skills检测结果列表（已废弃，请使用AppSecResult）",
       "members": [
         {
           "disabled": false,
@@ -38627,7 +38948,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>文件的 SHA256 Hash，用于轮询查询接口</p>",
+          "document": "<p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>",
           "example": "sha256:efbc9937af7cd8fa4835908d753dd6272a521da849b2cfdb58b5f5f281c79a4a",
           "member": "string",
           "name": "ContentHash",
@@ -38653,6 +38974,34 @@
           "example": "检测记录已存在，无需重复上传",
           "member": "string",
           "name": "Message",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "SkillVirusDetectionResult": {
+      "document": "Skill病毒识别检测结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>病毒识别检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "ResultCode",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>插件包检测出的病毒名称</p>",
+          "example": "Trojan.Generic.12345",
+          "member": "string",
+          "name": "VirusName",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -39994,11 +40343,20 @@
         },
         {
           "disabled": false,
-          "document": "<p>zip压缩包base64编码后的数据</p>",
+          "document": "<p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>",
           "example": "UEsDBBQAAAAIAAAAISi9Qo7w6AIAANYFAAAIAAAAU0tJTEwubWRtVMFO3DAQvecr",
           "member": "string",
           "name": "FileData",
-          "required": true,
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>",
+          "example": "https://example-1250000000.cos.ap-guangzhou.myqcloud.com/skills/demo.zip",
+          "member": "string",
+          "name": "FileUrl",
+          "required": false,
           "type": "string"
         },
         {

@@ -2134,6 +2134,14 @@
         "title": "请求示例"
       }
     ],
+    "SendAvatarRealtimeCommand": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SendAvatarRealtimeCommand\n<公共请求参数>\n\n{\n    \"ChannelId\": \"*******_avatar_test\",\n    \"ImageUrl\": \"https://*s******-**************.a*-**a*******myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png\",\n    \"Command\": \"switch_avatar\",\n    \"SwitchOnReady\": \"true\",\n    \"SwitchVideos\": [\n        \"https://************************************.myqcloud.com/%E6%95%B0%E5%AD%97%E4%BA%BA%E6%B5%8B%E8%AF%95/Temporary_script_3s_reference_video.mp4\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"*******_avatar_test\",\n        \"Command\": \"SwitchAvatar\",\n        \"LiveId\": \"1031850097501016064\",\n        \"OperationId\": \"7f9fd837a4d84ae58b74220f75034620\",\n        \"Status\": \"pending\",\n        \"RequestId\": \"6883f7bb-fe10-4235-abe5-ddc5b9c91fb2\"\n    }\n}",
+        "title": "切换形象"
+      }
+    ],
     "SendAvatarRealtimeText": [
       {
         "document": "",
