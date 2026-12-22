@@ -1379,11 +1379,25 @@
       "output": "DescribeAgentRunModeResponse",
       "status": "online"
     },
+    "DescribeAgentRunModePolicy": {
+      "document": "返回客户端自定义运行参数和业务优先、安全优先、自定义三组主机的独立分页列表。",
+      "input": "DescribeAgentRunModePolicyRequest",
+      "name": "查询客户端运行模式策略",
+      "output": "DescribeAgentRunModePolicyResponse",
+      "status": "online"
+    },
     "DescribeAgentRunPolicy": {
       "document": "查询客户端运行策略（策略组），从DescribeAgentRunMode拆分出的独立接口",
       "input": "DescribeAgentRunPolicyRequest",
       "name": "查询客户端运行策略",
       "output": "DescribeAgentRunPolicyResponse",
+      "status": "online"
+    },
+    "DescribeAgentSecurityConfig": {
+      "document": "查询 CSC 独立客户端配置和日志采集资产范围，与 ModifyAgentSecurityConfig 配套使用。",
+      "input": "DescribeAgentSecurityConfigRequest",
+      "name": "查询安全中心独立客户端配置",
+      "output": "DescribeAgentSecurityConfigResponse",
       "status": "online"
     },
     "DescribeAlertList": {
@@ -1692,6 +1706,13 @@
       "input": "DescribeBucketInvokeIpListRequest",
       "name": "查看存储桶调用源ip列表",
       "output": "DescribeBucketInvokeIpListResponse",
+      "status": "online"
+    },
+    "DescribeCFGRiskClassifyTrend": {
+      "document": "云资源配置风险按处置分类统计趋势",
+      "input": "DescribeCFGRiskClassifyTrendRequest",
+      "name": "云资源配置风险按处置分类统计趋势",
+      "output": "DescribeCFGRiskClassifyTrendResponse",
       "status": "online"
     },
     "DescribeCFGRiskReportStatistics": {
@@ -3423,11 +3444,32 @@
       "output": "DescribeListenerListResponse",
       "status": "online"
     },
+    "DescribeLogAnalysisAccessAutoSyncConfig": {
+      "document": "查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。",
+      "input": "DescribeLogAnalysisAccessAutoSyncConfigRequest",
+      "name": "查询日志分析存储配置自动同步策略",
+      "output": "DescribeLogAnalysisAccessAutoSyncConfigResponse",
+      "status": "online"
+    },
     "DescribeLogAnalysisAccessConfig": {
       "document": "查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。",
       "input": "DescribeLogAnalysisAccessConfigRequest",
       "name": "查询日志分析接入配置",
       "output": "DescribeLogAnalysisAccessConfigResponse",
+      "status": "online"
+    },
+    "DescribeLogAnalysisStorageLanguage": {
+      "document": "查询日志中心存储语言配置列表",
+      "input": "DescribeLogAnalysisStorageLanguageRequest",
+      "name": "查询日志分析存储语言配置",
+      "output": "DescribeLogAnalysisStorageLanguageResponse",
+      "status": "online"
+    },
+    "DescribeLogAnalysisStoreRegion": {
+      "document": "获取用户日志存储地域",
+      "input": "DescribeLogAnalysisStoreRegionRequest",
+      "name": "查询日志分析存储地域配置",
+      "output": "DescribeLogAnalysisStoreRegionResponse",
       "status": "online"
     },
     "DescribeLoginTypeGlobalConf": {
@@ -3554,6 +3596,20 @@
       "input": "DescribeNetAttackSettingRequest",
       "name": "查询网络攻击设置",
       "output": "DescribeNetAttackSettingResponse",
+      "status": "online"
+    },
+    "DescribeNetScanQuotaInfo": {
+      "document": "网络扫描用户配额信息",
+      "input": "DescribeNetScanQuotaInfoRequest",
+      "name": "获取网络扫描用户配额信息",
+      "output": "DescribeNetScanQuotaInfoResponse",
+      "status": "online"
+    },
+    "DescribeNetScanVulRiskDetail": {
+      "document": "查询单条漏洞风险详情",
+      "input": "DescribeNetScanVulRiskDetailRequest",
+      "name": "查询指定漏洞风险详情",
+      "output": "DescribeNetScanVulRiskDetailResponse",
       "status": "online"
     },
     "DescribeNotifyAgentOfflineDuration": {
@@ -3780,6 +3836,13 @@
       "output": "DescribeRiskCenterRiskTrendAnalysisResponse",
       "status": "online"
     },
+    "DescribeRiskCenterScanPlans": {
+      "document": "风险中心周期扫描计划",
+      "input": "DescribeRiskCenterScanPlansRequest",
+      "name": "风险中心扫描计划",
+      "output": "DescribeRiskCenterScanPlansResponse",
+      "status": "online"
+    },
     "DescribeRiskCenterServerRiskList": {
       "document": "获取风险服务列表",
       "input": "DescribeRiskCenterServerRiskListRequest",
@@ -3827,6 +3890,13 @@
       "input": "DescribeRiskRuleDetailRequest",
       "name": "云配置风险规则详情",
       "output": "DescribeRiskRuleDetailResponse",
+      "status": "online"
+    },
+    "DescribeRiskRuleParams": {
+      "document": "查询风险规则自定义阈值表单及所选账号的当前配置",
+      "input": "DescribeRiskRuleParamsRequest",
+      "name": "查询风险规则自定义阈值表单及所选账号的当前配置",
+      "output": "DescribeRiskRuleParamsResponse",
       "status": "online"
     },
     "DescribeRiskRules": {
@@ -3976,6 +4046,13 @@
       "output": "DescribeScanTaskRecordListResponse",
       "status": "online"
     },
+    "DescribeScanTaskStatus": {
+      "document": "获取指定扫描任务ID对应任务信息",
+      "input": "DescribeScanTaskStatusRequest",
+      "name": "获取指定任务ID的任务状态",
+      "output": "DescribeScanTaskStatusResponse",
+      "status": "online"
+    },
     "DescribeScfCustomDomainEndpoints": {
       "document": "查询腾讯云SCF自定义域名端点列表",
       "input": "DescribeScfCustomDomainEndpointsRequest",
@@ -3988,6 +4065,13 @@
       "input": "DescribeSearchBugInfoRequest",
       "name": "查询漏洞信息",
       "output": "DescribeSearchBugInfoResponse",
+      "status": "online"
+    },
+    "DescribeSecurityGroupBindCVMs": {
+      "document": "根据安全组ID查询绑定了该安全组的云服务器（CVM）实例ID列表，用于安全组详情展示“关联实例”场景。仅支持腾讯云，结果按当前账号（含集团账号成员）可见范围过滤，单次最多返回2000个实例ID。",
+      "input": "DescribeSecurityGroupBindCVMsRequest",
+      "name": "查询安全组绑定的云服务器实例ID列表",
+      "output": "DescribeSecurityGroupBindCVMsResponse",
       "status": "online"
     },
     "DescribeSecurityGroupPolicy": {
@@ -4459,11 +4543,25 @@
       "output": "ModifyAgentRunModeResponse",
       "status": "online"
     },
+    "ModifyAgentRunModePolicy": {
+      "document": "按需修改自定义参数和两类模式的机器归属；四组 实例 ID 合计去重后最多 3000 台。",
+      "input": "ModifyAgentRunModePolicyRequest",
+      "name": "修改客户端运行模式策略",
+      "output": "ModifyAgentRunModePolicyResponse",
+      "status": "online"
+    },
     "ModifyAgentRunPolicy": {
       "document": "修改客户端运行策略（策略组），支持设置自定义策略及关联机器列表",
       "input": "ModifyAgentRunPolicyRequest",
       "name": "修改客户端运行的策略",
       "output": "ModifyAgentRunPolicyResponse",
+      "status": "online"
+    },
+    "ModifyAgentSecurityConfig": {
+      "document": "按需修改 CSC 独立客户端配置和日志采集资产范围，与 DescribeAgentSecurityConfig 配套使用。",
+      "input": "ModifyAgentSecurityConfigRequest",
+      "name": "修改安全中心独立客户端配置",
+      "output": "ModifyAgentSecurityConfigResponse",
       "status": "online"
     },
     "ModifyAlarmRiskStatus": {
@@ -4991,6 +5089,13 @@
       "output": "ModifyImageVulWhitelistResponse",
       "status": "online"
     },
+    "ModifyLogAnalysisAccessAutoSyncConfig": {
+      "document": "开启、修改或关闭当前集团的日志存储配置自动同步策略。开启后，除对当前符合条件的成员账号执行同步外，后续新纳管进集团的账号也将由后台定时任务自动同步源账号配置。关闭时仅需传入 Enabled=false。",
+      "input": "ModifyLogAnalysisAccessAutoSyncConfigRequest",
+      "name": "修改日志分析存储配置自动同步策略",
+      "output": "ModifyLogAnalysisAccessAutoSyncConfigResponse",
+      "status": "online"
+    },
     "ModifyLogAnalysisAccessConfig": {
       "document": "修改日志接入概览信息",
       "input": "ModifyLogAnalysisAccessConfigRequest",
@@ -4998,11 +5103,46 @@
       "output": "ModifyLogAnalysisAccessConfigResponse",
       "status": "online"
     },
+    "ModifyLogAnalysisCLSDeliveryConfig": {
+      "document": "保存CLS接入配置，只写接入账号；未接入时按当前用户建接入配置（即首次接入），已接入时更新member_appids",
+      "input": "ModifyLogAnalysisCLSDeliveryConfigRequest",
+      "name": "保存CLS接入配置及投递规则",
+      "output": "ModifyLogAnalysisCLSDeliveryConfigResponse",
+      "status": "online"
+    },
     "ModifyLogAnalysisCLSDeliveryDetail": {
       "document": "保存CLS投递规则",
       "input": "ModifyLogAnalysisCLSDeliveryDetailRequest",
       "name": "保存CLS投递规则",
       "output": "ModifyLogAnalysisCLSDeliveryDetailResponse",
+      "status": "online"
+    },
+    "ModifyLogAnalysisKafkaDeliveryConfig": {
+      "document": "保存Kafka接入配置及投递规则",
+      "input": "ModifyLogAnalysisKafkaDeliveryConfigRequest",
+      "name": "保存Kafka接入配置及投递规则",
+      "output": "ModifyLogAnalysisKafkaDeliveryConfigResponse",
+      "status": "online"
+    },
+    "ModifyLogAnalysisKafkaDeliveryDetail": {
+      "document": "保存Kafka投递规则",
+      "input": "ModifyLogAnalysisKafkaDeliveryDetailRequest",
+      "name": "保存Kafka投递规则",
+      "output": "ModifyLogAnalysisKafkaDeliveryDetailResponse",
+      "status": "online"
+    },
+    "ModifyLogAnalysisSplunkDeliveryConfig": {
+      "document": "保存 SPLUNK 投递配置",
+      "input": "ModifyLogAnalysisSplunkDeliveryConfigRequest",
+      "name": "修改日志分析 Splunk 投递配置",
+      "output": "ModifyLogAnalysisSplunkDeliveryConfigResponse",
+      "status": "online"
+    },
+    "ModifyLogAnalysisStorageLanguage": {
+      "document": "修改日志中心存储语言配置",
+      "input": "ModifyLogAnalysisStorageLanguageRequest",
+      "name": "修改日志分析存储语言配置",
+      "output": "ModifyLogAnalysisStorageLanguageResponse",
       "status": "online"
     },
     "ModifyLogAnalysisStoreRegion": {
@@ -5185,6 +5325,13 @@
       "input": "ModifyRiskLoginDetectConfigEDRRequest",
       "name": "EDR修改异常登录检测设置",
       "output": "ModifyRiskLoginDetectConfigEDRResponse",
+      "status": "online"
+    },
+    "ModifyRiskRuleParams": {
+      "document": "修改风险规则自定义阈值",
+      "input": "ModifyRiskRuleParamsRequest",
+      "name": "修改风险规则自定义阈值",
+      "output": "ModifyRiskRuleParamsResponse",
       "status": "online"
     },
     "ModifyRiskScanCronConfig": {
@@ -17616,6 +17763,42 @@
       ],
       "usage": "out"
     },
+    "CFGRiskClassifyTrendItem": {
+      "document": "云资源配置检查单个处置分类趋势",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>处置分类</p>",
+          "example": "emergency",
+          "member": "string",
+          "name": "Classify",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分类名称</p>",
+          "example": "紧急风险治理",
+          "member": "string",
+          "name": "ClassifyName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>趋势统计项</p>",
+          "example": "无",
+          "member": "CFGRiskTrendPoint",
+          "name": "TrendList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "CFGRiskStatisticsItem": {
       "document": "云资源配置风险统计信息",
       "members": [
@@ -17706,6 +17889,32 @@
           "member": "uint64",
           "name": "HighPriorityAssetViewCount",
           "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "CFGRiskTrendPoint": {
+      "document": "云资源配置检查分析趋势统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日期</p>",
+          "example": "2026-10-12",
+          "member": "string",
+          "name": "Date",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>风险数量</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "RiskCount",
+          "output_required": false,
           "type": "int",
           "value_allowed_null": false
         }
@@ -34084,6 +34293,131 @@
       ],
       "usage": "out"
     },
+    "CsipRunModeCustomPolicyInfo": {
+      "document": "当前生效的客户端自定义运行策略参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CPU 限制</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "30",
+          "member": "uint64",
+          "name": "Cpu",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存限制（MB）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "uint64",
+          "name": "Memory",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>网络包速率限制（pps）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "100000",
+          "member": "uint64",
+          "name": "NetworkPps",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "CsipRunModeCustomPolicyInput": {
+      "document": "待更新的客户端自定义运行策略参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CPU 限制，可选 10/20/30/40/50/60</p>",
+          "example": "40",
+          "member": "uint64",
+          "name": "Cpu",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存限制（MB），可选 0/200/300/500</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Memory",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网络包速率限制（pps）</p>",
+          "example": "300000",
+          "member": "uint64",
+          "name": "NetworkPps",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "usage": "in"
+    },
+    "CsipRunModePolicyMachine": {
+      "document": "已选择运行模式的主机信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>机器 QUUID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "9e576a78-0321-4c12-9796-9942adb34b4b",
+          "member": "string",
+          "name": "Quuid",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ins-m6gljkkq",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "VM-64-17-tencentos",
+          "member": "string",
+          "name": "InstanceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网 IP</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "172.16.64.17",
+          "member": "string",
+          "name": "PrivateIp",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网 IP</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "109.244.101.230",
+          "member": "string",
+          "name": "PublicIp",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "CustomAgentRunModePolicy": {
       "document": "自定义Agent运行策略",
       "members": [
@@ -39011,6 +39345,184 @@
       ],
       "type": "object"
     },
+    "DescribeAgentRunModePolicyRequest": {
+      "document": "DescribeAgentRunModePolicy请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全优先偏移量，默认 0</p>",
+          "example": "312270",
+          "member": "int64",
+          "name": "AdvanceOffset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全优先分页大小，默认 20，最大 100</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AdvanceLimit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按安全优先机器的实例 ID、实例名、内网 IP 或公网 IP 模糊搜索</p>",
+          "example": "perfhost-20261017-005605",
+          "member": "string",
+          "name": "AdvanceKeyword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义偏移量，默认 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "CustomOffset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义分页大小，默认 20，最大 100</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "CustomLimit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按自定义机器的实例 ID、实例名、内网 IP 或公网 IP 模糊搜索</p>",
+          "example": "ins-ifnesy1",
+          "member": "string",
+          "name": "CustomKeyword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务优先偏移量，默认 0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BasicOffset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务优先页大小，默认 20，最大 100</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "BasicLimit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件数组（多个 Filter 间是 AND 关系；同 Filter 多 Values 是 OR 关系）</p>",
+          "example": "无",
+          "member": "Filters",
+          "name": "BasicFilters",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentRunModePolicyResponse": {
+      "document": "DescribeAgentRunModePolicy返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>有效自定义运行参数</p>",
+          "example": "无",
+          "member": "CsipRunModeCustomPolicyInfo",
+          "name": "CustomPolicy",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全优先机器列表</p>",
+          "example": "无",
+          "member": "CsipRunModePolicyMachine",
+          "name": "AdvanceMachines",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>搜索后安全优先机器总数</p>",
+          "example": "312298",
+          "member": "uint64",
+          "name": "AdvanceTotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义机器列表</p>",
+          "example": "无",
+          "member": "CsipRunModePolicyMachine",
+          "name": "CustomMachines",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>搜索后自定义机器总数</p>",
+          "example": "3000",
+          "member": "uint64",
+          "name": "CustomTotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务优先模式主机，排除启用的安全优先和自定义绑定</p>",
+          "example": "无",
+          "member": "CsipRunModePolicyMachine",
+          "name": "BasicMachines",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤后的业务优先主机总数</p>",
+          "example": "34702",
+          "member": "uint64",
+          "name": "BasicTotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeAgentRunModeRequest": {
       "document": "DescribeAgentRunMode请求参数结构体",
       "members": [
@@ -39192,6 +39704,113 @@
           "example": "[\"ins-0votwsua\"]",
           "member": "string",
           "name": "AdvanceModeInstanceIDs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentSecurityConfigRequest": {
+      "document": "DescribeAgentSecurityConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e419a65bd408fc46\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAgentSecurityConfigResponse": {
+      "document": "DescribeAgentSecurityConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>增强日志模式：0 关闭，1 开启</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "EnhanceLogMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自适应威胁检测：0 关闭，1 开启</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "MalwarePocMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上报源端口：0 关闭，1 开启</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "ReportSourcePort",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已开启的日志采集类型</p>",
+          "example": "[\"app_access\"]",
+          "member": "string",
+          "name": "LogCollectSettings",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产选择方式：all、tag 或 direct；无配置时为 all</p>",
+          "example": "all",
+          "member": "string",
+          "name": "AssetSelectionType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按标签选择时的标签 ID</p>",
+          "example": "[\"1\"]",
+          "member": "string",
+          "name": "TagIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>直选的主机实例 ID</p>",
+          "example": "[\"ins-f5dbnooa\"]",
+          "member": "string",
+          "name": "InstanceIDs",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>全部资产模式下排除的主机实例 ID</p>",
+          "example": "[\"ins-f5dbnooa\"]",
+          "member": "string",
+          "name": "ExcludeInstanceIDs",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -42396,6 +43015,52 @@
           "name": "Total",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCFGRiskClassifyTrendRequest": {
+      "document": "DescribeCFGRiskClassifyTrend请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-00ay85df\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间周期</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Period",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCFGRiskClassifyTrendResponse": {
+      "document": "DescribeCFGRiskClassifyTrend返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云资源配置检测处置分类趋势</p>",
+          "example": "无",
+          "member": "CFGRiskClassifyTrendItem",
+          "name": "ClassifyTrendList",
+          "output_required": true,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -62126,6 +62791,93 @@
       ],
       "type": "object"
     },
+    "DescribeLogAnalysisAccessAutoSyncConfigRequest": {
+      "document": "DescribeLogAnalysisAccessAutoSyncConfig请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeLogAnalysisAccessAutoSyncConfigResponse": {
+      "document": "DescribeLogAnalysisAccessAutoSyncConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自动同步开关。true：开启；false：关闭</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>作为配置模板的源账号 AppId</p>",
+          "example": "260199972",
+          "member": "uint64",
+          "name": "SourceAppId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动同步目标账号范围。ALL：全部集团成员账号；SPECIFIED：指定成员 + 新纳管账号自动纳入</p>",
+          "example": "SPECIFIED",
+          "member": "string",
+          "name": "AccountScope",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>同步模式。1：仅同步未配置的账号；2：全部覆盖</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "SyncMode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否同步存储语言配置</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SyncStorageLanguage",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>显式指定的目标成员 AppId 列表（AccountScope=ALL 时可为空）</p>",
+          "example": "[260199982]",
+          "member": "uint64",
+          "name": "TargetAppIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>策略最近更新时间</p>",
+          "example": "2026-12-22 02:15:00",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLogAnalysisAccessConfigRequest": {
       "document": "DescribeLogAnalysisAccessConfig请求参数结构体",
       "members": [
@@ -62144,6 +62896,120 @@
     "DescribeLogAnalysisAccessConfigResponse": {
       "document": "DescribeLogAnalysisAccessConfig返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisStorageLanguageRequest": {
+      "document": "DescribeLogAnalysisStorageLanguage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-*********************6bd\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisStorageLanguageResponse": {
+      "document": "DescribeLogAnalysisStorageLanguage返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>产品日志存储语言配置列表</p>",
+          "example": "无",
+          "member": "LogAnalysisStorageLanguageEntry",
+          "name": "StorageLanguageList",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisStoreRegionRequest": {
+      "document": "DescribeLogAnalysisStoreRegion请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-77bf2bb9615af0c0\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogAnalysisStoreRegionResponse": {
+      "document": "DescribeLogAnalysisStoreRegion返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>存储地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "StoreRegion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否允许变更</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AllowedChangeRegion",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否变更中</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ChangePending",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>下次允许变更时间</p>",
+          "example": "2026-12-16 15:52:49",
+          "member": "string",
+          "name": "NextChangeTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份过期时间</p>",
+          "example": "2026-12-23 10:00:30",
+          "member": "string",
+          "name": "BackupExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -63991,6 +64857,89 @@
           "name": "ExcludeClusterIDs",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeNetScanQuotaInfoRequest": {
+      "document": "DescribeNetScanQuotaInfo请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-00dhsd811\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeNetScanQuotaInfoResponse": {
+      "document": "DescribeNetScanQuotaInfo返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户配额信息</p>",
+          "example": "无",
+          "member": "UserItem",
+          "name": "UserInfo",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeNetScanVulRiskDetailRequest": {
+      "document": "DescribeNetScanVulRiskDetail请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>风险ID</p>",
+          "example": "137260888c34b57576a615fa48d5b1fd",
+          "member": "string",
+          "name": "RiskID",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-ali-ab7241b8d51ee7d9\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeNetScanVulRiskDetailResponse": {
+      "document": "DescribeNetScanVulRiskDetail返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>漏洞信息</p>",
+          "example": "无",
+          "member": "NetScanVulRiskItem",
+          "name": "VulRisk",
+          "output_required": true,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -66528,6 +67477,98 @@
       ],
       "type": "object"
     },
+    "DescribeRiskCenterScanPlansRequest": {
+      "document": "DescribeRiskCenterScanPlans请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-6wfo0fzks3\",\"mem-85fo0fzks4\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "排序类型",
+          "example": "desc",
+          "member": "string",
+          "name": "Order",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "排序字段",
+          "example": "UpdateTime",
+          "member": "string",
+          "name": "By",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "过滤内容",
+          "example": "无",
+          "member": "Filters",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "分页大小",
+          "example": "10",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "偏移量",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRiskCenterScanPlansResponse": {
+      "document": "DescribeRiskCenterScanPlans返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "扫描计划",
+          "example": "无",
+          "member": "RiskCenterScanPlanItem",
+          "name": "ScanPlans",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "计划数量",
+          "example": "0",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeRiskCenterServerRiskListRequest": {
       "document": "DescribeRiskCenterServerRiskList请求参数结构体",
       "members": [
@@ -67232,6 +68273,91 @@
           "name": "AssetType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRiskRuleParamsRequest": {
+      "document": "DescribeRiskRuleParams请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则ID</p>",
+          "example": "tc_155",
+          "member": "string",
+          "name": "RuleID",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户AppID</p>",
+          "example": "[251009111]",
+          "member": "uint64",
+          "name": "UserAppIDs",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRiskRuleParamsResponse": {
+      "document": "DescribeRiskRuleParams返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>规则ID</p>",
+          "example": "tc_155",
+          "member": "string",
+          "name": "RuleID",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则名称</p>",
+          "example": "安全组存在放通非业务端口全部网段的规则",
+          "member": "string",
+          "name": "RuleName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段配置</p>",
+          "example": "无",
+          "member": "RiskRuleParamField",
+          "name": "Fields",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前账号配置信息</p>",
+          "example": "无",
+          "member": "RiskRuleAccountParams",
+          "name": "AccountParams",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -68731,6 +69857,72 @@
       ],
       "type": "object"
     },
+    "DescribeScanTaskStatusRequest": {
+      "document": "DescribeScanTaskStatus请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务ID</p><p>参数格式：csip-main-task-xxxx</p>",
+          "example": "csip-main-task-5efe34711d139d81051e90d27b90cfc7",
+          "member": "string",
+          "name": "TaskID",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeScanTaskStatusResponse": {
+      "document": "DescribeScanTaskStatus返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>失败原因</p>",
+          "example": "无",
+          "member": "TaskFailedReason",
+          "name": "FailedReasons",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务ID</p>",
+          "example": "csip-main-task-5efe34711d139d81051e90d27b90cfc7",
+          "member": "string",
+          "name": "TaskID",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>",
+          "example": "failed",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeScfCustomDomainEndpointsRequest": {
       "document": "DescribeScfCustomDomainEndpoints请求参数结构体",
       "members": [
@@ -68832,6 +70024,62 @@
           "name": "ReturnMsg",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSecurityGroupBindCVMsRequest": {
+      "document": "DescribeSecurityGroupBindCVMs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>安全组ID<br>参数格式：形如 sg-xxxxxxxx<br>入参限制：不能为空，且长度不超过64个字符<br>取值参考：通过资产中心的安全组资产列表获取</p>",
+          "example": "sg-*a2**c4d",
+          "member": "string",
+          "name": "SecurityGroupID",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-sdjjfdas\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeSecurityGroupBindCVMsResponse": {
+      "document": "DescribeSecurityGroupBindCVMs返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定了该安全组的云服务器（CVM）实例ID列表<br>补充说明：单次最多返回2000个实例ID，超出上限的部分不再返回</p>",
+          "example": "[\"ins-8*9b*c1*\"]",
+          "member": "string",
+          "name": "InstanceIDs",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回的实例ID数量，即 InstanceIDs 的元素个数<br>取值范围：[0, 2000]</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -90862,6 +92110,199 @@
       ],
       "usage": "out"
     },
+    "KafkaConfigDetailV2": {
+      "document": "用户kafka配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例名称 如 云镜测试环境</p>",
+          "example": "日志分析测试",
+          "member": "string",
+          "name": "KafkaName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID 如 ckafka-ce80kte5</p>",
+          "example": "ckafka-o9jk7pdr",
+          "member": "string",
+          "name": "KafkaId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>接入方式，1公网域名接入，2支撑环境接入，3其他接入, 4 vpc接入</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "AccessMethod",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>接入地址</p>",
+          "example": "21.204.240.3:9608",
+          "member": "string",
+          "name": "KafkaAddr",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ckafka-o9jk7pdr#v_test",
+          "member": "string",
+          "name": "UserName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>0不用密码，1有密码</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "HasPwd",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8A8D4D04F1B84F5D4C397B4F1A6B497A",
+          "member": "string",
+          "name": "Password",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用SSL</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "EnableSSL",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>kafka uin</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "700002653567",
+          "member": "string",
+          "name": "CkafkaUin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ap-tokyo",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>峰值带宽</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "BandWidth",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>磁盘容量</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DiskSize",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>kafka版本</p>",
+          "example": "1.1.1",
+          "member": "string",
+          "name": "KafkaVersion",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>vpcid</p>",
+          "example": "vpc-nbr",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子网id</p>",
+          "example": "subnet-wkg",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递状态，1：健康，2：告警，3：异常</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "InstanceStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码格式类型：0-密文，1-明文</p><p>枚举值：</p><ul><li>0： 密文</li><li>1： 明文</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "PasswordType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "KeySandboxCredential": {
       "document": "凭证数据结构，用于列表查询和详情查询的响应",
       "members": [
@@ -91506,6 +92947,199 @@
       ],
       "usage": "both"
     },
+    "LogAnalysisDeliveryConfig": {
+      "document": "投递详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>产品名</p>",
+          "example": "DeliveryMemberIds",
+          "member": "string",
+          "name": "Product",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志分类</p>",
+          "example": "csip_process_port_assets",
+          "member": "string",
+          "name": "LogCategory",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递开关 1:开启 0:关闭</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Switch",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>topic名称</p>",
+          "example": "csip-soc",
+          "member": "string",
+          "name": "TopicName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "51c9f8a8-fa87-4b62-98d8-06103154d84b",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志子分类</p>",
+          "example": "[\"csip_ctr_asset_process\"]",
+          "member": "string",
+          "name": "LogSubCategory",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否全部分类</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "IsAllSubCategory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志主题 ID</p>",
+          "example": "topic-arce3b",
+          "member": "string",
+          "name": "TopicId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志名称</p>",
+          "example": "topic-soc",
+          "member": "string",
+          "name": "LogsetName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志集ID</p>",
+          "example": "fa1cd88c-b865-47f6-938d-d72588229e57",
+          "member": "string",
+          "name": "LogsetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源账号 Uin 列表</p>",
+          "example": "[\"700002653567\"]",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递配置对应的memberIDs</p>",
+          "example": "[\"mem-********************7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递状态:1:正常 2:存在错误 3:失败</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "DeliveryStatus",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>错误信息</p>",
+          "example": "http request error: Post \"https:",
+          "member": "string",
+          "name": "ErrorInfo",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近更新时间（只读字段）</p>",
+          "example": "2026-08-21 00:00:00",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源账号 AppId 列表</p>",
+          "example": "[\"1200789\"]",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "LogAnalysisDeliveryRuleGroup": {
       "document": "单个投递规则组：一批日志子类型投递到一个目标。规则组没有ID，数组下标即编号",
       "members": [
@@ -91628,6 +93262,238 @@
           "output_required": true,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LogAnalysisSplunkConfig": {
+      "document": "splunk投递目标的配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网络类型：1内网，2公网</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "NetworkType",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务类型：1clb，2cvm，3云联网，4专线网关</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ServiceType",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目的账号侧HEC的clbVip或外网HEC IP</p>",
+          "example": "119.91.33.128",
+          "member": "string",
+          "name": "HECIp",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目的账号侧HEC端口</p>",
+          "example": "8088",
+          "member": "int64",
+          "name": "HECPort",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HEC Token</p>",
+          "example": "51c9f8a8-fa87-4b62-98d8-06103154d84b",
+          "member": "string",
+          "name": "HECToken",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义 URI</p>",
+          "example": "/services/collector/event",
+          "member": "string",
+          "name": "CustomUri",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源类型</p>",
+          "example": "_json",
+          "member": "string",
+          "name": "SourceType",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>索引名称</p>",
+          "example": "gululog",
+          "member": "string",
+          "name": "IndexName",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目的账号 UIN</p>",
+          "example": "1000008768",
+          "member": "string",
+          "name": "SPLUNKUin",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "100006",
+          "member": "string",
+          "name": "Zone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可用区</p>",
+          "example": "100006",
+          "member": "string",
+          "name": "Az",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属网络</p>",
+          "example": "vpc-nbsc",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递状态，1：健康，2：告警，3：异常</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "InstanceStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>认证方式：0空，1ssl</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "AuthType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否启用索引器：0/1</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "EnableIndexer",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据来源</p>",
+          "example": "gululog",
+          "member": "string",
+          "name": "Source",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LogAnalysisStorageLanguageEntry": {
+      "document": "产品日志存储语言配置条目",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>产品编码</p>",
+          "example": "csip_soc",
+          "member": "string",
+          "name": "Product",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志保存的语言 zh/en</p>",
+          "example": "en",
+          "member": "string",
+          "name": "Language",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员AppId</p>",
+          "example": "260199972",
+          "member": "uint64",
+          "name": "AppId",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -96761,6 +98627,78 @@
       ],
       "type": "object"
     },
+    "ModifyAgentRunModePolicyRequest": {
+      "document": "ModifyAgentRunModePolicy请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-e74488e0ba0cd8fe\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义运行参数；省略不更新</p>",
+          "example": "无",
+          "member": "CsipRunModeCustomPolicyInput",
+          "name": "CustomPolicy",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>添加到安全优先的机器 实例 ID</p>",
+          "example": "[\"ins-f5dbnooa\"]",
+          "member": "string",
+          "name": "AddAdvanceModeInstanceIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>从安全优先移除的机器 实例 ID</p>",
+          "example": "[\"ins-ph00001405\"]",
+          "member": "string",
+          "name": "DelAdvanceModeInstanceIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>添加到自定义的机器 实例 ID</p>",
+          "example": "[\"ins-f5dbnooa\"]",
+          "member": "string",
+          "name": "AddCustomModeInstanceIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>从自定义移除的机器 实例 ID</p>",
+          "example": "[\"lhins-mxhb1wze\"]",
+          "member": "string",
+          "name": "DelCustomModeInstanceIDs",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentRunModePolicyResponse": {
+      "document": "ModifyAgentRunModePolicy返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyAgentRunModeRequest": {
       "document": "ModifyAgentRunMode请求参数结构体",
       "members": [
@@ -96895,6 +98833,96 @@
     },
     "ModifyAgentRunPolicyResponse": {
       "document": "ModifyAgentRunPolicy返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentSecurityConfigRequest": {
+      "document": "ModifyAgentSecurityConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-54213b157ddf7170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>增强日志模式：0 关闭，1 开启；省略不修改</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "EnhanceLogMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自适应威胁检测：0 关闭，1 开启；省略不修改</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "MalwarePocMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志采集类型：tcp_src_port、tcp_ingress、http_egress、http_ingress、app_access。省略不修改；全不选传 [&quot;none&quot;] 或显式空数组；none 不能混传。</p>",
+          "example": "[\"tcp_ingress\"]",
+          "member": "string",
+          "name": "LogCollectSettings",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产选择方式：all、tag 或 direct；省略不修改范围，更新范围时必传</p>",
+          "example": "all",
+          "member": "string",
+          "name": "AssetSelectionType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>tag 模式选中的标签 ID</p>",
+          "example": "[\"178\"]",
+          "member": "string",
+          "name": "TagIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>direct 模式直选的主机实例 ID</p>",
+          "example": "[\"ins-h1elp72m\"]",
+          "member": "string",
+          "name": "InstanceIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>all 模式排除的主机实例 ID</p>",
+          "example": "[\"ins-cbrponhm\"]",
+          "member": "string",
+          "name": "ExcludeInstanceIDs",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyAgentSecurityConfigResponse": {
+      "document": "ModifyAgentSecurityConfig返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -101924,6 +103952,98 @@
       ],
       "type": "object"
     },
+    "ModifyLogAnalysisAccessAutoSyncConfigRequest": {
+      "document": "ModifyLogAnalysisAccessAutoSyncConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自动同步开关。true：开启或更新策略；false：关闭自动同步（关闭时仅传 Enabled 即可）</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>作为配置模板的源账号 AppId（Enabled=true 时必填，与 SourceMemberId 二选一或同时传入）</p>",
+          "example": "260199972",
+          "member": "uint64",
+          "name": "SourceAppId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动同步目标账号范围。ALL：集团内全部成员账号（含后续新纳管账号）；SPECIFIED：指定 TargetAppIds + 后续新纳管账号</p>",
+          "example": "SPECIFIED",
+          "member": "string",
+          "name": "AccountScope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同步模式。1：仅同步未配置的账号；2：全部覆盖（默认 2）</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "SyncMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否连带同步存储语言配置，默认 false</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SyncStorageLanguage",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>显式指定的存量目标成员 AppId 列表（可选）</p>",
+          "example": "[260199972]",
+          "member": "uint64",
+          "name": "TargetAppIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisAccessAutoSyncConfigResponse": {
+      "document": "ModifyLogAnalysisAccessAutoSyncConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>保存结果。0 表示成功</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Result",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结果说明</p>",
+          "example": "success",
+          "member": "string",
+          "name": "Msg",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyLogAnalysisAccessConfigRequest": {
       "document": "ModifyLogAnalysisAccessConfig请求参数结构体",
       "members": [
@@ -101970,6 +104090,42 @@
       ],
       "type": "object"
     },
+    "ModifyLogAnalysisCLSDeliveryConfigRequest": {
+      "document": "ModifyLogAnalysisCLSDeliveryConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-********************e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>多账号场景下数据来源成员AppId列表</p>",
+          "example": "[260199972]",
+          "member": "int64",
+          "name": "SourceAppIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisCLSDeliveryConfigResponse": {
+      "document": "ModifyLogAnalysisCLSDeliveryConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyLogAnalysisCLSDeliveryDetailRequest": {
       "document": "ModifyLogAnalysisCLSDeliveryDetail请求参数结构体",
       "members": [
@@ -101997,6 +104153,197 @@
     "ModifyLogAnalysisCLSDeliveryDetailResponse": {
       "document": "ModifyLogAnalysisCLSDeliveryDetail返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisKafkaDeliveryConfigRequest": {
+      "document": "ModifyLogAnalysisKafkaDeliveryConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>kafka接入配置</p>",
+          "example": "无",
+          "member": "KafkaConfigDetailV2",
+          "name": "KafkaConfig",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-*********************a1a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>多账号场景下数据来源成员AppId列表</p>",
+          "example": "[260199972]",
+          "member": "int64",
+          "name": "SourceAppIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisKafkaDeliveryConfigResponse": {
+      "document": "ModifyLogAnalysisKafkaDeliveryConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisKafkaDeliveryDetailRequest": {
+      "document": "ModifyLogAnalysisKafkaDeliveryDetail请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-*********************a1a\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按日志分类聚合的投递配置</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryCategory",
+          "name": "DeliveryCategories",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisKafkaDeliveryDetailResponse": {
+      "document": "ModifyLogAnalysisKafkaDeliveryDetail返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisSplunkDeliveryConfigRequest": {
+      "document": "ModifyLogAnalysisSplunkDeliveryConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>SPLUNK 投递接入配置</p>",
+          "example": "无",
+          "member": "LogAnalysisSplunkConfig",
+          "name": "SPLUNKConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递配置详情</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryConfig",
+          "name": "DeliveryConfigs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-*********************170\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>多账号场景下数据来源成员AppId列表</p>",
+          "example": "[260199972]",
+          "member": "int64",
+          "name": "SourceAppIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisSplunkDeliveryConfigResponse": {
+      "document": "ModifyLogAnalysisSplunkDeliveryConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisStorageLanguageRequest": {
+      "document": "ModifyLogAnalysisStorageLanguage请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "集团账号的成员id",
+          "example": "[\"mem-**********************70\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需要修改的产品日志存储语言配置列表</p>",
+          "example": "无",
+          "member": "LogAnalysisStorageLanguageEntry",
+          "name": "StorageLanguageList",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogAnalysisStorageLanguageResponse": {
+      "document": "ModifyLogAnalysisStorageLanguage返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改结果码，0表示成功</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "ReturnCode",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>修改结果信息</p>",
+          "example": "success",
+          "member": "string",
+          "name": "ReturnMessage",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -104387,6 +106734,70 @@
       ],
       "type": "object"
     },
+    "ModifyRiskRuleParamsRequest": {
+      "document": "ModifyRiskRuleParams请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义配置内容</p>",
+          "example": "{\"business_ports\":[\"80\",\"22\"]}",
+          "member": "string",
+          "name": "Params",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>规则ID</p>",
+          "example": "tc_155",
+          "member": "string",
+          "name": "RuleID",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-tencent-6f5795752f66e429\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户AppID</p>",
+          "example": "[260083796]",
+          "member": "uint64",
+          "name": "UserAppIDs",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyRiskRuleParamsResponse": {
+      "document": "ModifyRiskRuleParams返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义风险规则返回信息</p>",
+          "example": "Success",
+          "member": "string",
+          "name": "Message",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyRiskScanCronConfigRequest": {
       "document": "ModifyRiskScanCronConfig请求参数结构体",
       "members": [
@@ -106393,6 +108804,221 @@
         }
       ],
       "usage": "out"
+    },
+    "NetScanVulRiskItem": {
+      "document": "漏洞风险信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资产类型</p>",
+          "example": "CVM",
+          "member": "string",
+          "name": "InstanceType",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "ins-kr*y5d*e",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例名称</p>",
+          "example": "as-t**-np-*ygmfdiy",
+          "member": "string",
+          "name": "InstanceName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>首次发现时间</p>",
+          "example": "2025-11-19 19:28:40",
+          "member": "string",
+          "name": "FirstFindTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近发现时间</p>",
+          "example": "2025-11-19 19:28:40",
+          "member": "string",
+          "name": "LastFindTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云账号</p>",
+          "example": "100011616646",
+          "member": "string",
+          "name": "Uin",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>appid</p>",
+          "example": "1300040050",
+          "member": "uint64",
+          "name": "Appid",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>处理状态</p>",
+          "example": "4",
+          "member": "uint64",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>漏洞名称</p>",
+          "example": "Kubernetes Pods - API Discovery & Remote Code Execution",
+          "member": "string",
+          "name": "VulName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>漏洞地址</p>",
+          "example": "http://1*4.13*.23*.*5:1*255",
+          "member": "string",
+          "name": "VulUrl",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>AI研判</p>",
+          "example": "#### 漏洞风险 ####",
+          "member": "string",
+          "name": "AIJudge",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>漏洞详情</p>",
+          "example": "Request",
+          "member": "string",
+          "name": "VulDetail",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>风险等级</p>",
+          "example": "middle",
+          "member": "string",
+          "name": "RiskLevel",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>风险ID</p>",
+          "example": "1fa69473d7d857db279a1f750f2ea3b3",
+          "member": "string",
+          "name": "RiskId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>EM风险ID</p>",
+          "example": "16157",
+          "member": "uint64",
+          "name": "EmRiskId",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主机信息，IP或域名</p>",
+          "example": "11*.1**.**8.65",
+          "member": "string",
+          "name": "Host",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>端口</p>",
+          "example": "8080",
+          "member": "uint64",
+          "name": "Port",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云厂商</p>",
+          "example": "tencent",
+          "member": "string",
+          "name": "Provider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资产类型图标</p>",
+          "example": "https://cos_address",
+          "member": "string",
+          "name": "AssetTypeIconURL",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "NetworkCardInfo": {
       "document": "网卡信息",
@@ -109670,6 +112296,142 @@
       ],
       "usage": "out"
     },
+    "RiskCenterScanPlanItem": {
+      "document": "风险中心周期计划",
+      "members": [
+        {
+          "disabled": false,
+          "document": "扫描计划ID",
+          "example": "1",
+          "member": "uint64",
+          "name": "ID",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "计划创建者appid",
+          "example": "1345787811",
+          "member": "uint64",
+          "name": "CreateAppID",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描计划名称",
+          "example": "周期计划",
+          "member": "string",
+          "name": "ScanPlanName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描计划表达式",
+          "example": "0 0 0 1 */1 * *",
+          "member": "string",
+          "name": "ScanPlanContent",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": " 扫描模块(1:网络扫描;2:agentless扫描)",
+          "example": "1",
+          "member": "uint64",
+          "name": "ScanModule",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描项目",
+          "example": "http",
+          "member": "string",
+          "name": "ScanItem",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描资产类型(0:全部资产;1:剔除资产;2:自选资产;3:核心资产)",
+          "example": "0",
+          "member": "uint64",
+          "name": "ScanAssetType",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描指定账号数量",
+          "example": "1",
+          "member": "uint64",
+          "name": "TargetAppIDCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描资产数量",
+          "example": "1",
+          "member": "uint64",
+          "name": "AssetCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "剔除资产数量",
+          "example": "1",
+          "member": "uint64",
+          "name": "ExcludeAssetCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "扫描计划开启状态",
+          "example": "enable",
+          "member": "string",
+          "name": "ScanPlanStatus",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "计划已执行任务数量",
+          "example": "1",
+          "member": "uint64",
+          "name": "TaskCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "时区",
+          "example": "Aisa/Shanghai",
+          "member": "string",
+          "name": "ScanPlanTimezone",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "RiskCenterStatusKey": {
       "document": "风险中心状态处理Key",
       "members": [
@@ -109944,6 +112706,62 @@
       ],
       "usage": "out"
     },
+    "RiskRuleAccountParams": {
+      "document": "云资源配置检测单个账号参数配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户AppID</p>",
+          "example": "260082268",
+          "member": "uint64",
+          "name": "AppID",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义配置参数信息</p>",
+          "example": "{\"business_ports\":[\"22\",\"3389\"]}",
+          "member": "string",
+          "name": "Params",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否已配置</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsCustomized",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>不合法参数key</p>",
+          "example": "[\"business_ports\"]",
+          "member": "string",
+          "name": "InvalidKeys",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近更新时间</p>",
+          "example": "2026-12-01 10:39:25",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "RiskRuleInfo": {
       "document": "风险规则",
       "members": [
@@ -110120,6 +112938,158 @@
           "member": "string",
           "name": "RiskInfluence",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "RiskRuleParamField": {
+      "document": "云资源检测规则阈值表单",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>参数名</p>",
+          "example": "business_ports",
+          "member": "string",
+          "name": "Key",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>值类型</p>",
+          "example": "string_list",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>控件类型</p>",
+          "example": "input",
+          "member": "string",
+          "name": "InputType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>阈值名称</p>",
+          "example": "业务端口",
+          "member": "string",
+          "name": "Label",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>阈值说明</p>",
+          "example": "允许对全部网段开放的业务端口，支持单端口或端口段，如 80、8000-8100（不支持 ALL）；默认 80、443、8080",
+          "member": "string",
+          "name": "Description",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认值</p>",
+          "example": "[\"80\", \"443\", \"8080\"]",
+          "member": "string",
+          "name": "DefaultValue",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可选项</p>",
+          "example": "无",
+          "member": "RiskRuleParamOption",
+          "name": "SelectOption",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>格式校验器名</p>",
+          "example": "port_range",
+          "member": "string",
+          "name": "Rule",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最小值</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Min",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大值</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Max",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最少元素数</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "MinItems",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最多元素数</p>",
+          "example": "50",
+          "member": "uint64",
+          "name": "MaxItems",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "RiskRuleParamOption": {
+      "document": "云资源配置检测规则参数配置下拉选项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>值</p>",
+          "example": "1",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "port",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -115478,6 +118448,42 @@
         }
       ],
       "usage": "in"
+    },
+    "TaskFailedReason": {
+      "document": "任务扫描失败原因",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户AppID</p>",
+          "example": "1374266392",
+          "member": "uint64",
+          "name": "AppID",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户昵称</p>",
+          "example": "hddi-fot-org-test",
+          "member": "string",
+          "name": "Nickname",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因</p>",
+          "example": "账号不存在",
+          "member": "string",
+          "name": "Reason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "TaskIdListKey": {
       "document": "任务ID列表Key",

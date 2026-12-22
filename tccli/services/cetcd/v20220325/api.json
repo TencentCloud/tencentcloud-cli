@@ -21,6 +21,13 @@
       "output": "CreateEtcdSnapshotPolicyResponse",
       "status": "online"
     },
+    "DeleteEtcdInstance": {
+      "document": "删除etcd实例",
+      "input": "DeleteEtcdInstanceRequest",
+      "name": "删除etcd实例",
+      "output": "DeleteEtcdInstanceResponse",
+      "status": "online"
+    },
     "DescribeEtcdAvailableVersions": {
       "document": "查看etcd可用版本",
       "input": "DescribeEtcdAvailableVersionsRequest",
@@ -444,6 +451,33 @@
     },
     "CreateEtcdSnapshotResponse": {
       "document": "CreateEtcdSnapshot返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdInstanceRequest": {
+      "document": "DeleteEtcdInstance请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "etcd实例id",
+          "example": "etcd-abcd1234",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdInstanceResponse": {
+      "document": "DeleteEtcdInstance返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

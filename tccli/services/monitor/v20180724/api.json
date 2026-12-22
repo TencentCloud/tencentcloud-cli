@@ -23718,11 +23718,23 @@
         {
           "disabled": false,
           "document": "值班人员id组\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "\"StaffIDs\":[                 \"123\",                 \"456\"             ]",
+          "example": "[\"staff-a\", \"staff-b\"]",
           "member": "string",
           "name": "StaffIDs",
+          "output_required": true,
           "required": false,
           "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "ShiftDays",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": true
         }
       ],

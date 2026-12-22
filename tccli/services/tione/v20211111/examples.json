@@ -24,6 +24,46 @@
         "title": "CreateBaseline"
       }
     ],
+    "CreateBillingInstanceSemiCheckTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingInstanceSemiCheckTask\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"99f12be5-613e-4b06-9c9a-8436c58d8527\"\n    }\n}",
+        "title": "创建纳管预检查任务"
+      }
+    ],
+    "CreateBillingPostpaidSWInstances": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingPostpaidSWInstances\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d5405c55-a79d-4ecf-8b53-196859e45aa9\"\n    }\n}",
+        "title": "创建按量计费的资源组纳管节点"
+      }
+    ],
+    "CreateBillingResourceGroup": [
+      {
+        "document": "预付费--创建资源组",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingResourceGroup\n<公共请求参数>\n\n{\n    \"Name\": \"abc23dcxw\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"ersg-8jpj27jc\",\n        \"RequestId\": \"77fc1e9c-e0b9-43f9-a2a9-e2f74bc6470c\"\n    }\n}",
+        "title": "创建资源组"
+      }
+    ],
+    "CreateBillingResourceInstance": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingResourceInstance\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"sm-fwjfirwrf\"\n}",
+        "output": "{\n    \"Response\": {\n        \"CheckResult\": true,\n        \"RequestId\": \"f3j8f3h7f334\"\n    }\n}",
+        "title": "添加资源组节点"
+      }
+    ],
+    "CreateBillingResourceInstanceHealthCheckTask": [
+      {
+        "document": "创建资源组节点健康检测任务",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingResourceInstanceHealthCheckTask\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"0191f5a9-3f60-4e39-86ab-fb87b225933e\"\n    }\n}",
+        "title": "创建资源组节点健康检测任务"
+      }
+    ],
     "CreateDataSource": [
       {
         "document": "",
@@ -123,7 +163,7 @@
     "CreateNotebook": [
       {
         "document": "创建Notebook",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateNotebook\n<公共请求参数>\n\n{\n    \"Name\": \"notebook-test\",\n    \"ChargeType\": \"POSTPAID_BY_HOUR\",\n    \"ResourceConf\": {\n        \"Cpu\": 2000,\n        \"Memory\": 4096,\n        \"Gpu\": 1,\n        \"GpuType\": \"V100\",\n        \"InstanceType\": \"TI.GN10.2XLARGE40.POST\"\n    },\n    \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n    \"VpcId\": \"vpc-4kq8vlym\",\n    \"SubnetId\": \"subnet-58zkmdob\",\n    \"VolumeSourceType\": \"CFS\",\n    \"VolumeSizeInGB\": 1,\n    \"VolumeSourceCFS\": {\n        \"Id\": \"cfs-9su5kqtv\",\n        \"Path\": \"/tione\"\n    },\n    \"LogEnable\": true,\n    \"LogConfig\": {\n        \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\",\n        \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\"\n    },\n    \"RootAccess\": true,\n    \"LifecycleScriptId\": \"ls-1007228485705742720\",\n    \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n    \"AdditionalCodeRepoIds\": [\n        \"cr-1000669213287070081\"\n    ],\n    \"AutoStopping\": true,\n    \"AutomaticStopTime\": 1,\n    \"Tags\": [\n        {\n            \"TagKey\": \"test-key\",\n            \"TagValue\": \"test-value\"\n        }\n    ],\n    \"DirectInternetAccess\": true,\n    \"DataConfigs\": [\n        {\n            \"MappingPath\": \"/home/tione/notebook\",\n            \"DataSourceType\": \"CLOUD_PREMIUM\",\n            \"CBSSource\": {\n                \"VolumeSizeInGB\": 50\n            }\n        }\n    ],\n    \"ImageInfo\": {\n        \"ImageType\": \"SYSTEM\",\n        \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n        \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\"\n    },\n    \"ImageType\": \"SYSTEM\"\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateNotebook\n<公共请求参数>\n\n{\n    \"Name\": \"notebook-test\",\n    \"ChargeType\": \"POSTPAID_BY_HOUR\",\n    \"ResourceConf\": {\n        \"Cpu\": 2000,\n        \"Memory\": 4096,\n        \"Gpu\": 1,\n        \"GpuType\": \"V100\",\n        \"InstanceType\": \"TI.GN10.2XLARGE40.POST\"\n    },\n    \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n    \"VpcId\": \"vpc-4kq8vlym\",\n    \"SubnetId\": \"subnet-58zkmdob\",\n    \"VolumeSourceType\": \"CFS\",\n    \"VolumeSizeInGB\": 1,\n    \"VolumeSourceCFS\": {\n        \"Id\": \"cfs-9su5kqtv\",\n        \"Path\": \"/tione\"\n    },\n    \"LogEnable\": true,\n    \"LogConfig\": {\n        \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\",\n        \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\"\n    },\n    \"RootAccess\": true,\n    \"LifecycleScriptId\": \"ls-1007228485705742720\",\n    \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n    \"AdditionalCodeRepoIds\": [\n        \"cr-1000669213287070081\"\n    ],\n    \"AutoStopping\": true,\n    \"AutomaticStopTime\": 1,\n    \"Tags\": [\n        {\n            \"TagKey\": \"test-key\",\n            \"TagValue\": \"test-value\"\n        }\n    ],\n    \"DirectInternetAccess\": true,\n    \"DataConfigs\": [\n        {\n            \"MappingPath\": \"/home/tione/notebook\",\n            \"DataSourceType\": \"CLOUD_PREMIUM\",\n            \"CBSSource\": {\n                \"VolumeSizeInGB\": 50\n            }\n        }\n    ],\n    \"ImageInfo\": {\n        \"ImageType\": \"SYSTEM\",\n        \"ImageId\": \"35551e3c-b0e3-40dc-8e91-cc10a5613cd3\",\n        \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n        \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\"\n    },\n    \"ImageType\": \"SYSTEM\"\n}",
         "output": "{\n    \"Response\": {\n        \"Id\": \"nb-1188508294472113920\",\n        \"RequestId\": \"ecc8d2f6-9772-40df-856f-f6e48c6a7008\"\n    }\n}",
         "title": "创建Notebook"
       }
@@ -432,6 +472,14 @@
         "title": "查询标注任务列表"
       }
     ],
+    "DescribeAvailableSWInstances": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvailableSWInstances\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ABW-DescribeAvailableSWInstances\"\n    }\n}",
+        "title": "查询CVM实例与TI配置项信息示例"
+      }
+    ],
     "DescribeBaselineComparisonData": [
       {
         "document": "",
@@ -456,6 +504,14 @@
         "title": "DescribeBaselineList"
       }
     ],
+    "DescribeBillingPermissionResourceGroups": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingPermissionResourceGroups\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"1959084930629697536\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c6eaf569-569d-4883-b172-84d2ecf07249\"\n    }\n}",
+        "title": "查询有权限的资源组"
+      }
+    ],
     "DescribeBillingResourceGroup": [
       {
         "document": "",
@@ -472,6 +528,14 @@
         "title": "查询资源组关联的工作空间列表"
       }
     ],
+    "DescribeBillingResourceGroupRunningJobs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingResourceGroupRunningJobs\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f6ff6f76-0527-4c55-88cd-78693c15f49c\"\n    }\n}",
+        "title": "查询资源组运行中任务"
+      }
+    ],
     "DescribeBillingResourceGroups": [
       {
         "document": "",
@@ -486,6 +550,14 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingResourceInstanceRunningJobs\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-23d23\",\n    \"ResourceInstanceId\": \"sm-f342u8\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"02be3c0f-d1f1-4a8e-97bd-38128985baa7\",\n        \"ResourceInstanceRunningJobInfos\": [\n            {\n                \"PodName\": \"xxx-6fb768c5d5-4fh84\",\n                \"TaskType\": \"batch\",\n                \"TaskId\": \"Batch-xxx\",\n                \"TaskName\": \"批处理任务\"\n            }\n        ]\n    }\n}",
         "title": "查询资源组节点运行中的任务"
+      }
+    ],
+    "DescribeBillingResourceInstanceStatusStatistic": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingResourceInstanceStatusStatistic\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-d14cb52a\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceStatusSet\": [\n            {\n                \"Count\": 1,\n                \"InstanceStatus\": \"RUNNING\"\n            }\n        ],\n        \"ResourceGroupName\": \"rsg-d14cb52a\",\n        \"RequestId\": \"e6a43646-ef0c-8f7b-dcf1-76ac0fa4d98a\"\n    }\n}",
+        "title": "查询资源组节点状态统计"
       }
     ],
     "DescribeBillingSpecs": [
@@ -510,6 +582,14 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBuildInImages\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"RequestId\",\n        \"BuildInImageInfos\": [\n            {\n                \"ImageName\": \"Name1\",\n                \"ImageType\": \"SYSTEM\",\n                \"ImageUrl\": \"ImageUrl1\",\n                \"RegistryRegion\": \"\",\n                \"RegistryId\": \"\",\n                \"AllowSaveAllContent\": false\n            },\n            {\n                \"ImageName\": \"Name2\",\n                \"ImageType\": \"SYSTEM\",\n                \"ImageUrl\": \"ImageUrl2\",\n                \"RegistryRegion\": \"\",\n                \"RegistryId\": \"\",\n                \"AllowSaveAllContent\": true\n            }\n        ]\n    }\n}",
         "title": "获取内置镜像列表"
+      }
+    ],
+    "DescribeCVMSemiPrecheck": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCVMSemiPrecheck\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f079a5c8-ef79-4c03-a05e-9279a5497458\"\n    }\n}",
+        "title": "在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求"
       }
     ],
     "DescribeComparisonResults": [
@@ -892,7 +972,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNotebook\n<公共请求参数>\n\n{\n    \"Id\": \"nb-1188508294472113920\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ecc8d2f6-9772-40df-856f-f6e48c6a7008\",\n        \"NotebookDetail\": {\n            \"ChargeType\": \"POSTPAID_BY_HOUR\",\n            \"AutomaticStopTime\": 0,\n            \"EndTime\": \"2024-11-14T17:22:16+08\",\n            \"ChargeStatus\": \"BILLING\",\n            \"Status\": \"Stopped\",\n            \"UpdateTime\": \"2024-11-14T17:17:51+08\",\n            \"DataSource\": \"CFS\",\n            \"Message\": \"\",\n            \"VolumeSourceCFS\": {\n                \"Id\": \"cfs-9su5kqtv\",\n                \"Path\": \"/tione\",\n                \"Protocol\": \"NFS\",\n                \"MountType\": \"STORAGE\"\n            },\n            \"VolumeSourceType\": \"CFS\",\n            \"ImageInfo\": {\n                \"ImageType\": \"SYSTEM\",\n                \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n                \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\",\n                \"RegistryId\": \"\",\n                \"RegistryRegion\": \"\"\n            },\n            \"ImageType\": \"SYSTEM\",\n            \"DataConfigs\": [\n                {\n                    \"MappingPath\": \"/home/tione/notebook\",\n                    \"DataSourceType\": \"CFS\",\n                    \"DataSourceUsage\": \"\",\n                    \"HDFSSource\": {\n                        \"Id\": \"hd-sds\",\n                        \"Path\": \"/date\"\n                    },\n                    \"CFSTurboSource\": {\n                        \"Id\": \"cfs-14csdso5\",\n                        \"Path\": \"/tione\"\n                    },\n                    \"CFSSource\": {\n                        \"Id\": \"cfs-14cpoxo5\",\n                        \"Protocol\": \"NFS\",\n                        \"MountType\": \"STORAGE\",\n                        \"Path\": \"/tione\"\n                    },\n                    \"COSSource\": {\n                        \"Bucket\": \"harry-1318247806\",\n                        \"Region\": \"ap-shanghai\",\n                        \"Paths\": [\n                            \"/test\"\n                        ]\n                    },\n                    \"GooseFSSource\": {\n                        \"Id\": \"\",\n                        \"Type\": \"\",\n                        \"Path\": \"\",\n                        \"NameSpace\": \"\"\n                    },\n                    \"LocalDiskSource\": {\n                        \"InstanceId\": \"\"\n                    },\n                    \"CBSSource\": {\n                        \"VolumeSizeInGB\": 0\n                    },\n                    \"DataSetSource\": {\n                        \"Id\": \"\"\n                    }\n                }\n            ],\n            \"VpcId\": \"vpc-hb7u9q6e\",\n            \"Tags\": [\n                {\n                    \"TagKey\": \"test-key\",\n                    \"TagValue\": \"test-value\"\n                }\n            ],\n            \"Id\": \"nb-1188508294472113920\",\n            \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n            \"SubnetId\": \"subnet-58zkmdob\",\n            \"LifecycleScriptId\": \"ls-1007228485705742720\",\n            \"RootAccess\": true,\n            \"Name\": \"notebook-test\",\n            \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n            \"ResourceConf\": {\n                \"Gpu\": 1,\n                \"Cpu\": 2018,\n                \"GpuType\": \"V100\",\n                \"InstanceType\": \"TI.S.MEDIUM.POST\",\n                \"Memory\": 4000\n            },\n            \"AutoStopping\": true,\n            \"ResourceGroupName\": \"resource-test\",\n            \"LogEnable\": true,\n            \"BillingInfos\": [\n                \"info\"\n            ],\n            \"InstanceTypeAlias\": \"2C4G\",\n            \"AdditionalCodeRepoIds\": [\n                \"cr-1000669213287070080\"\n            ],\n            \"DirectInternetAccess\": true,\n            \"CreateTime\": \"2024-11-11T10:50:44+08\",\n            \"JobCreateTime\": \"2024-11-14T16:58:00+08\",\n            \"RuntimeInSeconds\": 100,\n            \"VolumeSizeInGB\": 100,\n            \"StartTime\": \"2024-11-14T19:50:10+08\",\n            \"PodName\": \"nb-1188501796310898048-912gqy8i0xvk\",\n            \"FailureReason\": \"no-msg\",\n            \"SubUin\": \"100032979603\",\n            \"LogConfig\": {\n                \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\",\n                \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\"\n            }\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ecc8d2f6-9772-40df-856f-f6e48c6a7008\",\n        \"NotebookDetail\": {\n            \"ChargeType\": \"POSTPAID_BY_HOUR\",\n            \"AutomaticStopTime\": 0,\n            \"EndTime\": \"2024-11-14T17:22:16+08\",\n            \"ChargeStatus\": \"BILLING\",\n            \"Status\": \"Stopped\",\n            \"UpdateTime\": \"2024-11-14T17:17:51+08\",\n            \"DataSource\": \"CFS\",\n            \"Message\": \"\",\n            \"VolumeSourceCFS\": {\n                \"Id\": \"cfs-9su5kqtv\",\n                \"Path\": \"/tione\",\n                \"Protocol\": \"NFS\",\n                \"MountType\": \"STORAGE\"\n            },\n            \"VolumeSourceType\": \"CFS\",\n            \"ImageInfo\": {\n                \"ImageType\": \"SYSTEM\",\n                \"ImageId\": \"35551e3c-b0e3-40dc-8e91-cc10a5613cd3\",\n                \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n                \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\",\n                \"RegistryId\": \"\",\n                \"RegistryRegion\": \"\"\n            },\n            \"ImageType\": \"SYSTEM\",\n            \"DataConfigs\": [\n                {\n                    \"MappingPath\": \"/home/tione/notebook\",\n                    \"DataSourceType\": \"CFS\",\n                    \"DataSourceUsage\": \"\",\n                    \"HDFSSource\": {\n                        \"Id\": \"hd-sds\",\n                        \"Path\": \"/date\"\n                    },\n                    \"CFSTurboSource\": {\n                        \"Id\": \"cfs-14csdso5\",\n                        \"Path\": \"/tione\"\n                    },\n                    \"CFSSource\": {\n                        \"Id\": \"cfs-14cpoxo5\",\n                        \"Protocol\": \"NFS\",\n                        \"MountType\": \"STORAGE\",\n                        \"Path\": \"/tione\"\n                    },\n                    \"COSSource\": {\n                        \"Bucket\": \"harry-1318247806\",\n                        \"Region\": \"ap-shanghai\",\n                        \"Paths\": [\n                            \"/test\"\n                        ]\n                    },\n                    \"GooseFSSource\": {\n                        \"Id\": \"\",\n                        \"Type\": \"\",\n                        \"Path\": \"\",\n                        \"NameSpace\": \"\"\n                    },\n                    \"LocalDiskSource\": {\n                        \"InstanceId\": \"\"\n                    },\n                    \"CBSSource\": {\n                        \"VolumeSizeInGB\": 0\n                    },\n                    \"DataSetSource\": {\n                        \"Id\": \"\"\n                    }\n                }\n            ],\n            \"VpcId\": \"vpc-hb7u9q6e\",\n            \"Tags\": [\n                {\n                    \"TagKey\": \"test-key\",\n                    \"TagValue\": \"test-value\"\n                }\n            ],\n            \"Id\": \"nb-1188508294472113920\",\n            \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n            \"SubnetId\": \"subnet-58zkmdob\",\n            \"LifecycleScriptId\": \"ls-1007228485705742720\",\n            \"RootAccess\": true,\n            \"Name\": \"notebook-test\",\n            \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n            \"ResourceConf\": {\n                \"Gpu\": 1,\n                \"Cpu\": 2018,\n                \"GpuType\": \"V100\",\n                \"InstanceType\": \"TI.S.MEDIUM.POST\",\n                \"Memory\": 4000\n            },\n            \"AutoStopping\": true,\n            \"ResourceGroupName\": \"resource-test\",\n            \"LogEnable\": true,\n            \"BillingInfos\": [\n                \"info\"\n            ],\n            \"InstanceTypeAlias\": \"2C4G\",\n            \"AdditionalCodeRepoIds\": [\n                \"cr-1000669213287070080\"\n            ],\n            \"DirectInternetAccess\": true,\n            \"CreateTime\": \"2024-11-11T10:50:44+08\",\n            \"JobCreateTime\": \"2024-11-14T16:58:00+08\",\n            \"RuntimeInSeconds\": 100,\n            \"VolumeSizeInGB\": 100,\n            \"StartTime\": \"2024-11-14T19:50:10+08\",\n            \"PodName\": \"nb-1188501796310898048-912gqy8i0xvk\",\n            \"FailureReason\": \"no-msg\",\n            \"SubUin\": \"100032979603\",\n            \"LogConfig\": {\n                \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\",\n                \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\"\n            }\n        }\n    }\n}",
         "title": "Notebook详情"
       }
     ],
@@ -1238,6 +1318,78 @@
         "title": "ModifyBaseline"
       }
     ],
+    "ModifyBillingResourceGroup": [
+      {
+        "document": "更新资源组",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroup\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"ersg-8jpj27jc\",\n    \"Name\": \"TEST2\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"ersg-8jpj27jc\",\n        \"RequestId\": \"77fc1e9c-e0b9-43f9-a2a9-e2f74bc6470c\"\n    }\n}",
+        "title": "更新资源组"
+      }
+    ],
+    "ModifyBillingResourceGroupAttachedWorkspaces": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupAttachedWorkspaces\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bbb99db1-33fc-4c4c-9e71-206ac2cf97e1\"\n    }\n}",
+        "title": "修改资源组关联的工作空间列表"
+      }
+    ],
+    "ModifyBillingResourceGroupContainerNetwork": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupContainerNetwork\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-t6sfv45m\",\n    \"ContainerNetworkConfig\": {\n        \"Enabled\": true,\n        \"ContainerCidr\": \"10.10.20.0/24\",\n        \"RdmaCidr\": \"172.16.1.0/24\",\n        \"RdmaDeviceList\": [\n            \"mlx5_0\"\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"rsg-t6sfv45m\",\n        \"RequestId\": \"6e42b392-8ffd-474a-9c12-30da4659599f\"\n    }\n}",
+        "title": "更新第三方资源组独立容器网络配置"
+      }
+    ],
+    "ModifyBillingResourceGroupEnableModels": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupEnableModels\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"-1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"06cde222-3d37-4edc-b156-779045d4ef6e\"\n    }\n}",
+        "title": "修改可用模块"
+      }
+    ],
+    "ModifyBillingResourceGroupHotBackup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupHotBackup\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-h7kgww7f\",\n    \"TiProjectId\": \"-1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"rsg-h7kgww7f\",\n        \"RequestId\": \"fdf7c9fd-3ea1-4a89-b0d3-28f0d30b0eee\"\n    }\n}",
+        "title": "修改热备资源组"
+      }
+    ],
+    "ModifyBillingResourceGroupPresetResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupPresetResource\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"68953cfa-faa3-4eb1-b109-ac3891d156b2\"\n    }\n}",
+        "title": "更新资源组预设资源"
+      }
+    ],
+    "ModifyBillingResourceGroupQuota": [
+      {
+        "document": "修改资源组配额",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupQuota\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"de0acd22-8c6a-4003-baab-1cb27136abaa\"\n    }\n}",
+        "title": "修改资源组配额"
+      }
+    ],
+    "ModifyBillingResourceGroupScheduleStrategy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupScheduleStrategy\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-hmlzwlkm\",\n    \"TiProjectId\": \"-1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"rsg-hmlzwlkm\",\n        \"RequestId\": \"76ffdcc3-18de-44c8-bf4e-3c00cf6eb6e8\"\n    }\n}",
+        "title": "更新资源组资源出借范围、调度策略、回收策略"
+      }
+    ],
+    "ModifyBillingResourceGroupSpaceEditEnabled": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBillingResourceGroupSpaceEditEnabled\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"-1\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"27fe7211-03fb-4e47-b360-3c892ad35cf0\"\n    }\n}",
+        "title": "修改资源组空间内编辑开关"
+      }
+    ],
     "ModifyEvaluationModelInfo": [
       {
         "document": "",
@@ -1289,7 +1441,7 @@
     "ModifyNotebook": [
       {
         "document": "修改Notebook",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyNotebook\n<公共请求参数>\n\n{\n    \"Id\": \"nb-32178932173972137\",\n    \"Name\": \"liming-notebook\",\n    \"ChargeType\": \"POSTPAID_BY_HOUR\",\n    \"ResourceConf\": {\n        \"Cpu\": 2000,\n        \"Memory\": 4096,\n        \"Gpu\": 1,\n        \"GpuType\": \"V100\",\n        \"InstanceType\": \"TI.GN10.2XLARGE40.POST\"\n    },\n    \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n    \"VpcId\": \"vpc-4kq8vlym\",\n    \"SubnetId\": \"subnet-58zkmdob\",\n    \"VolumeSourceType\": \"CFS\",\n    \"VolumeSizeInGB\": 1,\n    \"VolumeSourceCFS\": {\n        \"Id\": \"cfs-9su5kqtv\",\n        \"Path\": \"/tione\"\n    },\n    \"LogEnable\": true,\n    \"LogConfig\": {\n        \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\",\n        \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\"\n    },\n    \"RootAccess\": true,\n    \"LifecycleScriptId\": \"ls-1007228485705742720\",\n    \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n    \"AdditionalCodeRepoIds\": [\n        \"cr-1000669213287070081\"\n    ],\n    \"AutoStopping\": true,\n    \"AutomaticStopTime\": 1,\n    \"Tags\": [\n        {\n            \"TagKey\": \"test-key\",\n            \"TagValue\": \"test-value\"\n        }\n    ],\n    \"DirectInternetAccess\": true,\n    \"DataConfigs\": [\n        {\n            \"MappingPath\": \"/home/tione/notebook\",\n            \"DataSourceType\": \"CLOUD_PREMIUM\",\n            \"CBSSource\": {\n                \"VolumeSizeInGB\": 50\n            }\n        }\n    ],\n    \"ImageInfo\": {\n        \"ImageType\": \"SYSTEM\",\n        \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n        \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\"\n    },\n    \"ImageType\": \"SYSTEM\"\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyNotebook\n<公共请求参数>\n\n{\n    \"Id\": \"nb-32178932173972137\",\n    \"Name\": \"liming-notebook\",\n    \"ChargeType\": \"POSTPAID_BY_HOUR\",\n    \"ResourceConf\": {\n        \"Cpu\": 2000,\n        \"Memory\": 4096,\n        \"Gpu\": 1,\n        \"GpuType\": \"V100\",\n        \"InstanceType\": \"TI.GN10.2XLARGE40.POST\"\n    },\n    \"ResourceGroupId\": \"trsg-dwpqnjmk\",\n    \"VpcId\": \"vpc-4kq8vlym\",\n    \"SubnetId\": \"subnet-58zkmdob\",\n    \"VolumeSourceType\": \"CFS\",\n    \"VolumeSizeInGB\": 1,\n    \"VolumeSourceCFS\": {\n        \"Id\": \"cfs-9su5kqtv\",\n        \"Path\": \"/tione\"\n    },\n    \"LogEnable\": true,\n    \"LogConfig\": {\n        \"LogsetId\": \"4dd0a097-f629-4afc-9b99-888ef99a178f\",\n        \"TopicId\": \"ea8048db-8f97-4abb-9668-f3532b9b61f8\"\n    },\n    \"RootAccess\": true,\n    \"LifecycleScriptId\": \"ls-1007228485705742720\",\n    \"DefaultCodeRepoId\": \"cr-1000669213287070080\",\n    \"AdditionalCodeRepoIds\": [\n        \"cr-1000669213287070081\"\n    ],\n    \"AutoStopping\": true,\n    \"AutomaticStopTime\": 1,\n    \"Tags\": [\n        {\n            \"TagKey\": \"test-key\",\n            \"TagValue\": \"test-value\"\n        }\n    ],\n    \"DirectInternetAccess\": true,\n    \"DataConfigs\": [\n        {\n            \"MappingPath\": \"/home/tione/notebook\",\n            \"DataSourceType\": \"CLOUD_PREMIUM\",\n            \"CBSSource\": {\n                \"VolumeSizeInGB\": 50\n            }\n        }\n    ],\n    \"ImageInfo\": {\n        \"ImageType\": \"SYSTEM\",\n        \"ImageId\": \"35551e3c-b0e3-40dc-8e91-cc10a5613cd3\",\n        \"ImageUrl\": \"tione.tencentcloudcr.com/qcloud-ti-platform/llm-train:24.03-gpu-py310-cu124-tilearn-llm-v1.8.0\",\n        \"ImageName\": \"tilearn-llm0.9-torch2.3-py3.10-cuda12.4-gpu\"\n    },\n    \"ImageType\": \"SYSTEM\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"27103821308080d8sgdsggdsgd\"\n    }\n}",
         "title": "修改Notebook"
       }
@@ -1436,6 +1588,14 @@
         "input": "https://tione.tencentcloudapi.com/?Action=PushTrainingMetrics\n&Data.0.Timestamp=1641002400\n&Data.0.TaskId=taskid-xyz\n&Data.0.Epoch=12\n&Data.0.Step=1200\n&Data.0.TotalSteps=10000\n&Data.0.Points.0.Name=loss\n&Data.0.Points.0.Value=189.30\n&Data.0.Points.1.Name=accuracy\n&Data.0.Points.1.Value=82.01\n&Data.1.Timestamp=1641002460\n&Data.1.TaskId=taskid-xyz\n&Data.1.Epoch=13\n&Data.1.Step=1300\n&Data.1.TotalSteps=10000\n&Data.1.Points.0.Name=loss\n&Data.1.Points.0.Value=159.31\n&Data.1.Points.1.Name=accuracy\n&Data.1.Points.1.Value=89.39\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"123fa8123\"\n    }\n}",
         "title": "上报训练自定义指标"
+      }
+    ],
+    "ReleaseBillingPostpaidSWInstances": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ReleaseBillingPostpaidSWInstances\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d3fd23rd2r423\"\n    }\n}",
+        "title": "释放按量计费的纳管节点"
       }
     ],
     "StartNotebook": [

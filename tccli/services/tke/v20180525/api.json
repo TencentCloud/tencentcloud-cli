@@ -3402,6 +3402,26 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群核心安全组</p>",
+          "example": "sg-pghsaz9h",
+          "member": "string",
+          "name": "MasterUSG",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>负载均衡Id</p>",
+          "example": "lb-b8cjk3qa",
+          "member": "string",
+          "name": "ClbId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

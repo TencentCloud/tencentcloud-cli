@@ -1230,6 +1230,14 @@
         "title": "使用规则匹配删除安全组出站规则"
       }
     ],
+    "DeleteSecurityGroups": [
+      {
+        "document": "批量删除安全组",
+        "input": "POST / HTTP/1.1\nHost: vpc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteSecurityGroups\n<公共请求参数>\n\n{\n    \"SecurityGroupIds\": [\n        \"sg-7aeajlxm\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"127ca891-ce28-49c9-8e28-575a94bf40ab\"\n    }\n}",
+        "title": "批量删除安全组"
+      }
+    ],
     "DeleteServiceTemplate": [
       {
         "document": "删除协议端口模板",

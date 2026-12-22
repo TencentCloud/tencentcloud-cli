@@ -12252,6 +12252,15 @@
           "name": "MissingInstanceStrategy",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）",
+          "example": "[\"17676143448574812\"]",
+          "member": "string",
+          "name": "SelectedSonTaskIds",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -71118,6 +71127,17 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CONTINUE_RUN",
+          "member": "string",
+          "name": "TriggerMode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],

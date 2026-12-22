@@ -9057,6 +9057,24 @@
           "name": "OrderByType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按任务类型过滤</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/409/116177\">DescribeTasks</a> 返回值 <code>TaskSet</code></p>",
+          "example": "[\"CreateInstance\"]",
+          "member": "string",
+          "name": "TaskType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>",
+          "example": "[\"Success\"]",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"

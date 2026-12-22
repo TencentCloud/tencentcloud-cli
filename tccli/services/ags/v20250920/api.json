@@ -2604,6 +2604,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>镜像仓库配置</p>",
+          "example": "无",
+          "member": "ImageRegistryConfig",
+          "name": "ImageRegistryConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>",
           "example": "image",
           "member": "string",
@@ -7798,6 +7807,73 @@
           "example": "HTTP",
           "member": "string",
           "name": "Scheme",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ImageRegistryConfig": {
+      "document": "镜像仓库配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>registry 凭证资源 ID，作为唯一 credential 字段</p>",
+          "example": "agc-9t1j2ty8",
+          "member": "string",
+          "name": "CredentialId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>registry 只能通过用户 VPC 访问时传入</p>",
+          "example": "无",
+          "member": "ImageRegistryNetworkConfig",
+          "name": "NetworkConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ImageRegistryNetworkConfig": {
+      "document": "镜像仓库网络配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "vpc-kh2m2qz5",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "subnet-nmevukkm",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "sg-qfgdw5as",
+          "member": "string",
+          "name": "SecurityGroupId",
           "output_required": false,
           "required": false,
           "type": "string",

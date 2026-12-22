@@ -766,7 +766,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。",
+          "document": "<p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>",
           "example": "audio_test_0001",
           "member": "string",
           "name": "BizType",
@@ -775,7 +775,7 @@
         },
         {
           "disabled": false,
-          "document": "数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符",
+          "document": "<p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>",
           "example": "5c10e038-35ff-4114-88ab-53a0aaea5dd7",
           "member": "string",
           "name": "DataId",
@@ -784,7 +784,7 @@
         },
         {
           "disabled": false,
-          "document": "音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。",
+          "document": "<p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>",
           "example": "mp3",
           "member": "string",
           "name": "FileFormat",
@@ -793,7 +793,7 @@
         },
         {
           "disabled": false,
-          "document": "文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符",
+          "document": "<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>",
           "example": "file_name",
           "member": "string",
           "name": "Name",
@@ -802,8 +802,8 @@
         },
         {
           "disabled": false,
-          "document": "数据Base64编码，短音频同步接口仅传入可音频内容；\n支持范围：文件大小不能超过5M，时长不可超过60s；\n支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。",
-          "example": "1",
+          "document": "<p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>",
+          "example": "6Z+z6aKRQmFzZTY057yW56CB",
           "member": "string",
           "name": "FileContent",
           "required": false,
@@ -811,10 +811,19 @@
         },
         {
           "disabled": false,
-          "document": "音频资源访问链接，与FileContent参数必须二选一输入；\n支持范围及格式：同FileContent；",
-          "example": "1",
+          "document": "<p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>",
+          "example": "https://cms.xxx.xxx/audio.mp3",
           "member": "string",
           "name": "FileUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务自定的业务Tag</p>",
+          "example": "Department-A",
+          "member": "string",
+          "name": "BizTag",
           "required": false,
           "type": "string"
         }
@@ -826,8 +835,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "请求接口时传入的数据标识",
-          "example": "1",
+          "document": "<p>请求接口时传入的数据标识</p>",
+          "example": "5c10e038-35ff-4114-88ab-53a0aaea5dd7",
           "member": "string",
           "name": "DataId",
           "output_required": true,
@@ -836,18 +845,18 @@
         },
         {
           "disabled": false,
-          "document": "文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>",
+          "example": "file_name",
           "member": "string",
           "name": "Name",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。",
-          "example": "1",
+          "document": "<p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>",
+          "example": "audio_test_0001",
           "member": "string",
           "name": "BizType",
           "output_required": true,
@@ -856,107 +865,107 @@
         },
         {
           "disabled": false,
-          "document": "智能审核服务对于内容违规类型的等级，可选值：\nPass 建议通过；\nReveiw 建议复审；\nBlock 建议屏蔽；\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>",
+          "example": "Review",
           "member": "string",
           "name": "Suggestion",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "智能审核服务对于内容违规类型的判断，详见返回值列表\n如：Label：Porn（色情）；\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>",
+          "example": "Ad",
           "member": "string",
           "name": "Label",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "音频文本，备注：这里的文本最大只返回前1000个字符\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>音频文本，备注：这里的文本最大只返回前1000个字符</p>",
+          "example": "加不加微信",
           "member": "string",
           "name": "AsrText",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "音频中对话内容审核结果；\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>音频中对话内容审核结果；</p>",
           "example": "无",
           "member": "TextResult",
           "name": "TextResults",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "音频中低俗内容审核结果；\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>音频中低俗内容审核结果；</p>",
           "example": "无",
           "member": "MoanResult",
           "name": "MoanResults",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "该字段用于返回当前标签（Lable）下的二级标签。\n注意：此字段可能返回null，表示取不到有效值。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>该字段用于返回当前标签（Lable）下的二级标签。</p>",
+          "example": "Add",
           "member": "string",
           "name": "SubLabel",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>",
           "example": "无",
           "member": "AudioResultDetailLanguageResult",
           "name": "LanguageResults",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "音频中说话人识别返回结果；\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "document": "<p>音频中说话人识别返回结果；</p>",
+          "example": "无",
           "member": "AudioResultDetailSpeakerResult",
           "name": "SpeakerResults",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "识别类标签结果信息列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>识别类标签结果信息列表</p>",
           "example": "无",
           "member": "RecognitionResult",
           "name": "RecognitionResults",
           "output_required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "识别音频时长，单位为毫秒；\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>识别音频时长，单位为毫秒；</p>",
           "example": "15",
           "member": "string",
           "name": "Duration",
           "output_required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "是否命中(0:否, 1: 是)",
+          "document": "<p>是否命中(0:否, 1: 是)</p>",
           "example": "1",
           "member": "int64",
           "name": "HitFlag",
@@ -966,12 +975,22 @@
         },
         {
           "disabled": false,
-          "document": "得分",
-          "example": "0",
+          "document": "<p>得分</p>",
+          "example": "90",
           "member": "int64",
           "name": "Score",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>三级标签</p>",
+          "example": "Add friend",
+          "member": "string",
+          "name": "SubTag",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -988,7 +1007,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。",
+          "document": "<p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>",
           "example": "无",
           "member": "TaskInput",
           "name": "Tasks",
@@ -997,7 +1016,7 @@
         },
         {
           "disabled": false,
-          "document": "该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。\n备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。",
+          "document": "<p>该字段表示使用的策略的具体编号，该字段需要先在<a href=\"https://console.cloud.tencent.com/cms/clouds/manage\">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>",
           "example": "default",
           "member": "string",
           "name": "BizType",
@@ -1006,7 +1025,7 @@
         },
         {
           "disabled": false,
-          "document": "该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。",
+          "document": "<p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>",
           "example": "AUDIO",
           "member": "string",
           "name": "Type",
@@ -1015,7 +1034,7 @@
         },
         {
           "disabled": false,
-          "document": "可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。",
+          "document": "<p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href=\"https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda\">回调签名示例</a>。</p>",
           "example": "askseed",
           "member": "string",
           "name": "Seed",
@@ -1024,7 +1043,7 @@
         },
         {
           "disabled": false,
-          "document": "接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。",
+          "document": "<p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href=\"https://cloud.tencent.com/document/product/1219/104000\">回调配置说明</a>。</p>",
           "example": "https://example.com/url",
           "member": "string",
           "name": "CallbackUrl",
@@ -1033,12 +1052,21 @@
         },
         {
           "disabled": false,
-          "document": "该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户",
+          "document": "<p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>",
           "example": "无",
           "member": "User",
           "name": "User",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务自定义Tag</p>",
+          "example": "TagA",
+          "member": "string",
+          "name": "BizTag",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -1048,7 +1076,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。",
+          "document": "<p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>",
           "example": "无",
           "member": "TaskResult",
           "name": "Results",
@@ -1270,6 +1298,16 @@
           "name": "HitSnippetInfos",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务自定义Tag</p>",
+          "example": "TagA",
+          "member": "string",
+          "name": "BizTag",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -2528,7 +2566,7 @@
       "document": "User结果",
       "members": [
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户等级，默认0 未知 1 低 2 中 3 高",
           "example": "1",
           "member": "uint64",
@@ -2537,7 +2575,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "性别 默认0 未知 1 男性 2 女性",
           "example": "1",
           "member": "uint64",
@@ -2546,7 +2584,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "年龄 默认0 未知",
           "example": "16",
           "member": "uint64",
@@ -2564,7 +2602,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "手机号",
           "example": "176****2131",
           "member": "string",
@@ -2573,7 +2611,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "业务用户ID类型 \"1-微信uin 2-QQ号 3-微信群uin 4-qq群号 5-微信openid 6-QQopenid 7-其它string\"",
           "example": "1-微信uin",
           "member": "string",
@@ -2582,7 +2620,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户昵称",
           "example": "name",
           "member": "string",
@@ -2591,7 +2629,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户头像图片链接",
           "example": "https://cmstest-123.cos.ap-guangzhou.myqcloud.com/image.jpg",
           "member": "string",
@@ -2600,7 +2638,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户简介，长度不超过5000字",
           "example": "Desc_1",
           "member": "string",
@@ -2618,7 +2656,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "群聊场景群ID",
           "example": "groupid_1",
           "member": "string",
@@ -2627,7 +2665,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "群聊场景群用户数",
           "example": "1",
           "member": "int64",
@@ -2636,7 +2674,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "消息接收者ID",
           "example": "userid_1",
           "member": "string",
@@ -2645,7 +2683,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "消息生成时间，毫秒",
           "example": "2025-05-15 15:40:06",
           "member": "string",

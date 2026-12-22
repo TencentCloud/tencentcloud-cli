@@ -336,7 +336,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>cdbOn</p>",
+          "document": "<p>是否开启 CDB 资产接入，1-开启，0-关闭</p>",
           "example": "1",
           "member": "uint64",
           "name": "CdbOn",
@@ -475,6 +475,17 @@
           "output_required": false,
           "required": true,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>",
+          "example": "开通超时：自开通起超过300秒仍未开通成功",
+          "member": "string",
+          "name": "CdbOnMsg",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {

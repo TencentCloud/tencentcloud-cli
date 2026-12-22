@@ -5090,15 +5090,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务提示词</p>",
-          "example": "你好",
-          "member": "string",
-          "name": "Prompt",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>六段 cron 表达式</p>",
           "example": "0 0 9 * * *",
           "member": "string",
@@ -5126,7 +5117,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>",
+          "document": "<p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>",
+          "example": "你好",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>",
           "example": "870276404603285504",
           "member": "string",
           "name": "AnalysisSpaceId",
@@ -5186,6 +5186,51 @@
           "name": "Files",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标准时区，如 <code>Asia/Shanghai</code></p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启失败告警</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>",
+          "example": "[{\"notificationId\":\"nid-8a2f4c\",\"name\":\"我的企微群\"},{\"notificationId\":\"nid-email01\",\"name\":\"团队邮箱\",\"channelType\":\"EMAIL\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>",
+          "example": "WECOM_PUSH,GOVERNANCE",
+          "member": "string",
+          "name": "Tags",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -15399,6 +15444,28 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10",
+          "example": "20",
+          "member": "int64",
+          "name": "PageSize",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -19223,7 +19290,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "版本号",
+          "document": "<p>版本号</p>",
           "example": "1",
           "member": "string",
           "name": "Version",
@@ -19234,7 +19301,7 @@
         },
         {
           "disabled": false,
-          "document": "模型版本uri",
+          "document": "<p>模型版本uri</p>",
           "example": "Uri",
           "member": "string",
           "name": "Uri",
@@ -19245,7 +19312,7 @@
         },
         {
           "disabled": false,
-          "document": "描述信息",
+          "document": "<p>描述信息</p>",
           "example": "Comment",
           "member": "string",
           "name": "Comment",
@@ -19256,7 +19323,7 @@
         },
         {
           "disabled": false,
-          "document": "扩展参数",
+          "document": "<p>扩展参数</p>",
           "example": "无",
           "member": "KVPair",
           "name": "Properties",
@@ -19267,7 +19334,7 @@
         },
         {
           "disabled": false,
-          "document": "别名",
+          "document": "<p>别名</p>",
           "example": "[\"别名1\",\"别名2\"]",
           "member": "string",
           "name": "Aliases",
@@ -19278,7 +19345,7 @@
         },
         {
           "disabled": false,
-          "document": "审计信息",
+          "document": "<p>审计信息</p>",
           "example": "无",
           "member": "Audit",
           "name": "Audit",
@@ -19289,7 +19356,7 @@
         },
         {
           "disabled": false,
-          "document": "Catalog Name",
+          "document": "<p>数据目录名</p>",
           "example": "CatalogName",
           "member": "string",
           "name": "CatalogName",
@@ -19300,7 +19367,7 @@
         },
         {
           "disabled": false,
-          "document": "Schema Name",
+          "document": "<p>Schema名</p>",
           "example": "SchemaName",
           "member": "string",
           "name": "SchemaName",
@@ -19311,7 +19378,7 @@
         },
         {
           "disabled": false,
-          "document": "Model Name",
+          "document": "<p>模型名字</p>",
           "example": "ModelName",
           "member": "string",
           "name": "ModelName",
@@ -19322,7 +19389,7 @@
         },
         {
           "disabled": false,
-          "document": "标签列表",
+          "document": "<p>标签列表</p>",
           "example": "无",
           "member": "AssetTagVote",
           "name": "Tags",
@@ -19333,7 +19400,7 @@
         },
         {
           "disabled": false,
-          "document": "资产全局唯一ID",
+          "document": "<p>资产全局唯一ID</p>",
           "example": "tccatalog.v1.uid3742685767363361395@1300055887_ap-guangzhou_MODEL_VERSION",
           "member": "string",
           "name": "AssetGuid",
@@ -22205,6 +22272,61 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>标准时区</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败告警开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>",
+          "example": "[{\"notificationId\":\"nid-9b3e5d\",\"name\":\"新企微群\"},{\"notificationId\":\"nid-email02\",\"name\":\"值班邮箱\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务标签，英文逗号分隔；无标签时为空。</p>",
+          "example": "WECOM_PUSH,GOVERNANCE",
+          "member": "string",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -22240,6 +22362,122 @@
           "example": "https://example.com",
           "member": "string",
           "name": "CosUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ScheduledTaskPromptBlock": {
+      "document": "定时任务结构化提示词块（与 ChatDataClaw prompt[] 对齐）：文件类块的临时签名 URL 不可持久化，后端按 Name 与 Files 匹配存稳定引用、执行时现签",
+      "members": [
+        {
+          "disabled": false,
+          "document": "块类型：text / resource_link / image / resource（与对话 ChatDataClaw 一致；选表/选指标块暂不支持）",
+          "example": "text",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "文本内容（type=text 时必填非空）",
+          "example": "分析这个文件",
+          "member": "string",
+          "name": "Text",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源 URI（resource_link 块必填；为临时签名 URL，后端按 Name 与 Files 匹配转存稳定引用、执行时现签；纯外链原样存储，失效风险由调用方自担）",
+          "example": "https://example.com/report.xlsx",
+          "member": "string",
+          "name": "Uri",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源名（原始文件名；resource_link/image 块与 Files.Name 匹配的关键键）",
+          "example": "my_report",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "展示标题（可空）",
+          "example": "my_report",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "MIME 类型",
+          "example": "text/plain",
+          "member": "string",
+          "name": "MimeType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "前端 _meta 扁平结构的 JSON 字符串透传（含 base64 内嵌图片等；后端不解析、原样存储与回放）",
+          "example": "{\"size\":1024}",
+          "member": "string",
+          "name": "MetaJson",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选表块服务端字段：Catalog 来源（仅 uri=databuddy://table/... 有意义；仅供后端绑定分析空间，不透传 ACP）</p>",
+          "example": "HIVE",
+          "member": "string",
+          "name": "CatalogSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选表块服务端字段：直连数据源连接 ID（与 CatalogSource 配套；仅供后端绑定分析空间，不透传 ACP）</p>",
+          "example": "17676143448574812",
+          "member": "string",
+          "name": "ConnectionId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选指标块服务端字段：指标模型 ID（非表 uri 的 resource_link 块；仅供后端写入分析空间，不透传 ACP）</p>",
+          "example": "17676143448574813",
+          "member": "string",
+          "name": "ResourceId",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -26815,6 +27053,51 @@
           "name": "Files",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标准时区</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败告警开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p>",
+          "example": "[{\"notificationId\":\"nid-9b3e5d\",\"name\":\"新企微群\"},{\"notificationId\":\"nid-email02\",\"name\":\"值班邮箱\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>",
+          "example": "870276404603285504",
+          "member": "string",
+          "name": "AnalysisSpaceId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"

@@ -90,6 +90,14 @@
         "title": "引用已配置审核服务，创建 A2A 双向审核与输出改写"
       }
     ],
+    "CreateAIGWLLMAutoRouteRecommendation": [
+      {
+        "document": "提交推荐任务并返回任务 ID。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAIGWLLMAutoRouteRecommendation\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-a1b2c3d4\",\n    \"ModelServiceIds\": [\n        \"svc-coder\",\n        \"svc-fast\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-8c1a0b39\",\n        \"Result\": {\n            \"Success\": true,\n            \"ID\": \"task-8c1a0b39\"\n        }\n    }\n}",
+        "title": "创建 AUTO 路由推荐"
+      }
+    ],
     "CreateAIGWMAG": [
       {
         "document": "",
@@ -254,6 +262,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWCustomGuardrailPolicy\nX-TC-Version: 2023-04-18\nX-TC-Region: ap-guangzhou\n<其他公共请求参数与 TC3 签名>\n\n{\n    \"GatewayId\": \"gateway-12345678\",\n    \"PolicyId\": \"11111111-1111-4111-8111-111111111111\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Success\": true,\n            \"FailedResources\": []\n        },\n        \"RequestId\": \"77777777-7777-4777-8777-777777777777\"\n    }\n}",
         "title": "删除策略及其插件投影"
+      }
+    ],
+    "DeleteAIGWLLMCustomModel": [
+      {
+        "document": "删除指定网关实例下的自定义模型。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAIGWLLMCustomModel\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-a1b2c3d4\",\n    \"CustomModelId\": \"cm-7c2e9a10\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-8c1a0b35\"\n    }\n}",
+        "title": "删除 AI 网关自定义模型"
       }
     ],
     "DeleteAIGWMAG": [

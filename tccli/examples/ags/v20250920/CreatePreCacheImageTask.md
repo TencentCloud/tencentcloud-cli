@@ -32,7 +32,11 @@ Input:
 ```
 tccli ags CreatePreCacheImageTask --cli-unfold-argument  \
     --Image harbor.internal.example.com/team/app:1.0 \
-    --ImageRegistryType custom
+    --ImageRegistryType custom \
+    --ImageRegistryConfig.CredentialId agc-xxxxxxxx \
+    --ImageRegistryConfig.NetworkConfig.VpcId vpc-xxxxxxxx \
+    --ImageRegistryConfig.NetworkConfig.SubnetId subnet-xxxxxxxx \
+    --ImageRegistryConfig.NetworkConfig.SecurityGroupId sg-xxxxxxxx
 ```
 
 Output: 

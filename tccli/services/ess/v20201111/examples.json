@@ -2138,7 +2138,7 @@
     ],
     "DescribeSignFaceVideo": [
       {
-        "document": "1. 个人用户在H5端完成合同签署，通过视频问答模式认证。\n2. 所需白名单已经开通。\n3. 在签署完成后的24小时内获取人脸视频。",
+        "document": "1. 个人用户使用视频签完成合同签署，通过视频问答模式认证。\n2. 所需白名单已经开通。\n3. 在签署完成后的24小时内获取人脸视频。",
         "input": "POST / HTTP/1.1\nHost: ess.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSignFaceVideo\n<公共请求参数>\n\n{\n    \"Operator\": {\n        \"UserId\": \"yDRCLUUgygq2xun5UuO4zjEwg0vjoimj\"\n    },\n    \"FlowId\": \"yDwFmUUckpstqfvzUE1h3jo1f3cqjkGm\",\n    \"SignId\": \"yDCNOUUckpv3ecwcUECtq4n1jXPLxLq7\"\n}",
         "output": "{\n    \"Response\": {\n        \"IntentionQuestionResult\": {\n            \"AsrResult\": [\n                \"同意\"\n            ],\n            \"ResultCode\": [\n                \"0\"\n            ],\n            \"Video\": \"AAAAHGZ0eXBpc281AAAAAWlzb21pc281aGxzZgAAB\"\n        },\n        \"RequestId\": \"s1709628366717791449\",\n        \"VideoData\": {\n            \"LiveNessVideo\": \"AAAAHGZ0eXBpc281AAAAAWlzb21pc281aGxzZgAAB\"\n        }\n    }\n}",
         "title": "查询签署认证人脸视频结果"
@@ -2368,6 +2368,14 @@
         "title": "示例-普通企业更新角色（带权限树参数）"
       }
     ],
+    "ModifyOrganizationBusinessInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ess.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyOrganizationBusinessInfo\n<公共请求参数>\n\n{\n    \"Operator\": {\n        \"UserId\": \"yDwf3UUckp****ypUEfH3DjwIpMfa0uw\"\n    },\n    \"Agent\": {},\n    \"BizLicenseResourceId\": \"yDIE2UUckp6l*******RDd2RKx8vNKTJ\",\n    \"LegalName\": \"张**\",\n    \"NewLegalMobile\": \"182********\",\n    \"SubOrganizationId\": \"yDIEbU*ck*6*u**s*******yoQ6ZAWmu\",\n    \"SubAdminUserId\": \"yDIEbUUck*6**b8**xz*****uHolrH1p\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelFlowIds\": [],\n        \"ErrorCode\": 0,\n        \"ErrorMessage\": \"\",\n        \"FlowIds\": [],\n        \"UnfinishedCount\": 0,\n        \"RequestId\": \"edd2830f-3367-4d17-91a1-fd38550e80ba\"\n    }\n}",
+        "title": "变更法人信息"
+      }
+    ],
     "ModifyPartnerAuthorization": [
       {
         "document": "",
@@ -2420,14 +2428,6 @@
         "input": "POST / HTTP/1.1\nHost: ess.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: OperateTemplate\n<公共请求参数>\n\n{\n    \"Operator\": {\n        \"UserId\": \"yDxVwUyKQWho8CUuO4zjEyQOAgwvr4Zy\"\n    },\n    \"OperateType\": \"DELETE\",\n    \"TemplateId\": \"yDwivUUckpo2g6ugUu4sxH2i15SY0OZY\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7da39d89-2b6c-4fd9-9f32-735137d5a6e9\"\n    }\n}",
         "title": "删除模板"
-      }
-    ],
-    "RenewAutoSignLicense": [
-      {
-        "document": "给医疗个人自动签许可续期，续期成功返回追加一年后的有效期。",
-        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RenewAutoSignLicense\n<公共请求参数>\n\n{\n    \"Operator\": {\n        \"ClientIp\": \"1.2.3.4\",\n        \"UserId\": \"yDRCLUUgygq2xu********Ewg0vjoimj\"\n    },\n    \"UserInfo\": {\n        \"Name\": \"典子谦\",\n        \"IdCardType\": \"ID_CARD\",\n        \"IdCardNumber\": \"620000198802020000\"\n    },\n    \"SceneKey\": \"E_PRESCRIPTION_AUTO_SIGN\"\n}",
-        "output": "{\n    \"Response\": {\n        \"LicenseTo\": 1715948179,\n        \"RequestId\": \"5beb5fxxxxx-a97c85196a3e\"\n    }\n}",
-        "title": "续期医疗个人自动签许可"
       }
     ],
     "StartFlow": [

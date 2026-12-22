@@ -21,6 +21,41 @@
       "output": "CreateBaselineResponse",
       "status": "online"
     },
+    "CreateBillingInstanceSemiCheckTask": {
+      "document": "创建纳管预检查任务",
+      "input": "CreateBillingInstanceSemiCheckTaskRequest",
+      "name": "创建纳管预检查任务",
+      "output": "CreateBillingInstanceSemiCheckTaskResponse",
+      "status": "online"
+    },
+    "CreateBillingPostpaidSWInstances": {
+      "document": "创建按量计费的资源组纳管节点",
+      "input": "CreateBillingPostpaidSWInstancesRequest",
+      "name": "创建按量计费资源组纳管节点",
+      "output": "CreateBillingPostpaidSWInstancesResponse",
+      "status": "online"
+    },
+    "CreateBillingResourceGroup": {
+      "document": "创建资源组",
+      "input": "CreateBillingResourceGroupRequest",
+      "name": "创建资源组",
+      "output": "CreateBillingResourceGroupResponse",
+      "status": "online"
+    },
+    "CreateBillingResourceInstance": {
+      "document": "真实下单购买节点请至控制台！\n此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；\n支持场景(资源组添加节点);",
+      "input": "CreateBillingResourceInstanceRequest",
+      "name": "添加资源组节点",
+      "output": "CreateBillingResourceInstanceResponse",
+      "status": "online"
+    },
+    "CreateBillingResourceInstanceHealthCheckTask": {
+      "document": "创建资源组节点健康检测任务",
+      "input": "CreateBillingResourceInstanceHealthCheckTaskRequest",
+      "name": "创建资源组节点健康检测任务",
+      "output": "CreateBillingResourceInstanceHealthCheckTaskResponse",
+      "status": "online"
+    },
     "CreateDataSource": {
       "document": "创建数据源",
       "input": "CreateDataSourceRequest",
@@ -378,6 +413,13 @@
       "output": "DescribeAnnotatedTaskListResponse",
       "status": "online"
     },
+    "DescribeAvailableSWInstances": {
+      "document": "获取可纳管实例",
+      "input": "DescribeAvailableSWInstancesRequest",
+      "name": "获取可纳管实例",
+      "output": "DescribeAvailableSWInstancesResponse",
+      "status": "online"
+    },
     "DescribeBaselineComparisonData": {
       "document": "按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果",
       "input": "DescribeBaselineComparisonDataRequest",
@@ -399,6 +441,13 @@
       "output": "DescribeBaselineListResponse",
       "status": "online"
     },
+    "DescribeBillingPermissionResourceGroups": {
+      "document": "获取有权限的资源组",
+      "input": "DescribeBillingPermissionResourceGroupsRequest",
+      "name": "获取有权限的资源组",
+      "output": "DescribeBillingPermissionResourceGroupsResponse",
+      "status": "online"
+    },
     "DescribeBillingResourceGroup": {
       "document": "查询资源组节点列表",
       "input": "DescribeBillingResourceGroupRequest",
@@ -413,6 +462,13 @@
       "output": "DescribeBillingResourceGroupAttachedWorkspacesResponse",
       "status": "online"
     },
+    "DescribeBillingResourceGroupRunningJobs": {
+      "document": "查询资源组运行中的任务",
+      "input": "DescribeBillingResourceGroupRunningJobsRequest",
+      "name": "查询资源组运行中的任务",
+      "output": "DescribeBillingResourceGroupRunningJobsResponse",
+      "status": "online"
+    },
     "DescribeBillingResourceGroups": {
       "document": "查询资源组列表",
       "input": "DescribeBillingResourceGroupsRequest",
@@ -425,6 +481,13 @@
       "input": "DescribeBillingResourceInstanceRunningJobsRequest",
       "name": "查询资源组节点运行中的任务",
       "output": "DescribeBillingResourceInstanceRunningJobsResponse",
+      "status": "online"
+    },
+    "DescribeBillingResourceInstanceStatusStatistic": {
+      "document": "查询资源组节点状态统计",
+      "input": "DescribeBillingResourceInstanceStatusStatisticRequest",
+      "name": "查询资源组节点状态统计",
+      "output": "DescribeBillingResourceInstanceStatusStatisticResponse",
       "status": "online"
     },
     "DescribeBillingSpecs": {
@@ -446,6 +509,13 @@
       "input": "DescribeBuildInImagesRequest",
       "name": "获取内置镜像列表",
       "output": "DescribeBuildInImagesResponse",
+      "status": "online"
+    },
+    "DescribeCVMSemiPrecheck": {
+      "document": "在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求",
+      "input": "DescribeCVMSemiPrecheckRequest",
+      "name": "检查纳管可选节点的配置是否符合纳管要求",
+      "output": "DescribeCVMSemiPrecheckResponse",
       "status": "online"
     },
     "DescribeComparisonResults": {
@@ -1078,6 +1148,69 @@
       "output": "ModifyBaselineResponse",
       "status": "online"
     },
+    "ModifyBillingResourceGroup": {
+      "document": "更新资源组名称以及标签绑定",
+      "input": "ModifyBillingResourceGroupRequest",
+      "name": "更新资源组",
+      "output": "ModifyBillingResourceGroupResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupAttachedWorkspaces": {
+      "document": "修改资源组关联的工作空间列表",
+      "input": "ModifyBillingResourceGroupAttachedWorkspacesRequest",
+      "name": "修改资源组中关联的工作空间列表",
+      "output": "ModifyBillingResourceGroupAttachedWorkspacesResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupContainerNetwork": {
+      "document": "更新第三方资源组独立容器网络配置",
+      "input": "ModifyBillingResourceGroupContainerNetworkRequest",
+      "name": "更新第三方资源组独立容器网络配置",
+      "output": "ModifyBillingResourceGroupContainerNetworkResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupEnableModels": {
+      "document": "更新资源组可用模块",
+      "input": "ModifyBillingResourceGroupEnableModelsRequest",
+      "name": "更新资源组可用模块",
+      "output": "ModifyBillingResourceGroupEnableModelsResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupHotBackup": {
+      "document": "更新是否热备资源组",
+      "input": "ModifyBillingResourceGroupHotBackupRequest",
+      "name": "修改是否热备资源组",
+      "output": "ModifyBillingResourceGroupHotBackupResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupPresetResource": {
+      "document": "更新资源组预设资源",
+      "input": "ModifyBillingResourceGroupPresetResourceRequest",
+      "name": "更新资源组预设资源",
+      "output": "ModifyBillingResourceGroupPresetResourceResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupQuota": {
+      "document": "修改资源组配额",
+      "input": "ModifyBillingResourceGroupQuotaRequest",
+      "name": "修改资源组配额",
+      "output": "ModifyBillingResourceGroupQuotaResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupScheduleStrategy": {
+      "document": "更新资源组资源出借范围、调度策略、回收策略",
+      "input": "ModifyBillingResourceGroupScheduleStrategyRequest",
+      "name": "更新资源组资源出借范围、调度策略、回收策略",
+      "output": "ModifyBillingResourceGroupScheduleStrategyResponse",
+      "status": "online"
+    },
+    "ModifyBillingResourceGroupSpaceEditEnabled": {
+      "document": "修改资源组空间内编辑开关",
+      "input": "ModifyBillingResourceGroupSpaceEditEnabledRequest",
+      "name": "修改资源组空间内编辑",
+      "output": "ModifyBillingResourceGroupSpaceEditEnabledResponse",
+      "status": "online"
+    },
     "ModifyEvaluationModelInfo": {
       "document": "编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个",
       "input": "ModifyEvaluationModelInfoRequest",
@@ -1251,6 +1384,13 @@
       "input": "PushTrainingMetricsRequest",
       "name": "上报训练自定义指标",
       "output": "PushTrainingMetricsResponse",
+      "status": "online"
+    },
+    "ReleaseBillingPostpaidSWInstances": {
+      "document": "释放按量计费的纳管节点",
+      "input": "ReleaseBillingPostpaidSWInstancesRequest",
+      "name": "释放按量计费的纳管节点",
+      "output": "ReleaseBillingPostpaidSWInstancesResponse",
       "status": "online"
     },
     "StartNotebook": {
@@ -2563,6 +2703,34 @@
           "required": true,
           "type": "int",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "CBSDisk": {
+      "document": "CBS 盘信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>CBS 大小</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "VolumeSizeInGB",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CBS 类型</p>",
+          "example": "CLOUD_PREMIUM",
+          "member": "string",
+          "name": "DiskType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -4920,6 +5088,128 @@
       ],
       "usage": "both"
     },
+    "ContainerCidrConfig": {
+      "document": "第三方资源组的一条容器网段配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "南京-33",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器网段列表，1-10 个，IPv4 私有地址段标准 CIDR，掩码 /16-/28</p>",
+          "example": "[ \"10.232.101.0/24\" ]",
+          "member": "string",
+          "name": "ContainerCidrList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>排除 IP 列表，最多 50 条，单个 IP 或 CIDR，需落在本条容器网段内</p>",
+          "example": "[ \"10.233.10.252\", \"10.233.10.253\", \"10.233.10.254\" ]",
+          "member": "string",
+          "name": "ExcludeIpList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>适用节点范围：ALL（全部节点，含后续新增）/ SPECIFIED（指定节点 IP 范围）</p>",
+          "example": "SPECIFIED",
+          "member": "string",
+          "name": "NodeScope",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>适用节点 IP 范围，单个 IP 或 CIDR；NodeScope=SPECIFIED 时必填</p>",
+          "example": "[ \"10.232.33.0/24\" ]",
+          "member": "string",
+          "name": "NodeIpRangeList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ContainerNetworkConfig": {
+      "document": "独立容器网络配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启独立容器网络</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器网段，IPv4 私有地址段标准 CIDR；开启时必填</p>",
+          "example": "10.10.20.0/24",
+          "member": "string",
+          "name": "ContainerCidr",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RDMA 网段，IPv4 私有地址段标准 CIDR</p>",
+          "example": "172.16.1.0/24",
+          "member": "string",
+          "name": "RdmaCidr",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RDMA 网卡（RDMA 设备名，如 mlx5_0）</p>",
+          "example": "[\"mlx5_0\"]",
+          "member": "string",
+          "name": "RdmaDeviceList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>新字段：容器网段配置列表，最多 10 条；非空时以此为准，ContainerCidr 仅为兼容旧调用方保留</p>",
+          "example": "无",
+          "member": "ContainerCidrConfig",
+          "name": "ContainerCidrConfigList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ContainerStatus": {
       "document": "容器状态",
       "members": [
@@ -5113,6 +5403,197 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingInstanceSemiCheckTaskRequest": {
+      "document": "CreateBillingInstanceSemiCheckTask请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingInstanceSemiCheckTaskResponse": {
+      "document": "CreateBillingInstanceSemiCheckTask返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingPostpaidSWInstancesRequest": {
+      "document": "CreateBillingPostpaidSWInstances请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingPostpaidSWInstancesResponse": {
+      "document": "CreateBillingPostpaidSWInstances返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceGroupRequest": {
+      "document": "CreateBillingResourceGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组名称<br>注意：此字段仅支持英文、数字、下划线 _、短横 -，只能以英文、数字开头，长度为60个字<br>注意：此字段相同地域相同资源组类型下不可同名。</p>",
+          "example": "mingcheng12",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源组类型;<br>枚举值:<br>空: 通用, TRAIN: 训练, INFERENCE: 推理</p>",
+          "example": "SW",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源组标签列表<br>注意：此字段从腾讯云标签服务获取。</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "TagSet",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceGroupResponse": {
+      "document": "CreateBillingResourceGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id;</p>",
+          "example": "ersg-8jpj27jc",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceInstanceHealthCheckTaskRequest": {
+      "document": "CreateBillingResourceInstanceHealthCheckTask请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceInstanceHealthCheckTaskResponse": {
+      "document": "CreateBillingResourceInstanceHealthCheckTask返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceInstanceRequest": {
+      "document": "CreateBillingResourceInstance请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源组节点id",
+          "example": "ersg-8jpj27jc",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBillingResourceInstanceResponse": {
+      "document": "CreateBillingResourceInstance返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "校验结果 true: 有权限 false 无权限\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "false",
+          "member": "bool",
+          "name": "CheckResult",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": true
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -6705,12 +7186,57 @@
         },
         {
           "disabled": false,
+          "document": "<p>自定义环境变量</p>",
+          "example": "无",
+          "member": "EnvVar",
+          "name": "Envs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>暴露开发机服务端口信息</p>",
+          "example": "无",
+          "member": "ExposePortConfig",
+          "name": "ExposePortConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>系统盘信息</p>",
+          "example": "无",
+          "member": "SystemDiskConfig",
+          "name": "SystemDiskConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>描述</p>",
           "example": "开发机描述信息",
           "member": "string",
           "name": "Description",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Isaac Sim GUI 配置</p>",
+          "example": "无",
+          "member": "IsaacSimConfig",
+          "name": "IsaacSimConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开发机 worker 配置</p>",
+          "example": "无",
+          "member": "WorkerConfig",
+          "name": "WorkerConfig",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -8259,6 +8785,28 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>预加载文件</p>",
+          "example": "无",
+          "member": "PreloadFileSource",
+          "name": "PreloadFileSource",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>goosefsx client id</p>",
+          "example": "x-c60-xxx",
+          "member": "string",
+          "name": "GooseFSxClientClusterId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         },
         {
           "disabled": false,
@@ -10603,6 +11151,33 @@
       ],
       "type": "object"
     },
+    "DescribeAvailableSWInstancesRequest": {
+      "document": "DescribeAvailableSWInstances请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAvailableSWInstancesResponse": {
+      "document": "DescribeAvailableSWInstances返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeBaselineComparisonDataRequest": {
       "document": "DescribeBaselineComparisonData请求参数结构体",
       "members": [
@@ -10839,6 +11414,33 @@
       ],
       "type": "object"
     },
+    "DescribeBillingPermissionResourceGroupsRequest": {
+      "document": "DescribeBillingPermissionResourceGroups请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "1959084930629697536",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBillingPermissionResourceGroupsResponse": {
+      "document": "DescribeBillingPermissionResourceGroups返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeBillingResourceGroupAttachedWorkspacesRequest": {
       "document": "DescribeBillingResourceGroupAttachedWorkspaces请求参数结构体",
       "members": [
@@ -10975,6 +11577,43 @@
           "name": "ResourceGroupSWType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBillingResourceGroupRunningJobsRequest": {
+      "document": "DescribeBillingResourceGroupRunningJobs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBillingResourceGroupRunningJobsResponse": {
+      "document": "DescribeBillingResourceGroupRunningJobs返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组中调度的任务信息</p>",
+          "example": "无",
+          "member": "ResourceGroupJobInfo",
+          "name": "ResourceGroupJobInfos",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -11142,6 +11781,62 @@
       ],
       "type": "object"
     },
+    "DescribeBillingResourceInstanceStatusStatisticRequest": {
+      "document": "DescribeBillingResourceInstanceStatusStatistic请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源组id",
+          "example": "ersg-8jpj27jc",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeBillingResourceInstanceStatusStatisticResponse": {
+      "document": "DescribeBillingResourceInstanceStatusStatistic返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源组名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "test-ab81fd43",
+          "member": "string",
+          "name": "ResourceGroupName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "资源组节点状态信息统计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "InstanceStatusStatistic",
+          "name": "InstanceStatusSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeBillingSpecsPriceRequest": {
       "document": "DescribeBillingSpecsPrice请求参数结构体",
       "members": [
@@ -11280,6 +11975,33 @@
           "type": "list",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCVMSemiPrecheckRequest": {
+      "document": "DescribeCVMSemiPrecheck请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCVMSemiPrecheckResponse": {
+      "document": "DescribeCVMSemiPrecheck返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -21132,7 +21854,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否开启暴露容器服务端口\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>是否开启暴露容器服务端口</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "false",
           "member": "bool",
           "name": "Enable",
@@ -21143,7 +21865,7 @@
         },
         {
           "disabled": false,
-          "document": "vpc id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>vpc id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "vpc-xxxxxxxx",
           "member": "string",
           "name": "VpcId",
@@ -21154,7 +21876,7 @@
         },
         {
           "disabled": false,
-          "document": "clb id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>clb id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "lb-xxx",
           "member": "string",
           "name": "ClbId",
@@ -21165,13 +21887,24 @@
         },
         {
           "disabled": false,
-          "document": "clb domain\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>clb domain</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "lb-xxx",
           "member": "string",
           "name": "ClbHost",
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>单条暴露端口信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PortElement",
+          "name": "PortElements",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": true
         }
       ],
@@ -21826,6 +22559,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "t-test",
+          "member": "string",
+          "name": "ImageId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -22346,6 +23090,32 @@
       ],
       "usage": "out"
     },
+    "InstanceStatusStatistic": {
+      "document": "资源组节点状态统计",
+      "members": [
+        {
+          "disabled": false,
+          "document": "节点状态\n注意：枚举值\nRUNNING (运行中)\nDEPLOYING （部署中）\nDEPLOY_FAILED （部署失败）\nRELEASED （已经释放）\nEXCEPTION （异常）\nRELEASING （释放中）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "RUNNING",
+          "member": "string",
+          "name": "InstanceStatus",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "此状态节点总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "uint64",
+          "name": "Count",
+          "required": true,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "IntranetCallInfo": {
       "document": "内网调用信息",
       "members": [
@@ -22403,6 +23173,34 @@
           "required": false,
           "type": "list",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "IsaacSimConfig": {
+      "document": "具身智能 Isaac Sim GUI 配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否启用</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问方式：BROWSER（浏览器访问）/ STREAMING（串流访问）</p>",
+          "example": "BROWSER",
+          "member": "string",
+          "name": "AccessType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -24721,6 +25519,361 @@
           "type": "string",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupAttachedWorkspacesRequest": {
+      "document": "ModifyBillingResourceGroupAttachedWorkspaces请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupAttachedWorkspacesResponse": {
+      "document": "ModifyBillingResourceGroupAttachedWorkspaces返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupContainerNetworkRequest": {
+      "document": "ModifyBillingResourceGroupContainerNetwork请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "rsg-t6sfv45m",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>独立容器网络配置</p>",
+          "example": "无",
+          "member": "ContainerNetworkConfig",
+          "name": "ContainerNetworkConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupContainerNetworkResponse": {
+      "document": "ModifyBillingResourceGroupContainerNetwork返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "rsg-t6sfv45m",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupEnableModelsRequest": {
+      "document": "ModifyBillingResourceGroupEnableModels请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupEnableModelsResponse": {
+      "document": "ModifyBillingResourceGroupEnableModels返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupHotBackupRequest": {
+      "document": "ModifyBillingResourceGroupHotBackup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源组id",
+          "example": "rsg-h7kgww7f",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupHotBackupResponse": {
+      "document": "ModifyBillingResourceGroupHotBackup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "资源组id",
+          "example": "rsg-h7kgww7f",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupPresetResourceRequest": {
+      "document": "ModifyBillingResourceGroupPresetResource请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupPresetResourceResponse": {
+      "document": "ModifyBillingResourceGroupPresetResource返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupQuotaRequest": {
+      "document": "ModifyBillingResourceGroupQuota请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupQuotaResponse": {
+      "document": "ModifyBillingResourceGroupQuota返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupRequest": {
+      "document": "ModifyBillingResourceGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "ems-8jpj27jc",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源组名称<br>注意：此字段仅支持英文、数字、下划线 _、短横 -，只能以英文、数字开头，长度为60个字<br>注意：此字段相同地域相同资源组类型下不可同名。</p>",
+          "example": "ab23d",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源组类型;<br>枚举值:<br>空: 通用, TRAIN: 训练, INFERENCE: 推理</p>",
+          "example": "SW",
+          "member": "string",
+          "name": "Type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源组标签列表</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "TagSet",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupResponse": {
+      "document": "ModifyBillingResourceGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "ersg-8jpj27jc",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupScheduleStrategyRequest": {
+      "document": "ModifyBillingResourceGroupScheduleStrategy请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "rsg-hmlzwlkm",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupScheduleStrategyResponse": {
+      "document": "ModifyBillingResourceGroupScheduleStrategy返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源组id</p>",
+          "example": "rsg-hmlzwlkm",
+          "member": "string",
+          "name": "ResourceGroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupSpaceEditEnabledRequest": {
+      "document": "ModifyBillingResourceGroupSpaceEditEnabled请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "-1",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyBillingResourceGroupSpaceEditEnabledResponse": {
+      "document": "ModifyBillingResourceGroupSpaceEditEnabled返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -30198,6 +31351,78 @@
       ],
       "usage": "both"
     },
+    "PortElement": {
+      "document": "CLB 暴露端口信息，单个条目",
+      "members": [
+        {
+          "disabled": false,
+          "document": "任意符合条件字符串\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ssh",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "容器服务监听端口号\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "80",
+          "member": "int64",
+          "name": "ServiceListenPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "CLB监听暴露端口号\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "8080",
+          "member": "int64",
+          "name": "PublicVisitPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "端口绑定状态",
+          "example": "success",
+          "member": "string",
+          "name": "BindStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "协议",
+          "example": "TCP",
+          "member": "string",
+          "name": "Protocol",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否取消绑定 Clb",
+          "example": "false",
+          "member": "bool",
+          "name": "UnbindClb",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "PostProcessDetail": {
       "document": "评测后处理步骤详情",
       "members": [
@@ -30246,6 +31471,34 @@
           "example": "错误详情",
           "member": "string",
           "name": "Error",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PreloadFileSource": {
+      "document": "预加载文件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件缓存 id</p>",
+          "example": "id-demo",
+          "member": "string",
+          "name": "FileId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预加载文件类型</p>",
+          "example": "type-demo",
+          "member": "string",
+          "name": "PreloadFileType",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -31147,6 +32400,33 @@
       ],
       "usage": "both"
     },
+    "ReleaseBillingPostpaidSWInstancesRequest": {
+      "document": "ReleaseBillingPostpaidSWInstances请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>",
+          "example": "0",
+          "member": "string",
+          "name": "TiProjectId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ReleaseBillingPostpaidSWInstancesResponse": {
+      "document": "ReleaseBillingPostpaidSWInstances返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "RepairTaskInfo": {
       "document": "cvm维修任务信息",
       "members": [
@@ -31241,7 +32521,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "cpu 处理器资源, 单位为1/1000核 (for预付费)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>cpu 处理器资源, 单位为1/1000核 (for预付费)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "Cpu",
@@ -31252,7 +32532,7 @@
         },
         {
           "disabled": false,
-          "document": "memory 内存资源, 单位为1M (for预付费)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>memory 内存资源, 单位为1M (for预付费)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "Memory",
@@ -31263,7 +32543,7 @@
         },
         {
           "disabled": false,
-          "document": "gpu Gpu卡资源，单位为1/100卡，例如GpuType=T4时，1 Gpu = 1/100 T4卡 (for预付费)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>gpu Gpu卡资源，单位为1/100卡，例如GpuType=T4时，1 Gpu = 1/100 T4卡 (for预付费)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "uint64",
           "name": "Gpu",
@@ -31274,7 +32554,7 @@
         },
         {
           "disabled": false,
-          "document": "GpuType 卡类型，参考资源组上对应的卡类型。eg: H800,A800,A100,T4,P4,V100等 (for预付费)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>GpuType 卡类型，参考资源组上对应的卡类型。eg: H800,A800,A100,T4,P4,V100等 (for预付费)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "P40",
           "member": "string",
           "name": "GpuType",
@@ -31285,7 +32565,7 @@
         },
         {
           "disabled": false,
-          "document": "计算规格 (for后付费)，可选值如下：\nTI.S.LARGE.POST: 4C8G \nTI.S.2XLARGE16.POST:  8C16G \nTI.S.2XLARGE32.POST:  8C32G \nTI.S.4XLARGE32.POST:  16C32G\nTI.S.4XLARGE64.POST:  16C64G\nTI.S.6XLARGE48.POST:  24C48G\nTI.S.6XLARGE96.POST:  24C96G\nTI.S.8XLARGE64.POST:  32C64G\nTI.S.8XLARGE128.POST : 32C128G\nTI.GN10.2XLARGE40.POST: 8C40G V100*1 \nTI.GN10.5XLARGE80.POST:  18C80G V100*2 \nTI.GN10.10XLARGE160.POST :  32C160G V100*4\nTI.GN10.20XLARGE320.POST :  72C320G V100*8\nTI.GN7.8XLARGE128.POST: 32C128G T4*1 \nTI.GN7.10XLARGE160.POST: 40C160G T4*2 \nTI.GN7.20XLARGE320.POST: 80C320G T4*4\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>计算规格 (for后付费)，可选值如下：<br>TI.S.LARGE.POST: 4C8G<br>TI.S.2XLARGE16.POST:  8C16G<br>TI.S.2XLARGE32.POST:  8C32G<br>TI.S.4XLARGE32.POST:  16C32G<br>TI.S.4XLARGE64.POST:  16C64G<br>TI.S.6XLARGE48.POST:  24C48G<br>TI.S.6XLARGE96.POST:  24C96G<br>TI.S.8XLARGE64.POST:  32C64G<br>TI.S.8XLARGE128.POST : 32C128G<br>TI.GN10.2XLARGE40.POST: 8C40G V100<em>1<br>TI.GN10.5XLARGE80.POST:  18C80G V100</em>2<br>TI.GN10.10XLARGE160.POST :  32C160G V100<em>4<br>TI.GN10.20XLARGE320.POST :  72C320G V100</em>8<br>TI.GN7.8XLARGE128.POST: 32C128G T4<em>1<br>TI.GN7.10XLARGE160.POST: 40C160G T4</em>2<br>TI.GN7.20XLARGE320.POST: 80C320G T4*4</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "TI.S.LARGE.POST",
           "member": "string",
           "name": "InstanceType",
@@ -31293,6 +32573,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>规格模版id</p>",
+          "example": "tpl-xxxxx",
+          "member": "string",
+          "name": "SpecTemplateId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -31555,6 +32846,172 @@
           "name": "ResourceGroupName",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ResourceGroupJobInfo": {
+      "document": "资源组运行/排队中的任务信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务类型</p>",
+          "example": "Notebook",
+          "member": "string",
+          "name": "TaskType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务 ID</p>",
+          "example": "nb-9272644417054787",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务名称</p>",
+          "example": "算法调试",
+          "member": "string",
+          "name": "TaskName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务运行实例ID</p>",
+          "example": "nb-9272644417054787-ckw4sd61dcsg",
+          "member": "string",
+          "name": "TaskInstanceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>占用资源的时长，单位秒</p>",
+          "example": "3206",
+          "member": "int64",
+          "name": "RunningSeconds",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源配置信息</p>",
+          "example": "无",
+          "member": "TaskResourceInfo",
+          "name": "TaskResourceInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>排队序号</p>",
+          "example": "12",
+          "member": "uint64",
+          "name": "WaitingQueueIndex",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务开始排队时间</p>",
+          "example": "2026-02-12 08:44:32",
+          "member": "string",
+          "name": "StartScheduleTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>排队时长</p>",
+          "example": "351",
+          "member": "int64",
+          "name": "PendingSeconds",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户UIN</p>",
+          "example": "100012140916",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子账号UIN</p>",
+          "example": "100041219469",
+          "member": "string",
+          "name": "SubUin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子账号名称</p>",
+          "example": "user_a",
+          "member": "string",
+          "name": "SubUinName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签信息</p>",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间信息</p>",
+          "example": "无",
+          "member": "WorkspaceBriefInfo",
+          "name": "WorkspaceBriefInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>源头任务ID</p>",
+          "example": "nb-9272644417054787",
+          "member": "string",
+          "name": "OriginalTaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务运行优先级 0-9（0 为最高），默认值为5</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "Priority",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -32167,6 +33624,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>SSH凭证列表</p>",
+          "example": "[\"1890\"]",
+          "member": "string",
+          "name": "UserCredentialIdList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
         },
         {
           "disabled": false,
@@ -36031,6 +37499,34 @@
       ],
       "usage": "both"
     },
+    "SystemDiskConfig": {
+      "document": "系统盘配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>系统盘类型：1-云硬盘，0-临时存储</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "uint64",
+          "name": "SystemDiskType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>云硬盘信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CBSDisk",
+          "name": "CBSDisk",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "TCPSocketAction": {
       "document": "tcp socket 健康探针检查行为",
       "members": [
@@ -36117,8 +37613,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "标签键",
-          "example": "test",
+          "document": "<p>标签键</p>",
+          "example": "KeyA",
           "member": "string",
           "name": "TagKey",
           "output_required": true,
@@ -36128,13 +37624,85 @@
         },
         {
           "disabled": false,
-          "document": "多个标签值",
-          "example": "{\"test\",\"test\"}",
+          "document": "<p>多个标签值</p>",
+          "example": "[\"value-A\",\"value-B\"]",
           "member": "string",
           "name": "TagValues",
           "output_required": true,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "TaskResourceInfo": {
+      "document": "任务占用的资源信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>单节点 CPU 资源，单位：1/1000 核</p>",
+          "example": "7000",
+          "member": "int64",
+          "name": "CpuNum",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单节点内存资源，单位：1 MB</p>",
+          "example": "51200",
+          "member": "int64",
+          "name": "Memory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单节点 GPU 数量，单位：1/100 卡</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "GpuNum",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点 GPU 类型</p>",
+          "example": "T4",
+          "member": "string",
+          "name": "GpuType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点数量</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "InstanceCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启 RDMA</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableRDMA",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -37922,6 +39490,23 @@
       ],
       "usage": "both"
     },
+    "WorkerConfig": {
+      "document": "开发机 worker 参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>开启</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enable",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "WorkloadStatus": {
       "document": "工作负载的状态",
       "members": [
@@ -38102,6 +39687,34 @@
         }
       ],
       "usage": "out"
+    },
+    "WorkspaceBriefInfo": {
+      "document": "工作空间简要信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "1889389309354573824",
+          "member": "string",
+          "name": "TiProjectId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间名</p>",
+          "example": "test_04",
+          "member": "string",
+          "name": "TiProjectName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "WorkspaceTaskInfo": {
       "document": "工作空间任务信息",

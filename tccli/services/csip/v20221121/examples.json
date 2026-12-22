@@ -1576,11 +1576,27 @@
         "title": "查看用户客户端运行模式配置"
       }
     ],
+    "DescribeAgentRunModePolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentRunModePolicy\n<公共请求参数>\n\n{\n    \"AdvanceLimit\": 1,\n    \"BasicLimit\": 1,\n    \"CustomLimit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"AdvanceMachines\": [\n            {\n                \"Quuid\": \"b59c0a2b-6a3f-5e22-b7ef-1b38b9680580\",\n                \"InstanceId\": \"ins-ph00005605\",\n                \"InstanceName\": \"perfhost-20261017-005605\",\n                \"PrivateIp\": \"10.0.21.229\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"AdvanceTotalCount\": 312298,\n        \"BasicMachines\": [\n            {\n                \"Quuid\": \"b55d8b65-cf49-4233-962d-63fbc6deb1ed\",\n                \"InstanceId\": \"ins-rz2cu91e\",\n                \"InstanceName\": \"VM-16-8-tencentos\",\n                \"PrivateIp\": \"172.16.16.8\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"BasicTotalCount\": 34702,\n        \"CustomMachines\": [\n            {\n                \"Quuid\": \"00423f45-db7b-5083-9a08-600bf92d8dd8\",\n                \"InstanceId\": \"ins-ph00348331\",\n                \"InstanceName\": \"perfhost-20261017-348331\",\n                \"PrivateIp\": \"10.5.80.171\",\n                \"PublicIp\": \"119.91.136.178\"\n            }\n        ],\n        \"CustomPolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"CustomTotalCount\": 3000,\n        \"RequestId\": \"68711953-4b14-4e6b-b5f1-4f8a3de6fd88\"\n    }\n}",
+        "title": "查询"
+      }
+    ],
     "DescribeAgentRunPolicy": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentRunPolicy\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"AdvanceModeInstanceIDs\": [\n            \"ins-0votwsua\"\n        ],\n        \"AdvancePolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"BasicPolicy\": {\n            \"Cpu\": 10,\n            \"Memory\": 0,\n            \"NetworkPps\": 30000\n        },\n        \"CustomModeInstanceIDs\": [],\n        \"CustomPolicy\": {\n            \"Cpu\": 30,\n            \"Memory\": 0,\n            \"NetworkPps\": 100000\n        },\n        \"RequestId\": \"0913b989-bf43-40e5-a36e-6cea2c4b58a8\"\n    }\n}",
+        "title": "查询"
+      }
+    ],
+    "DescribeAgentSecurityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAgentSecurityConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AssetSelectionType\": \"all\",\n        \"EnhanceLogMode\": 0,\n        \"ExcludeInstanceIDs\": [],\n        \"InstanceIDs\": [],\n        \"LogCollectSettings\": [],\n        \"MalwarePocMode\": 0,\n        \"ReportSourcePort\": 0,\n        \"TagIds\": [],\n        \"RequestId\": \"6117f149-b8d5-4910-bc70-ed72a4a3dcdb\"\n    }\n}",
         "title": "查询"
       }
     ],
@@ -1940,6 +1956,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBucketInvokeIpList\n<公共请求参数>\n\n{\n    \"RelAppId\": 17223414,\n    \"BucketName\": \"brain-17223414\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": [\n            {}\n        ],\n        \"Total\": 156,\n        \"RequestId\": \"6a625df7-dea0-4ba2-9942-97303d13d23e\"\n    }\n}",
         "title": "查看存储桶调用源ip列表"
+      }
+    ],
+    "DescribeCFGRiskClassifyTrend": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCFGRiskClassifyTrend\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"ClassifyTrendList\": [\n            {\n                \"Classify\": \"emergency\",\n                \"ClassifyName\": \"紧急风险治理\",\n                \"TrendList\": [\n                    {\n                        \"Date\": \"2026-10-12\",\n                        \"RiskCount\": 0\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"3e13241e-a961-49f8-8830-9509c05ac0f6\"\n    }\n}",
+        "title": "云资源配置检测处置分类趋势"
       }
     ],
     "DescribeCFGRiskReportStatistics": [
@@ -3984,6 +4008,14 @@
         "title": "示例1"
       }
     ],
+    "DescribeLogAnalysisAccessAutoSyncConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessAutoSyncConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"AccountScope\": \"SPECIFIED\",\n        \"Enabled\": true,\n        \"SourceAppId\": 260199972,\n        \"SyncMode\": 2,\n        \"SyncStorageLanguage\": true,\n        \"TargetAppIds\": [],\n        \"UpdateTime\": \"2026-12-22 02:15:00\",\n        \"RequestId\": \"0928b194-3b16-4457-8d05-b9fae03cc3f1\"\n    }\n}",
+        "title": "查询日志分析存储配置自动同步策略"
+      }
+    ],
     "DescribeLogAnalysisAccessConfig": [
       {
         "document": "",
@@ -3996,6 +4028,22 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
         "title": "参考数据存储配置列表"
+      }
+    ],
+    "DescribeLogAnalysisStorageLanguage": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisStorageLanguage\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-*********************6bd\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"StorageLanguageList\": [\n            {\n                \"AppId\": 260199982,\n                \"Language\": \"zh\",\n                \"Product\": \"csip_soc\"\n            }\n        ],\n        \"RequestId\": \"926771e3-7ec6-41b3-a734-061dff63312b\"\n    }\n}",
+        "title": "查询日志分析存储语言配置"
+      }
+    ],
+    "DescribeLogAnalysisStoreRegion": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisStoreRegion\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-77bf2bb9615af0c0\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AllowedChangeRegion\": true,\n        \"BackupExpireTime\": \"\",\n        \"ChangePending\": false,\n        \"NextChangeTime\": \"\",\n        \"StoreRegion\": \"ap-guangzhou\",\n        \"RequestId\": \"3c5c6db9-83c4-4f48-9f26-648d3a2381a4\"\n    }\n}",
+        "title": "查询存储地域"
       }
     ],
     "DescribeLoginTypeGlobalConf": [
@@ -4140,6 +4188,22 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNetAttackSetting\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"AutoInclude\": 0,\n        \"CWPScope\": 1,\n        \"ClusterIDs\": [],\n        \"ExcludeClusterIDs\": [\n            \"cls-051zf14m\"\n        ],\n        \"ExcludeInstanceIDs\": [\n            \"ins-o969mktq\"\n        ],\n        \"InstanceIDs\": [],\n        \"NetAttackAlarmStatus\": 1,\n        \"NetAttackEnable\": 1,\n        \"TCSSScope\": 1,\n        \"TagIDs\": [],\n        \"RequestId\": \"46d95d17-1faa-4ed6-9a0b-0a5ba81bb31c\"\n    }\n}",
         "title": "查询"
+      }
+    ],
+    "DescribeNetScanQuotaInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNetScanQuotaInfo\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"UserInfo\": {\n            \"AccountType\": 1,\n            \"AppID\": 201010007,\n            \"CostQuota\": 0,\n            \"PayType\": 1,\n            \"Providers\": [\n                \"tencent\"\n            ],\n            \"QuotaFlushTime\": \"\",\n            \"QuotaFlushType\": \"\",\n            \"QuotaSource\": 1,\n            \"ShareFromAppID\": 0,\n            \"ShareFromUser\": \"\",\n            \"TotalQuota\": 0\n        },\n        \"RequestId\": \"783c20c6-9c41-47ca-bbf4-cfe5d29509fd\"\n    }\n}",
+        "title": "获取用户网络扫描购买配额信息"
+      }
+    ],
+    "DescribeNetScanVulRiskDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNetScanVulRiskDetail\n<公共请求参数>\n\n{\n    \"RiskID\": \"137260888c34b57576a615fa48d5b1fd\",\n    \"MemberId\": [\n        \"mem-ali-ab7241b8d51ee7d9\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"VulRisk\": {\n            \"AIJudge\": \"### 漏洞分析\\n\\nNocoDB 是一个基于 Node.js 的开源数据库和API服务器。用户枚举漏洞（User Enumeration Vulnerability）是指攻击者可以通过检测系统对不同用户输入的响应差异来识别出系统中存在的用户账户。这种漏洞可能导致攻击者通过猜测或枚举法获取到有效的用户列表，从而进一步尝试密码破解、钓鱼攻击或其他恶意行为。\\n\\n### 实际危害\\n\\n1. **信息泄露**：攻击者可以获取到系统中存在的用户列表，这些信息可能会被用于进一步的攻击，如钓鱼攻击、社会工程学攻击等。\\n2. **提升攻击成功率**：知道用户列表后，攻击者可以更有针对性地进行密码破解、暴力破解等攻击，提高攻击成功率。\\n3. **降低系统安全性**：如果攻击者能够确定某个用户存在，他们可能会更加专注于针对该用户的攻击，从而增加系统的风险。\\n\\n### 修复建议\\n\\n1. **响应消息的一致性**：确保系统对所有用户输入的响应是一致的，无论用户是否存在。例如，登录失败时不应提示用户“用户名不存在”或“密码错误”，而应统一提示“用户名或密码错误”。\\n2. **限制尝试次数**：实施登录尝试次数限制，防止暴力破解攻击。\\n3. **使用验证码**：在登录尝试一定次数后，要求用户输入验证码，增加攻击者的额外工作量。\\n4. **日志记录和监控**：记录所有登录尝试，包括成功和失败的尝试，并设置监控系统以便及时发现异常行为。\\n5. **定期安全审计**：定期对系统进行安全审计，检查是否存在其他潜在的安全漏洞。\\n\\n### 结论\\n\\n用户枚举漏洞是一个严重的安全问题，它可能导致信息泄露和提升攻击者的攻击成功率。通过实施上述修复建议，可以显著降低该漏洞带来的风险，提高系统的整体安全性。\\n\",\n            \"Appid\": 477261422486494,\n            \"AssetTypeIconURL\": \"https:/*cloud-xspm-web-1258344699.c*s.ap-g*a*g*hou.myqcloud.com/*sset-icon/serverInstanceIcon**d.s*g\",\n            \"EmRiskId\": 26600,\n            \"FirstFindTime\": \"2026-11-12 19:01:04\",\n            \"Host\": \"*7**6.1*.1*\",\n            \"InstanceId\": \"i-b*16ac*a8rv0c**1*z*a\",\n            \"InstanceName\": \"iZbp16acba8rv0clh13z5aZ\",\n            \"InstanceType\": \"ecs_instance\",\n            \"LastFindTime\": \"2026-11-12 19:01:04\",\n            \"Port\": 10000,\n            \"Provider\": \"alibaba\",\n            \"RiskId\": \"137260888c34b57576a615fa48d5b1fd\",\n            \"RiskLevel\": \"middle\",\n            \"Status\": 2,\n            \"Uin\": \"**7*945*1*935*5*\",\n            \"VulDetail\": \"Request:\\n```\\r\\nPOST /api/v1/auth/password/forgot HTTP/1.1\\r\\nHost: *7.*6.*9.*9:1**65\\r\\nUser-Agent: Mozilla/5.0 (Ubuntu; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36\\r\\nConnection: close\\r\\nContent-Length: 49\\r\\nAccept: application/json, text/plain, */*\\r\\nContent-Type: application/json\\r\\nOrigin: http://*7.*6.*9.1*:1*7*5\\r\\nReferer: http://*7.*6.*9.1*:1***5/forgot-password\\r\\nx-agent: yd-em-scan\\r\\nAccept-Encoding: gzip\\r\\n\\r\\n{\\\"email\\\":\\\"3LzsbXoE06aZ8BgFG7TKWtjF6fK@OF5FC.com\\\"}```\\r\\n=========================\\r\\n\\r\\nResponse:\\r\\n```\\r\\nHTTP/1.1 200 OK\\r\\nConnection: close\\r\\nContent-Length: 48\\r\\nContent-Type: application/json\\r\\nDate: Thu, 12 Nov 2026 07:28:42 GMT\\r\\nServer: Apache/2.4.58\\r\\n\\r\\n{\\\"message\\\":\\\"Your email has not been registered\\\"}\\r```\",\n            \"VulName\": \"NocoDB - User Enumeration\",\n            \"VulUrl\": \"http*//4*****19.19:1**65\"\n        },\n        \"RequestId\": \"a1f52e86-8f8a-4ce5-a6e7-3d129a2ac28a\"\n    }\n}",
+        "title": "根据风险ID获取漏洞详情信息"
       }
     ],
     "DescribeNotifyAgentOfflineDuration": [
@@ -4404,6 +4468,14 @@
         "title": "获取风险趋势分析"
       }
     ],
+    "DescribeRiskCenterScanPlans": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskCenterScanPlans\n<公共请求参数>\n\n{\n    \"Limit\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fe36cb56-6c97-442b-bfb7-9dfd04fe361d\",\n        \"ScanPlans\": [\n            {\n                \"AssetCount\": 2,\n                \"CreateAppID\": 90000448058,\n                \"ExcludeAssetCount\": 0,\n                \"ID\": 1223,\n                \"ScanAssetType\": 2,\n                \"ScanItem\": \"vul\",\n                \"ScanModule\": 2,\n                \"ScanPlanContent\": \"0 0 0 1 */1 * *\",\n                \"ScanPlanName\": \"更新计划测试\",\n                \"ScanPlanStatus\": \"enable\",\n                \"ScanPlanTimezone\": \"Asia/Shanghai\",\n                \"TargetAppIDCount\": 1,\n                \"TaskCount\": 0\n            }\n        ],\n        \"TotalCount\": 8\n    }\n}",
+        "title": "风险中心周期扫描计划列表"
+      }
+    ],
     "DescribeRiskCenterServerRiskList": [
       {
         "document": "获取风险服务列表",
@@ -4458,6 +4530,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskRuleDetail\n<公共请求参数>\n\n{\n    \"RiskRuleId\": \"tc_055\"\n}",
         "output": "{\n    \"Response\": {\n        \"AssetType\": \"cos_bucket\",\n        \"Provider\": \"tencent\",\n        \"RiskFixAdvice\": \"W1t7IkRlc2NyaXB0aW9uIjogIueZu+W9lSDlr7nosaHlrZjlgqjmjqfliLblj7DvvIzlnKjlt6bkvqfoj5zljZXmoI/kuK3ljZXlh7vlrZjlgqjmobbliJfooajvvIzov5vlhaXlrZjlgqjmobbliJfooajpobXpnaLjgIIiLCAiSW1nVXJsIjogWyJodHRwczovL2Nsb3VkLXhzcG0tcmlzay1maXgtYWR2aWNlLTEyNTgzNDQ2OTkuY29zLmFwLWd1YW5nemhvdS50ZW5jZW50Y29zLmNuL2ltYWdlcy94c3BtX3Byb2QvY3J1aXNlcl9lMDY3MDliMmQ4ZjRjYTFlNGUxMGNjNzhjNGJlMjE1Yi5wbmciXX0sIHsiRGVzY3JpcHRpb24iOiAi5om+5Yiw5oKo6ZyA6KaB6K6+572u6Ziy55uX6ZO+55qE5a2Y5YKo5qG277yM5Y2V5Ye75YW25ZCN56ew77yM6L+b5YWl5a2Y5YKo5qG2566h55CG6aG16Z2i44CCIiwgIkltZ1VybCI6IFtdfSwgeyJEZXNjcmlwdGlvbiI6ICLljZXlh7vlronlhajnrqHnkIYgPiDpmLLnm5fpk77orr7nva7vvIzmib7liLDpmLLnm5fpk77orr7nva7vvIzljZXlh7vnvJbovpHov5vlhaXlj6/nvJbovpHnirbmgIHjgIIiLCAiSW1nVXJsIjogWyJodHRwczovL2Nsb3VkLXhzcG0tcmlzay1maXgtYWR2aWNlLTEyNTgzNDQ2OTkuY29zLmFwLWd1YW5nemhvdS50ZW5jZW50Y29zLmNuL2ltYWdlcy94c3BtX3Byb2QvY3J1aXNlcl8wZGM5NzhkYzMwYzk2ZDI3YjEzZDA0ZDYxNDcwYWM2Ni5wbmciXX0sIHsiRGVzY3JpcHRpb24iOiAi5pS55b2T5YmN54q25oCB5Li65byA5ZCv77yM6YCJ5oup5ZCN5Y2V57G75Z6L77yI6buR5ZCN5Y2V5oiW55m95ZCN5Y2V77yJ77yM6K6+572u5aW955u45bqU5Z+f5ZCN77yM6K6+572u5a6M5oiQ5ZCO5Y2V5Ye75L+d5a2Y5Y2z5Y+v44CCIiwgIkltZ1VybCI6IFsiaHR0cHM6Ly9jbG91ZC14c3BtLXJpc2stZml4LWFkdmljZS0xMjU4MzQ0Njk5LmNvcy5hcC1ndWFuZ3pob3UudGVuY2VudGNvcy5jbi9pbWFnZXMveHNwbV9wcm9kL2NydWlzZXJfYWE1ZWI2ODAwNWIxNDJmYzIxNjQwYTRhZmNmZTg5YjgucG5nIl19LCB7IkRlc2NyaXB0aW9uIjogIuWPr+WPguiAgyA8YSBocmVmPVwiaHR0cHM6Ly9jbG91ZC50ZW5jZW50LmNvbS9kb2N1bWVudC9wcm9kdWN0LzQzNi8xMzMxOVwiIHRhcmdldD1cIl9ibGFua1wiPmh0dHBzOi8vY2xvdWQudGVuY2VudC5jb20vZG9jdW1lbnQvcHJvZHVjdC80MzYvMTMzMTk8L2E+IOmhtemdoui/m+ihjOaTjeS9nOOAgiIsICJJbWdVcmwiOiBbXX1dXQ==\",\n        \"RiskInfluence\": \"COS存储桶未开启防盗链配置，会导致恶意程序使用资源URL盗刷您的公网流量。\",\n        \"RiskName\": \"COS存储桶未启用防盗链\",\n        \"RiskRuleId\": \"tc_055\",\n        \"RequestId\": \"d36e3e4c-bbd9-4df2-a5d3-222551da4326\"\n    }\n}",
         "title": "云资源配置检测规则详情"
+      }
+    ],
+    "DescribeRiskRuleParams": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskRuleParams\n<公共请求参数>\n\n{\n    \"RuleID\": \"tc_155\",\n    \"UserAppIDs\": [\n        251009111\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AccountParams\": [\n            {\n                \"AppID\": 251009111,\n                \"InvalidKeys\": [],\n                \"IsCustomized\": true,\n                \"Params\": \"{\\\"business_ports\\\":[\\\"80\\\",\\\"22\\\"]}\",\n                \"UpdateTime\": \"2026-11-20 14:08:43\"\n            }\n        ],\n        \"Fields\": [\n            {\n                \"DefaultValue\": \"[\\\"80\\\", \\\"443\\\", \\\"8080\\\"]\",\n                \"Description\": \"允许对全部网段开放的业务端口，支持单端口或端口段，如 80、8000-8100（不支持 ALL）；默认 80、443、8080\",\n                \"InputType\": \"input\",\n                \"Key\": \"business_ports\",\n                \"Label\": \"业务端口\",\n                \"MaxItems\": 50,\n                \"MinItems\": 1,\n                \"Rule\": \"port_range\",\n                \"SelectOption\": [],\n                \"Type\": \"string_list\"\n            }\n        ],\n        \"RuleID\": \"tc_155\",\n        \"RuleName\": \"安全组存在放通非业务端口全部网段的规则\",\n        \"RequestId\": \"21684b9d-3047-4164-9cac-afe55a897c3d\"\n    }\n}",
+        "title": "查询风险规则自定义阈值表单及所选账号的当前配置"
       }
     ],
     "DescribeRiskRules": [
@@ -4628,6 +4708,14 @@
         "title": "扫描任务记录"
       }
     ],
+    "DescribeScanTaskStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeScanTaskStatus\n<公共请求参数>\n\n{\n    \"TaskID\": \"csip-main-task-5efe34711d139d81051e90d27b90cfc7\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FailedReasons\": [\n            {\n                \"AppID\": 1374266392,\n                \"Nickname\": \"hddi-fot-org-test\",\n                \"Reason\": \"账号不存在\"\n            }\n        ],\n        \"Status\": \"failed\",\n        \"TaskID\": \"csip-main-task-5efe34711d139d81051e90d27b90cfc7\",\n        \"RequestId\": \"377a112a-5923-4ddc-a4c4-e245b75cba4c\"\n    }\n}",
+        "title": "根据任务ID查询云资源配置检测任务状态"
+      }
+    ],
     "DescribeScfCustomDomainEndpoints": [
       {
         "document": "",
@@ -4642,6 +4730,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSearchBugInfo\n<公共请求参数>\n\n{\n    \"Id\": \"1\"\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"CFWPatch\": \"1\",\n            \"CWPFix\": 0,\n            \"CWPScan\": \"0\",\n            \"CveId\": \"CVE-2024-0884\",\n            \"DataAsset\": [\n                {\n                    \"AppID\": \"12435623\",\n                    \"CVEId\": \"CVE-2012-0023\",\n                    \"IsScan\": 1,\n                    \"InfluenceAsset\": 45,\n                    \"NotRepairAsset\": 33,\n                    \"NotProtectAsset\": 24,\n                    \"TaskId\": \"mis-qbskll7i\",\n                    \"TaskPercent\": 100,\n                    \"TaskTime\": \"1630291892\",\n                    \"ScanTime\": \"2022-1-12\"\n                }\n            ],\n            \"DataBug\": [\n                {\n                    \"CVEId\": \"CVE-2023-22518\",\n                    \"CVSSScore\": \"9.8\",\n                    \"CreateTime\": \"2023-12-17T11:25:43+08:00\",\n                    \"Fix\": \"1、目前官方已有可更新版本，建议受影响用户升级至如下对应固定版本：\\nAtlassian Confluence >= 7.19.16\\nAtlassian Confluence >= 8.3.4\\nAtlassian Confluence >= 8.4.4\\nAtlassian Confluence >= 8.5.3\\nAtlassian Confluence >= 8.6.1\\n参考链接：https://www.atlassian.com/software/confluence/download-archives\\n2、缓解方案\\t\\n(1) 参考以下链接备份实例：https://confluence.atlassian.com/doc/production-backup-strategy-38797389.html；\\n(2) 设置ACL限制外部可访问IP；\\n(3) 建议结合业务实际情况，酌情从互联网上删除实例，直到可以进行升级。\",\n                    \"Id\": 1012504,\n                    \"ImpactCOMPENT\": \"(atlassian) confluence\",\n                    \"ImpactOs\": \"debian\",\n                    \"ImpactVersion\": \"version<7.19.16,8.0.0<=version<8.3.4,8.4.0<=version<8.4.4,8.5.0<=version<8.5.3,8.6.0<=version<8.6.1\",\n                    \"IsPublish\": 1,\n                    \"Level\": \"extreme\",\n                    \"PatchId\": \"pcmgr-452553\",\n                    \"ProSupport\": 0,\n                    \"Reference\": \"url\",\n                    \"ReleaseTime\": \"2023-10-30 16:09:48\",\n                    \"SubCategory\": \"权限提升\",\n                    \"Tag\": \"NETWORK,POC,KNOWN_EXPLOITED,APP\",\n                    \"UpdateTime\": \"2023-12-17T11:25:43+08:00\",\n                    \"VULCategory\": 54,\n                    \"VULDescribe\": \"Confluence 是由 Atlassian 开发的知识管理与协同软件，旨在帮助团队协作、共享信息和创建文档。Confluence Data Center/Server 受影响版本中存在身份验证不当漏洞，未经身份验证的攻击者可构造恶意的请求提升权限，进而命令执行等。\",\n                    \"VULName\": \"Atlassian Confluence Data Center and  Server 权限绕过漏洞（CVE-2023-22518）\"\n                }\n            ],\n            \"DataSupport\": [\n                {\n                    \"VSSScan\": true,\n                    \"CWPScan\": \"1\",\n                    \"CFWPatch\": \"1\",\n                    \"WafPatch\": 1,\n                    \"CWPFix\": 1,\n                    \"CveId\": \"CVE-2024-1889\"\n                }\n            ],\n            \"StateCode\": \"1\",\n            \"VSSScan\": true,\n            \"WafPatch\": 1\n        },\n        \"RequestId\": \"ea962c2c-4d97-4412-9e3b-db533b59592b\",\n        \"ReturnCode\": 0,\n        \"ReturnMsg\": \"Success\"\n    }\n}",
         "title": "查询漏洞信息"
+      }
+    ],
+    "DescribeSecurityGroupBindCVMs": [
+      {
+        "document": "查询安全组 sg-1a2b3c4d 绑定的云服务器实例ID列表",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSecurityGroupBindCVMs\n<公共请求参数>\n\n{\n    \"SecurityGroupID\": \"sg-*a2**c4d\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceIDs\": [\n            \"ins-8*9b*c1*\",\n            \"ins-2*3*4*5b\"\n        ],\n        \"TotalCount\": 2,\n        \"RequestId\": \"5cd96106-1d72-466c-9bcf-9876543210ab\"\n    }\n}",
+        "title": "查询安全组绑定实例示例"
       }
     ],
     "DescribeSecurityGroupPolicy": [
@@ -5204,12 +5300,28 @@
         "title": "修改客户端运行模式配置"
       }
     ],
+    "ModifyAgentRunModePolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentRunModePolicy\n<公共请求参数>\n\n{\n    \"CustomPolicy\": {\n        \"Cpu\": 30,\n        \"Memory\": 0,\n        \"NetworkPps\": 100000\n    },\n    \"DelAdvanceModeInstanceIDs\": [\n        \"ins-ph00001405\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ed84663f-8dc1-4b9e-a65f-8ab19490454e\"\n    }\n}",
+        "title": "修改"
+      }
+    ],
     "ModifyAgentRunPolicy": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentRunPolicy\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"CustomPolicy\": {\n        \"Memory\": 0,\n        \"Cpu\": 40,\n        \"NetworkPps\": 200000\n    },\n    \"AdvanceModeInstanceIDs\": [\n        \"ins-8l4a28x6\"\n    ],\n    \"CustomModeInstanceIDs\": [\n        \"ins-fckanelo\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"8912eb2a-1205-441b-b358-78460df01d16\"\n    }\n}",
         "title": "设置"
+      }
+    ],
+    "ModifyAgentSecurityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSecurityConfig\n<公共请求参数>\n\n{\n    \"LogCollectSettings\": [],\n    \"AssetSelectionType\": \"all\",\n    \"TagIds\": [],\n    \"InstanceIDs\": [],\n    \"ExcludeInstanceIDs\": [],\n    \"EnhanceLogMode\": 0,\n    \"MalwarePocMode\": 0,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"0a75e2f7-a95a-4819-ba11-bcfc023dbbba\"\n    }\n}",
+        "title": "修改"
       }
     ],
     "ModifyAlarmRiskStatus": [
@@ -5812,6 +5924,14 @@
         "title": "修改容器镜像漏洞白名单"
       }
     ],
+    "ModifyLogAnalysisAccessAutoSyncConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisAccessAutoSyncConfig\n<公共请求参数>\n\n{\n    \"Enabled\": true,\n    \"SourceAppId\": 260199972,\n    \"AccountScope\": \"SPECIFIED\",\n    \"SyncMode\": 2,\n    \"SyncStorageLanguage\": true,\n    \"TargetAppIds\": []\n}",
+        "output": "{\n    \"Response\": {\n        \"Msg\": \"success\",\n        \"Result\": 0,\n        \"RequestId\": \"0432d679-06c8-4642-9826-83409ee2844b\"\n    }\n}",
+        "title": "修改日志分析存储配置自动同步策略"
+      }
+    ],
     "ModifyLogAnalysisAccessConfig": [
       {
         "document": "",
@@ -5820,12 +5940,52 @@
         "title": "修改存储配置"
       }
     ],
+    "ModifyLogAnalysisCLSDeliveryConfig": [
+      {
+        "document": "保存CLS接入配置",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryConfig\n<公共请求参数>\n\n{\n    \"SourceAppIds\": [\n        1308953346\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisCLSDeliveryConfig"
+      }
+    ],
     "ModifyLogAnalysisCLSDeliveryDetail": [
       {
         "document": "只保存CLS投递规则",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryDetail\n<公共请求参数>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"Region\": \"ap-guangzhou\",\n                    \"LogsetId\": \"78-12-64578\",\n                    \"LogsetName\": \"waf日志\",\n                    \"TopicId\": \"topic-b352hym6\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
         "title": "ModifyLogAnalysisCLSDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisKafkaDeliveryConfig": [
+      {
+        "document": "保存Kafka接入配置及投递规则",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisKafkaDeliveryConfig\n<公共请求参数>\n\n{\n    \"KafkaConfig\": {\n        \"AccessMethod\": 2,\n        \"CkafkaUin\": \"100014592178\",\n        \"EnableSSL\": 1,\n        \"HasPwd\": 1,\n        \"KafkaAddr\": \"21.204.240.3:9608\",\n        \"KafkaId\": \"ckafka-o9jk7pdr\",\n        \"KafkaName\": \"日志分析测试\",\n        \"Password\": \"8A8D4D04F1B84F5D4C397B4F1A6B497A\",\n        \"Region\": \"ap-guangzhou\",\n        \"UserName\": \"ckafka-o9jk7pdr#v_test\"\n    },\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisKafkaDeliveryConfig"
+      }
+    ],
+    "ModifyLogAnalysisKafkaDeliveryDetail": [
+      {
+        "document": "只保存Kafka投递规则",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisKafkaDeliveryDetail\n<公共请求参数>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"TopicId\": \"topic-b352hym6\",\n                    \"TopicName\": \"gulu_Cloud_Firewall\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
+        "title": "ModifyLogAnalysisKafkaDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisSplunkDeliveryConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisSplunkDeliveryConfig\n<公共请求参数>\n\n{\n    \"DeliveryConfigs\": [\n        {\n            \"DeliveryStatus\": 4,\n            \"ErrorInfo\": \"\",\n            \"InstanceId\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n            \"IsAllSubCategory\": 0,\n            \"LogCategory\": \"alert_center\",\n            \"LogSubCategory\": [\n                \"vul_defence\"\n            ],\n            \"LogsetId\": \"\",\n            \"LogsetName\": \"\",\n            \"MemberId\": [\n                \"mem-tencent-54213b157ddf7170\"\n            ],\n            \"Product\": \"csip_soc\",\n            \"Region\": \"\",\n            \"Switch\": 0,\n            \"TopicId\": \"\",\n            \"TopicName\": \"\",\n            \"Uin\": [\n                \"700002653567\"\n            ],\n            \"UpdateTime\": \"\"\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"be8eb761-47d6-47e6-b542-2b26f27e2028\"\n    }\n}",
+        "title": "保存 SPLUNK 投递配置"
+      }
+    ],
+    "ModifyLogAnalysisStorageLanguage": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisStorageLanguage\n<公共请求参数>\n\n{\n    \"StorageLanguageList\": [\n        {\n            \"AppId\": 260199972,\n            \"Language\": \"en\",\n            \"Product\": \"csip_soc\"\n        }\n    ],\n    \"MemberId\": [\n        \"mem-**********************70\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ReturnCode\": 0,\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"35899a43-aa5c-4dad-8f9f-c9207d684756\"\n    }\n}",
+        "title": "修改日志分析存储语言配置"
       }
     ],
     "ModifyLogAnalysisStoreRegion": [
@@ -6052,6 +6212,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskLoginDetectConfigEDR\n<公共请求参数>\n\n{\n    \"OverseasIPEnable\": 1,\n    \"OverseasIPLevel\": 1,\n    \"UnusualAreaEnable\": 1,\n    \"UnusualAreaLevel\": 1,\n    \"OffWorkTimeEnable\": 1,\n    \"OffWorkTimeLevel\": 1,\n    \"WorkTimeStart\": \"08:00\",\n    \"WorkTimeEnd\": \"18:00\",\n    \"AutoLearnEnable\": 1,\n    \"Scope\": 1,\n    \"MemberId\": [\n        \"mem-tencent-e74488e0ba0cd8fe\"\n    ],\n    \"WorkDays\": \"1,2,3,4,5\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"bdcc5b3f-7b38-4e65-beb8-b994d81e3fb0\"\n    }\n}",
         "title": "修改异常登陆配置"
+      }
+    ],
+    "ModifyRiskRuleParams": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskRuleParams\n<公共请求参数>\n\n{\n    \"Params\": \"{\\\"business_ports\\\":[\\\"80\\\",\\\"22\\\"]}\",\n    \"RuleID\": \"tc_155\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Message\": \"Success\",\n        \"RequestId\": \"4f0397c4-401f-4ca9-a324-01f7008276d4\"\n    }\n}",
+        "title": "修改风险规则自定义阈值"
       }
     ],
     "ModifyRiskScanCronConfig": [

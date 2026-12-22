@@ -1,5 +1,12 @@
 {
   "actions": {
+    "AllocateGrouptoMember": {
+      "document": "为联盟成员分配组织",
+      "input": "AllocateGrouptoMemberRequest",
+      "name": "私有链组织分配",
+      "output": "AllocateGrouptoMemberResponse",
+      "status": "online"
+    },
     "ApplyChainMakerBatchUserCert": {
       "document": "批量申请长安链用户签名证书",
       "input": "ApplyChainMakerBatchUserCertRequest",
@@ -33,6 +40,13 @@
       "input": "DownloadUserCertRequest",
       "name": "下载用户证书",
       "output": "DownloadUserCertResponse",
+      "status": "online"
+    },
+    "ExportCrossRegionLocalConfigFile": {
+      "document": "导出跨域互联本地配置文件",
+      "input": "ExportCrossRegionLocalConfigFileRequest",
+      "name": "导出跨域互联本地配置文件",
+      "output": "ExportCrossRegionLocalConfigFileResponse",
       "status": "online"
     },
     "GetBlockList": {
@@ -75,6 +89,20 @@
       "input": "GetTransactionDetailForUserRequest",
       "name": "获取交易的详情",
       "output": "GetTransactionDetailForUserResponse",
+      "status": "online"
+    },
+    "InviteConsortiumMemberJoinFabricChannel": {
+      "document": "邀请联盟成员加入Fabric通道",
+      "input": "InviteConsortiumMemberJoinFabricChannelRequest",
+      "name": "邀请联盟成员加入Fabric通道",
+      "output": "InviteConsortiumMemberJoinFabricChannelResponse",
+      "status": "online"
+    },
+    "InviteExternalMemberJoinFabricChannel": {
+      "document": "邀请外部成员加入Fabric通道",
+      "input": "InviteExternalMemberJoinFabricChannelRequest",
+      "name": "邀请外部成员加入Fabric通道",
+      "output": "InviteExternalMemberJoinFabricChannelResponse",
       "status": "online"
     },
     "Invoke": {
@@ -176,6 +204,96 @@
     "serviceShortName": "tbaas"
   },
   "objects": {
+    "AllocateGrouptoMemberRequest": {
+      "document": "AllocateGrouptoMember请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模块名</p>",
+          "example": "group",
+          "member": "string",
+          "name": "Module",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作名</p>",
+          "example": "group_allocate_to_member",
+          "member": "string",
+          "name": "Operation",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网络ID</p>",
+          "example": "251005746bc2g9najfrfo",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前组织ID</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "GroupId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员名称</p>",
+          "example": "测试SDK",
+          "member": "string",
+          "name": "MemberName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员账号ID</p>",
+          "example": "304**3",
+          "member": "string",
+          "name": "MemberUin",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员appid</p>",
+          "example": "251**6",
+          "member": "string",
+          "name": "MemberAppid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待分配组织ID</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "AllocateGroupId",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "AllocateGrouptoMemberResponse": {
+      "document": "AllocateGrouptoMember返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ApplyChainMakerBatchUserCertRequest": {
       "document": "ApplyChainMakerBatchUserCert请求参数结构体",
       "members": [
@@ -926,6 +1044,53 @@
         }
       ],
       "usage": "out"
+    },
+    "ExportCrossRegionLocalConfigFileRequest": {
+      "document": "ExportCrossRegionLocalConfigFile请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>用户AppId列表</p>",
+          "example": "[\"251**6\"]",
+          "member": "string",
+          "name": "AppIdList",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ExportCrossRegionLocalConfigFileResponse": {
+      "document": "ExportCrossRegionLocalConfigFile返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>互联配置文件名称</p>",
+          "example": "腾讯云TBaaS_251005746.tbaas",
+          "member": "string",
+          "name": "CrossRegionConfigFileName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>互联配置文件内容</p>",
+          "example": "LS0tLS1CRUdJTiBD",
+          "member": "string",
+          "name": "CrossRegionConfigFile",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "GetBlockListRequest": {
       "document": "GetBlockList请求参数结构体",
@@ -1815,6 +1980,143 @@
           "name": "EndorserOrgList",
           "output_required": true,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteConsortiumMemberJoinFabricChannelRequest": {
+      "document": "InviteConsortiumMemberJoinFabricChannel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网络ID</p>",
+          "example": "fabric-abdcefghs",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ChannelId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>联盟成员AppId</p>",
+          "example": "*",
+          "member": "string",
+          "name": "ConsortiumMemberAppId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>限制共识节点（Orderer）数量</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "LimitOrdererCount",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteConsortiumMemberJoinFabricChannelResponse": {
+      "document": "InviteConsortiumMemberJoinFabricChannel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>事件ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "EventId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteExternalMemberJoinFabricChannelRequest": {
+      "document": "InviteExternalMemberJoinFabricChannel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网络ID</p>",
+          "example": "fabric-abdcefghs",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ChannelId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>外部BaaS Id</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ExternalBaaSId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>外部成员AppId</p>",
+          "example": "*",
+          "member": "string",
+          "name": "ExternalMemberAppId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>限制共识节点（Orderer）数量</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "LimitOrdererCount",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteExternalMemberJoinFabricChannelResponse": {
+      "document": "InviteExternalMemberJoinFabricChannel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>事件ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "EventId",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
