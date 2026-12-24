@@ -104,7 +104,7 @@
       {
         "document": "创建并挂载一块弹性单副本SSD硬盘到指定实例。",
         "input": "POST / HTTP/1.1\nHost: cbs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRemoteDisks\n<公共请求参数>\n\n{\n    \"InstanceId\": \"ins-23kmz0bd\",\n    \"DiskSize\": 2000,\n    \"DiskChargeType\": \"PREPAID\",\n    \"Placement\": {\n        \"Zone\": \"ap-qingyuan-1\"\n    },\n    \"DiskCount\": 1,\n    \"DiskName\": \"helloworld\",\n    \"DiskChargePrepaid\": {\n        \"Period\": 1\n    }\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a285b92a-3328-42d0-90df-3aa663c6cb76\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RemoteDiskIdSet\": [\n            \"rdisk-h8jieuke\"\n        ],\n        \"RequestId\": \"a285b92a-3328-42d0-90df-3aa663c6cb76\"\n    }\n}",
         "title": "创建弹性单副本SSD硬盘"
       }
     ],

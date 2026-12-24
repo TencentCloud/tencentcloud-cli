@@ -10,7 +10,8 @@ tccli es CreateServerlessSpaceUser --cli-unfold-argument  \
     --Username elastic-a \
     --Password **** \
     --IndicesScope index-cdduvqfm \
-    --PrivilegeType 0
+    --PrivilegeType 0 \
+    --RoleType 0
 ```
 
 Output: 

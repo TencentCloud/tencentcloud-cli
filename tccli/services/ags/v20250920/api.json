@@ -10221,6 +10221,15 @@
           "name": "ComputerConfiguration",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定配额组</p>",
+          "example": "spg-********",
+          "member": "string",
+          "name": "QuotaGroupId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"

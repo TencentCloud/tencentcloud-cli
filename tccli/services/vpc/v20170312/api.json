@@ -9879,7 +9879,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "NAT网关名称，限制60字符",
+          "document": "<p>NAT网关名称，限制60字符</p>",
           "example": "test_name",
           "member": "string",
           "name": "NatGatewayName",
@@ -9888,7 +9888,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。",
+          "document": "<p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>",
           "example": "vpc-acbedgfh",
           "member": "string",
           "name": "VpcId",
@@ -9897,7 +9897,7 @@
         },
         {
           "disabled": false,
-          "document": "NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。",
+          "document": "<p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>",
           "example": "10",
           "member": "uint64",
           "name": "InternetMaxBandwidthOut",
@@ -9906,7 +9906,7 @@
         },
         {
           "disabled": false,
-          "document": "NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。",
+          "document": "<p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>",
           "example": "1000000",
           "member": "uint64",
           "name": "MaxConcurrentConnection",
@@ -9915,7 +9915,7 @@
         },
         {
           "disabled": false,
-          "document": "新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。",
+          "document": "<p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>",
           "example": "1",
           "member": "uint64",
           "name": "AddressCount",
@@ -9924,7 +9924,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[\"139.199.232.119\"]",
+          "document": "<p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>",
           "example": "[\"139.199.232.119\"]",
           "member": "string",
           "name": "PublicIpAddresses",
@@ -9933,7 +9933,7 @@
         },
         {
           "disabled": false,
-          "document": "可用区，形如：`ap-guangzhou-1`。",
+          "document": "<p>可用区，形如：<code>ap-guangzhou-1</code>。</p>",
           "example": "ap-guangzhou-1",
           "member": "string",
           "name": "Zone",
@@ -9942,7 +9942,7 @@
         },
         {
           "disabled": false,
-          "document": "指定绑定的标签列表，例如：[{\"Key\": \"city\", \"Value\": \"shanghai\"}]",
+          "document": "<p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -9951,7 +9951,7 @@
         },
         {
           "disabled": true,
-          "document": "NAT网关所属子网，已废弃",
+          "document": "<p>NAT网关所属子网，已废弃</p>",
           "example": "subnet-xxxxxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -9960,7 +9960,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。",
+          "document": "<p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>",
           "example": "77",
           "member": "uint64",
           "name": "StockPublicIpAddressesBandwidthOut",
@@ -9969,7 +9969,7 @@
         },
         {
           "disabled": false,
-          "document": "需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。",
+          "document": "<p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>",
           "example": "77",
           "member": "uint64",
           "name": "PublicIpAddressesBandwidthOut",
@@ -9978,7 +9978,7 @@
         },
         {
           "disabled": false,
-          "document": "公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。",
+          "document": "<p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>",
           "example": "false",
           "member": "bool",
           "name": "PublicIpFromSameZone",
@@ -9987,7 +9987,7 @@
         },
         {
           "disabled": false,
-          "document": "NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。",
+          "document": "<p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>",
           "example": "1",
           "member": "uint64",
           "name": "NatProductVersion",
@@ -9996,7 +9996,7 @@
         },
         {
           "disabled": false,
-          "document": "NAT实例是否开启删除保护",
+          "document": "<p>NAT实例是否开启删除保护</p>",
           "example": "false",
           "member": "bool",
           "name": "DeletionProtectionEnabled",
@@ -10005,10 +10005,19 @@
         },
         {
           "disabled": false,
-          "document": "独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1",
+          "document": "<p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>",
           "example": "ExclusiveLarge1",
           "member": "string",
           "name": "ExclusiveType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>",
+          "example": "8f4c2a91-7d36-4be8-a052-19c6e3f75b40",
+          "member": "string",
+          "name": "ClientToken",
           "required": false,
           "type": "string"
         }
@@ -10020,7 +10029,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "NAT网关对象数组。",
+          "document": "<p>NAT网关对象数组。</p>",
           "example": "无",
           "member": "NatGateway",
           "name": "NatGatewaySet",
@@ -10030,7 +10039,7 @@
         },
         {
           "disabled": false,
-          "document": "符合条件的 NAT网关对象数量。",
+          "document": "<p>符合条件的 NAT网关对象数量。</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -10532,7 +10541,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "私网网关名称，限制60个字符",
+          "document": "<p>私网网关名称，限制60个字符</p>",
           "example": "NATDemo",
           "member": "string",
           "name": "NatGatewayName",
@@ -10541,7 +10550,7 @@
         },
         {
           "disabled": false,
-          "document": "私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。",
+          "document": "<p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>",
           "example": "vpc-m7sr81gh",
           "member": "string",
           "name": "VpcId",
@@ -10550,7 +10559,7 @@
         },
         {
           "disabled": false,
-          "document": "跨域参数。仅当取值为True时，才会支持跨域绑定VPC。",
+          "document": "<p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>",
           "example": "true",
           "member": "bool",
           "name": "CrossDomain",
@@ -10559,7 +10568,7 @@
         },
         {
           "disabled": false,
-          "document": "实例标签",
+          "document": "<p>实例标签</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -10568,7 +10577,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。",
+          "document": "<p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>",
           "example": "true",
           "member": "bool",
           "name": "VpcType",
@@ -10577,7 +10586,7 @@
         },
         {
           "disabled": false,
-          "document": "云联网类型私网NAT网关需要绑定的云联网实例ID。",
+          "document": "<p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>",
           "example": "ccn-jq193paf",
           "member": "string",
           "name": "CcnId",
@@ -10586,12 +10595,21 @@
         },
         {
           "disabled": false,
-          "document": "私网NAT实例是否开启删除保护",
+          "document": "<p>私网NAT实例是否开启删除保护</p>",
           "example": "false",
           "member": "bool",
           "name": "DeletionProtectionEnabled",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>",
+          "example": "d1736eb5-29a8-4fc1-b764-82e90a5cd317",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -10601,7 +10619,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "私网网关对象。",
+          "document": "<p>私网网关对象。</p>",
           "example": "无",
           "member": "PrivateNatGateway",
           "name": "PrivateNatGatewaySet",
@@ -10611,7 +10629,7 @@
         },
         {
           "disabled": false,
-          "document": "创建实例个数",
+          "document": "<p>创建实例个数</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",

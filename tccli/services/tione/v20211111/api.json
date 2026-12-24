@@ -37876,6 +37876,17 @@
           "required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "EnableProfiling",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -38923,6 +38934,16 @@
           "name": "LatestOperatorInfo",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>训练任务最新实例ID</p>",
+          "example": "train-1745694573587558400-d9gt2w18muio",
+          "member": "string",
+          "name": "LatestInstanceId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

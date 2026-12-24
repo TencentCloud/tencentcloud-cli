@@ -83,7 +83,7 @@
     "CreateServerlessSpaceUser": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: es.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateServerlessSpaceUser\n<公共请求参数>\n\n{\n    \"SpaceId\": \"space-*******e\",\n    \"Username\": \"elastic-a\",\n    \"Password\": \"****\",\n    \"IndicesScope\": [\n        \"index-cdduvqfm\"\n    ],\n    \"PrivilegeType\": 0\n}",
+        "input": "POST / HTTP/1.1\nHost: es.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateServerlessSpaceUser\n<公共请求参数>\n\n{\n    \"SpaceId\": \"space-*******e\",\n    \"Username\": \"elastic-a\",\n    \"Password\": \"****\",\n    \"IndicesScope\": [\n        \"index-cdduvqfm\"\n    ],\n    \"PrivilegeType\": 0,\n    \"RoleType\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"eb03187d-cf57-4d03-9b9f-8056c0ad5b11\"\n    }\n}",
         "title": "示例"
       }

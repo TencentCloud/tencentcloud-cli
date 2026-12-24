@@ -6444,6 +6444,16 @@
           "output_required": true,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>",
+          "example": "2026-12-02 17:46:11",
+          "member": "string",
+          "name": "SpotTerminationTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

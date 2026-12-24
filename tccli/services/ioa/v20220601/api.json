@@ -15,7 +15,7 @@
       "status": "online"
     },
     "CreateBusinessResource": {
-      "document": "创建业务资源",
+      "document": "创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息",
       "input": "CreateBusinessResourceRequest",
       "name": "创建业务资源",
       "output": "CreateBusinessResourceResponse",
@@ -54,6 +54,13 @@
       "input": "CreateDeviceVirtualGroupRequest",
       "name": "创建终端自定义分组",
       "output": "CreateDeviceVirtualGroupResponse",
+      "status": "online"
+    },
+    "CreateINacNetDev": {
+      "document": "创建网络设备",
+      "input": "CreateINacNetDevRequest",
+      "name": "创建网络设备",
+      "output": "CreateINacNetDevResponse",
       "status": "online"
     },
     "CreatePrivilegeCode": {
@@ -105,8 +112,15 @@
       "output": "DeleteDeviceVirtualGroupResponse",
       "status": "online"
     },
+    "DeleteINacNetDev": {
+      "document": "删除网络设备",
+      "input": "DeleteINacNetDevRequest",
+      "name": "删除交换机设备",
+      "output": "DeleteINacNetDevResponse",
+      "status": "online"
+    },
     "DescribeAccountGroups": {
-      "document": "以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups",
+      "document": "以分页的方式查询账号分组列表",
       "input": "DescribeAccountGroupsRequest",
       "name": "获取账号分组信息",
       "output": "DescribeAccountGroupsResponse",
@@ -252,6 +266,13 @@
       "output": "DescribeDirectAccountGroupResourcesResponse",
       "status": "online"
     },
+    "DescribeINacNetDeviceList": {
+      "document": "获取网络设备列表",
+      "input": "DescribeINacNetDeviceListRequest",
+      "name": "获取网络设备列表",
+      "output": "DescribeINacNetDeviceListResponse",
+      "status": "online"
+    },
     "DescribeLocalAccounts": {
       "document": "获取账号列表，支持分页，模糊搜索，私有化调用path为：/capi/Assets/Account/DescribeLocalAccounts",
       "input": "DescribeLocalAccountsRequest",
@@ -316,7 +337,7 @@
       "status": "online"
     },
     "DescribeVirtualAccounts": {
-      "document": "列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持",
+      "document": "列表虚拟组的账户",
       "input": "DescribeVirtualAccountsRequest",
       "name": "列表虚拟组的账户",
       "output": "DescribeVirtualAccountsResponse",
@@ -365,7 +386,7 @@
       "status": "online"
     },
     "ModifyBusinessResource": {
-      "document": "修改业务资源",
+      "document": "修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息",
       "input": "ModifyBusinessResourceRequest",
       "name": "修改业务资源",
       "output": "ModifyBusinessResourceResponse",
@@ -397,6 +418,13 @@
       "input": "ModifyDeviceTrustStatusRequest",
       "name": "给接入设备批量加黑加白",
       "output": "ModifyDeviceTrustStatusResponse",
+      "status": "online"
+    },
+    "ModifyINacNetDevConfig": {
+      "document": "修改网络设备配置",
+      "input": "ModifyINacNetDevConfigRequest",
+      "name": "修改网络设备配置",
+      "output": "ModifyINacNetDevConfigResponse",
       "status": "online"
     },
     "ModifyVirtualDeviceGroups": {
@@ -450,7 +478,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "ID\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>软件列表行序号（从 0 开始递增）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "ID",
@@ -460,7 +488,7 @@
         },
         {
           "disabled": false,
-          "document": "软件名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>软件名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "qwe",
           "member": "string",
           "name": "Name",
@@ -470,7 +498,7 @@
         },
         {
           "disabled": false,
-          "document": "盗版风险\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>盗版风险</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "PiracyRisk",
@@ -480,7 +508,7 @@
         },
         {
           "disabled": false,
-          "document": "系统平台\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>系统平台</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "OsType",
@@ -490,7 +518,7 @@
         },
         {
           "disabled": false,
-          "document": "企业名\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>企业名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "string",
           "name": "CorpName",
@@ -500,7 +528,7 @@
         },
         {
           "disabled": false,
-          "document": "安装设备数量(只支持32位)\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>安装设备数量(只支持32位)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "InstalledDeviceNum",
@@ -510,7 +538,7 @@
         },
         {
           "disabled": false,
-          "document": "盗版安装设备数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>盗版安装设备数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "PiracyInstalledDeviceNum",
@@ -520,7 +548,7 @@
         },
         {
           "disabled": false,
-          "document": "已安装用户数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>已安装用户数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "InstalledUserNum",
@@ -530,7 +558,7 @@
         },
         {
           "disabled": false,
-          "document": "盗版软件用户数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>盗版软件用户数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "PiracyInstalledUserNum",
@@ -540,7 +568,7 @@
         },
         {
           "disabled": false,
-          "document": "授权总数\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>授权总数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "int64",
           "name": "AuthNum",
@@ -550,7 +578,7 @@
         },
         {
           "disabled": false,
-          "document": "正版率\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>正版率</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0",
           "member": "float",
           "name": "GenuineRate",
@@ -560,7 +588,7 @@
         },
         {
           "disabled": false,
-          "document": "有新版本可升级的设备数量",
+          "document": "<p>有新版本可升级的设备数量</p>",
           "example": "0",
           "member": "int64",
           "name": "UpgradableDeviceNum",
@@ -570,7 +598,7 @@
         },
         {
           "disabled": false,
-          "document": "有新版本可升级的设备数量",
+          "document": "<p>有新版本可升级的设备数量（下线废弃）</p>",
           "example": "0",
           "member": "int64",
           "name": "UpgradeDeviceNum",
@@ -958,7 +986,7 @@
         },
         {
           "disabled": false,
-          "document": "Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -1106,14 +1134,14 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建成功的业务资源数据id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "-",
+          "document": "创建成功的业务资源数据id",
+          "example": "1",
           "member": "int64",
           "name": "ServiceId",
-          "output_required": true,
+          "output_required": false,
           "required": false,
           "type": "int",
-          "value_allowed_null": true
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -1124,7 +1152,7 @@
         {
           "disabled": false,
           "document": "<p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>",
-          "example": "1213",
+          "example": "1",
           "member": "int64",
           "name": "AreaId",
           "required": true,
@@ -1132,44 +1160,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>",
-          "example": "3",
-          "member": "int64",
-          "name": "Protocol",
-          "required": true,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "<p>业务资源名称，同一个资源模块下面不可重复</p>",
-          "example": "内部资源",
-          "member": "string",
-          "name": "ServiceName",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>",
-          "example": "ip",
-          "member": "string",
-          "name": "ServiceType",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>业务资源端口 all,1-65535</p>",
-          "example": "8080",
-          "member": "string",
-          "name": "ServicePort",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>业务资源优先级 1-65535(只支持32位)</p>",
-          "example": "5000",
+          "example": "100",
           "member": "int64",
           "name": "Levels",
           "required": true,
@@ -1177,8 +1169,17 @@
         },
         {
           "disabled": false,
+          "document": "<p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Protocol",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>业务资源地址(ip、域名、ip段)</p>",
-          "example": "9.23.12.43",
+          "example": "10.1.2.3",
           "member": "string",
           "name": "ServiceAddress",
           "required": true,
@@ -1186,26 +1187,35 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>",
-          "example": "1",
-          "member": "int64",
-          "name": "DirectConn",
-          "required": false,
-          "type": "int"
+          "document": "<p>业务资源名称，同一个资源模块下面不可重复</p>",
+          "example": "业务资源-演示",
+          "member": "string",
+          "name": "ServiceName",
+          "required": true,
+          "type": "string"
         },
         {
           "disabled": false,
-          "document": "<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>",
-          "example": "1",
-          "member": "int64",
-          "name": "ConnectivityCheckSwitch",
-          "required": false,
-          "type": "int"
+          "document": "<p>业务资源端口 all,1-65535</p>",
+          "example": "80",
+          "member": "string",
+          "name": "ServicePort",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>",
+          "example": "IP",
+          "member": "string",
+          "name": "ServiceType",
+          "required": true,
+          "type": "string"
         },
         {
           "disabled": false,
           "document": "<p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>",
-          "example": "1000",
+          "example": "1",
           "member": "int64",
           "name": "ConnectivityCheckInterval",
           "required": false,
@@ -1222,6 +1232,42 @@
         },
         {
           "disabled": false,
+          "document": "<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ConnectivityCheckSwitch",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源描述</p>",
+          "example": "内部OA办公系统资源",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DirectConn",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书Id</p>",
+          "example": "1",
+          "member": "string",
+          "name": "SSLCertId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>",
           "example": "1",
           "member": "int64",
@@ -1231,19 +1277,10 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否启用L3网络：1-不启用 2-启用，默认1</p>",
-          "example": "1",
-          "member": "int64",
-          "name": "WireGuardTunnel",
-          "required": false,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "<p>资源描述</p>",
-          "example": "内部系统",
+          "document": "<p>URL审计证书ID列表，多个用分号分隔</p>",
+          "example": "1;2",
           "member": "string",
-          "name": "Description",
+          "name": "URLAuditId",
           "required": false,
           "type": "string"
         },
@@ -1258,17 +1295,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>URL审计证书ID列表，多个用分号分隔</p>",
-          "example": "cert_162561831",
-          "member": "string",
-          "name": "URLAuditId",
-          "required": false,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>URL审计路径，多个用分号分隔</p>",
-          "example": "/api/doc",
+          "example": "/api/v1",
           "member": "string",
           "name": "URLPath",
           "required": false,
@@ -1276,12 +1304,12 @@
         },
         {
           "disabled": false,
-          "document": "<p>证书Id</p>",
-          "example": "cert0025",
-          "member": "string",
-          "name": "SSLCertId",
+          "document": "<p>是否启用L3网络：1-不启用 2-启用，默认1</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "WireGuardTunnel",
           "required": false,
-          "type": "string"
+          "type": "int"
         }
       ],
       "type": "object"
@@ -1291,13 +1319,13 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>创建业务资源响应的数据</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>创建业务资源响应的数据</p>",
           "example": "无",
           "member": "CreateBusinessResourceData",
           "name": "Data",
-          "output_required": true,
+          "output_required": false,
           "type": "object",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -1775,6 +1803,141 @@
       ],
       "usage": "both"
     },
+    "CreateINacNetDevData": {
+      "document": "创建网络设备响应返回数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>新建设备ID</p>",
+          "example": "344",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CreateINacNetDevRequest": {
+      "document": "CreateINacNetDev请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>设备名称</p>",
+          "example": "snownet123",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>品牌</p>",
+          "example": "huawei",
+          "member": "string",
+          "name": "Brand",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP地址</p>",
+          "example": "9.4.3.1",
+          "member": "string",
+          "name": "Ip",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MAC地址</p>",
+          "example": "aa:ac:ad:bd:ec:ct",
+          "member": "string",
+          "name": "Mac",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CoA端口</p>",
+          "example": "3799",
+          "member": "int64",
+          "name": "CoAPort",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>",
+          "example": "[3]",
+          "member": "int64",
+          "name": "UseType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>认证地址</p>",
+          "example": "http://{ac-ip}:8000/login",
+          "member": "string",
+          "name": "AuthAddress",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名字段</p>",
+          "example": "username",
+          "member": "string",
+          "name": "UsernameField",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码字段</p>",
+          "example": "userpassword",
+          "member": "string",
+          "name": "PasswordField",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段</p>",
+          "example": "{\\\"k\\\":1}",
+          "member": "string",
+          "name": "CustomField",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateINacNetDevResponse": {
+      "document": "CreateINacNetDev返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回数据</p>",
+          "example": "无",
+          "member": "CreateINacNetDevData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreatePrivilegeCodeRequest": {
       "document": "CreatePrivilegeCode请求参数结构体",
       "members": [
@@ -2035,6 +2198,33 @@
     },
     "DeleteDeviceVirtualGroupResponse": {
       "document": "DeleteDeviceVirtualGroup返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteINacNetDevRequest": {
+      "document": "DeleteINacNetDev请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>设备ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteINacNetDevResponse": {
+      "document": "DeleteINacNetDev返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -2715,7 +2905,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -3064,7 +3254,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -3073,7 +3263,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>",
+          "document": "<p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>",
           "example": "无",
           "member": "Condition",
           "name": "Condition",
@@ -6083,6 +6273,82 @@
       ],
       "type": "object"
     },
+    "DescribeINacNetDeviceListData": {
+      "document": "获取网络设备列表响应返回数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>总数</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Count",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>网络设备列表</p>",
+          "example": "无",
+          "member": "NetDeviceDetail",
+          "name": "NetDeviceList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Radius列表</p>",
+          "example": "无",
+          "member": "NetDevRadiusInfo",
+          "name": "RadiusList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "DescribeINacNetDeviceListRequest": {
+      "document": "DescribeINacNetDeviceList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>分页查询条件</p>",
+          "example": "无",
+          "member": "Condition",
+          "name": "Condition",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeINacNetDeviceListResponse": {
+      "document": "DescribeINacNetDeviceList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回数据</p>",
+          "example": "无",
+          "member": "DescribeINacNetDeviceListData",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLocalAccountAccountGroupsData": {
       "document": "所属组",
       "members": [
@@ -7267,7 +7533,7 @@
         },
         {
           "disabled": false,
-          "document": "管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",
@@ -7276,7 +7542,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>",
+          "document": "<p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>",
           "example": "无",
           "member": "Condition",
           "name": "Condition",
@@ -7756,7 +8022,7 @@
         {
           "disabled": false,
           "document": "<p>标签</p>",
-          "example": "\"commpany assert\"",
+          "example": "\"company asset\"",
           "member": "string",
           "name": "Tags",
           "output_required": false,
@@ -7949,6 +8215,28 @@
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>活跃状态 ，1： 活跃、 0： 不活跃</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ActiveStatus",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最新登录时间</p>",
+          "example": "2026-10-14T22:15:23.032974+08:00",
+          "member": "string",
+          "name": "LatestLoginTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -9969,7 +10257,7 @@
         {
           "disabled": false,
           "document": "<p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>",
-          "example": "11",
+          "example": "1",
           "member": "int64",
           "name": "AreaId",
           "required": true,
@@ -9977,26 +10265,8 @@
         },
         {
           "disabled": false,
-          "document": "<p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>",
-          "example": "3",
-          "member": "int64",
-          "name": "Protocol",
-          "required": true,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "<p>业务资源名称，同一个资源模块下面不可重复</p>",
-          "example": "内部资源",
-          "member": "string",
-          "name": "ServiceName",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>业务资源优先级 1-65535(只支持32位)</p>",
-          "example": "5000",
+          "example": "100",
           "member": "int64",
           "name": "Levels",
           "required": true,
@@ -10004,35 +10274,17 @@
         },
         {
           "disabled": false,
-          "document": "<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>",
-          "example": "ip",
-          "member": "string",
-          "name": "ServiceType",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>业务资源端口 all,1-65535</p>",
-          "example": "8080",
-          "member": "string",
-          "name": "ServicePort",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>修改业务资源的id(只支持32位)</p>",
-          "example": "1325",
+          "document": "<p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>",
+          "example": "2",
           "member": "int64",
-          "name": "ServiceId",
+          "name": "Protocol",
           "required": true,
           "type": "int"
         },
         {
           "disabled": false,
           "document": "<p>业务资源地址(ip、域名、ip段)</p>",
-          "example": "9.134.233.20",
+          "example": "10.1.2.0/24",
           "member": "string",
           "name": "ServiceAddress",
           "required": true,
@@ -10040,26 +10292,44 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>",
+          "document": "<p>修改业务资源的id(只支持32位)</p>",
           "example": "1",
           "member": "int64",
-          "name": "DirectConn",
-          "required": false,
+          "name": "ServiceId",
+          "required": true,
           "type": "int"
         },
         {
           "disabled": false,
-          "document": "<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>",
-          "example": "0",
-          "member": "int64",
-          "name": "ConnectivityCheckSwitch",
-          "required": false,
-          "type": "int"
+          "document": "<p>业务资源名称，同一个资源模块下面不可重复</p>",
+          "example": "业务资源-演示",
+          "member": "string",
+          "name": "ServiceName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务资源端口 all,1-65535</p>",
+          "example": "all",
+          "member": "string",
+          "name": "ServicePort",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>",
+          "example": "IP_SECTION",
+          "member": "string",
+          "name": "ServiceType",
+          "required": true,
+          "type": "string"
         },
         {
           "disabled": false,
           "document": "<p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>",
-          "example": "24",
+          "example": "1",
           "member": "int64",
           "name": "ConnectivityCheckInterval",
           "required": false,
@@ -10076,6 +10346,33 @@
         },
         {
           "disabled": false,
+          "document": "<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ConnectivityCheckSwitch",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源描述</p>",
+          "example": "内部OA办公系统资源",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DirectConn",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>",
           "example": "1",
           "member": "int64",
@@ -10085,19 +10382,10 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否启用L3网络：1-不启用 2-启用，默认1</p>",
-          "example": "1",
-          "member": "int64",
-          "name": "WireGuardTunnel",
-          "required": false,
-          "type": "int"
-        },
-        {
-          "disabled": false,
-          "document": "<p>资源描述</p>",
-          "example": "内部资源",
+          "document": "<p>URL审计证书ID列表，多个用分号分隔</p>",
+          "example": "1;2",
           "member": "string",
-          "name": "Description",
+          "name": "URLAuditId",
           "required": false,
           "type": "string"
         },
@@ -10112,21 +10400,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>URL审计证书ID列表，多个用分号分隔</p>",
-          "example": "cert121",
+          "document": "<p>URL审计路径，多个用分号分隔</p>",
+          "example": "/api/v1",
           "member": "string",
-          "name": "URLAuditId",
+          "name": "URLPath",
           "required": false,
           "type": "string"
         },
         {
           "disabled": false,
-          "document": "<p>URL审计路径，多个用分号分隔</p>",
-          "example": "/api/inner",
-          "member": "string",
-          "name": "URLPath",
+          "document": "<p>是否启用L3网络：1-不启用 2-启用，默认1</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "WireGuardTunnel",
           "required": false,
-          "type": "string"
+          "type": "int"
         }
       ],
       "type": "object"
@@ -10495,6 +10783,123 @@
       ],
       "type": "object"
     },
+    "ModifyINacNetDevConfigRequest": {
+      "document": "ModifyINacNetDevConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>设备ID</p>",
+          "example": "9",
+          "member": "int64",
+          "name": "Id",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>设备名称</p>",
+          "example": "test_xp",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP地址</p>",
+          "example": "1.4.2.1",
+          "member": "string",
+          "name": "Ip",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MAC地址</p>",
+          "example": "aa:bb:cc:dd:aa:aa",
+          "member": "string",
+          "name": "Mac",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CoA端口</p>",
+          "example": "3799",
+          "member": "int64",
+          "name": "CoAPort",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>",
+          "example": "[1]",
+          "member": "int64",
+          "name": "UseType",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>认证地址</p>",
+          "example": "https://1.1.1.1",
+          "member": "string",
+          "name": "AuthAddress",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名字段</p>",
+          "example": "username",
+          "member": "string",
+          "name": "UsernameField",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码字段</p>",
+          "example": "userpassword",
+          "member": "string",
+          "name": "PasswordField",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>品牌</p>",
+          "example": "huawei",
+          "member": "string",
+          "name": "Brand",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段</p>",
+          "example": "{\"k\":1}",
+          "member": "string",
+          "name": "CustomField",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyINacNetDevConfigResponse": {
+      "document": "ModifyINacNetDevConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyVirtualDeviceGroupsReqItem": {
       "document": "操作的设备列表",
       "members": [
@@ -10585,6 +10990,238 @@
         }
       ],
       "type": "object"
+    },
+    "NetDevRadiusInfo": {
+      "document": "Radius列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>名称</p>",
+          "example": "11",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP地址</p>",
+          "example": "1.1.1.5",
+          "member": "string",
+          "name": "Ip",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>员工认证端口</p>",
+          "example": "65535",
+          "member": "int64",
+          "name": "EmployeeAuthPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>员工计费端口</p>",
+          "example": "6551",
+          "member": "int64",
+          "name": "EmployeeAccountingPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访客认证端口</p>",
+          "example": "383",
+          "member": "int64",
+          "name": "GuestAuthPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访客计费端口</p>",
+          "example": "384",
+          "member": "int64",
+          "name": "GuestAccountingPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>有线计费端口</p>",
+          "example": "6557",
+          "member": "int64",
+          "name": "WiredAccountingPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>有线认证端口</p>",
+          "example": "2812",
+          "member": "int64",
+          "name": "WiredAuthPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "NetDeviceDetail": {
+      "document": "网络设备列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>设备ID</p>",
+          "example": "337",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>设备名称</p>",
+          "example": "huawei-lx",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP地址</p>",
+          "example": "192.168.1.2",
+          "member": "string",
+          "name": "Ip",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MAC地址</p>",
+          "example": "AA:BB:DD:EE:AA:11",
+          "member": "string",
+          "name": "Mac",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CoA端口</p>",
+          "example": "3799",
+          "member": "int64",
+          "name": "CoAPort",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>",
+          "example": "[2]",
+          "member": "int64",
+          "name": "UseType",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>共享密钥</p>",
+          "example": "3kU5rSTfjrFaLs9T",
+          "member": "string",
+          "name": "Secret",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>认证地址</p>",
+          "example": "http://{ac-ip}:8000/login",
+          "member": "string",
+          "name": "AuthAddress",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名字段</p>",
+          "example": "username1",
+          "member": "string",
+          "name": "UsernameField",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码字段</p>",
+          "example": "password1",
+          "member": "string",
+          "name": "PasswordField",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>品牌</p>",
+          "example": "aruba",
+          "member": "string",
+          "name": "Brand",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义字段</p>",
+          "example": "test\n\n21312\n4234234",
+          "member": "string",
+          "name": "CustomField",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "OptionsItem": {
       "document": "多项选择数据",
@@ -11295,7 +11932,7 @@
         },
         {
           "disabled": false,
-          "document": "Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域\"1\"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。",
+          "document": "<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>",
           "example": "1",
           "member": "string",
           "name": "DomainInstanceId",

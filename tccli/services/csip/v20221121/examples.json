@@ -2018,6 +2018,20 @@
         "title": "DescribeCLSLogListV3-test2"
       }
     ],
+    "DescribeCLSRegions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCLSRegions\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RegionInfo\": [\n            {\n                \"Group\": \"华南地区\",\n                \"StoreRegions\": [\n                    {\n                        \"Region\": \"ap-guangzhou\",\n                        \"RegionName\": \"广州\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"816514ea-c027-4086-bf39-14f89aff774f\"\n    }\n}",
+        "title": "DescribeCLSRegions-test1"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCLSRegions\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RegionInfo\": [\n            {\n                \"Group\": \"华南地区\",\n                \"StoreRegions\": [\n                    {\n                        \"Region\": \"ap-guangzhou\",\n                        \"RegionName\": \"广州\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"1e273453-a696-48ef-948f-d4911163ff9d\"\n    }\n}",
+        "title": "DescribeCLSRegions-test2"
+      }
+    ],
     "DescribeCSCPayInfo": [
       {
         "document": "显式传入 NeedQuotaUsed=true，返回各计费项配额总量与已使用量",
@@ -4020,14 +4034,102 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-********************e429\"\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"58301566-748d-4c9d-b525-04b60e472e3f\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ActiveVersion\": 1,\n        \"ConfigLogAccessList\": [\n            {\n                \"LogExpireTime\": \"\"\n            }\n        ],\n        \"RequestId\": \"58301566-748d-4c9d-b525-04b60e472e3f\"\n    }\n}",
         "title": "DescribeLogAnalysisAccessConfig-test2"
       },
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessConfig\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ActiveVersion\": 1,\n        \"ConfigLogAccessList\": [\n            {}\n        ],\n        \"RequestId\": \"de016bd5-420b-425f-9e8e-1e16be084863\"\n    }\n}",
         "title": "参考数据存储配置列表"
+      }
+    ],
+    "DescribeLogAnalysisAccessOrganization": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessOrganization\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 10000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-4bae661b8428da1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"LogAccessList\": [\n            {\n                \"AppId\": 260146485,\n                \"CloudType\": 0,\n                \"IsSelfBuy\": 1,\n                \"IsShared\": 2,\n                \"JoinType\": \"create\",\n                \"MemberId\": \"mem-tencent-4bae661b8428da1a\",\n                \"MigrationPhase\": \"\",\n                \"NickName\": \"700002584758\",\n                \"NodeName\": \"Root\",\n                \"ProductList\": [\n                    \"主机安全\"\n                ],\n                \"Uin\": \"700002584758\",\n                \"Version\": \"V2\"\n            }\n        ],\n        \"TotalCount\": 9,\n        \"RequestId\": \"06091578-b26c-45dc-8b4f-ad271eb4dce8\"\n    }\n}",
+        "title": "获取集团成员日志接入配置"
+      }
+    ],
+    "DescribeLogAnalysisAccessSyncList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessSyncList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-7d6290ba007164ef\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"SyncAccessConfigList\": [\n            {\n                \"AppId\": 260146485,\n                \"ExistCreating\": 0,\n                \"IsConfig\": 1,\n                \"IsSameRegion\": true,\n                \"MemberId\": \"mem-tencent-4bae661b8428da1a\",\n                \"MigrationPhase\": \"\",\n                \"NickName\": \"700002584758\",\n                \"ProductAccessStatus\": [\n                    {\n                        \"IsConfig\": 1,\n                        \"Product\": \"bhsaas\"\n                    }\n                ],\n                \"Uin\": \"700002584758\",\n                \"Version\": \"V1\"\n            }\n        ],\n        \"RequestId\": \"cf124982-5281-4dac-897f-e97fce633473\"\n    }\n}",
+        "title": "获取可同步管辖帐号配置"
+      }
+    ],
+    "DescribeLogAnalysisAccessSyncTask": [
+      {
+        "document": "查询当前运行中的日志接入配置同步任务",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisAccessSyncTask\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-*********************4e\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"c2a759ae-b092-4159-bc2a-33e562dcd638\",\n        \"Status\": 0,\n        \"SuccessCount\": 1,\n        \"FailCount\": 0,\n        \"AppIdResults\": [\n            {\n                \"AppId\": 700000000001,\n                \"Success\": true,\n                \"ErrMsg\": \"\"\n            }\n        ],\n        \"ErrMsg\": \"\",\n        \"RequestId\": \"e28dc975-6b7d-46a9-bbf9-9f27ca51b6c5\"\n    }\n}",
+        "title": "DescribeLogAnalysisAccessSyncTask"
+      }
+    ],
+    "DescribeLogAnalysisCLSDelivery": [
+      {
+        "document": "查询CLS日志投递配置（嵌套形状）",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisCLSDelivery\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-********************e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"69df48b1-724a-4a96-8855-d07a7e869107\"\n    }\n}",
+        "title": "DescribeLogAnalysisCLSDelivery"
+      }
+    ],
+    "DescribeLogAnalysisCategoryTree": [
+      {
+        "document": "查询日志类型",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisCategoryTree\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"CategoryList\": [\n            {\n                \"LogCategory\": \"access_control\",\n                \"LogCategoryName\": \"访问控制\",\n                \"LogSubCategory\": [\n                    {\n                        \"Key\": \"dns_acl\",\n                        \"Value\": \"DNS开关\"\n                    }\n                ],\n                \"Product\": \"cfw\",\n                \"ProductName\": \"云防火墙\"\n            }\n        ],\n        \"RequestId\": \"eb41226f-533b-4279-a74a-955232f01c1a\"\n    }\n}",
+        "title": "查询日志类型"
+      }
+    ],
+    "DescribeLogAnalysisKafkaDelivery": [
+      {
+        "document": "查询Kafka日志投递配置（嵌套形状）",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisKafkaDelivery\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"DeliveryCategories\": [\n            {\n                \"DeliveryStatus\": 0,\n                \"LogCategory\": \"alert_center\",\n                \"Product\": \"csip_soc\",\n                \"RuleGroups\": [],\n                \"Switch\": 0\n            }\n        ],\n        \"RequestId\": \"f0f8f689-d036-4ed4-829b-de894e153b55\"\n    }\n}",
+        "title": "DescribeLogAnalysisKafkaDelivery"
+      }
+    ],
+    "DescribeLogAnalysisKafkaInstances": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisKafkaInstances\n<公共请求参数>\n\n{\n    \"CkafkaUin\": \"100012345678\",\n    \"MemberId\": [\n        \"mem-*******-**************1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"Instance\": \"ckafka-7ghz3q2m\",\n                \"InstanceName\": \"日志分析 Kafka\",\n                \"RegionId\": \"ap-guangzhou\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "查询 CKafka 实例列表"
+      }
+    ],
+    "DescribeLogAnalysisKafkaRouters": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisKafkaRouters\n<公共请求参数>\n\n{\n    \"RegionId\": \"ap-guangzhou\",\n    \"Instance\": \"ckafka-7ghz3q2m\",\n    \"CkafkaUin\": \"100012345678\",\n    \"MemberId\": [\n        \"mem-**********************1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"AccessMethod\": 1,\n                \"VipList\": [\n                    {\n                        \"Vip\": \"kafka.example.com:9092\",\n                        \"HasPwd\": 1,\n                        \"EnableSSL\": 1\n                    }\n                ]\n            },\n            {\n                \"AccessMethod\": 2,\n                \"VipList\": []\n            },\n            {\n                \"AccessMethod\": 4,\n                \"VipList\": []\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "查询 CKafka 路由列表"
+      }
+    ],
+    "DescribeLogAnalysisKafkaTopics": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisKafkaTopics\n<公共请求参数>\n\n{\n    \"RegionId\": \"ap-guangzhou\",\n    \"Instance\": \"ckafka-7ghz3q2m\",\n    \"CkafkaUin\": \"100012345678\",\n    \"MemberId\": [\n        \"mem-**********************1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"TopicId\": \"topic-7ghz3q2m\",\n                \"TopicName\": \"security-events\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "查询 CKafka Topic 列表"
+      }
+    ],
+    "DescribeLogAnalysisPayInfo": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisPayInfo\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-********************4624\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"AppID\": 260083796,\n        \"Uin\": \"700002365149\",\n        \"NickName\": \"多账号-管理员\",\n        \"LogIngestion\": 1000,\n        \"LogStorage\": 1000,\n        \"UsedLogStorage\": 0,\n        \"BeginTime\": \"2026-08-01 00:00:00\",\n        \"EndTime\": \"2026-08-31 23:59:59\",\n        \"TimeNow\": \"2026-08-20 13:00:00\",\n        \"IsSelfBuy\": 1,\n        \"IsShareToOther\": 2,\n        \"BetaEndTime\": \"\",\n        \"Items\": [\n            {\n                \"ItemType\": \"paid\",\n                \"LogStorage\": 1000,\n                \"LogIngestion\": 1000,\n                \"BeginTime\": \"2026-08-01 00:00:00\",\n                \"EndTime\": \"2026-08-31 23:59:59\",\n                \"OrderStatus\": 1,\n                \"PayMode\": 1,\n                \"AutoRenew\": 0,\n                \"TimeSpan\": 1,\n                \"TimeUnit\": \"m\",\n                \"ResourceId\": \"loganalysis-a1b2c3d4\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "查询日志分析权益信息"
+      }
+    ],
+    "DescribeLogAnalysisSplunkDelivery": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisSplunkDelivery\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"DeliveryConfigs\": [\n            {\n                \"DeliveryStatus\": 4,\n                \"ErrorInfo\": \"\",\n                \"InstanceId\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n                \"IsAllSubCategory\": 0,\n                \"LogCategory\": \"alert_center\",\n                \"LogSubCategory\": [\n                    \"vul_defence\"\n                ],\n                \"LogsetId\": \"\",\n                \"LogsetName\": \"\",\n                \"Product\": \"csip_soc\",\n                \"Region\": \"\",\n                \"Switch\": 0,\n                \"TopicId\": \"\",\n                \"TopicName\": \"\",\n                \"UpdateTime\": \"\"\n            }\n        ],\n        \"SPLUNKConfig\": {\n            \"AuthType\": 1,\n            \"Az\": \"\",\n            \"CustomUri\": \"/services/collector/event\",\n            \"EnableIndexer\": 0,\n            \"HECIp\": \"119.91.33.128\",\n            \"HECPort\": 8088,\n            \"HECToken\": \"51c9f8a8-fa87-4b62-98d8-06103154d84b\",\n            \"IndexName\": \"gululog\",\n            \"InstanceStatus\": 1,\n            \"NetworkType\": 2,\n            \"Region\": \"ap-guangzhou\",\n            \"SPLUNKUin\": \"\",\n            \"ServiceType\": 1,\n            \"Source\": \"gululog\",\n            \"SourceType\": \"_json\",\n            \"VpcId\": \"\",\n            \"Zone\": \"\"\n        },\n        \"SourceAppIds\": [\n            260199972\n        ],\n        \"RequestId\": \"3bf4e0d6-5636-43da-8c1c-0438d9067a8d\"\n    }\n}",
+        "title": "查询日志分析 Splunk 投递配置"
       }
     ],
     "DescribeLogAnalysisStorageLanguage": [
@@ -4244,6 +4346,32 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeNotifySettingAlert\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"Settings\": [\n            {\n                \"AssetRange\": 2,\n                \"BeginTime\": \"00:00:00\",\n                \"EndTime\": \"23:59:59\",\n                \"Item\": [],\n                \"Mode\": 1,\n                \"Module\": \"Alert\",\n                \"Option\": [\n                    \"HIGH\"\n                ],\n                \"Status\": 1,\n                \"SubModule\": \"BRUTE_FORCE\"\n            }\n        ],\n        \"RequestId\": \"c5785954-2e97-4927-94de-e567399c0305\"\n    }\n}",
         "title": "示例"
+      }
+    ],
+    "DescribeOrganizationAutoShareConfig": [
+      {
+        "document": "集团尚未保存自动共享配置，返回关闭状态与默认订单账号",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": false,\n        \"OwnerAppID\": 1302114615,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": true,\n        \"AccountScope\": \"\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"3a7e0b47-0671-4021-9a11-8aeb1c03e460\"\n    }\n}",
+        "title": "未配置时查询默认回显"
+      },
+      {
+        "document": "已开启自动共享且仅共享给管理员，回显订单账号与各模块开启状态",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114615,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": true,\n        \"AccountScope\": \"ADMIN\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"7c2d5a63-4b8e-4d0f-a1c9-2f6e8b0d41a7\"\n    }\n}",
+        "title": "已开启配置的查询回显"
+      },
+      {
+        "document": "已保存配置的订单账号退出集团，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114616,\n        \"OwnerInvalidReason\": \"OWNER_LEFT_ORGANIZATION\",\n        \"OwnerManageAllMembers\": false,\n        \"AccountScope\": \"ALL\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            }\n        ],\n        \"RequestId\": \"5d1f8c2a-9e3b-4a6d-b7c0-1e2f3a4b5c6d\"\n    }\n}",
+        "title": "订单账号已退出集团时的查询回显"
+      },
+      {
+        "document": "已保存的订单账号为仅管理部分成员的委派管理员：配置照常回显，OwnerManageAllMembers 为 false，候选列表中该账号 ManageAllMembers 为 false，再次保存前需改选可管理全部成员的订单账号",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeOrganizationAutoShareConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Enabled\": true,\n        \"OwnerAppID\": 1302114616,\n        \"OwnerInvalidReason\": \"\",\n        \"OwnerManageAllMembers\": false,\n        \"AccountScope\": \"ADMIN\",\n        \"ModuleList\": [\n            {\n                \"Module\": \"DNS\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"SDL\",\n                \"Enabled\": true\n            },\n            {\n                \"Module\": \"CWP\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"Enabled\": false\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"Enabled\": false\n            }\n        ],\n        \"OwnerAccountList\": [\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": true\n            },\n            {\n                \"AppID\": 1302114616,\n                \"Uin\": \"100011132180\",\n                \"NickName\": \"多账号-成员二\",\n                \"CloudType\": 0,\n                \"ManageAllMembers\": false\n            }\n        ],\n        \"RequestId\": \"5b1c9e27-8d3a-4f6b-9c2e-1a7d4e0f8b35\"\n    }\n}",
+        "title": "订单账号仅管理部分成员时的查询回显"
       }
     ],
     "DescribeOrganizationInfo": [
@@ -4974,6 +5102,14 @@
         "title": "获取用户版本和配额信息"
       }
     ],
+    "DescribeUserSecurityLakeInfoList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserSecurityLakeInfoList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-68b808aa14568000\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Count\": 1,\n        \"List\": [\n            {\n                \"LogStorage\": 50,\n                \"LogIngestion\": 1000,\n                \"AppID\": 1302114615,\n                \"IsSelfBuy\": 2,\n                \"IsShared\": 2,\n                \"NickName\": \"声声乌龙\",\n                \"ShareFromAppID\": 0,\n                \"Uin\": \"100011132178\"\n            }\n        ],\n        \"RequestId\": \"7e6e0b47-0671-4021-9a11-8aeb1c03e459\",\n        \"SelectedLogIngestion\": 50,\n        \"SelectedLogStorage\": 1000\n    }\n}",
+        "title": "获取账号安全湖信息"
+      }
+    ],
     "DescribeVULList": [
       {
         "document": "示例1",
@@ -5036,6 +5172,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulFixRecommendList\n<公共请求参数>\n\n{\n    \"VulIds\": [\n        10001\n    ],\n    \"InstanceIds\": [\n        \"ins-a1b2c3d4\",\n        \"ins-e5f6g7h8\"\n    ],\n    \"Offset\": 0,\n    \"Limit\": 10\n}",
         "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"VulId\": 10001,\n                \"VulName\": \"Discuz!X 安全漏洞\",\n                \"CveId\": \"CVE-2024-12345\",\n                \"IsCurrent\": true,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 2,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\",\n                    \"zlib\"\n                ],\n                \"NeedReboot\": false\n            },\n            {\n                \"VulId\": 10002,\n                \"VulName\": \"OpenSSL 拒绝服务漏洞\",\n                \"CveId\": \"CVE-2024-23456\",\n                \"IsCurrent\": false,\n                \"AffectedHostCount\": 2,\n                \"AffectedComponentCount\": 1,\n                \"InstanceIds\": [\n                    \"ins-a1b2c3d4\",\n                    \"ins-e5f6g7h8\"\n                ],\n                \"Components\": [\n                    \"openssl\"\n                ],\n                \"NeedReboot\": false\n            }\n        ],\n        \"TotalCount\": 2,\n        \"RecommendCount\": 1,\n        \"BaseComponents\": [\n            \"openssl\",\n            \"zlib\"\n        ],\n        \"AllVulIds\": [\n            10001,\n            10002\n        ],\n        \"Truncated\": false,\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
         "title": "查询同资产同组件可合并修复的漏洞"
+      }
+    ],
+    "DescribeVulFixSnapshotPreCheck": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeVulFixSnapshotPreCheck\n<公共请求参数>\n\n{\n    \"FixItems\": [\n        {\n            \"VulId\": 10001,\n            \"InstanceIds\": [\n                \"lhins-a1b2c3d4\",\n                \"ins-e5f6g7h8\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 2,\n        \"LighthouseCount\": 1,\n        \"ReusableSnapshotCount\": 0,\n        \"SnapshotUnavailableCount\": 1,\n        \"Data\": [\n            {\n                \"InstanceId\": \"lhins-a1b2c3d4\",\n                \"MachineName\": \"web-prod-02\",\n                \"Region\": \"ap-guangzhou\",\n                \"ReasonCode\": \"SNAPSHOT_QUOTA_EXHAUSTED\",\n                \"ReasonMessage\": \"快照配额已用满\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "检查漏洞修复快照可用性"
       }
     ],
     "DescribeVulFixTaskDetail": [
@@ -5548,6 +5692,14 @@
         "title": "更新配额自动共享管理团队配置"
       }
     ],
+    "ModifyDisableShareSecurityLake": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDisableShareSecurityLake\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a6df317cb6a8c424\"\n    ],\n    \"SharedAppIDList\": [\n        260089662\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Msg\": \"success\",\n        \"Result\": 0,\n        \"RequestId\": \"21d162f6-9997-4ee7-b043-6c0e0a3aadfc\"\n    }\n}",
+        "title": "ModifyDisableShareSecurityLake"
+      }
+    ],
     "ModifyDspmAccessRecord": [
       {
         "document": "",
@@ -5852,6 +6004,14 @@
         "title": "示例"
       }
     ],
+    "ModifyEnableShareSecurityLake": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyEnableShareSecurityLake\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-a6df317cb6a8c424\"\n    ],\n    \"SharedAppIDList\": [\n        260089662\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Msg\": \"success\",\n        \"Result\": 0,\n        \"RequestId\": \"340314bc-4973-4e67-8332-360559aef172\"\n    }\n}",
+        "title": "ModifyEnableShareSecurityLake"
+      }
+    ],
     "ModifyExposureAutoTagRule": [
       {
         "document": "",
@@ -5936,7 +6096,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisAccessConfig\n<公共请求参数>\n\n{\n    \"LogAccessChangeList\": [\n        {}\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"6e1b5aa7-b121-48c2-9c0c-75b51bee5808\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ReturnCode\": 0,\n        \"ReturnMessage\": \"success\",\n        \"RequestId\": \"6e1b5aa7-b121-48c2-9c0c-75b51bee5808\"\n    }\n}",
         "title": "修改存储配置"
       }
     ],
@@ -5954,6 +6114,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisCLSDeliveryDetail\n<公共请求参数>\n\n{\n    \"DeliveryCategories\": [\n        {\n            \"Product\": \"cfw\",\n            \"LogCategory\": \"access_control\",\n            \"Switch\": 1,\n            \"RuleGroups\": [\n                {\n                    \"LogSubCategory\": [\n                        \"nat_acl\"\n                    ],\n                    \"IsAllSubCategory\": 0,\n                    \"Region\": \"ap-guangzhou\",\n                    \"LogsetId\": \"78-12-64578\",\n                    \"LogsetName\": \"waf日志\",\n                    \"TopicId\": \"topic-b352hym6\"\n                }\n            ]\n        }\n    ],\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"08006941-4293-4ace-9f7e-72e1dc248205\"\n    }\n}",
         "title": "ModifyLogAnalysisCLSDeliveryDetail"
+      }
+    ],
+    "ModifyLogAnalysisDeliverySwitch": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLogAnalysisDeliverySwitch\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-*********************a1a\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
+        "title": "批量修改日志分析投递开关"
       }
     ],
     "ModifyLogAnalysisKafkaDeliveryConfig": [
@@ -6144,6 +6312,20 @@
         "title": "修改集团账号状态"
       }
     ],
+    "ModifyOrganizationAutoShareConfig": [
+      {
+        "document": "关闭自动共享，保留原有配置选项且不撤销已产生的共享",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyOrganizationAutoShareConfig\n<公共请求参数>\n\n{\n    \"Enabled\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"success\",\n        \"RequestId\": \"b8f2c6d1-9064-4a53-8ff2-1c2f0e7a9d31\"\n    }\n}",
+        "title": "关闭集团自动共享"
+      },
+      {
+        "document": "共享全部集团账号 AKSK、DNS、SDL 三个模块的配额",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyOrganizationAutoShareConfig\n<公共请求参数>\n\n{\n    \"Enabled\": true,\n    \"OwnerAppID\": 1302114615,\n    \"AccountScope\": \"ALL\",\n    \"ModuleList\": [\n        \"AKSK\",\n        \"DNS\",\n        \"SDL\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"success\",\n        \"RequestId\": \"4a5e197b-1f6d-4e9f-8407-a2a54555716c\"\n    }\n}",
+        "title": "开启集团自动共享"
+      }
+    ],
     "ModifyPayConfig": [
       {
         "document": "计费配置弹窗关闭主机自动扩容",
@@ -6252,6 +6434,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySandboxAlertStatus\n<公共请求参数>\n\n{\n    \"AlertType\": \"ACL\",\n    \"BelongAssetType\": \"HOST\",\n    \"IDList\": [\n        7001,\n        7002\n    ],\n    \"Status\": \"HANDLED\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
         "title": "批量更新告警状态示例"
+      }
+    ],
+    "ModifySandboxAutoHookSwitch": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySandboxAutoHookSwitch\n<公共请求参数>\n\n{\n    \"InstanceIDs\": [\n        \"ins-a1*****4\"\n    ],\n    \"Enable\": true,\n    \"MemberId\": [\n        \"mem-tencent-54*************0\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
+        "title": "对指定主机开启流量沙箱自动hook"
       }
     ],
     "ModifySandboxDLPRule": [
@@ -6604,6 +6794,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SyncImageRegistry\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RegistryIds\": [\n        1\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"c7e1a435-c286-4d4d-a96e-8e940e20c810\"\n    }\n}",
         "title": "镜像仓库同步"
+      }
+    ],
+    "SyncLogAnalysisAccessConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SyncLogAnalysisAccessConfig\n<公共请求参数>\n\n{\n    \"SyncMode\": 2,\n    \"TargetAppIds\": [\n        251308491\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"9d8b7e55-4686-44b4-b4de-57738862ea17\",\n        \"RequestId\": \"8f7f2bcf-9537-4840-8e23-da308e47b2ac\"\n    }\n}",
+        "title": "SyncLogAnalysisAccessConfig-test1"
       }
     ],
     "TestWebhookReceiver": [

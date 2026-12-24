@@ -589,7 +589,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否授权：1已授权，否则未授权。\n 调用全栈式风控引擎接口服务时，客户需先明确授权。",
+          "document": "<p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>",
           "example": "1",
           "member": "string",
           "name": "IsAuthorized",
@@ -598,7 +598,7 @@
         },
         {
           "disabled": false,
-          "document": "加密类型：1AES加密",
+          "document": "<p>加密类型：1AES加密</p>",
           "example": "1",
           "member": "string",
           "name": "CryptoType",
@@ -607,7 +607,7 @@
         },
         {
           "disabled": false,
-          "document": "加密内容，非空时接口采用加密模式。",
+          "document": "<p>加密内容，非空时接口采用加密模式。</p>",
           "example": "tLMs/D/1SHZD/****************OoqdlZRQk8mmQJTUiY3xLw=",
           "member": "string",
           "name": "CryptoContent",
@@ -831,7 +831,7 @@
       "usage": "in"
     },
     "InputManageMarketingRisk": {
-      "document": "全栈式风控引擎入参",
+      "document": "风险识别RCE入参",
       "members": [
         {
           "disabled": false,
@@ -2119,7 +2119,7 @@
       "usage": "out"
     },
     "OutputManageMarketingRisk": {
-      "document": "全栈式风控引擎出参",
+      "document": "风险识别RCE出参",
       "members": [
         {
           "disabled": false,
@@ -2165,7 +2165,7 @@
       "usage": "out"
     },
     "OutputManageMarketingRiskValue": {
-      "document": "全栈式风控引擎出参值",
+      "document": "风险识别RCE出参值",
       "members": [
         {
           "disabled": false,

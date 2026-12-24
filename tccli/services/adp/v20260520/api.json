@@ -7943,6 +7943,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-04-30T14:20:31+08:00",
+          "member": "string",
+          "name": "LastMessageTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -14113,12 +14124,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>",
+          "document": "<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>",
           "example": "user_6a58d4ca-689b-43e5-b23d-804c4f1c5856",
           "member": "string",
           "name": "AgentId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否使用AgentId筛选会话</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IgnoreAgentId",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

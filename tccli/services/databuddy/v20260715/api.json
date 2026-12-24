@@ -12829,6 +12829,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\"Key\":\"key1\",\"Value\":\"value2\"}",
+          "member": "string",
+          "name": "OutputParams",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -30611,6 +30622,17 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务输出参数（JSON 字符串）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\"{\"key1\":\"value2\"}\"",
+          "member": "string",
+          "name": "OutputParams",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],

@@ -758,6 +758,14 @@
         "title": "DescribeMySQLTaskStatus"
       }
     ],
+    "DescribePGRealtimeSettings": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePGRealtimeSettings\n<公共请求参数>\n\n{\n    \"EnvId\": \"ma****-d1gwjmgcb793fde86\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ConnectionPool\": 2,\n        \"CreatedTime\": \"2026-10-13T08:32:58Z\",\n        \"MaxBytesPerSecond\": 100000,\n        \"MaxChannelsPerClient\": 100,\n        \"MaxConcurrentUsers\": 200,\n        \"MaxEventsPerSecond\": 100,\n        \"MaxJoinsPerSecond\": 100,\n        \"MaxPayloadSizeInKB\": 3000,\n        \"MaxPresenceEventsPerSecond\": 1000,\n        \"PostgresChangesPool\": 4,\n        \"PresenceEnabled\": false,\n        \"PrivateOnly\": false,\n        \"Suspend\": false,\n        \"UpdatedTime\": \"2026-10-15T07:11:16Z\",\n        \"RequestId\": \"a29fc5ea-6396-44fe-bbc4-58ed86930ef0\"\n    }\n}",
+        "title": "查询 Realtime 配置信息"
+      }
+    ],
     "DescribePGUserMigration": [
       {
         "document": "查询指定migration详情",
@@ -1172,6 +1180,20 @@
         "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPGInstanceSpec\n<公共请求参数>\n\n{\n    \"EnvId\": \"*****-****-d7gpxb78091c30209\",\n    \"Cpu\": 1,\n    \"Memory\": 2,\n    \"Storage\": 30,\n    \"SwitchTag\": 1,\n    \"SwitchStartTime\": \"2026-08-26 20:15:00\",\n    \"SwitchEndTime\": \"2026-08-26 21:15:00\",\n    \"DryRun\": false\n}",
         "output": "{\n    \"Response\": {\n        \"BillId\": \"219429\",\n        \"DealName\": \"\",\n        \"RequestId\": \"4bcb1dba-5360-4c46-a8b5-5406958ebc72\"\n    }\n}",
         "title": "执行变配"
+      }
+    ],
+    "ModifyPGRealtimeSettings": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPGRealtimeSettings\n<公共请求参数>\n\n{\n    \"EnvId\": \"pg-d5gmaku8f4e2dab50\",\n    \"MaxConcurrentUsers\": 50002\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3eedbbe7-1def-4f10-9799-5d982169f86c\"\n    }\n}",
+        "title": "更新最大并发用户数"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tcb.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyPGRealtimeSettings\n<公共请求参数>\n\n{\n    \"EnvId\": \"pg-d5gmaku8f4e2dab50\",\n    \"Suspend\": false\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b2621d21-c57f-4aa0-af38-c0e08a008db6\"\n    }\n}",
+        "title": "启用 Realtime"
       }
     ],
     "ModifyPlatformEnv": [

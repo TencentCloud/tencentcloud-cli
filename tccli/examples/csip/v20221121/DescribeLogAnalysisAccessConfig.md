@@ -13,6 +13,12 @@ Output:
 ```
 {
     "Response": {
+        "ActiveVersion": 1,
+        "ConfigLogAccessList": [
+            {
+                "LogExpireTime": ""
+            }
+        ],
         "RequestId": "58301566-748d-4c9d-b525-04b60e472e3f"
     }
 }
@@ -31,6 +37,10 @@ Output:
 ```
 {
     "Response": {
+        "ActiveVersion": 1,
+        "ConfigLogAccessList": [
+            {}
+        ],
         "RequestId": "de016bd5-420b-425f-9e8e-1e16be084863"
     }
 }

@@ -2731,7 +2731,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "该字段表示业务用户ID对应的账号类型，取值：1-微信uin，2-QQ号，3-微信群uin，4-qq群号，5-微信openid，6-QQopenid，7-其它string。\n该字段与账号ID参数（UserId）配合使用可确定唯一账号。",
           "example": "172300",
           "member": "string",
@@ -2740,7 +2740,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户昵称",
           "example": "name",
           "member": "string",
@@ -2749,7 +2749,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "性别 默认0 未知 1 男性 2 女性",
           "example": "1",
           "member": "uint64",
@@ -2758,7 +2758,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "年龄 默认0 未知",
           "example": "19",
           "member": "uint64",
@@ -2767,7 +2767,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户等级，默认0 未知 1 低 2 中 3 高",
           "example": "1",
           "member": "uint64",
@@ -2776,7 +2776,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "手机号",
           "example": "176****2131",
           "member": "string",
@@ -2785,7 +2785,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户简介，长度不超过5000字",
           "example": "Desc01",
           "member": "string",
@@ -2794,7 +2794,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "用户头像图片链接",
           "example": "https://cmstest-123.cos.ap-guangzhou.myqcloud.com/image.jpg",
           "member": "string",
@@ -2803,7 +2803,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "群聊场景房间ID",
           "example": "RoomId_1",
           "member": "string",
@@ -2812,7 +2812,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "群聊场景群ID",
           "example": "GroupId_1",
           "member": "string",
@@ -2821,7 +2821,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "群聊场景群用户数",
           "example": "10",
           "member": "int64",
@@ -2830,7 +2830,7 @@
           "type": "int"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "消息接收者ID",
           "example": "userid_1",
           "member": "string",
@@ -2839,7 +2839,7 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "消息生成时间，毫秒",
           "example": "2025-05-15 15:40:06",
           "member": "string",

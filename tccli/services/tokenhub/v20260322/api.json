@@ -5279,11 +5279,11 @@
       "usage": "out"
     },
     "TokenPlanApiKeyInfo": {
-      "document": "Token Plan API Key 详情",
+      "document": "Token Plan 企业版 API Key 详情",
       "members": [
         {
           "disabled": false,
-          "document": "API Key ID。",
+          "document": "<p>API Key ID。</p>",
           "example": "ak-tp-20260401-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -5293,7 +5293,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 密钥值（脱敏）。",
+          "document": "<p>API Key 密钥值（脱敏）。</p>",
           "example": "sk-tp-xxxxxxxx",
           "member": "string",
           "name": "ApiKey",
@@ -5303,7 +5303,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 名称。",
+          "document": "<p>API Key 名称。</p>",
           "example": "生产环境主Key",
           "member": "string",
           "name": "Name",
@@ -5313,7 +5313,7 @@
         },
         {
           "disabled": false,
-          "document": "所属套餐 ID。",
+          "document": "<p>所属套餐 ID。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -5323,7 +5323,7 @@
         },
         {
           "disabled": false,
-          "document": "账号APP ID。",
+          "document": "<p>账号APP ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -5333,7 +5333,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 UIN。",
+          "document": "<p>主账号 UIN。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -5343,7 +5343,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 可用模型列表（JSON 数组字符串）。",
+          "document": "<p>API Key 可用模型列表（JSON 数组字符串）。</p>",
           "example": "[\"glm-5\",\"kimi-k2.5\",\"tc-code-latest\"]",
           "member": "string",
           "name": "AllowedModels",
@@ -5353,7 +5353,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 是否可用。取值：enable（启用）、disable（停用）。",
+          "document": "<p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -5363,7 +5363,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）",
+          "document": "<p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>",
           "example": "NORMAL",
           "member": "string",
           "name": "StopReason",
@@ -5373,7 +5373,7 @@
         },
         {
           "disabled": false,
-          "document": "用户侧开关。取值：enable（启用）、disable（停用）。",
+          "document": "<p>用户侧开关。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "UseStatus",
@@ -5383,7 +5383,7 @@
         },
         {
           "disabled": false,
-          "document": "密钥版本号。",
+          "document": "<p>密钥版本号。</p>",
           "example": "1",
           "member": "int64",
           "name": "KeyVersion",
@@ -5393,7 +5393,7 @@
         },
         {
           "disabled": false,
-          "document": "最近一次重置时间。（ISO 8601）",
+          "document": "<p>最近一次重置时间。（ISO 8601）</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "LastRotatedAt",
@@ -5403,7 +5403,7 @@
         },
         {
           "disabled": false,
-          "document": "创建人，如果是子账号创建，则该值为子账号UIN。",
+          "document": "<p>创建人，如果是子账号创建，则该值为子账号UIN。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "Creator",
@@ -5413,7 +5413,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。",
+          "document": "<p>创建时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "CreatedAt",
@@ -5423,7 +5423,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。",
+          "document": "<p>更新时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "UpdatedAt",
@@ -5433,7 +5433,7 @@
         },
         {
           "disabled": false,
-          "document": "TPM 限制（Tokens Per Minute）。",
+          "document": "<p>TPM 限制（Tokens Per Minute）。</p>",
           "example": "1000000",
           "member": "int64",
           "name": "TPM",
@@ -5443,12 +5443,32 @@
         },
         {
           "disabled": false,
-          "document": "套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）",
+          "document": "<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>",
           "example": "enterprise",
           "member": "string",
           "name": "ProductType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>",
+          "example": "[\"1.2.3.4\",\"10.0.0.0/24\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "OverageEnabled",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
