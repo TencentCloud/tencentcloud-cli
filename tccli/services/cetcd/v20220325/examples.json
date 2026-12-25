@@ -32,6 +32,22 @@
         "title": "删除etcd实例"
       }
     ],
+    "DeleteEtcdSnapshot": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cetcd.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEtcdSnapshot\n<公共请求参数>\n\n{\n    \"InstanceId\": \"etcd-abcd1234\",\n    \"SnapshotName\": \"default-backup\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"13b59a2d-dd68-48ab-845e-8cba577eca6d\"\n    }\n}",
+        "title": "删除etcd快照"
+      }
+    ],
+    "DeleteEtcdSnapshotPolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cetcd.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteEtcdSnapshotPolicy\n<公共请求参数>\n\n{\n    \"InstanceId\": \"etcd-abcd1234\",\n    \"SnapshotPolicyName\": \"default-policy\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"13b59a2d-dd68-48ab-845e-8cba577eca6d\"\n    }\n}",
+        "title": "删除etcd备份策略"
+      }
+    ],
     "DescribeEtcdAvailableVersions": [
       {
         "document": "",

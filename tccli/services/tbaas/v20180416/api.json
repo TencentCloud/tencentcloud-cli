@@ -70,6 +70,13 @@
       "output": "GetClusterSummaryResponse",
       "status": "online"
     },
+    "GetConsortiumMemberAuthData": {
+      "document": "获取成员认证信息",
+      "input": "GetConsortiumMemberAuthDataRequest",
+      "name": "获取成员认证信息",
+      "output": "GetConsortiumMemberAuthDataResponse",
+      "status": "online"
+    },
     "GetInvokeTx": {
       "document": "Invoke异步调用结果查询",
       "input": "GetInvokeTxRequest",
@@ -89,6 +96,13 @@
       "input": "GetTransactionDetailForUserRequest",
       "name": "获取交易的详情",
       "output": "GetTransactionDetailForUserResponse",
+      "status": "online"
+    },
+    "InviteConsortiumMember": {
+      "document": "邀请成员加入联盟",
+      "input": "InviteConsortiumMemberRequest",
+      "name": "邀请成员加入联盟",
+      "output": "InviteConsortiumMemberResponse",
       "status": "online"
     },
     "InviteConsortiumMemberJoinFabricChannel": {
@@ -458,6 +472,122 @@
         }
       ],
       "type": "object"
+    },
+    "AuthData": {
+      "document": "用户认证信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>成员类型:0个人，1企业</p>",
+          "example": "0",
+          "member": "string",
+          "name": "MemberType",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员名称:个人姓名或企业名称</p>",
+          "example": "张*三",
+          "member": "string",
+          "name": "MemberName",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员地域:0大陆、1港澳、2台湾、3外籍</p>",
+          "example": "0",
+          "member": "string",
+          "name": "MemberArea",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>",
+          "example": "1",
+          "member": "string",
+          "name": "AuthType",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>",
+          "example": "0",
+          "member": "string",
+          "name": "AuthenticateType",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>",
+          "example": "身份证号",
+          "member": "string",
+          "name": "IdCardType",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>",
+          "example": "110102********1234",
+          "member": "string",
+          "name": "IdCard",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>",
+          "example": "0",
+          "member": "string",
+          "name": "OrgCode",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>企业联系人</p>",
+          "example": "张*三",
+          "member": "string",
+          "name": "Contact",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实名认证通过时间</p>",
+          "example": "2022-12-01 10:30:00",
+          "member": "string",
+          "name": "PassTime",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地址</p>",
+          "example": "北京市**区**路**号",
+          "member": "string",
+          "name": "Address",
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "Block": {
       "document": "区块对象",
@@ -1534,6 +1664,78 @@
       ],
       "type": "object"
     },
+    "GetConsortiumMemberAuthDataRequest": {
+      "document": "GetConsortiumMemberAuthData请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模块名</p>",
+          "example": "consortium_mng",
+          "member": "string",
+          "name": "Module",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作名</p>",
+          "example": "consortium_member_auth_data",
+          "member": "string",
+          "name": "Operation",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员账号ID</p>",
+          "example": "257**2",
+          "member": "string",
+          "name": "MemberUin",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员APPID</p>",
+          "example": "251**3",
+          "member": "string",
+          "name": "MemberAppId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "GetConsortiumMemberAuthDataResponse": {
+      "document": "GetConsortiumMemberAuthData返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否实名认证：0，无；1，有</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "IsAuthenticated",
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户认证信息，IsAuthenticated=1时有效</p>",
+          "example": "无",
+          "member": "AuthData",
+          "name": "AuthData",
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "GetInvokeTxRequest": {
       "document": "GetInvokeTx请求参数结构体",
       "members": [
@@ -2046,6 +2248,114 @@
           "type": "int",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteConsortiumMemberRequest": {
+      "document": "InviteConsortiumMember请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>模块名称</p>",
+          "example": "consortium_mng",
+          "member": "string",
+          "name": "Module",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作名</p>",
+          "example": "consortium_member_invite",
+          "member": "string",
+          "name": "Operation",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员名称</p>",
+          "example": "tencent123",
+          "member": "string",
+          "name": "MemberName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员账号</p>",
+          "example": "25*2",
+          "member": "string",
+          "name": "MemberUin",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>联盟ID</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "ConsortiumId",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>邀请成员Appid</p>",
+          "example": "251006112",
+          "member": "string",
+          "name": "MemberAppId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员电话</p>",
+          "example": "131**12",
+          "member": "string",
+          "name": "PhoneNumber",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员邮箱</p>",
+          "example": "test@qq.com",
+          "member": "string",
+          "name": "Email",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备注</p>",
+          "example": "test1",
+          "member": "string",
+          "name": "Notes",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>邀请原因</p>",
+          "example": "test1",
+          "member": "string",
+          "name": "InviteReason",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "InviteConsortiumMemberResponse": {
+      "document": "InviteConsortiumMember返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

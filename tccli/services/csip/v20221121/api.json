@@ -35809,11 +35809,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "要删除的cos ak集合",
-          "example": "",
+          "document": "<p>要删除的cos ak集合</p>",
+          "example": "无",
           "member": "CosAkSet",
           "name": "CosAkSet",
           "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
           "type": "list"
         }
       ],
@@ -35836,7 +35845,16 @@
       "members": [
         {
           "disabled": false,
-          "document": "要删除的策略集合",
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要删除的策略集合</p>",
           "example": "[1,3,7]",
           "member": "int64",
           "name": "PolicyIdSet",
@@ -35845,7 +35863,7 @@
         },
         {
           "disabled": false,
-          "document": "是否删除所有",
+          "document": "<p>是否删除所有</p>",
           "example": "1",
           "member": "int64",
           "name": "IsDeleteAll",
@@ -50893,7 +50911,16 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤器",
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤器</p>",
           "example": "无",
           "member": "Filter",
           "name": "Filter",
@@ -50908,7 +50935,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "列表",
+          "document": "<p>列表</p>",
           "example": "无",
           "member": "CosActionInfo",
           "name": "Data",
@@ -51243,7 +51270,17 @@
     },
     "DescribeCosAuditAppIdListRequest": {
       "document": "DescribeCosAuditAppIdList请求参数结构体",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "DescribeCosAuditAppIdListResponse": {
@@ -51251,7 +51288,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "已购买appid集合",
+          "document": "<p>已购买appid集合</p>",
           "example": "[1342134155]",
           "member": "int64",
           "name": "Data",
@@ -51279,6 +51316,15 @@
           "name": "DictType",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         },
         {
           "disabled": false,
@@ -51316,7 +51362,17 @@
     },
     "DescribeCosAuditPayInfoRequest": {
       "document": "DescribeCosAuditPayInfo请求参数结构体",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "DescribeCosAuditPayInfoResponse": {
@@ -51324,7 +51380,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "cos审计支付信息",
+          "document": "<p>cos审计支付信息</p>",
           "example": "无",
           "member": "CosAuditPayInfo",
           "name": "CosAuditPayInfo",
@@ -62560,7 +62616,16 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤条件",
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件</p>",
           "example": "无",
           "member": "Filter",
           "name": "Filter",
@@ -100489,7 +100554,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "告警或者风险id",
+          "document": "<p>告警或者风险id</p>",
           "example": "无",
           "member": "CosAlarmRiskIdInfo",
           "name": "AlarmRiskIdSet",
@@ -100498,7 +100563,7 @@
         },
         {
           "disabled": false,
-          "document": "风险或告警状态  1 告警 2风险",
+          "document": "<p>风险或告警状态  1 告警 2风险</p>",
           "example": "1",
           "member": "int64",
           "name": "AlarmRiskType",
@@ -100507,12 +100572,21 @@
         },
         {
           "disabled": false,
-          "document": "处置状态",
+          "document": "<p>处置状态</p>",
           "example": "1",
           "member": "int64",
           "name": "HandleStatus",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -101912,7 +101986,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "存储桶集合",
+          "document": "<p>存储桶集合</p>",
           "example": "[\"cos-157823912\"]",
           "member": "string",
           "name": "BucketNameSet",
@@ -101921,12 +101995,21 @@
         },
         {
           "disabled": false,
-          "document": "0 关闭 1 开启",
+          "document": "<p>0 关闭 1 开启</p>",
           "example": "0",
           "member": "uint64",
           "name": "MonitorStatus",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -101948,7 +102031,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "资源id",
+          "document": "<p>资源id</p>",
           "example": "cos-audit-1wtu3sgt",
           "member": "string",
           "name": "ResourceId",
@@ -101957,7 +102040,16 @@
         },
         {
           "disabled": false,
-          "document": "需要监测的appid信息",
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需要监测的appid信息</p>",
           "example": "[1378925190]",
           "member": "uint64",
           "name": "MonitorAppIdSet",
@@ -101966,7 +102058,7 @@
         },
         {
           "disabled": false,
-          "document": "选择存储桶映射关系",
+          "document": "<p>选择存储桶映射关系</p>",
           "example": "无",
           "member": "CosBucketId",
           "name": "BindBucket",
@@ -102017,6 +102109,15 @@
           "name": "ImageIdentifyStatus",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -102036,6 +102137,15 @@
     "ModifyCosAuditObjectSampleRateRequest": {
       "document": "ModifyCosAuditObjectSampleRate请求参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
+        },
         {
           "disabled": false,
           "document": "<p>存储桶资产id集合</p>",
@@ -102122,8 +102232,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "需要修改的存储桶列表",
-          "example": "[{}]",
+          "document": "<p>需要修改的存储桶列表</p>",
+          "example": "无",
           "member": "CosBucketInfo",
           "name": "BucketNameSet",
           "required": true,
@@ -102131,12 +102241,21 @@
         },
         {
           "disabled": false,
-          "document": "备注信息",
+          "document": "<p>备注信息</p>",
           "example": "生产桶",
           "member": "string",
           "name": "MarkInfo",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -107775,7 +107894,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "策略id集合",
+          "document": "<p>策略id集合</p>",
           "example": "[1,4,10]",
           "member": "int64",
           "name": "PolicyIdSet",
@@ -107784,12 +107903,21 @@
         },
         {
           "disabled": false,
-          "document": "状态值",
+          "document": "<p>状态值</p>",
           "example": "1",
           "member": "int64",
           "name": "Status",
           "required": true,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集团账号的成员id</p>",
+          "example": "[\"mem-1234567890\"]",
+          "member": "string",
+          "name": "MemberId",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"

@@ -3894,6 +3894,95 @@
       ],
       "usage": "out"
     },
+    "CfsConfig": {
+      "document": "同[CfsConfig](https://document.capi.woa.com/document/product/583/17244#CfsConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsIns",
+          "name": "CfsInsList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "CfsIns": {
+      "document": "同[CfsInsInfo](https://document.capi.woa.com/document/product/583/17244#CfsInsInfo)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件系统ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-xxxxxxxx",
+          "member": "string",
+          "name": "CfsId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>mount id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-xxxxxxxx",
+          "member": "string",
+          "name": "MountInsId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>本地mount路径</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/mnt/",
+          "member": "string",
+          "name": "LocalMountDir",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>远程mount地址</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/remotedir",
+          "member": "string",
+          "name": "RemoteMountDir",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10000",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户组id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10000",
+          "member": "string",
+          "name": "UserGroupId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "CheckTcbServiceRequest": {
       "document": "CheckTcbService请求参数结构体",
       "members": [],
@@ -6004,12 +6093,30 @@
         },
         {
           "disabled": false,
+          "document": "<p>单实例多并发配置。只支持Web函数。</p>",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>",
           "example": "3",
           "member": "int64",
           "name": "InitTimeout",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -6040,10 +6147,28 @@
         },
         {
           "disabled": false,
+          "document": "<p>死信队列参数</p>",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>公网访问配置</p>",
           "example": "无",
           "member": "FunctionPublicNetConfig",
           "name": "PublicNetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置参数，用于云函数挂载文件系统</p>",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
           "required": false,
           "type": "object"
         },
@@ -6091,6 +6216,15 @@
           "name": "DnsCache",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网访问配置</p>",
+          "example": "无",
+          "member": "IntranetConfigIn",
+          "name": "IntranetConfig",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -7274,6 +7408,45 @@
         }
       ],
       "usage": "in"
+    },
+    "DeadLetterConfig": {
+      "document": "同[DeadLetterConfig](https://document.capi.woa.com/document/product/583/17244#DeadLetterConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>类型（如 cos、cmq）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CMQ-QUEUE",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cmq-test-queue",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "暂无使用",
+          "member": "string",
+          "name": "FilterType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
     },
     "DeleteAIModelRequest": {
       "document": "DeleteAIModel请求参数结构体",
@@ -10478,6 +10651,16 @@
       "document": "DescribeEnvInfo返回参数结构体",
       "members": [
         {
+          "disabled": false,
+          "document": "<p>环境资源详情</p>",
+          "example": "",
+          "member": "EnvInfoInner",
+          "name": "EnvInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -13125,6 +13308,11 @@
       ],
       "usage": "in"
     },
+    "EipConfig": {
+      "document": "同[EipConfigOut](https://document.capi.woa.com/document/product/583/17244#EipConfigOut)",
+      "members": [],
+      "usage": "both"
+    },
     "EipOutConfig": {
       "document": "同[EipOutConfig](https://document.capi.woa.com/document/product/583/17244#EipOutConfig)",
       "members": [
@@ -13794,6 +13982,22 @@
           "example": "pf-************",
           "member": "string",
           "name": "PlatformId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "EnvInfoInner": {
+      "document": "EnvInfo，环境详细信息（公司内部版）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>当前周期结束时间</p>",
+          "example": "2026-04-30 23:59:59",
+          "member": "string",
+          "name": "CircleEndTime",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -14914,6 +15118,26 @@
         },
         {
           "disabled": false,
+          "document": "<p>关联的 Layer（注意：文档字段名为 Layers）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "LayerVersionInfo",
+          "name": "Layers",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>死信队列</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>函数创建时间</p>",
           "example": "2026-08-20 10:53:26",
           "member": "string",
@@ -14924,6 +15148,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>公网访问配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PublicNetConfig",
+          "name": "PublicNetConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>",
           "example": "FALSE",
           "member": "string",
@@ -14931,6 +15165,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
         },
         {
           "disabled": false,
@@ -14988,6 +15232,56 @@
           "example": "无",
           "member": "AgentRuntimeCodeImageConfig",
           "name": "ImageConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>",
+          "example": "WS",
+          "member": "string",
+          "name": "ProtocolType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>单实例并发</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>",
+          "example": "TRUE",
+          "member": "string",
+          "name": "DnsCache",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网访问配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "IntranetConfigOut",
+          "name": "IntranetConfig",
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
@@ -16340,6 +16634,121 @@
       ],
       "usage": "out"
     },
+    "InstanceConcurrencyConfig": {
+      "document": "同[InstanceConcurrencyConfig](https://document.capi.woa.com/document/product/583/17244#InstanceConcurrencyConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启智能动态并发</p>",
+          "example": "FALSE",
+          "member": "string",
+          "name": "DynamicEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单实例并发数最大值</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "MaxConcurrency",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全隔离开关</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FALSE",
+          "member": "string",
+          "name": "InstanceIsolationEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Session-Based",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>动态并发参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MixNodeConfig",
+          "name": "MixNodeConfig",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话配置参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfig",
+          "name": "SessionConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "IntranetConfigIn": {
+      "document": "云函数内网访问配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "IpFixed",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "IntranetConfigOut": {
+      "document": "内网配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否固定内网 IP</p>",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "IpFixed",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>若已启用固定内网IP，则该字段返回使用的IP列表</p>",
+          "example": "[\"string\"]",
+          "member": "string",
+          "name": "IpAddress",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "KVPair": {
       "document": "键值对",
       "members": [
@@ -16364,6 +16773,111 @@
           "required": true,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LayerVersionInfo": {
+      "document": "同[LayerVersionInfo](https://document.capi.woa.com/document/product/583/17244#LayerVersionInfo)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>适用的运行时列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"string\"]",
+          "member": "string",
+          "name": "CompatibleRuntimes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2024-11-22 16:52:21",
+          "member": "string",
+          "name": "AddTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "a layer",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>许可证信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "info",
+          "member": "string",
+          "name": "LicenseInfo",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本号（整数）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "LayerVersion",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>层名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "layer-name",
+          "member": "string",
+          "name": "LayerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态（如 &quot;Active&quot;）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Active",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Stamp 字段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Default",
+          "member": "string",
+          "name": "Stamp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -17665,6 +18179,34 @@
         }
       ],
       "usage": "out"
+    },
+    "MixNodeConfig": {
+      "document": "动态并发配置\n\n同[MixNodeConfig](https://document.capi.woa.com/document/product/583/17244#MixNodeConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>GPU机型名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "gpu-asdf",
+          "member": "string",
+          "name": "NodeSpec",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>并发个数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "uint64",
+          "name": "Num",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
     },
     "ModifyAIModelStatusRequest": {
       "document": "ModifyAIModelStatus请求参数结构体",
@@ -20685,6 +21227,23 @@
       ],
       "usage": "in"
     },
+    "ProtocolParams": {
+      "document": "同(ProtocolParams)[https://document.capi.woa.com/document/product/583/17244#ProtocolParams]",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>协议参数（HTTP 函数）</p>",
+          "example": "无",
+          "member": "WSParams",
+          "name": "WSParams",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "Provider": {
       "document": "身份源配置信息。描述云开发环境下用户登录身份源的完整配置，定义了用户通过何种方式进入系统并完成身份认证。支持多种类型：包括标准协议身份源（OAuth 2.0、OIDC、SAML 2.0）、内置身份源（邮箱登录、自定义登录）以及通过插件机制扩展的身份源（如 CAS）。每个身份源包含认证配置、启用状态、用户自动注册策略、信息透传模式等核心属性，是登录认证流程的核心数据结构。",
       "members": [
@@ -21221,6 +21780,34 @@
           "output_required": true,
           "required": false,
           "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "PublicNetConfig": {
+      "document": "云函数公网访问配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "是否开启公网访问能力取值['DISABLE','ENABLE']\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "PublicNetStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "Eip配置\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "EipConfig",
+          "name": "EipConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": true
         }
       ],
@@ -22150,6 +22737,128 @@
       ],
       "type": "object"
     },
+    "SessionConfig": {
+      "document": "会话参数\n\n同[SessionConfig](https://document.capi.woa.com/document/product/583/17244#SessionConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "HEADER",
+          "member": "string",
+          "name": "SessionSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "x-test-",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大并发会话数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "MaximumConcurrencySessionPerInstance",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生命周期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1800",
+          "member": "int64",
+          "name": "MaximumTTLInSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>空闲时长</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1800",
+          "member": "int64",
+          "name": "MaximumIdleTimeInSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 对应的路径信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/mcp",
+          "member": "string",
+          "name": "SessionPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FATAL",
+          "member": "string",
+          "name": "IdleTimeoutStrategy",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionSourceInfo": {
+      "document": "session 源配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>",
+          "example": "HEADER",
+          "member": "string",
+          "name": "SessionSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>",
+          "example": "session-xxxx",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 对应的路径信息</p>",
+          "example": "path",
+          "member": "string",
+          "name": "SessionPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "StaticCmd": {
       "document": "静态托管的执行命令",
       "members": [
@@ -22996,6 +23705,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>单实例多并发配置。只支持Web函数。</p>",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>函数运行环境，创建时指定，目前不支持修改。</p>",
           "example": "Python3.6",
           "member": "string",
@@ -23068,12 +23786,39 @@
         },
         {
           "disabled": false,
+          "document": "<p>函数关联的死信队列信息</p>",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置入参，用于云函数绑定CFS文件系统</p>",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>函数初始化执行超时时间</p>",
           "example": "15",
           "member": "int64",
           "name": "InitTimeout",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -23086,10 +23831,37 @@
         },
         {
           "disabled": false,
+          "document": "<p>内网访问配置</p>",
+          "example": "无",
+          "member": "IntranetConfigIn",
+          "name": "IntranetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>忽略系统日志上报</p>",
           "example": "FALSE",
           "member": "string",
           "name": "IgnoreSysLog",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>session源配置</p>",
+          "example": "无",
+          "member": "SessionSourceInfo",
+          "name": "SessionSourceConfig",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>",
+          "example": "Session-Based",
+          "member": "string",
+          "name": "RequestType",
           "required": false,
           "type": "string"
         }
@@ -23968,6 +24740,23 @@
         }
       ],
       "type": "object"
+    },
+    "WSParams": {
+      "document": "同[WSParams](https://document.capi.woa.com/document/product/583/17244#WSParams)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>",
+          "example": "15",
+          "member": "uint64",
+          "name": "IdleTimeOut",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "WxGatewayCustomConfig": {
       "document": "安全网关自定义配置",

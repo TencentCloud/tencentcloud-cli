@@ -119,6 +119,13 @@
       "output": "DeleteKVRecordResponse",
       "status": "online"
     },
+    "DeletePlatformMiddleware": {
+      "document": "删除平台请求中间件",
+      "input": "DeletePlatformMiddlewareRequest",
+      "name": "删除平台请求中间件",
+      "output": "DeletePlatformMiddlewareResponse",
+      "status": "online"
+    },
     "DeleteProject": {
       "document": "删除项目。进行中的构建会阻止删除。",
       "input": "DeleteProjectRequest",
@@ -273,6 +280,20 @@
       "output": "DescribeKVRecordResponse",
       "status": "online"
     },
+    "DescribePlatformMiddleware": {
+      "document": "查询平台请求中间件。",
+      "input": "DescribePlatformMiddlewareRequest",
+      "name": "查询平台请求中间件",
+      "output": "DescribePlatformMiddlewareResponse",
+      "status": "online"
+    },
+    "DescribePlatformMiddlewareToken": {
+      "document": "查询平台中间件上传Token。",
+      "input": "DescribePlatformMiddlewareTokenRequest",
+      "name": "获取平台请求中间件上传Token",
+      "output": "DescribePlatformMiddlewareTokenResponse",
+      "status": "online"
+    },
     "DescribeProjectDatabases": {
       "document": "列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。",
       "input": "DescribeProjectDatabasesRequest",
@@ -355,6 +376,13 @@
       "input": "ModifyEventSubscriptionsRequest",
       "name": "修改事件订阅",
       "output": "ModifyEventSubscriptionsResponse",
+      "status": "online"
+    },
+    "ModifyPlatformMiddleware": {
+      "document": "修改平台请求中间件。\n此接口无法直接上传文件或上传代码内容，正确步骤如下：\n\n1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥\n2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。\n3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。\n\n否则此接口会报错。",
+      "input": "ModifyPlatformMiddlewareRequest",
+      "name": "修改平台请求中间件",
+      "output": "ModifyPlatformMiddlewareResponse",
       "status": "online"
     },
     "ModifyProject": {
@@ -3099,6 +3127,53 @@
       ],
       "type": "object"
     },
+    "DeletePlatformMiddlewareRequest": {
+      "document": "DeletePlatformMiddleware请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeletePlatformMiddlewareResponse": {
+      "document": "DeletePlatformMiddleware返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>中间件生效状态。false为中间件已下线。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Published",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteProjectCustomDomainsRequest": {
       "document": "DeleteProjectCustomDomains请求参数结构体",
       "members": [
@@ -5085,6 +5160,159 @@
       ],
       "type": "object"
     },
+    "DescribePlatformMiddlewareRequest": {
+      "document": "DescribePlatformMiddleware请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareResponse": {
+      "document": "DescribePlatformMiddleware返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>中间件列表。</p>",
+          "example": "无",
+          "member": "MiddlewareScript",
+          "name": "Scripts",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareTokenRequest": {
+      "document": "DescribePlatformMiddlewareToken请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>中间件文件名。</p>",
+          "example": "a.js",
+          "member": "string",
+          "name": "FileName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareTokenResponse": {
+      "document": "DescribePlatformMiddlewareToken返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>腾讯云 COS 桶。</p>",
+          "example": "eop-trans-test-1256816668",
+          "member": "string",
+          "name": "Bucket",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云 COS 地域。</p>",
+          "example": "ap-shanghai",
+          "member": "string",
+          "name": "Region",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>",
+          "example": "1374217535/platform-middleware/zone-3v58cyex8op0/a_8941dfe95d281639c5bd088d3f59e815.js",
+          "member": "string",
+          "name": "SourceKey",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云 COS 桶临时密钥ID。</p>",
+          "example": "AKIDVjmi-4rf3OoSpwQ8MRHJ85CZhNv2_SoNSuxLKnVgVj5JTecbZ1YO2PJx54kGfSny",
+          "member": "string",
+          "name": "TmpSecretId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云 COS 桶临时密钥Key。</p>",
+          "example": "YkPPRjYaeO4z+hbaMQsamQNDfxtRhRTqGMhXVOYInWc=",
+          "member": "string",
+          "name": "TmpSecretKey",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云 COS Token。</p>",
+          "example": "qweasdasdasdasd",
+          "member": "string",
+          "name": "SessionToken",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>临时秘钥过期时间戳。</p><p>单位：秒</p>",
+          "example": "1798098747",
+          "member": "uint64",
+          "name": "ExpiredTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可上传最大文件大小。</p><p>单位：字节</p>",
+          "example": "4194304",
+          "member": "uint64",
+          "name": "MaxFileSizeBytes",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeProjectDatabasesRequest": {
       "document": "DescribeProjectDatabases请求参数结构体",
       "members": [
@@ -6568,6 +6796,62 @@
       ],
       "usage": "out"
     },
+    "MiddlewareScript": {
+      "document": "平台中间件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>中间件文件名。</p>",
+          "example": "script.js",
+          "member": "string",
+          "name": "FileName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>中间件文件大小。</p>",
+          "example": "862",
+          "member": "uint64",
+          "name": "FileSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次上传时间。</p>",
+          "example": "2026-12-24T08:06:27.000Z",
+          "member": "datetime_iso",
+          "name": "ModifiedOn",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>中间件生效状态。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Published",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "ModifyDatabaseBindingRequest": {
       "document": "ModifyDatabaseBinding请求参数结构体",
       "members": [
@@ -6824,6 +7108,101 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPlatformMiddlewareRequest": {
+      "document": "ModifyPlatformMiddleware请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>上传的中间件文件名。</p>",
+          "example": "script.js",
+          "member": "string",
+          "name": "FileName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>",
+          "example": "1374217535/platform-middleware/zone-3v58cyex8op0/script_1d6c3b47ab321a091be844dc86d307de.js",
+          "member": "string",
+          "name": "SourceKey",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPlatformMiddlewareResponse": {
+      "document": "ModifyPlatformMiddleware返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上传的中间件文件名。</p>",
+          "example": "script.js",
+          "member": "string",
+          "name": "FileName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件大小。</p>",
+          "example": "862",
+          "member": "uint64",
+          "name": "FileSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次上传时间。</p>",
+          "example": "2026-12-24T08:06:27.000Z",
+          "member": "datetime_iso",
+          "name": "ModifiedOn",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Published",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

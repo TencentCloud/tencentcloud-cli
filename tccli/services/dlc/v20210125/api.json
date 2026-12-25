@@ -8306,6 +8306,24 @@
           "name": "ServiceId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>负载类型编号</p>",
+          "example": "raylab-20261208153123-pscd",
+          "member": "string",
+          "name": "WorkloadId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>lab 公钥</p>",
+          "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII0KlhPOwQaOhnyFme6n2d21fgB+ZBRD76vy1n40hMs3 tcdlc-sample",
+          "member": "string",
+          "name": "PublicKey",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -8419,6 +8437,66 @@
           "example": "7***********",
           "member": "string",
           "name": "SubAccountUin",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>负载类型编号</p>",
+          "example": "raylab-20261208153123-pscd",
+          "member": "string",
+          "name": "WorkloadId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>apikey 过期时间</p>",
+          "example": "1798036102457",
+          "member": "int64",
+          "name": "ExpiresAt",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道类型</p>",
+          "example": "wss://tcray-aerogate.ap-chongqing.cloud.tencent.com/dlc-p-pcpjozsy/raylab-2026121822313-2xdc/lab/ssh/",
+          "member": "string",
+          "name": "TunnelUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Lab 上 SSH 服务的主机公钥</p>",
+          "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII0KlhPOwQaOhnyFme6n2d21fgB+ZBRD76vy1n40hMs3",
+          "member": "string",
+          "name": "HostKey",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名称</p>",
+          "example": "ray",
+          "member": "string",
+          "name": "User",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>访问地址</p>",
+          "example": "https://cls-841hbnuq.tcray-gateway.ap-chongqing.cloud.tencent.com/dlc-p-vfgcxddm/raylab-20261208153123-pscd/",
+          "member": "string",
+          "name": "DashboardUrl",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

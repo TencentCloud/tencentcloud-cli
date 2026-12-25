@@ -1,5 +1,29 @@
 {
   "actions": {
+    "AddAIGWAuthResourceToConsumer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddAIGWAuthResourceToConsumer\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ConsumerId\": \"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceIds\": [\n        \"404dd8b5cb70496781e06b88f073****\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"19e8ad8b-7460-43fe-b6a6-8d940f1b8374\"\n    }\n}",
+        "title": "为消费者批量添加资源授权"
+      }
+    ],
+    "AddAIGWConsumerAuthToResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddAIGWConsumerAuthToResource\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ResourceId\": \"404dd8b5cb70496781e06b88f073****\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ConsumerIds\": [\n        \"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c2a01fe8-c9c4-4c58-b016-21bfccdc1f68\"\n    }\n}",
+        "title": "AddAIGWConsumerAuthToResource"
+      }
+    ],
+    "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddCloudNativeAPIGatewayAuthResourceToConsumerGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-1b59c523\",\n    \"ConsumerGroupId\": \"cg-d4fbcc88676d50\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceIds\": [\n        \"e3aa4fe271c24bb4aa7cca41db5a4e75\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"35f4eeac-3c95-43ae-9ceb-70f835dd0c1d\"\n    }\n}",
+        "title": "消费者分组添加模型API授权"
+      }
+    ],
     "AddCloudNativeAPIGatewayConsumerGroupAuth": [
       {
         "document": "模型API给消费者分组授权",
@@ -14,6 +38,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddCloudNativeAPIGatewayConsumerInGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4e588095\",\n    \"ConsumerGroupId\": \"cg-9a130aba0f747c\",\n    \"ConsumerIds\": [\n        \"c31f5dd7-eab5-4e77-ac18-31add3c94a9d\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"828b6c28-24d2-4988-97d7-e12e4fa8acef\",\n        \"Result\": true\n    }\n}",
         "title": "添加消费者到分组"
+      }
+    ],
+    "AddCloudNativeAPIGatewayToolsToMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: AddCloudNativeAPIGatewayToolsToMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\",\n    \"ToolIdList\": [\n        \"3cd0d223-d110-41ea-b9ae-a40cc4f49052\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"23b7d820-1f70-423f-8aac-b9f340e1f5cc\"\n    }\n}",
+        "title": "向MCP Tool分组中添加Tools"
       }
     ],
     "ApplyCloudNativeAPIGatewayLLMCache": [
@@ -106,6 +138,14 @@
         "title": "创建MAG示例"
       }
     ],
+    "CreateCloudNativeAPIGateway": [
+      {
+        "document": "创建云原生API网关实例",
+        "input": "POST / HTTP/1.1\nHost: tse.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGateway\n<公共请求参数>\n\n{\n    \"Name\": \"gateway-prod\",\n    \"Type\": \"kong\",\n    \"GatewayVersion\": \"2.5.1\",\n    \"NodeConfig\": {\n        \"Specification\": \"1c2g\",\n        \"Number\": 2\n    },\n    \"VpcConfig\": {\n        \"VpcId\": \"vpc-59cag821\",\n        \"SubnetId\": \"subnet-8tzp8uz1\"\n    },\n    \"Description\": \"公网入口网关，现网环境\",\n    \"Tags\": [\n        {\n            \"TagKey\": \"env\",\n            \"TagValue\": \"prod\"\n        }\n    ],\n    \"EnableCls\": false,\n    \"FeatureVersion\": \"STANDARD\",\n    \"InternetMaxBandwidthOut\": 1,\n    \"EngineRegion\": \"ap-guangzhou\",\n    \"IngressClassName\": \"kong\",\n    \"TradeType\": 0,\n    \"InternetConfig\": {\n        \"InternetAddressVersion\": \"IPV4\",\n        \"InternetPayMode\": \"TRAFFIC\",\n        \"InternetMaxBandwidthOut\": 1,\n        \"Description\": \"公网负载均衡\",\n        \"SlaType\": \"clb.c2.medium\",\n        \"MultiZoneFlag\": true,\n        \"MasterZoneId\": \"ap-guangzhou-3\",\n        \"SlaveZoneId\": \"ap-guangzhou-4\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"GatewayId\": \"gateway-dde03755\",\n            \"Status\": \"Creating\",\n            \"TaskId\": \"task-b2c41103\"\n        },\n        \"RequestId\": \"a02f30b2-6e3d-4efb-9883-1b11b8fa7df2\"\n    }\n}",
+        "title": "创建云原生API网关实例"
+      }
+    ],
     "CreateCloudNativeAPIGatewayAIQuota": [
       {
         "document": "全部模型纬度的配额规则，并支持超量百分比的设置",
@@ -132,6 +172,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayAIServiceSource\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4e588095\",\n    \"SourceName\": \"默认接入点\",\n    \"SourceType\": \"Registry\",\n    \"SourceProduct\": \"InnerPolaris\",\n    \"Description\": \"默认接入点\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"source-18fe1a4d31f51d6014ac\",\n            \"Success\": true\n        },\n        \"RequestId\": \"f8b5d177-d4c7-4fbd-8318-fbfdb2880cb3\"\n    }\n}",
         "title": "创建内部北极星服务来源"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayCertificate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayCertificate\n<公共请求参数>\n\n{\n    \"CertId\": \"ZTQSzGeI\",\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"BindDomains\": [\n        \"client-cert-test\"\n    ],\n    \"Name\": \"client-cert-test\",\n    \"CertType\": \"SVR\",\n    \"CertUsage\": \"CLIENT\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Id\": \"66a8f259-a74b-4c4c-b72e-e6ea61131389\"\n        },\n        \"RequestId\": \"e965fe2a-1dea-4d5e-b33a-b36eb346f178\"\n    }\n}",
+        "title": "创建客户端证书示例"
       }
     ],
     "CreateCloudNativeAPIGatewayConsumer": [
@@ -162,6 +210,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelAPI\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-bb346e76\",\n    \"Name\": \"modelapi\",\n    \"SceneType\": \"Chat\",\n    \"RequestProtocol\": \"openai\",\n    \"ListModelServiceId\": [\n        \"c6549138344a463a87ae091127471bbe\"\n    ],\n    \"RouteList\": [\n        {\n            \"Name\": \"base\",\n            \"Methods\": [\n                \"POST\"\n            ],\n            \"Paths\": [\n                \"/v1/chat/completions\"\n            ]\n        }\n    ],\n    \"BasePath\": \"/basepath\",\n    \"ModelServiceRoute\": {\n        \"SelectedTypes\": [\n            \"ModelName\"\n        ],\n        \"ModelNameConfig\": [\n            {\n                \"ModelServiceId\": \"c6549138344a463a87ae091127471bbe\",\n                \"MatchModelName\": \"hunyuan-turbos-latest\"\n            }\n        ]\n    },\n    \"MatchHeaders\": [],\n    \"EnableCrossServiceFallback\": false,\n    \"LogConfig\": {\n        \"EnableRequestLogPayloads\": false,\n        \"EnableResponseLogPayloads\": false\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"ModelAPIId\": \"cae62c8faa894a93b48c4dcfe4a8c80e\",\n        \"Result\": true,\n        \"RequestId\": \"19c52064-af4e-477e-8353-9fc2cc6a0df7\"\n    }\n}",
         "title": "创建模型API"
+      }
+    ],
+    "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayLLMModelAPIBindModelService\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelAPIId\": \"769ebd672acb4640b0a35a31bd429de9\",\n    \"ModelServiceId\": \"4bc1ed9534b74838a66b9f788cfd2c00\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e599d785-b852-4ad7-8f94-b51d4d010640\",\n        \"Result\": true\n    }\n}",
+        "title": "创建模型 API 和模型服务的关联关系"
       }
     ],
     "CreateCloudNativeAPIGatewayLLMModelPrice": [
@@ -228,6 +284,14 @@
         "title": "创建MCP工具"
       }
     ],
+    "CreateCloudNativeAPIGatewayMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateCloudNativeAPIGatewayMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"Name\": \"test-toolgroup-3\",\n    \"DisplayName\": \"测试分组3\",\n    \"Description\": \"MCP分组\",\n    \"ToolCountLimit\": 10,\n    \"ConflictStrategy\": \"AutoPrefix\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ID\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\",\n            \"Success\": true\n        },\n        \"RequestId\": \"aac1c933-5b95-45f0-9e4c-14d093cd6f5b\"\n    }\n}",
+        "title": "创建MCP Tool分组"
+      }
+    ],
     "CreateCloudNativeAPIGatewaySecretKey": [
       {
         "document": "",
@@ -280,6 +344,14 @@
         "title": "删除MAG示例"
       }
     ],
+    "DeleteCloudNativeAPIGateway": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGateway\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-xxx\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9922cab4-4ad3-4146-9535-cbc788082899\",\n        \"Result\": {\n            \"GatewayId\": \"gateway-8d8b6b2d\",\n            \"Status\": \"Deleting\"\n        }\n    }\n}",
+        "title": "删除云原生API网关实例"
+      }
+    ],
     "DeleteCloudNativeAPIGatewayAIQuota": [
       {
         "document": "",
@@ -294,6 +366,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayAIServiceSource\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"SourceId\": \"ins-f334b584\",\n    \"SourceType\": \"Registry\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"331d4e0d-d950-4640-bf72-285efa8995da\"\n    }\n}",
         "title": "删除云原生网关服务来源"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayCertificate": [
+      {
+        "document": "删除云原生网关证书",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayCertificate\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9abf3b70\",\n    \"Id\": \"6190e57f-f5b2-4295-a8c0-34d4a6d0e6e5\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"741e4e82-371d-48de-a843-867c69ff114d\"\n    }\n}",
+        "title": "删除云原生网关证书"
       }
     ],
     "DeleteCloudNativeAPIGatewayConsumer": [
@@ -336,6 +416,20 @@
         "title": "删除 LLM 模型 API 信息"
       }
     ],
+    "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService": [
+      {
+        "document": "展示 1.0.7 支持的请求参数与对应响应结构。调用时请将示例中的网关及资源 ID 替换为实际值。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService\nX-TC-Version: 2023-04-18\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelAPIId\": \"769ebd672acb4640b0a35a31bd429de9\",\n    \"ModelServiceId\": \"4bc1ed9534b74838a66b9f788cfd2c00\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"00000000-0000-4000-8000-000000000107\",\n        \"Result\": true\n    }\n}",
+        "title": "1.0.7 正常请求与成功响应"
+      },
+      {
+        "document": "解除指定模型 API 与模型服务的绑定。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-04b00666\",\n    \"ModelAPIId\": \"769ebd672acb4640b0a35a31bd429de9\",\n    \"ModelServiceId\": \"4bc1ed9534b74838a66b9f788cfd2c00\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e599d785-b852-4ad7-8f94-b51d4d010640\",\n        \"Result\": true\n    }\n}",
+        "title": "删除绑定关系"
+      }
+    ],
     "DeleteCloudNativeAPIGatewayLLMModelPrice": [
       {
         "document": "",
@@ -374,6 +468,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPTool\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-545fe799\",\n    \"ToolId\": \"1ce6bcd3-c9dd-432a-8207-6f479d74fa1e\",\n    \"ServerId\": \"7c01f858-6444-472c-862f-2c9fba063958\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"04662c46-1fdf-4be5-8d8a-9b9f6c9711e5\"\n    }\n}",
         "title": "删除MCP工具"
+      }
+    ],
+    "DeleteCloudNativeAPIGatewayMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteCloudNativeAPIGatewayMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"b21363bc-f95e-463d-8be4-ed65f82a71d0\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c44d0c2f-2c3d-49e8-b10e-9223bed8f664\"\n    }\n}",
+        "title": "删除MCP Tool分组"
       }
     ],
     "DeleteCloudNativeAPIGatewayMCPToolVersion": [
@@ -512,6 +614,14 @@
         "title": "查询云原生网关服务和路由列表"
       }
     ],
+    "DescribeCloudNativeAPIGateway": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tse.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGateway\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-dde03767\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"GatewayId\": \"gateway-dde03767\",\n            \"Status\": \"Running\",\n            \"Name\": \"公网入口网关\",\n            \"Type\": \"kong\",\n            \"GatewayVersion\": \"2.5.1\",\n            \"NodeConfig\": {\n                \"Specification\": \"1c2g\",\n                \"Number\": 2\n            },\n            \"VpcConfig\": {\n                \"VpcId\": \"vpc-83p0o405\",\n                \"SubnetId\": \"subnet-8tzp8ugg\"\n            },\n            \"Description\": \"公网入口网关\",\n            \"CreateTime\": \"2024-10-08 20:27:38\",\n            \"Tags\": [\n                {\n                    \"TagKey\": \"app\",\n                    \"TagValue\": \"learn\"\n                }\n            ],\n            \"EnableCls\": true,\n            \"TradeType\": 0,\n            \"FeatureVersion\": \"STANDARD\",\n            \"InternetMaxBandwidthOut\": 1,\n            \"AutoRenewFlag\": 0,\n            \"CurDeadline\": \"2024-12-02 16:11:41\",\n            \"IsolateTime\": \"2024-10-08 20:27:38\",\n            \"EnableInternet\": true,\n            \"EngineRegion\": \"ap-guangzhou\",\n            \"IngressClassName\": \"kong\",\n            \"InternetPayMode\": \"TRAFFIC\",\n            \"GatewayMinorVersion\": \"2.5.1.11\",\n            \"InstancePort\": {\n                \"HttpPort\": \"80\",\n                \"HttpsPort\": \"443\",\n                \"TcpPort\": \"8000\",\n                \"UdpPort\": \"7000\"\n            },\n            \"LoadBalancerType\": \"L7\"\n        },\n        \"RequestId\": \"9b2bc5f8-0c9f-43b4-8517-3e6cf6c6a7a0\"\n    }\n}",
+        "title": "测试获取云原生API网关基础信息"
+      }
+    ],
     "DescribeCloudNativeAPIGatewayAIQuota": [
       {
         "document": "",
@@ -536,6 +646,22 @@
         "title": "查询AI服务来源列表"
       }
     ],
+    "DescribeCloudNativeAPIGatewayCertificateDetails": [
+      {
+        "document": "查询云原生网关单个证书详情",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayCertificateDetails\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-dde03767\",\n    \"Id\": \"ffadafb6-545d-461c-ad8c-baa26c0f8955\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Cert\": {\n                \"Name\": \"tencent.com\",\n                \"Id\": \"320c29fa-d5b1-425d-b701-91f213baf15c\",\n                \"BindDomains\": [\n                    \"tencent.com\"\n                ],\n                \"Status\": \"active\",\n                \"Crt\": \"-----BEGIN CERTIFICATE-----\\nMIICMjCCAZsCFCr/bVA0Qq2RMTTC7JYLPaHZA7+MMA0GCSqGSIb3DQEBCwUAMFgx\\nCzAJBgNVBAYTAlhYMRUwEwYDVQQHDAxEZWZhdWx0IENpdHkxHDAaBgNVBAoME0Rl\\nZmF1bHQgQ29tcGFueSBMdGQxFDASBgNVMAMMC3Rlc3R0cmUuY29tMB4XDTI0MDYx\\nMjE2MDMzOFoXDTM0MDYxMDE2MDMzOFowWDELMAkGA1UEBhMCWFgxFTATBgNVBAcM\\nDERlZmF1bHQgQ2l0eTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEUMBIG\\nA1UEAwwLdGVzdHRyZS5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBALSS\\nn7JrfuasKBlrmGWFH6jxopQ2oVGbroX5nX5WD8BoK5a4Bv7RGk0i4ubw+9U8AGz9\\nDfTOLedJW9a0bfZ33A6W64MSDpjvVbcsNV5XAm8b/MuWs86JmEpPVNwzqtghhbuR\\nkoyWdUjzcqurqIqgkbNgDADI800rRbvpIsg0FwzbAgMBAAEwDQYJKoZIhvcNAQEL\\nBQADgYEAQfSpNAmx1zdHF9x3kmX/+oZMgpzO/WWeuL//Lme+4GSrgsMHtI6Q3E9B\\n4n2IeV3+89km6NeG6ZyJxTf/TBuP2NvR9sNbbAING9batYIzpRf8xe0QxEqdUEf6\\nM6ECrHJPxKXm/as7RedPX4XKIaLDxshDvWFY2z7Ohv+Z/d82wV0=\\n-----END CERTIFICATE-----\",\n                \"Key\": \"-----BEGIN RSA PRIVATE KEY-----\\nMIICXAIBAAKBgQC0kp+ya37mrCgZa5hlhR+o8aKUNqFRm66F+Z1+Vg/AaCuWuAb+\\n0RpNIuLm8PvVPABs/Q30zi3nSVvWtG32d9wOluuDEg6Y71W3LDVeWAJvG/zLlrPO\\niZhKT1TcM6rYIYW7kZKMlnVI83Krq6iKoJGzYAwAyPNNK0W76SLINBcM2wIDAQAB\\nAoGAbgP7SmBWA8KV987nHcs629rEnBqgtLDuZvALNaLHnAmbrQtYL75EkQSVS/E8\\n7dDNzZlr/F/19blrO+fYK1chebb6yR5fRsb4yWacMwHf4ktAZbWuKlAo77kSnOkJ\\nSX1d4fdqjUBLFkOF6A6YuO+fPJv0rxqjP7Xf/yFzcjA/C1kCQQDr2mIxKXUwVBQH\\nffthb8Uau94DfmRhw3aglNBpuek4nbBEdA4LR/wQVsaqXB+U5F3FQzLEWHNTlAUk\\nvPFoB6RVAkEAw/9f66uJ8SIj+BOOkqpBauqx/E4HKw+jpF/ZjS+GMENAE+t8zP53\\n0fuqz+m+W/qAEoch8oJ8R84zHO9t+RecbwJBAN7/i+npxfjc9lcjIeS9tkKRsNfi\\n0GyzUF2CdxAQDNhQGFKQ3JqEBGs6cPqwwdeYmKSj5cNJ0jkK8lYLI8F1wEUCQACj\\nEte8Pf2Ho+BJh/wYC5CrnM+6HTHZoimFmjpoPiJoBY3LBqPP6+nFzJ9SXikEXmgx\\nAj48iFTfabEdYhkeJ4cCQCbUEeZbxWvTAxjV3ALNlXDWUREJHnS7jlxXSTxzICLj\\nd8inR2UhNvvlT033JZKkcbu47mqMmLpg40HcU/LlWlE=\\n-----END RSA PRIVATE KEY-----\\n\",\n                \"ExpireTime\": \"2034-06-10 16:03:38\",\n                \"CreateTime\": \"2024-06-13 00:05:51\",\n                \"IssueTime\": \"2024-06-12 16:03:38\",\n                \"CertSource\": \"ssl\",\n                \"CertId\": \"FbRea1jX\"\n            }\n        },\n        \"RequestId\": \"6bb87a9a-5656-4c5e-8bdf-b4c702991fc0\"\n    }\n}",
+        "title": "查询云原生网关单个证书详情"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayCertificates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayCertificates\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"CertType\": \"CA\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"CertificatesList\": [\n                {\n                    \"BindDomains\": null,\n                    \"CertId\": \"ZVx2ZxjC\",\n                    \"CertSource\": \"ssl\",\n                    \"CertType\": \"CA\",\n                    \"CertUsage\": \"\",\n                    \"CreateTime\": \"2026-07-25 18:41:36\",\n                    \"Crt\": \"-----BEGIN CERTIFICATE-----\\nMIIDFTCCAf2gAwIBAgIUBNqgx7eFK5C*********xh5KjBIwDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPbWNwLWRlbW8tY2EtdjEyMB4XDTI2MDcyNjE1*******************zE1MzQyOFowGjEYMBYGA1UEAwwPbWNwLWRlbW8tY2EtdjEyMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA09uN/M6GASAaFLvEs2JYlg/MZ4FD\\nEj*v*******3********51tpg8/+aDHg0CEoc4VWUcQZbe*********iIECiGTJC\\n6LqidtsjG9t3DNDe6HdE2PBHrnOfiZJvW0yfw0s/PZEEnvAi3t8F29AcyhMfAy69\\n5/9ZFN4gymVxkoZ/cMjeqHvBChG0zRgJOipWQ8RX30WT2OkIQjL1urUGvwtMoS8p\\nepEeSntsQsR2FWvXlCuCpmHwCoJRQiBcnqX1zZppuSbl6VwucHRVOEz79QVRQ1pU\\nyPiEQhUl8uOhFAmpAzTQ6kibmGkbrTInZB+qXYu3R0i8MBTQw1yHr0gSzQIDAQAB\\no1MwUTAdBgNVHQ4EFgQUpmipk914TXdHq443JH84xbfUKUowHwYDVR0jBBgwFoAU\\npmipk914TXdHq443JH84xbfUKUowDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B\\nAQsFAAOCAQEAqaOI0MOyx6KgSlKU9bFT+swPpO6vUrJJlY71tQJDQ9hrlCnn/V/+\\nqTo0FUdmlzj+6bNkjXBuLMEmvZ0s9XUqI1O5NLIu6G2815KK2+vtado6JXS9gtEv\\nFwBQ8iQIpnQme0vb//B3DaTluIIhcnnoK48C3DrR1Nth8hsutjNWllQTUwjw86UU\\nszHU+jNQHJ0LwFDI6dCOkMqjEh9pUes4RQTDMRpNZQ6KylMFm7bu+x9QbngMMGRy\\nh6bZtvmI4Akqf9ggoYJ6mPfAQjgl8cGDLooY1c8aQ+0gdqGihV18E1SmKX6WlkQl\\n+yHE9j5FoEKx29C6cqqWJ1oi8qwtTNsYIQ==\\n-----END CERTIFICATE-----\",\n                    \"ExpireTime\": \"2036-07-23 15:34:28\",\n                    \"Id\": \"2946a9e3-8e50-47f9-bf2b-46026ca7c337\",\n                    \"IssueTime\": \"2026-07-26 15:34:28\",\n                    \"Key\": null,\n                    \"Name\": \"sse-ca\",\n                    \"ReferCount\": 3,\n                    \"Status\": \"active\"\n                }\n            ],\n            \"Pages\": 1,\n            \"Total\": 4\n        },\n        \"RequestId\": \"2f871a6b-5b92-4901-9870-650e2414e8a6\"\n    }\n}",
+        "title": "查询证书列表示例"
+      }
+    ],
     "DescribeCloudNativeAPIGatewayConsumer": [
       {
         "document": "",
@@ -550,6 +676,22 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayConsumerGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-2cd91a00\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0379d5e4-6a1e-4baf-bb92-6cd11cbe197a\",\n        \"Result\": {\n            \"ConsumerGroupId\": \"cg-2cd91a00\",\n            \"CreateTime\": \"2025-11-11 11:11:11\",\n            \"Description\": \"分组描述\",\n            \"ModifyTime\": \"2025-11-11 11:11:11\",\n            \"Name\": \"分组1\",\n            \"Status\": \"Enable\"\n        }\n    }\n}",
         "title": "查询分组详情"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayConsumerGroupList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayConsumerGroupList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-c67671ec\",\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ConsumerGroups\": [\n                {\n                    \"BindCount\": 1,\n                    \"ConsumerGroupId\": \"cg-200bac0a61cd4c\",\n                    \"CreateTime\": \"2026-04-16 19:08:18\",\n                    \"Description\": \"Default consumer group created by the system\",\n                    \"ModifyTime\": \"2026-04-16 19:08:18\",\n                    \"Name\": \"default-consumer-group\",\n                    \"Status\": \"Enable\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"3dfde9ac-42a6-4982-9a58-d5b4f5b1b0d4\"\n    }\n}",
+        "title": "查询消费者分组列表"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayConsumerList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayConsumerList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-c67671ec\",\n    \"Limit\": 20,\n    \"Offset\": 0,\n    \"ResourceId\": \"404dd8b5cb70496781e06b88f073****\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Consumers\": [\n                {\n                    \"ConsumerId\": \"50240110-fe3e-4cab-bd99-b9f37d330c2f\",\n                    \"CreateTime\": \"2026-04-30 11:49:52\",\n                    \"Description\": \"\",\n                    \"ModifyTime\": \"2026-04-30 11:49:52\",\n                    \"Name\": \"**********\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"bdd74c6e-bd30-4583-a979-0f23477c825f\"\n    }\n}",
+        "title": "查询消费者列表"
       }
     ],
     "DescribeCloudNativeAPIGatewayIPRestriction": [
@@ -628,6 +770,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMModelServices\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-0703606b\",\n    \"Limit\": 20,\n    \"Offset\": 0\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"ConnectTimeout\": 10000,\n                    \"CreateTime\": \"2026-05-18 09:02:49\",\n                    \"Description\": \"\",\n                    \"EnableModelParamCheck\": false,\n                    \"Id\": \"d0742b86605340438a8018c658156622\",\n                    \"ModelProtocol\": \"OpenAI-Custom\",\n                    \"ModelProvider\": \"custom\",\n                    \"ModelSelector\": \"PassThrough\",\n                    \"ModifyTime\": \"2026-05-18 09:02:49\",\n                    \"Name\": \"custom\",\n                    \"ReadTimeout\": 60000,\n                    \"Retries\": 0,\n                    \"SNI\": \"generativelanguage.googleapis.com\",\n                    \"ServiceType\": \"LLMService\",\n                    \"UpstreamURL\": \"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent\",\n                    \"UpstreamUrlMode\": \"FixedPath\",\n                    \"WriteTimeout\": 60000\n                }\n            ],\n            \"TotalCount\": 2\n        },\n        \"RequestId\": \"faeffc01-bda7-4fec-8407-7d8198b0bda9\"\n    }\n}",
         "title": "查询模型服务"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayLLMParamRewritesV2": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayLLMParamRewritesV2\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-257f5817\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"a527bbe6fac844268f316d100ea9e609\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"Enabled\": true,\n            \"RequestRules\": [\n                {\n                    \"Actions\": [\n                        {\n                            \"Key\": \"keyb\",\n                            \"Operate\": \"add\",\n                            \"Type\": \"string\",\n                            \"Value\": \"10\"\n                        }\n                    ],\n                    \"Conditions\": [\n                        {\n                            \"Key\": \"keyA\",\n                            \"Location\": \"reqBody\",\n                            \"Operator\": \"eq\",\n                            \"Value\": \"age\",\n                            \"ValueType\": \"string\"\n                        }\n                    ],\n                    \"Location\": \"reqBody\"\n                }\n            ],\n            \"Schema\": \"v2\"\n        },\n        \"RequestId\": \"d8349a7f-cb87-4caf-9e07-4943df056355\"\n    }\n}",
+        "title": "查询参数配置v2"
       }
     ],
     "DescribeCloudNativeAPIGatewayLLMTokenUsageList": [
@@ -730,6 +880,22 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolACLList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ServerId\": \"********-****-****-****-************\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"Keyword\": \"mcp\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ACLType\": \"Deny\",\n            \"DataList\": [],\n            \"TotalCount\": 0\n        },\n        \"RequestId\": \"92ba1ffc-4c82-47fd-9272-e3d75bfa866b\"\n    }\n}",
         "title": "查看 MCP Server Tool ACL 列表"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"ConflictStrategy\": \"AutoPrefix\",\n            \"CreateTime\": \"2026-05-25 15:50:00\",\n            \"Description\": \"MCP分组\",\n            \"DisplayName\": \"测试分组3\",\n            \"GroupId\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\",\n            \"MCPEndpoint\": \"/mcpservers/test-toolgroup-3/mcp\",\n            \"Name\": \"test-toolgroup-3\",\n            \"Status\": \"Online\",\n            \"ToolCountLimit\": 10,\n            \"UpdateTime\": \"2026-05-25 15:50:00\"\n        },\n        \"RequestId\": \"02b0f4cf-c267-45b1-a871-8913d4ded63a\"\n    }\n}",
+        "title": "查询MCP Tool分组的详情"
+      }
+    ],
+    "DescribeCloudNativeAPIGatewayMCPToolGroupToolList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCloudNativeAPIGatewayMCPToolGroupToolList\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\",\n    \"Keyword\": \"test_tool_1\",\n    \"Offset\": 0,\n    \"Limit\": 20\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": {\n            \"DataList\": [\n                {\n                    \"AliasName\": \"test_tool_1\",\n                    \"CreateTime\": \"2026-05-25 08:55:09\",\n                    \"ServerId\": \"2590eefc-2755-4e30-84e0-5c8c4f5a3048\",\n                    \"ServerName\": \"mcp_test_hostip_1\",\n                    \"Status\": \"Enable\",\n                    \"ToolId\": \"3cd0d223-d110-41ea-b9ae-a40cc4f49052\",\n                    \"ToolName\": \"test_tool_1\"\n                }\n            ],\n            \"TotalCount\": 1\n        },\n        \"RequestId\": \"6e17869a-3d0d-4719-a597-771364b2aeed\"\n    }\n}",
+        "title": "查询MCP Tool分组内的Tool列表"
       }
     ],
     "DescribeCloudNativeAPIGatewayMCPToolImportTask": [
@@ -858,6 +1024,14 @@
         "title": " 修改MAG示例"
       }
     ],
+    "ModifyCloudNativeAPIGateway": [
+      {
+        "document": "修改云原生API网关实例基础信息",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGateway\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-xxx\",\n    \"Name\": \"kong-gateway\",\n    \"Description\": \"Kong 网关描述\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9922cab4-4ad3-4146-9535-cbc788082899\"\n    }\n}",
+        "title": "修改云原生API网关实例基础信息"
+      }
+    ],
     "ModifyCloudNativeAPIGatewayAIQuota": [
       {
         "document": "",
@@ -884,6 +1058,20 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayAIServiceSource\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9a766f25\",\n    \"SourceName\": \"nacos-registry2\",\n    \"SourceType\": \"Registry\",\n    \"SourceId\": \"ins-f334b584\",\n    \"Description\": \"普通注册中心\",\n    \"SourceInfo\": {\n        \"InstanceId\": \"ins-f334b584\",\n        \"Auth\": {\n            \"Username\": \"*****\",\n            \"Password\": \"********\"\n        }\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"47a9fed1-76ae-46f8-bc10-dde0763e718d\"\n    }\n}",
         "title": "更新AI服务来源"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayCertificate": [
+      {
+        "document": "通过SSL平台证书ID更新云原生网关证书。适用于证书已在SSL证书管理平台托管的场景，只需提供CertId即可完成更新，无需上传证书内容。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayCertificate\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9abf3b79\",\n    \"Id\": \"f9a5d230-4fa6-4f45-86c3-c5f49d6ffc83\",\n    \"CertId\": \"8RTlvcjR\",\n    \"CertSource\": \"ssl\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"69515cd4-2ff3-45f8-a311-7f2d84cd4e0b\"\n    }\n}",
+        "title": "通过SSL平台证书更新"
+      },
+      {
+        "document": "通过自定义证书私钥和PEM公钥内容更新云原生网关证书。适用于自签证书或未在SSL平台托管的证书，需同时提供Key（私钥）和Crt（证书公钥）。",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayCertificate\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-9abf3b79\",\n    \"Id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"CertSource\": \"native\",\n    \"Key\": \"-----BEGIN PRIVATE KEY-----\\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgvQ...\\n-----END PRIVATE KEY-----\",\n    \"Crt\": \"-----BEGIN CERTIFICATE-----\\nMIIBpTCCAUugAwIBAgIUVHl/M...\\n-----END CERTIFICATE-----\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7a0625ee-3gg4-56g9-b422-8g3e95de5f1c\"\n    }\n}",
+        "title": "通过自定义证书更新"
       }
     ],
     "ModifyCloudNativeAPIGatewayConsumer": [
@@ -942,6 +1130,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMModelService\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-aeb0be15\",\n    \"ModelServiceId\": \"model-service-123\"\n}",
         "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"req-124\"\n    }\n}",
         "title": "修改模型服务的上游压缩协商"
+      }
+    ],
+    "ModifyCloudNativeAPIGatewayLLMParamRewritesV2": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayLLMParamRewritesV2\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-257f5817\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceId\": \"a527bbe6fac844268f316d100ea9e609\",\n    \"Config\": {\n        \"Schema\": \"v2\",\n        \"Enabled\": true,\n        \"Legacy\": false,\n        \"RequestRules\": [\n            {\n                \"Location\": \"reqBody\",\n                \"Conditions\": [\n                    {\n                        \"Location\": \"reqBody\",\n                        \"Key\": \"keyA\",\n                        \"Operator\": \"eq\",\n                        \"ValueType\": \"string\",\n                        \"Value\": \"age\"\n                    }\n                ],\n                \"Actions\": [\n                    {\n                        \"Operate\": \"add\",\n                        \"Key\": \"keyb\",\n                        \"Type\": \"string\",\n                        \"Value\": \"10\"\n                    }\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c7f81141-82aa-4815-8196-b4adfd2a9d05\"\n    }\n}",
+        "title": "修改参数配置v2"
       }
     ],
     "ModifyCloudNativeAPIGatewayMCPRoute": [
@@ -1008,6 +1204,14 @@
         "title": "修改MCP工具鉴权配置"
       }
     ],
+    "ModifyCloudNativeAPIGatewayMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyCloudNativeAPIGatewayMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"5f488f51-1602-433d-b69d-c8af377db83f\",\n    \"DisplayName\": \"测试分组1\",\n    \"Description\": \"MCP分组1\",\n    \"ToolCountLimit\": 20,\n    \"ConflictStrategy\": \"Reject\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c7bba279-32b1-49a6-ba7f-2d5989b42267\"\n    }\n}",
+        "title": "修改MCP Tool分组"
+      }
+    ],
     "ModifyCloudNativeAPIGatewayMCPToolStatus": [
       {
         "document": "",
@@ -1024,6 +1228,30 @@
         "title": "修改密钥"
       }
     ],
+    "RemoveAIGWAuthResourceFromConsumer": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveAIGWAuthResourceFromConsumer\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ConsumerId\": \"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceIds\": [\n        \"404dd8b5cb70496781e06b88f073****\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"12f77815-d0ef-48b5-bcf6-0ae891471660\"\n    }\n}",
+        "title": "移除消费者的资源授权"
+      }
+    ],
+    "RemoveAIGWConsumerAuthFromResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveAIGWConsumerAuthFromResource\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-********\",\n    \"ResourceId\": \"404dd8b5cb70496781e06b88f073****\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ConsumerIds\": [\n        \"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3259c76f-ee1a-44b7-988f-30a4d5762793\"\n    }\n}",
+        "title": "RemoveAIGWConsumerAuthFromResource"
+      }
+    ],
+    "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-1b59c523\",\n    \"ConsumerGroupId\": \"cg-d4fbcc88676d50\",\n    \"ResourceType\": \"ModelAPI\",\n    \"ResourceIds\": [\n        \"e3aa4fe271c24bb4aa7cca41db5a4e75\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"35f4eeac-3c95-43ae-9ceb-70f835dd0c1d\"\n    }\n}",
+        "title": "消费者组里移除授权API"
+      }
+    ],
     "RemoveCloudNativeAPIGatewayConsumerGroupAuth": [
       {
         "document": "",
@@ -1038,6 +1266,14 @@
         "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveCloudNativeAPIGatewayConsumerInGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-c7fb18e4\",\n    \"ConsumerGroupId\": \"cg-6021c8b0\",\n    \"ConsumerIds\": [\n        \"consumer-d6cdf6af\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"14e46e9e-fa3d-4bdc-86bc-b73a8a69239c\"\n    }\n}",
         "title": "从消费者组里移除消费者"
+      }
+    ],
+    "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cngw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup\n<公共请求参数>\n\n{\n    \"GatewayId\": \"gateway-4a4d0b57\",\n    \"GroupId\": \"f434cee8-a2ba-4ec9-9318-cf30a48b4b06\",\n    \"ToolIdList\": [\n        \"3cd0d223-d110-41ea-b9ae-a40cc4f49052\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": true,\n        \"RequestId\": \"49915621-d205-4e0d-bef9-38b9635ca99f\"\n    }\n}",
+        "title": "移除MCP Tool分组内的Tool"
       }
     ],
     "RollbackCloudNativeAPIGatewayMCPToolVersion": [

@@ -1793,6 +1793,34 @@
       ],
       "type": "object"
     },
+    "CloneCustomAccountPasswordConfig": {
+      "document": "克隆实例接口选择克隆账号配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>自定义账号名称</p>",
+          "example": "reader_master",
+          "member": "string",
+          "name": "AccountName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义账号密码</p>",
+          "example": "e/MANJF0is",
+          "member": "string",
+          "name": "AccountPassword",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CloneInstancesRequest": {
       "document": "CloneInstances请求参数结构体",
       "members": [
@@ -2020,6 +2048,33 @@
           "name": "ProductVersion",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否同步自定义账号和权限</p><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "CloneCustomAccounts",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>",
+          "example": "inherit",
+          "member": "string",
+          "name": "CustomAccountPasswordMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>逐账号密码配置</p>",
+          "example": "无",
+          "member": "CloneCustomAccountPasswordConfig",
+          "name": "CustomAccountPasswordConfigs",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"

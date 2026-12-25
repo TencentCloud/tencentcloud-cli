@@ -2934,7 +2934,7 @@
       "status": "online"
     },
     "ReplaceRoutesWithRoutePolicy": {
-      "document": "本接口（ReplaceRoutes）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。",
+      "document": "本接口（ReplaceRoutesWithRoutePolicy）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。",
       "input": "ReplaceRoutesWithRoutePolicyRequest",
       "name": "匹配路由接收策略",
       "output": "ReplaceRoutesWithRoutePolicyResponse",
@@ -11948,7 +11948,7 @@
         {
           "disabled": false,
           "document": "安全组ID。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。",
-          "example": "sg-123456。",
+          "example": "sg-llk3kg2x",
           "member": "string",
           "name": "SecurityGroupId",
           "required": false,
@@ -11957,7 +11957,7 @@
         {
           "disabled": false,
           "document": "指定绑定的标签列表，例如：[{\"Key\": \"city\", \"Value\": \"shanghai\"}]。",
-          "example": "[{\"Key\": \"env\", \"Value\": \"prod\"}]",
+          "example": "无",
           "member": "Tag",
           "name": "Tags",
           "required": false,
@@ -11971,6 +11971,24 @@
           "name": "IpAddressType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TerminationProtection",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "流量保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TrafficProtection",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -11981,7 +11999,7 @@
         {
           "disabled": false,
           "document": "终端节点对象详细信息。",
-          "example": "无。",
+          "example": "无",
           "member": "EndPoint",
           "name": "EndPoint",
           "output_required": true,
@@ -14604,6 +14622,15 @@
           "name": "NetworkInterfaceId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "忽略删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipTerminationProtection",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -15371,6 +15398,15 @@
           "name": "IpAddressType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "忽略删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipTerminationProtection",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -22984,7 +23020,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤条件。当前支持如下过滤条件：\n<li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。\n</li>\n<li>end-point-name - String - （过滤条件）终端节点实例名称。</li>\n<li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) \n接口获取。</li>\n<li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。\n</li>",
+          "document": "过滤条件。当前支持如下过滤条件：\n<li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。\n</li>\n<li>end-point-name - String - （过滤条件）终端节点实例名称。</li>\n<li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) \n接口获取。</li>\n<li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。\n</li>\n<li>termination-protection - String - 删除保护。取值: true; false。</li>\n<li>traffic-protection - String - 流量保护。取值: true; false。</li>\n",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -24663,6 +24699,15 @@
           "name": "ClientToken",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "忽略删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "SkipTerminationProtection",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -26271,11 +26316,31 @@
         {
           "disabled": false,
           "document": "标签键值对。\t",
-          "example": "[{\"Key\": \"tag-key\", \"Value\": \"tag-value\"}]",
+          "example": "无",
           "member": "Tag",
           "name": "TagSet",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TerminationProtection",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "流量保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TrafficProtection",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -32584,6 +32649,24 @@
           "name": "IpAddressType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "删除保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TerminationProtection",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "流量保护。",
+          "example": "true",
+          "member": "bool",
+          "name": "TrafficProtection",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

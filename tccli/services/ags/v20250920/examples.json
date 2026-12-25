@@ -284,6 +284,14 @@
         "title": "获取API密钥简略信息列表"
       }
     ],
+    "DescribeAsyncTask": [
+      {
+        "document": "使用任务 ID、任务类型和实例 ID 查询变配任务。没有匹配的任务时，返回 NOT_FOUND。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAsyncTask\n<公共请求参数>\n\n{\n    \"TaskId\": \"a0f3e761d59a4321bf7e819c033d51caa0f3e761d59a4321bf7e819c033d51ca\",\n    \"TaskType\": \"SANDBOX_INSTANCE_RESIZE\",\n    \"ResourceId\": \"sdi-abcdefgh\"\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskStatus\": \"NOT_FOUND\",\n        \"RequestId\": \"640f08d0-40c3-4ef4-82ce-61aa9a317600\"\n    }\n}",
+        "title": "查询未匹配到的变配任务"
+      }
+    ],
     "DescribeDeployment": [
       {
         "document": "",
@@ -660,6 +668,14 @@
         "input": "POST / HTTP/1.1\nHost: ags.internal.tencentcloudapi.com\nX-TC-Action: RejectRegistryRecord\nX-TC-Version: 2025-09-20\nX-TC-Region: ap-guangzhou\nX-TC-RequestId: req-example\nContent-Type: application/json\n\n{\n    \"RegistryId\": \"reg-0123abcd\",\n    \"RecordId\": \"rec-0123abcd\",\n    \"VersionId\": \"rv-0123abcd\",\n    \"Comment\": \"rejected: missing tests\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"req-example\",\n        \"Version\": {\n            \"VersionId\": \"rv-0123abcd\",\n            \"Status\": \"REJECTED\"\n        }\n    }\n}",
         "title": "驳回 Version"
+      }
+    ],
+    "ResizeSandboxInstance": [
+      {
+        "document": "将运行中的自定义沙箱实例调整为 2 核 4 GiB。变配会中断进程，受理后可用返回的 ResizeTaskId 调用 DescribeAsyncTask 查询结果。",
+        "input": "POST / HTTP/1.1\nHost: ags.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ResizeSandboxInstance\n<公共请求参数>\n\n{\n    \"InstanceId\": \"uckdbcg535dqrbvehifpmp4a5sft63y7wapxlb7t\",\n    \"Resources\": {\n        \"CPU\": \"2\",\n        \"Memory\": \"4Gi\"\n    },\n    \"PreserveMemory\": false,\n    \"ClientToken\": \"resize-example-001\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResizeTaskId\": \"resize-e392af8f-2d61-8ae8-bb74-71e584ba98e2\",\n        \"RequestId\": \"38259606-f677-4f83-a4c1-d02b1abfac2d\"\n    }\n}",
+        "title": "调整沙箱实例规格"
       }
     ],
     "ResumeSandboxInstance": [

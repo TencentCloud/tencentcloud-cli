@@ -1,5 +1,26 @@
 {
   "actions": {
+    "AddAIGWAuthResourceToConsumer": {
+      "document": "批量授权指定消费者可访问的资源列表",
+      "input": "AddAIGWAuthResourceToConsumerRequest",
+      "name": "为消费者批量添加AI网关资源授权",
+      "output": "AddAIGWAuthResourceToConsumerResponse",
+      "status": "online"
+    },
+    "AddAIGWConsumerAuthToResource": {
+      "document": "将消费者（Consumer）授权到指定资源，实现消费者维度认证。",
+      "input": "AddAIGWConsumerAuthToResourceRequest",
+      "name": "为AI网关资源添加消费者认证授权",
+      "output": "AddAIGWConsumerAuthToResourceResponse",
+      "status": "online"
+    },
+    "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup": {
+      "document": "消费者组添加授权资源",
+      "input": "AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest",
+      "name": "消费者组添加授权资源",
+      "output": "AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse",
+      "status": "online"
+    },
     "AddCloudNativeAPIGatewayConsumerGroupAuth": {
       "document": "为资源（模型 API / MCP Server）添加消费者组授权。",
       "input": "AddCloudNativeAPIGatewayConsumerGroupAuthRequest",
@@ -12,6 +33,13 @@
       "input": "AddCloudNativeAPIGatewayConsumerInGroupRequest",
       "name": "AI网关添加消费者到消费者组",
       "output": "AddCloudNativeAPIGatewayConsumerInGroupResponse",
+      "status": "online"
+    },
+    "AddCloudNativeAPIGatewayToolsToMCPToolGroup": {
+      "document": "添加Tools到MCP Tool分组",
+      "input": "AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest",
+      "name": "MCP Tool分组增加Tools",
+      "output": "AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse",
       "status": "online"
     },
     "ApplyCloudNativeAPIGatewayLLMCache": {
@@ -77,6 +105,13 @@
       "output": "CreateAIGWMAGResponse",
       "status": "online"
     },
+    "CreateCloudNativeAPIGateway": {
+      "document": "创建云原生API网关实例",
+      "input": "CreateCloudNativeAPIGatewayRequest",
+      "name": "创建云原生API网关实例",
+      "output": "CreateCloudNativeAPIGatewayResponse",
+      "status": "online"
+    },
     "CreateCloudNativeAPIGatewayAIQuota": {
       "document": "创建AI网关配额\n\n支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。",
       "input": "CreateCloudNativeAPIGatewayAIQuotaRequest",
@@ -89,6 +124,13 @@
       "input": "CreateCloudNativeAPIGatewayAIServiceSourceRequest",
       "name": "云原生网关新建AI服务来源",
       "output": "CreateCloudNativeAPIGatewayAIServiceSourceResponse",
+      "status": "online"
+    },
+    "CreateCloudNativeAPIGatewayCertificate": {
+      "document": "创建云原生网关证书",
+      "input": "CreateCloudNativeAPIGatewayCertificateRequest",
+      "name": "创建云原生网关证书",
+      "output": "CreateCloudNativeAPIGatewayCertificateResponse",
       "status": "online"
     },
     "CreateCloudNativeAPIGatewayConsumer": {
@@ -110,6 +152,13 @@
       "input": "CreateCloudNativeAPIGatewayLLMModelAPIRequest",
       "name": "创建 AI 网关模型 API",
       "output": "CreateCloudNativeAPIGatewayLLMModelAPIResponse",
+      "status": "online"
+    },
+    "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService": {
+      "document": "创建模型 API 和模型服务的关联关系",
+      "input": "CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest",
+      "name": "创建 LLM 模型 API 和模型服务关联关系",
+      "output": "CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse",
       "status": "online"
     },
     "CreateCloudNativeAPIGatewayLLMModelPrice": {
@@ -147,6 +196,13 @@
       "output": "CreateCloudNativeAPIGatewayMCPToolResponse",
       "status": "online"
     },
+    "CreateCloudNativeAPIGatewayMCPToolGroup": {
+      "document": "创建MCP Tool分组",
+      "input": "CreateCloudNativeAPIGatewayMCPToolGroupRequest",
+      "name": "创建MCP tool分组",
+      "output": "CreateCloudNativeAPIGatewayMCPToolGroupResponse",
+      "status": "online"
+    },
     "CreateCloudNativeAPIGatewaySecretKey": {
       "document": "创建消费者密钥。\n【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】消费者密钥单条创建在事务中使用与批量预留相同的实例写锁，配额检查使用当前锁定读，避免单条与批量并发绕过配额。仍是单条创建；原 GenerateType、请求字段、既有配额错误语义及 Result.Success/ID 不变，不增加 ConsumerIds/ClientToken。\n【消费者 API Key 有效期 v1.0.7】私有消费者 ApiKey 新增可选 Validity。网关版本 >=3.9.9 省略时默认 90 个自然日、Asia/Shanghai；显式 Permanent 表示永久，旧版本省略保持永久、显式传入拒绝。System 新 Key 初始化一次性明文展示机会；Custom/KMS 不授予展示机会。有限期 KMS 依赖服务端同步能力。",
       "input": "CreateCloudNativeAPIGatewaySecretKeyRequest",
@@ -182,6 +238,13 @@
       "output": "DeleteAIGWMAGResponse",
       "status": "online"
     },
+    "DeleteCloudNativeAPIGateway": {
+      "document": "删除云原生API网关实例",
+      "input": "DeleteCloudNativeAPIGatewayRequest",
+      "name": "删除云原生API网关实例",
+      "output": "DeleteCloudNativeAPIGatewayResponse",
+      "status": "online"
+    },
     "DeleteCloudNativeAPIGatewayAIQuota": {
       "document": "删除AI网关配额\n\n按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。",
       "input": "DeleteCloudNativeAPIGatewayAIQuotaRequest",
@@ -194,6 +257,13 @@
       "input": "DeleteCloudNativeAPIGatewayAIServiceSourceRequest",
       "name": "删除云原生网关AI服务来源",
       "output": "DeleteCloudNativeAPIGatewayAIServiceSourceResponse",
+      "status": "online"
+    },
+    "DeleteCloudNativeAPIGatewayCertificate": {
+      "document": "删除云原生网关证书",
+      "input": "DeleteCloudNativeAPIGatewayCertificateRequest",
+      "name": "删除云原生网关证书",
+      "output": "DeleteCloudNativeAPIGatewayCertificateResponse",
       "status": "online"
     },
     "DeleteCloudNativeAPIGatewayConsumer": {
@@ -231,6 +301,13 @@
       "output": "DeleteCloudNativeAPIGatewayLLMModelAPIResponse",
       "status": "online"
     },
+    "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService": {
+      "document": "删除模型 API 和模型服务的关联关系",
+      "input": "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest",
+      "name": "删除 LLM 模型 API 和模型服务关联关系",
+      "output": "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse",
+      "status": "online"
+    },
     "DeleteCloudNativeAPIGatewayLLMModelPrice": {
       "document": "删除AI网关LLM模型单价配置",
       "input": "DeleteCloudNativeAPIGatewayLLMModelPriceRequest",
@@ -264,6 +341,13 @@
       "input": "DeleteCloudNativeAPIGatewayMCPToolRequest",
       "name": "删除AI网关MCP Tool",
       "output": "DeleteCloudNativeAPIGatewayMCPToolResponse",
+      "status": "online"
+    },
+    "DeleteCloudNativeAPIGatewayMCPToolGroup": {
+      "document": "删除MCP Tool 分组",
+      "input": "DeleteCloudNativeAPIGatewayMCPToolGroupRequest",
+      "name": "删除 MCP Tool分组",
+      "output": "DeleteCloudNativeAPIGatewayMCPToolGroupResponse",
       "status": "online"
     },
     "DeleteCloudNativeAPIGatewayMCPToolVersion": {
@@ -364,6 +448,13 @@
       "output": "DescribeCNGWServicesWithRoutesResponse",
       "status": "online"
     },
+    "DescribeCloudNativeAPIGateway": {
+      "document": "获取云原生API网关实例信息",
+      "input": "DescribeCloudNativeAPIGatewayRequest",
+      "name": "获取云原生API网关实例信息",
+      "output": "DescribeCloudNativeAPIGatewayResponse",
+      "status": "online"
+    },
     "DescribeCloudNativeAPIGatewayAIQuota": {
       "document": "查询AI网关配额\n\n支持 ConsumerGroup 配额，返回 ConsumerGroupPath、ConsumerGroupActive 及实际用量；失效组的规则仍可查询。",
       "input": "DescribeCloudNativeAPIGatewayAIQuotaRequest",
@@ -385,6 +476,20 @@
       "output": "DescribeCloudNativeAPIGatewayAIServiceSourceListResponse",
       "status": "online"
     },
+    "DescribeCloudNativeAPIGatewayCertificateDetails": {
+      "document": "查询云原生网关单个证书详情",
+      "input": "DescribeCloudNativeAPIGatewayCertificateDetailsRequest",
+      "name": "查询云原生网关单个证书详情",
+      "output": "DescribeCloudNativeAPIGatewayCertificateDetailsResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayCertificates": {
+      "document": "查询云原生网关证书列表",
+      "input": "DescribeCloudNativeAPIGatewayCertificatesRequest",
+      "name": "查询云原生网关证书列表",
+      "output": "DescribeCloudNativeAPIGatewayCertificatesResponse",
+      "status": "online"
+    },
     "DescribeCloudNativeAPIGatewayConsumer": {
       "document": "查询云原生消费者详情\n\n组织架构扩展：保留原消费者详情与完整字段，ConsumerGroups 补齐对应组织成员关系；同步成员保持目录归属隔离。",
       "input": "DescribeCloudNativeAPIGatewayConsumerRequest",
@@ -397,6 +502,20 @@
       "input": "DescribeCloudNativeAPIGatewayConsumerGroupRequest",
       "name": "查询AI网关消费者分组",
       "output": "DescribeCloudNativeAPIGatewayConsumerGroupResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerGroupList": {
+      "document": "查询消费者组平铺列表。普通查询在 GatewayVersion≥3.9.8 的 AI 网关中合并存量组、自定义部门和已配置同步源的部门（含暂停源）；其他网关保留原查询。默认排除系统根、未归属、软删除及旧组的重复投影，Status=soft_deleted 可显式查询暂留部门。UseToBind=true 或指定 ResourceId 时仍只查询原授权消费者组。统一分页顺序：存量组原 id 倒序、自定义部门、按 SourceId 字典序的同步部门；各来源内按 Name、ExternalId、ID 升序。组织变化导致本次查询无法一致读取时返回 OperationDenied（OrganizationSnapshotChanged），应重试本次请求。不新增 Revision 或跨请求快照保证。新行为需配套发布管控及 Kong common 插件。",
+      "input": "DescribeCloudNativeAPIGatewayConsumerGroupListRequest",
+      "name": "查询云原生网关消费者分组列表",
+      "output": "DescribeCloudNativeAPIGatewayConsumerGroupListResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerList": {
+      "document": "查询消费者列表。\n\n组织架构扩展：支持 SyncSourceId、WithoutSyncSource、Origin、Status；Origin 使用 manual/sync，Status 使用 active/disabled/soft_deleted。保留原筛选、分页、返回模型及字段。",
+      "input": "DescribeCloudNativeAPIGatewayConsumerListRequest",
+      "name": "查询云原生网关消费者列表",
+      "output": "DescribeCloudNativeAPIGatewayConsumerListResponse",
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewayIPRestriction": {
@@ -462,6 +581,13 @@
       "output": "DescribeCloudNativeAPIGatewayLLMModelServicesResponse",
       "status": "online"
     },
+    "DescribeCloudNativeAPIGatewayLLMParamRewritesV2": {
+      "document": "查询指定模型 API 或模型服务的有序参数改写规则。\n\n资源上仍是旧结构时，本次响应转换成有序规则返回，不会改写已保存的配置。未配置或配置不可读时不返回 Result。Schema 为 v2。Legacy 为 true 表示该配置或动作来自旧结构。",
+      "input": "DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request",
+      "name": "查询 LLM 参数改写 V2 配置",
+      "output": "DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response",
+      "status": "online"
+    },
     "DescribeCloudNativeAPIGatewayLLMTokenUsageList": {
       "document": "查询 AI 网关 Token 用量列表。网关版本不低于 3.9.8 且 Dimension=ConsumerGroup 时，未指定节点筛选则列出 Kong CP 当前目录的全部真实节点，包含同步、自定义、禁用及保留中的软删节点，排除合成展示节点。按当前名称、节点 UUID 升序，先分页节点再查询历史指标；无调用节点仍返回，Token 与请求数补零。节点指标包含历史下属，同一请求可计入多个组行，不能逐行相加作为网关总量。 网关版本不低于 3.9.8 时，所有支持维度的消费者组筛选统一为 ConsumerGroupId / ConsumerGroupName，均按历史归属查询；旧 OrganizationNodeId / OrganizationNodeName 筛选不再接受。",
       "input": "DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest",
@@ -523,6 +649,20 @@
       "input": "DescribeCloudNativeAPIGatewayMCPToolACLListRequest",
       "name": "查看 MCP Server Tool ACL 列表",
       "output": "DescribeCloudNativeAPIGatewayMCPToolACLListResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayMCPToolGroup": {
+      "document": "查询MCP Tool分组的详情",
+      "input": "DescribeCloudNativeAPIGatewayMCPToolGroupRequest",
+      "name": "查询 MCP Tool 分组详情",
+      "output": "DescribeCloudNativeAPIGatewayMCPToolGroupResponse",
+      "status": "online"
+    },
+    "DescribeCloudNativeAPIGatewayMCPToolGroupToolList": {
+      "document": "查询MCP Tool分组内 Tool 列表（分页）",
+      "input": "DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest",
+      "name": "查询MCP Tool分组内的Tool 列表",
+      "output": "DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse",
       "status": "online"
     },
     "DescribeCloudNativeAPIGatewayMCPToolImportTask": {
@@ -609,6 +749,13 @@
       "output": "ModifyAIGWMAGResponse",
       "status": "online"
     },
+    "ModifyCloudNativeAPIGateway": {
+      "document": "修改云原生API网关实例基础信息",
+      "input": "ModifyCloudNativeAPIGatewayRequest",
+      "name": "修改云原生API网关实例基础信息",
+      "output": "ModifyCloudNativeAPIGatewayResponse",
+      "status": "online"
+    },
     "ModifyCloudNativeAPIGatewayAIQuota": {
       "document": "修改AI网关配额\n\n根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。",
       "input": "ModifyCloudNativeAPIGatewayAIQuotaRequest",
@@ -621,6 +768,13 @@
       "input": "ModifyCloudNativeAPIGatewayAIServiceSourceRequest",
       "name": "云原生网关修改AI服务来源",
       "output": "ModifyCloudNativeAPIGatewayAIServiceSourceResponse",
+      "status": "online"
+    },
+    "ModifyCloudNativeAPIGatewayCertificate": {
+      "document": "本接口用于更新云原生API网关中的SSL/TLS证书。支持两种证书来源：\n- SSL平台证书（ssl）：通过指定CertId更新，证书由SSL证书平台统一管理\n- 自定义证书（native）：通过直接上传证书私钥（Key）和证书PEM内容（Crt）进行更新\n\n更新证书后，网关会自动加载新证书配置，已有路由的HTTPS配置不受影响。如需修改证书的绑定域名或名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。",
+      "input": "ModifyCloudNativeAPIGatewayCertificateRequest",
+      "name": "更新云原生网关证书",
+      "output": "ModifyCloudNativeAPIGatewayCertificateResponse",
       "status": "online"
     },
     "ModifyCloudNativeAPIGatewayConsumer": {
@@ -656,6 +810,13 @@
       "input": "ModifyCloudNativeAPIGatewayLLMModelServiceRequest",
       "name": "修改 LLM 模型服务",
       "output": "ModifyCloudNativeAPIGatewayLLMModelServiceResponse",
+      "status": "online"
+    },
+    "ModifyCloudNativeAPIGatewayLLMParamRewritesV2": {
+      "document": "编辑配置参数改写规则",
+      "input": "ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request",
+      "name": "修改参数改写配置V2版本",
+      "output": "ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response",
       "status": "online"
     },
     "ModifyCloudNativeAPIGatewayMCPRoute": {
@@ -714,6 +875,13 @@
       "output": "ModifyCloudNativeAPIGatewayMCPToolACLResponse",
       "status": "online"
     },
+    "ModifyCloudNativeAPIGatewayMCPToolGroup": {
+      "document": "修改MCP Tool分组的信息",
+      "input": "ModifyCloudNativeAPIGatewayMCPToolGroupRequest",
+      "name": "修改MCP Tool分组",
+      "output": "ModifyCloudNativeAPIGatewayMCPToolGroupResponse",
+      "status": "online"
+    },
     "ModifyCloudNativeAPIGatewayMCPToolStatus": {
       "document": "AI网关修改MCP Tool上下线状态",
       "input": "ModifyCloudNativeAPIGatewayMCPToolStatusRequest",
@@ -728,6 +896,27 @@
       "output": "ModifyCloudNativeAPIGatewaySecretKeyResponse",
       "status": "online"
     },
+    "RemoveAIGWAuthResourceFromConsumer": {
+      "document": "批量解除消费者与资源的授权关系",
+      "input": "RemoveAIGWAuthResourceFromConsumerRequest",
+      "name": "批量解除消费者与资源的授权关系",
+      "output": "RemoveAIGWAuthResourceFromConsumerResponse",
+      "status": "online"
+    },
+    "RemoveAIGWConsumerAuthFromResource": {
+      "document": "解除消费者与指定资源的认证授权关系。",
+      "input": "RemoveAIGWConsumerAuthFromResourceRequest",
+      "name": "移除AI网关资源的消费者认证授权",
+      "output": "RemoveAIGWConsumerAuthFromResourceResponse",
+      "status": "online"
+    },
+    "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup": {
+      "document": "消费者组移除授权资源",
+      "input": "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest",
+      "name": "消费者组移除授权资源",
+      "output": "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse",
+      "status": "online"
+    },
     "RemoveCloudNativeAPIGatewayConsumerGroupAuth": {
       "document": "从资源（模型 API / MCP Server）移除消费者组授权。",
       "input": "RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest",
@@ -740,6 +929,13 @@
       "input": "RemoveCloudNativeAPIGatewayConsumerInGroupRequest",
       "name": "AI网关消费者组中移除消费者",
       "output": "RemoveCloudNativeAPIGatewayConsumerInGroupResponse",
+      "status": "online"
+    },
+    "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup": {
+      "document": "移除MCP Tool分组的Tools",
+      "input": "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest",
+      "name": "移除MCP Tool 分组的Tools",
+      "output": "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse",
       "status": "online"
     },
     "RollbackCloudNativeAPIGatewayMCPToolVersion": {
@@ -2034,6 +2230,100 @@
           "member": "string",
           "name": "TokenHeader",
           "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWGroupToolItem": {
+      "document": "MCP Tool分组的Tool信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool所属的MCP Server的ID</p>",
+          "example": "2590eefc-2755-4e30-84e0-5c8c4f5a3048",
+          "member": "string",
+          "name": "ServerId",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool的ID</p>",
+          "example": "3cd0d223-d110-41ea-b9ae-a40cc4f49052",
+          "member": "string",
+          "name": "ToolId",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool在分组内的名称</p>",
+          "example": "test_tool_1",
+          "member": "string",
+          "name": "AliasName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-05-25 08:55:09",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool的描述</p>",
+          "example": "MCP Tool",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool所属的MCP Server的名称</p>",
+          "example": "mcp_test_hostip_1",
+          "member": "string",
+          "name": "ServerName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>",
+          "example": "Disable",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool的名称</p>",
+          "example": "test_tool_1",
+          "member": "string",
+          "name": "ToolName",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -3548,6 +3838,250 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWLLMParamRewriteAction": {
+      "document": "有序参数改写动作",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>",
+          "example": "set",
+          "member": "string",
+          "name": "Operate",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>",
+          "example": "model",
+          "member": "string",
+          "name": "Key",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>",
+          "example": "string",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>",
+          "example": "\"deepseek-chat\"",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>",
+          "example": "modelAPI",
+          "member": "string",
+          "name": "NewKey",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Legacy",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWLLMParamRewriteCondition": {
+      "document": "参数改写匹配条件",
+      "members": [
+        {
+          "disabled": false,
+          "document": "位置。规则取值：\n- req-body：请求 Body\n- req-query：请求 Query\n- resp-body：响应 Body\n条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。",
+          "example": "req-body",
+          "member": "string",
+          "name": "Location",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。",
+          "example": "stream",
+          "member": "string",
+          "name": "Key",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "比较方式。取值：\n- eq：等于\n- ne：不等于\n- exists：字段存在\n- absent：字段不存在\n等于和不等于需要 Value。存在和不存在不要传 Value。",
+          "example": "eq",
+          "member": "string",
+          "name": "Operator",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。",
+          "example": "boolean",
+          "member": "string",
+          "name": "ValueType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。",
+          "example": "false",
+          "member": "string",
+          "name": "Value",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWLLMParamRewriteConfigV2": {
+      "document": "有序参数改写配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "规则格式。取值：v2。",
+          "example": "v2",
+          "member": "string",
+          "name": "Schema",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。",
+          "example": "false",
+          "member": "bool",
+          "name": "Legacy",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteRuleV2",
+          "name": "RequestRules",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteRuleV2",
+          "name": "ResponseRules",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AIGWLLMParamRewriteRuleV2": {
+      "document": "有序参数改写规则",
+      "members": [
+        {
+          "disabled": false,
+          "document": "规则 ID。",
+          "example": "rule-1",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "位置。规则取值：\n- req-body：请求 Body\n- req-query：请求 Query\n- resp-body：响应 Body\n条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。",
+          "example": "req-body",
+          "member": "string",
+          "name": "Location",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteCondition",
+          "name": "Conditions",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteAction",
+          "name": "Actions",
+          "output_required": true,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -8114,6 +8648,138 @@
       ],
       "usage": "both"
     },
+    "AIGWToolGroup": {
+      "document": "MCP Tool分组信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的冲突处理策略</p>",
+          "example": "AutoPrefix",
+          "member": "string",
+          "name": "ConflictStrategy",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的创建时间</p>",
+          "example": "2026-05-25 15:48:40",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的描述</p>",
+          "example": "MCP分组",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的展示名称</p>",
+          "example": "测试分组2",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "b21363bc-f95e-463d-8be4-ed65f82a71d0",
+          "member": "string",
+          "name": "GroupId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool的访问端点</p>",
+          "example": "/mcpservers/test-toolgroup-2/mcp",
+          "member": "string",
+          "name": "MCPEndpoint",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组名称</p>",
+          "example": "test-toolgroup-2",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>",
+          "example": "Online",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的工具数量上限</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "ToolCountLimit",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的修改时间</p>",
+          "example": "2026-05-25 15:48:40",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AIGWToolGroupToolListResult": {
+      "document": "MCP Tool分组的Tool列表结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组内的Tool列表</p>",
+          "example": "无",
+          "member": "AIGWGroupToolItem",
+          "name": "DataList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组内的Tool数量</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "AIGWTopConsumersItem": {
       "document": "最高Token用量消费者",
       "members": [
@@ -8355,6 +9021,195 @@
       ],
       "usage": "both"
     },
+    "AddAIGWAuthResourceToConsumerRequest": {
+      "document": "AddAIGWAuthResourceToConsumer请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>消费者ID</p>",
+          "example": "048e0c69-ffb2-4ec7-aaaa-97c1e11f****",
+          "member": "string",
+          "name": "ConsumerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-********",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID列表</p>",
+          "example": "[\"404dd8b5cb70496781e06b88f073****\"]",
+          "member": "string",
+          "name": "ResourceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScopes",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddAIGWAuthResourceToConsumerResponse": {
+      "document": "AddAIGWAuthResourceToConsumer返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "AddAIGWConsumerAuthToResourceRequest": {
+      "document": "AddAIGWConsumerAuthToResource请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>消费者ID列表</p>",
+          "example": "[\"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\"]",
+          "member": "string",
+          "name": "ConsumerIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-********",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "404dd8b5cb70496781e06b88f073****",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>AI网关模型可用范围</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScopes",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddAIGWConsumerAuthToResourceResponse": {
+      "document": "AddAIGWConsumerAuthToResource返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest": {
+      "document": "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p>",
+          "example": "cg-xxx",
+          "member": "string",
+          "name": "ConsumerGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例id</p>",
+          "example": "gateway-xxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源id, 最多10个</p>",
+          "example": "[\"e3aa4fe271c24bb4aa7cca41db5a4e75\"]",
+          "member": "string",
+          "name": "ResourceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>",
+          "example": "无",
+          "member": "AIGWModelScope",
+          "name": "ModelScopes",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse": {
+      "document": "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "AddCloudNativeAPIGatewayConsumerGroupAuthRequest": {
       "document": "AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体",
       "members": [
@@ -8461,6 +9316,61 @@
           "member": "bool",
           "name": "Result",
           "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest": {
+      "document": "AddCloudNativeAPIGatewayToolsToMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "f434cee8-a2ba-4ec9-9318-cf30a48b4b06",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待导入的MCP Tool的ID</p>",
+          "example": "[\"3cd0d223-d110-41ea-b9ae-a40cc4f49052\"]",
+          "member": "string",
+          "name": "ToolIdList",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse": {
+      "document": "AddCloudNativeAPIGatewayToolsToMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>添加结果</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": false,
           "type": "bool",
           "value_allowed_null": false
         },
@@ -9276,6 +10186,62 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CNAPIGwConsumerGroupList": {
+      "document": "分组列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "总数",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "消费者分组信息",
+          "example": "无",
+          "member": "CNAPIGwConsumerGroup",
+          "name": "ConsumerGroups",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CNAPIGwConsumerList": {
+      "document": "消费者列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "总数",
+          "example": "0",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "消费者列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CNAPIGwConsumer",
+          "name": "Consumers",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -10413,6 +11379,22 @@
         }
       ],
       "usage": "both"
+    },
+    "CertificateInfo": {
+      "document": "证书信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "唯一id",
+          "example": "916462a4-8ce4-4605-a7b7-66cd51c38201",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "CheckCloudNativeAPIGatewayAIQuotaConflictRequest": {
       "document": "CheckCloudNativeAPIGatewayAIQuotaConflict请求参数结构体",
@@ -11778,6 +12760,62 @@
       ],
       "usage": "both"
     },
+    "CloudNativeAPIGatewayNodeConfig": {
+      "document": "云原生API网关节点配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>",
+          "example": "1c2g",
+          "member": "string",
+          "name": "Specification",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>节点数量，2-9。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Number",
+          "output_required": false,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CloudNativeAPIGatewayVpcConfig": {
+      "document": "云原生API网关vpc配置。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "私有网络ID。",
+          "example": "vpc-xxxxxx",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "子网ID。",
+          "example": "subnet-xxxxxx",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CompareCloudNativeAPIGatewayMCPToolVersionRequest": {
       "document": "CompareCloudNativeAPIGatewayMCPToolVersion请求参数结构体",
       "members": [
@@ -12416,6 +13454,106 @@
       ],
       "type": "object"
     },
+    "CreateCloudNativeAPIGatewayCertificateRequest": {
+      "document": "CreateCloudNativeAPIGatewayCertificate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ssl平台证书 Id</p>",
+          "example": "ZTQSzGeI",
+          "member": "string",
+          "name": "CertId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关ID</p>",
+          "example": "gateway-9a766f25",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>绑定的域名</p>",
+          "example": "[\"client-cert-test\"]",
+          "member": "string",
+          "name": "BindDomains",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书名称</p>",
+          "example": "client-cert-test",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>",
+          "example": "SVR",
+          "member": "string",
+          "name": "CertType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>",
+          "example": "CLIENT",
+          "member": "string",
+          "name": "CertUsage",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": true,
+          "document": "<p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>",
+          "example": "-----BEGIN RSA PRIVATE KEY-----\\nMIIEpAIBAAKCAQEA...\\n-----END RSA PRIVATE KEY-----",
+          "member": "string",
+          "name": "Key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": true,
+          "document": "<p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>",
+          "example": "-----BEGIN CERTIFICATE-----\\nMIIDXTCCAkWgAwIBAgIJAKl...\\n-----END CERTIFICATE-----",
+          "member": "string",
+          "name": "Crt",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayCertificateResponse": {
+      "document": "CreateCloudNativeAPIGatewayCertificate返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建证书结果</p>",
+          "example": "无",
+          "member": "CertificateInfo",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateCloudNativeAPIGatewayConsumerGroupRequest": {
       "document": "CreateCloudNativeAPIGatewayConsumerGroup请求参数结构体",
       "members": [
@@ -12587,6 +13725,70 @@
           "name": "Result",
           "output_required": true,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest": {
+      "document": "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关 id。</p>",
+          "example": "gateway-4eb46023",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型 API ID，全局唯一标识</p>",
+          "example": "9006154d-8770-xx",
+          "member": "string",
+          "name": "ModelAPIId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>",
+          "example": "9006154d-8770-xx",
+          "member": "string",
+          "name": "ModelServiceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标准模型名称</p>",
+          "example": "dsv4-f",
+          "member": "string",
+          "name": "StandardModelName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse": {
+      "document": "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否成功</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": true,
+          "type": "bool",
           "value_allowed_null": false
         },
         {
@@ -13667,6 +14869,88 @@
       ],
       "type": "object"
     },
+    "CreateCloudNativeAPIGatewayMCPToolGroupRequest": {
+      "document": "CreateCloudNativeAPIGatewayMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP分组的展示名称</p>",
+          "example": "测试分组3",
+          "member": "string",
+          "name": "DisplayName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP 分组名称</p>",
+          "example": "test-toolgroup-3",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>",
+          "example": "AutoPrefix",
+          "member": "string",
+          "name": "ConflictStrategy",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP分组描述</p>",
+          "example": "MCP分组",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "ToolCountLimit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayMCPToolGroupResponse": {
+      "document": "CreateCloudNativeAPIGatewayMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的创建结果</p>",
+          "example": "无",
+          "member": "CNAPIGwCreateCommonResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateCloudNativeAPIGatewayMCPToolRequest": {
       "document": "CreateCloudNativeAPIGatewayMCPTool请求参数结构体",
       "members": [
@@ -13784,6 +15068,214 @@
         }
       ],
       "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayRequest": {
+      "document": "CreateCloudNativeAPIGateway请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关名字, 最多支持60个字符。</p>",
+          "example": "kong-test",
+          "member": "string",
+          "name": "Name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关类型, 目前只支持kong。</p>",
+          "example": "kong",
+          "member": "string",
+          "name": "Type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>",
+          "example": "2.4.1",
+          "member": "string",
+          "name": "GatewayVersion",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关节点配置。</p>",
+          "example": "无",
+          "member": "CloudNativeAPIGatewayNodeConfig",
+          "name": "NodeConfig",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关vpc配置。</p>",
+          "example": "无",
+          "member": "CloudNativeAPIGatewayVpcConfig",
+          "name": "VpcConfig",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关描述信息, 最多支持120个字符。</p>",
+          "example": "kong test",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签列表</p>",
+          "example": "无",
+          "member": "InstanceTagInfo",
+          "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启 CLS 日志。默认值：fasle</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "EnableCls",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>",
+          "example": "STANDARD",
+          "member": "string",
+          "name": "FeatureVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网出流量带宽，[1,2048]Mbps</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "InternetMaxBandwidthOut",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例实际的地域信息，默认值：ap-guangzhou</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "EngineRegion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ingress Class名称</p>",
+          "example": "nginx",
+          "member": "string",
+          "name": "IngressClassName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "TradeType",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网相关配置</p>",
+          "example": "无",
+          "member": "InternetConfig",
+          "name": "InternetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联的prometheus ID</p>",
+          "example": "prom-788xxxxxx",
+          "member": "string",
+          "name": "PromId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启HTTP 80 端口访问</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableHttpPort",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayResponse": {
+      "document": "CreateCloudNativeAPIGateway返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建云原生API网关实例响应结果。</p>",
+          "example": "无",
+          "member": "CreateCloudNativeAPIGatewayResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateCloudNativeAPIGatewayResult": {
+      "document": "创建云原生API网关响应结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "云原生API网关ID。",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "云原生网关状态。",
+          "example": "Creating",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "任务ID",
+          "example": "task-xxx",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "CreateCloudNativeAPIGatewaySecretKeyRequest": {
       "document": "CreateCloudNativeAPIGatewaySecretKey请求参数结构体",
@@ -16391,6 +17883,42 @@
       ],
       "type": "object"
     },
+    "DeleteCloudNativeAPIGatewayCertificateRequest": {
+      "document": "DeleteCloudNativeAPIGatewayCertificate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "网关ID",
+          "example": "gateway-962b7d7c",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书Id",
+          "example": "6190e57f-f5b2-4295-a8c0-34d4a6d0e6e5",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayCertificateResponse": {
+      "document": "DeleteCloudNativeAPIGatewayCertificate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteCloudNativeAPIGatewayConsumerGroupRequest": {
       "document": "DeleteCloudNativeAPIGatewayConsumerGroup请求参数结构体",
       "members": [
@@ -16562,6 +18090,61 @@
     "DeleteCloudNativeAPIGatewayLLMCacheResponse": {
       "document": "DeleteCloudNativeAPIGatewayLLMCache返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest": {
+      "document": "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "网关 id。",
+          "example": "gateway-4eb46023",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "模型 API ID，全局唯一标识",
+          "example": "9006154d-8770-xx",
+          "member": "string",
+          "name": "ModelAPIId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。",
+          "example": "9006154d-8770-xx",
+          "member": "string",
+          "name": "ModelServiceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse": {
+      "document": "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "是否成功",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -16789,6 +18372,52 @@
       ],
       "type": "object"
     },
+    "DeleteCloudNativeAPIGatewayMCPToolGroupRequest": {
+      "document": "DeleteCloudNativeAPIGatewayMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "b21363bc-f95e-463d-8be4-ed65f82a71d0",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayMCPToolGroupResponse": {
+      "document": "DeleteCloudNativeAPIGatewayMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>删除结果</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteCloudNativeAPIGatewayMCPToolRequest": {
       "document": "DeleteCloudNativeAPIGatewayMCPTool请求参数结构体",
       "members": [
@@ -16897,6 +18526,88 @@
         }
       ],
       "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayRequest": {
+      "document": "DeleteCloudNativeAPIGateway请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "云原生API网关实例ID。",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "是否删除实例关联的 CLS 日志主题。",
+          "example": "true",
+          "member": "bool",
+          "name": "DeleteClsTopic",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayResponse": {
+      "document": "DeleteCloudNativeAPIGateway返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "删除云原生API网关实例响应结果。",
+          "example": "无",
+          "member": "DeleteCloudNativeAPIGatewayResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteCloudNativeAPIGatewayResult": {
+      "document": "删除云原生API网关响应结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云原生网关ID。</p>",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生网关状态。</p>",
+          "example": "Deleting",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务ID</p>",
+          "example": "task-bc5c7880",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "DeleteCloudNativeAPIGatewaySecretKeyRequest": {
       "document": "DeleteCloudNativeAPIGatewaySecretKey请求参数结构体",
@@ -18280,6 +19991,189 @@
       ],
       "type": "object"
     },
+    "DescribeCloudNativeAPIGatewayCertificateDetailsRequest": {
+      "document": "DescribeCloudNativeAPIGatewayCertificateDetails请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "网关ID",
+          "example": "gateway-962b7d7c",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书Id",
+          "example": "6190e57f-f5b2-4295-a8c0-34d4a6d0e6e5",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayCertificateDetailsResponse": {
+      "document": "DescribeCloudNativeAPIGatewayCertificateDetails返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "证书详情",
+          "example": "无",
+          "member": "KongCertificate",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayCertificatesRequest": {
+      "document": "DescribeCloudNativeAPIGatewayCertificates请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关ID</p>",
+          "example": "gateway-9a766f25",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>列表数量</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>列表offset</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>",
+          "example": "无",
+          "member": "ListFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>",
+          "example": "CA",
+          "member": "string",
+          "name": "CertType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>",
+          "example": "SERVER",
+          "member": "string",
+          "name": "CertUsage",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayCertificatesResponse": {
+      "document": "DescribeCloudNativeAPIGatewayCertificates返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>无</p>",
+          "example": "无",
+          "member": "KongCertificatesList",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerGroupListRequest": {
+      "document": "DescribeCloudNativeAPIGatewayConsumerGroupList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例id</p>",
+          "example": "gateway-xx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Limit",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>整个合并列表的起始位置，从 0 开始。</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerGroupListResponse": {
+      "document": "DescribeCloudNativeAPIGatewayConsumerGroupList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>",
+          "example": "无",
+          "member": "CNAPIGwConsumerGroupList",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCloudNativeAPIGatewayConsumerGroupRequest": {
       "document": "DescribeCloudNativeAPIGatewayConsumerGroup请求参数结构体",
       "members": [
@@ -18314,6 +20208,115 @@
           "member": "CNAPIGwConsumerGroup",
           "name": "Result",
           "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerListRequest": {
+      "document": "DescribeCloudNativeAPIGatewayConsumerList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例id</p>",
+          "example": "gateway-xxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>页显示条数，最大20</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Limit",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>起始位置</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "404dd8b5cb70496781e06b88f073****",
+          "member": "string",
+          "name": "ResourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅查询指定同步源产生的消费者。</p>",
+          "example": "source-edadsa",
+          "member": "string",
+          "name": "SyncSourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "WithoutSyncSource",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>",
+          "example": "sync",
+          "member": "string",
+          "name": "Origin",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>",
+          "example": "disabled",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayConsumerListResponse": {
+      "document": "DescribeCloudNativeAPIGatewayConsumerList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>消费者列表</p>",
+          "example": "无",
+          "member": "CNAPIGwConsumerList",
+          "name": "Result",
+          "output_required": false,
           "type": "object",
           "value_allowed_null": false
         },
@@ -18948,6 +20951,61 @@
       ],
       "type": "object"
     },
+    "DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request": {
+      "document": "DescribeCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>",
+          "example": "gateway-257f5817",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>",
+          "example": "a527bbe6fac844268f316d100ea9e609",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response": {
+      "document": "DescribeCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteConfigV2",
+          "name": "Result",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest": {
       "document": "DescribeCloudNativeAPIGatewayLLMTokenUsageList请求参数结构体",
       "members": [
@@ -19451,6 +21509,125 @@
       ],
       "type": "object"
     },
+    "DescribeCloudNativeAPIGatewayMCPToolGroupRequest": {
+      "document": "DescribeCloudNativeAPIGatewayMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "f434cee8-a2ba-4ec9-9318-cf30a48b4b06",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayMCPToolGroupResponse": {
+      "document": "DescribeCloudNativeAPIGatewayMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool Group的详情</p>",
+          "example": "无",
+          "member": "AIGWToolGroup",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest": {
+      "document": "DescribeCloudNativeAPIGatewayMCPToolGroupToolList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "f434cee8-a2ba-4ec9-9318-cf30a48b4b06",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>搜索的关键字</p>",
+          "example": "test_tool_1",
+          "member": "string",
+          "name": "Keyword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页参数</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页参数</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse": {
+      "document": "DescribeCloudNativeAPIGatewayMCPToolGroupToolList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>查询结果</p>",
+          "example": "无",
+          "member": "AIGWToolGroupToolListResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest": {
       "document": "DescribeCloudNativeAPIGatewayMCPToolImportTask请求参数结构体",
       "members": [
@@ -19815,6 +21992,369 @@
         }
       ],
       "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayRequest": {
+      "document": "DescribeCloudNativeAPIGateway请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "云原生API网关实例ID",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayResponse": {
+      "document": "DescribeCloudNativeAPIGateway返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "获取云原生API网关基础信息响应结果。",
+          "example": "无",
+          "member": "DescribeCloudNativeAPIGatewayResult",
+          "name": "Result",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeCloudNativeAPIGatewayResult": {
+      "document": "获取云原生API网关基础信息响应结果。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关ID。</p>",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关状态。</p>",
+          "example": "Running",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关名。</p>",
+          "example": "kong-test",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关类型。</p>",
+          "example": "Kong",
+          "member": "string",
+          "name": "Type",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>",
+          "example": "2.4.1",
+          "member": "string",
+          "name": "GatewayVersion",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关节点信息。</p>",
+          "example": "无",
+          "member": "CloudNativeAPIGatewayNodeConfig",
+          "name": "NodeConfig",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关vpc配置。</p>",
+          "example": "无",
+          "member": "CloudNativeAPIGatewayVpcConfig",
+          "name": "VpcConfig",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关描述。</p>",
+          "example": "test kong",
+          "member": "string",
+          "name": "Description",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关创建时间。</p>",
+          "example": "2021-09-09 11:52:30",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例的标签信息</p>",
+          "example": "无",
+          "member": "InstanceTagInfo",
+          "name": "Tags",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启 cls 日志</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableCls",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>付费模式，0表示后付费，1预付费</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "TradeType",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>",
+          "example": "STANDARD",
+          "member": "string",
+          "name": "FeatureVersion",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网出流量带宽，[1,2048]Mbps</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "InternetMaxBandwidthOut",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "AutoRenewFlag",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>到期时间，预付费时使用</p>",
+          "example": "2021-09-09 11:52:30",
+          "member": "string",
+          "name": "CurDeadline",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>隔离时间，实例隔离时使用</p>",
+          "example": "2021-09-09 11:52:30",
+          "member": "string",
+          "name": "IsolateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启客户端公网。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableInternet",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例实际的地域信息</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "EngineRegion",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Ingress class名称</p>",
+          "example": "nginx",
+          "member": "string",
+          "name": "IngressClassName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>",
+          "example": "TRAFFIC",
+          "member": "string",
+          "name": "InternetPayMode",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云原生API网关小版本号</p>",
+          "example": "2.4.1.0",
+          "member": "string",
+          "name": "GatewayMinorVersion",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例监听的端口信息</p>",
+          "example": "无",
+          "member": "InstancePort",
+          "name": "InstancePort",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网CLB默认类型</p>",
+          "example": "L7",
+          "member": "string",
+          "name": "LoadBalancerType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网IP地址列表</p>",
+          "example": "[\"145.215.23.2\"]",
+          "member": "string",
+          "name": "PublicIpAddresses",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启删除保护</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "DeleteProtect",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示可以升级的版本号</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"2.5.1\",\"2.8.5\"]",
+          "member": "string",
+          "name": "AvailableVersions",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关可以升级的版本号列表</p>",
+          "example": "[\"2.5.1\",\"2.8.5\"]",
+          "member": "string",
+          "name": "AvailableUpgradeVersions",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否提示可升级</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AvailableUpgrade",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可回退的版本</p>",
+          "example": "2.5.1",
+          "member": "string",
+          "name": "AvailableRollbackVersion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>强制跳转HTTPS开关</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "ForceHTTPSRedirect",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网IP地址列表</p>",
+          "example": "[\"10.0.0.18\"]",
+          "member": "string",
+          "name": "PrivateIpAddresses",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "DescribeCloudNativeAPIGatewaySecretKeyListRequest": {
       "document": "DescribeCloudNativeAPIGatewaySecretKeyList请求参数结构体",
@@ -20234,6 +22774,158 @@
       ],
       "usage": "in"
     },
+    "InstancePort": {
+      "document": "实例监听端口信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "监听的 http 端口范围。",
+          "example": "80",
+          "member": "string",
+          "name": "HttpPort",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "监听的 https 端口范围。",
+          "example": "443",
+          "member": "string",
+          "name": "HttpsPort",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "监听的 tcp 端口范围。",
+          "example": "8000",
+          "member": "string",
+          "name": "TcpPort",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "监听的 udp 端口范围。",
+          "example": "7000",
+          "member": "string",
+          "name": "UdpPort",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "InstanceTagInfo": {
+      "document": "引擎实例的标签信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "标签键",
+          "example": "key",
+          "member": "string",
+          "name": "TagKey",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "标签值",
+          "example": "value",
+          "member": "string",
+          "name": "TagValue",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "InternetConfig": {
+      "document": "公网负载均衡配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "公网地址版本，可选：\"IPV4\" | \"IPV6\" 。不填默认 IPV4 。",
+          "example": "IPV6",
+          "member": "string",
+          "name": "InternetAddressVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "公网付费类型，当前仅可选：\"BANDWIDTH\"。不填默认为 \"BANDWIDTH\"",
+          "example": "BANDWIDTH",
+          "member": "string",
+          "name": "InternetPayMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "公网带宽。",
+          "example": "5",
+          "member": "uint64",
+          "name": "InternetMaxBandwidthOut",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "负载均衡描述",
+          "example": "公网入口",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。",
+          "example": "clb.c4.small",
+          "member": "string",
+          "name": "SlaType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "负载均衡是否多可用区",
+          "example": "false",
+          "member": "bool",
+          "name": "MultiZoneFlag",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "主可用区",
+          "example": "ap-guangzhou-1",
+          "member": "string",
+          "name": "MasterZoneId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "备可用区",
+          "example": "ap-guangzhou-3",
+          "member": "string",
+          "name": "SlaveZoneId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
     "KVMapping": {
       "document": "键值对",
       "members": [
@@ -20289,6 +22981,204 @@
         }
       ],
       "usage": "both"
+    },
+    "KongCertificate": {
+      "document": "云原生网关证书",
+      "members": [
+        {
+          "disabled": false,
+          "document": "证书预览信息",
+          "example": "无",
+          "member": "KongCertificatesPreview",
+          "name": "Cert",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "KongCertificatesList": {
+      "document": "kong证书列表",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>证书列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "KongCertificatesPreview",
+          "name": "CertificatesList",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书列表总数</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Total",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": true,
+          "document": "<p>分页</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "Pages",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "KongCertificatesPreview": {
+      "document": "云原生网关证书预览信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定的域名</p>",
+          "example": "[\"tencent.com\"]",
+          "member": "string",
+          "name": "BindDomains",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>ssl平台证书Id</p>",
+          "example": "6767a862a4-8ce4",
+          "member": "string",
+          "name": "CertId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>",
+          "example": "ssl",
+          "member": "string",
+          "name": "CertSource",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书上传时间</p>",
+          "example": "2023-02-21 13:56:20",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书pem格式</p>",
+          "example": "-----BEGIN CERTIFICATE-----\\nMIIBpTCCAUugAwIBAgIUVHl/MMu4SMSqDKEHmagHTg7kHO4wCQYHKoZIzj0EATAx\\nMRAwDgYDVQQDDAdhYmMuY29tMRAwDgYDVQQKDAdhYmMuY29tMQ****++CSo4EF31yBTEEkfMM=\\n-----END CERTIFICATE-----",
+          "member": "string",
+          "name": "Crt",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书过期时间</p>",
+          "example": "2022-08-31 05:45:00",
+          "member": "string",
+          "name": "ExpireTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书预览ID</p>",
+          "example": "916462a4-8ce4-4605-a7b7-66cd51c38201",
+          "member": "string",
+          "name": "Id",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书签发时间</p>",
+          "example": "2022-08-21 05:45:00",
+          "member": "string",
+          "name": "IssueTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书私钥</p>",
+          "example": "-----BEGIN PRIVATE KEY-----\\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgokysviOMJk43IY6s\\nQpD6VUUAM8aU5RPyFTNUuJXN+JuhRANCAATJWrcGNiaU94X8JFEornursRSbx0VY\\nT2XqoJyK+g2TdRdDQw8t9su9IQD5FAYwR+Uh5TNeIqJNq0DWLOcovUQ+\\n-----END PRIVATE KEY-----",
+          "member": "string",
+          "name": "Key",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书名称</p>",
+          "example": "tencent.com",
+          "member": "string",
+          "name": "Name",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书状态：expired(已过期)<br>                   active(生效中)</p>",
+          "example": "expired",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>",
+          "example": "SVR",
+          "member": "string",
+          "name": "CertType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>",
+          "example": "CLIENT",
+          "member": "string",
+          "name": "CertUsage",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书被引用的次数</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "ReferCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "KongRoutePreview": {
       "document": "云原生网关路由信息",
@@ -21788,6 +24678,96 @@
       ],
       "type": "object"
     },
+    "ModifyCloudNativeAPIGatewayCertificateRequest": {
+      "document": "ModifyCloudNativeAPIGatewayCertificate请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。",
+          "example": "gateway-962b7d7c",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。",
+          "example": "f9a5d230-4fa6-4f45-86c3-c5f49d6ffc83",
+          "member": "string",
+          "name": "Id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。",
+          "example": "8RTlvcjR",
+          "member": "string",
+          "name": "CertId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书来源类型：\n- ssl：SSL平台证书（默认值），需同时提供CertId\n- native：自定义证书，需同时提供Key和Crt",
+          "example": "ssl",
+          "member": "string",
+          "name": "CertSource",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。",
+          "example": "-----BEGIN CERTIFICATE-----\\nMIIDXTCCAkWgAwIBAgIJAKlGjR...\\n-----END CERTIFICATE-----",
+          "member": "string",
+          "name": "Crt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。",
+          "example": "-----BEGIN PRIVATE KEY-----\\nMIGTAgEAMBMGByqGSM49AgEGCC...\\n-----END PRIVATE KEY-----",
+          "member": "string",
+          "name": "Key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": true,
+          "document": "绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。",
+          "example": "[\"api.example.com\"]",
+          "member": "string",
+          "name": "BindDomains",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": true,
+          "document": "证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。",
+          "example": "certificate-name",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayCertificateResponse": {
+      "document": "ModifyCloudNativeAPIGatewayCertificate返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyCloudNativeAPIGatewayConsumerGroupRequest": {
       "document": "ModifyCloudNativeAPIGatewayConsumerGroup请求参数结构体",
       "members": [
@@ -22627,6 +25607,60 @@
       ],
       "type": "object"
     },
+    "ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request": {
+      "document": "ModifyCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关Id</p>",
+          "example": "gateway-257f5817",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源Id</p>",
+          "example": "a527bbe6fac844268f316d100ea9e609",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>参数改写配置</p>",
+          "example": "无",
+          "member": "AIGWLLMParamRewriteConfigV2",
+          "name": "Config",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response": {
+      "document": "ModifyCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyCloudNativeAPIGatewayMCPRouteRequest": {
       "document": "ModifyCloudNativeAPIGatewayMCPRoute请求参数结构体",
       "members": [
@@ -23214,6 +26248,88 @@
       ],
       "type": "object"
     },
+    "ModifyCloudNativeAPIGatewayMCPToolGroupRequest": {
+      "document": "ModifyCloudNativeAPIGatewayMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组ID</p>",
+          "example": "5f488f51-1602-433d-b69d-c8af377db83f",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的命名冲突处理策略</p>",
+          "example": "Reject",
+          "member": "string",
+          "name": "ConflictStrategy",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的描述</p>",
+          "example": "MCP分组1",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的展示名称</p>",
+          "example": "测试分组1",
+          "member": "string",
+          "name": "DisplayName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组内的工具数量上限</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "ToolCountLimit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayMCPToolGroupResponse": {
+      "document": "ModifyCloudNativeAPIGatewayMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>修改结果</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyCloudNativeAPIGatewayMCPToolRequest": {
       "document": "ModifyCloudNativeAPIGatewayMCPTool请求参数结构体",
       "members": [
@@ -23395,6 +26511,78 @@
       ],
       "type": "object"
     },
+    "ModifyCloudNativeAPIGatewayRequest": {
+      "document": "ModifyCloudNativeAPIGateway请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "云原生API网关实例ID。",
+          "example": "gateway-xxxxxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "是否开启实例删除保护,默认false",
+          "example": "false",
+          "member": "bool",
+          "name": "DeleteProtect",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "云原生API网关描述信息, 最多支持120个字符。",
+          "example": "Kong 网关实例",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。",
+          "example": "true",
+          "member": "bool",
+          "name": "EnableCls",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。",
+          "example": "TRAFFIC",
+          "member": "string",
+          "name": "InternetPayMode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "云原生API网关名字, 最多支持60个字符。",
+          "example": "kong-gateway",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyCloudNativeAPIGatewayResponse": {
+      "document": "ModifyCloudNativeAPIGateway返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyCloudNativeAPIGatewaySecretKeyRequest": {
       "document": "ModifyCloudNativeAPIGatewaySecretKey请求参数结构体",
       "members": [
@@ -23439,6 +26627,168 @@
     },
     "ModifyCloudNativeAPIGatewaySecretKeyResponse": {
       "document": "ModifyCloudNativeAPIGatewaySecretKey返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveAIGWAuthResourceFromConsumerRequest": {
+      "document": "RemoveAIGWAuthResourceFromConsumer请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>消费者ID</p>",
+          "example": "048e0c69-ffb2-4ec7-aaaa-97c1e11f****",
+          "member": "string",
+          "name": "ConsumerId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-********",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID列表</p>",
+          "example": "[\"404dd8b5cb70496781e06b88f073****\"]",
+          "member": "string",
+          "name": "ResourceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveAIGWAuthResourceFromConsumerResponse": {
+      "document": "RemoveAIGWAuthResourceFromConsumer返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveAIGWConsumerAuthFromResourceRequest": {
+      "document": "RemoveAIGWConsumerAuthFromResource请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>消费者ID列表</p>",
+          "example": "[\"048e0c69-ffb2-4ec7-aaaa-97c1e11f****\"]",
+          "member": "string",
+          "name": "ConsumerIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-********",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源ID</p>",
+          "example": "404dd8b5cb70496781e06b88f073****",
+          "member": "string",
+          "name": "ResourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveAIGWConsumerAuthFromResourceResponse": {
+      "document": "RemoveAIGWConsumerAuthFromResource返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest": {
+      "document": "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "分组id",
+          "example": "cg-xxx",
+          "member": "string",
+          "name": "ConsumerGroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "网关实例id",
+          "example": "gateway-xxx",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "资源ID列表",
+          "example": "[\"e3aa4fe271c24bb4aa7cca41db5a4e75\"]",
+          "member": "string",
+          "name": "ResourceIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "资源类型\n\n- ModelAPI: 模型API",
+          "example": "ModelAPI",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse": {
+      "document": "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -23539,6 +26889,61 @@
     "RemoveCloudNativeAPIGatewayConsumerInGroupResponse": {
       "document": "RemoveCloudNativeAPIGatewayConsumerInGroup返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest": {
+      "document": "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>网关实例ID</p>",
+          "example": "gateway-4a4d0b57",
+          "member": "string",
+          "name": "GatewayId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>MCP Tool分组的ID</p>",
+          "example": "f434cee8-a2ba-4ec9-9318-cf30a48b4b06",
+          "member": "string",
+          "name": "GroupId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待移除的Tools的ID</p>",
+          "example": "[\"3cd0d223-d110-41ea-b9ae-a40cc4f49052\"]",
+          "member": "string",
+          "name": "ToolIdList",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse": {
+      "document": "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>Tool移除结果</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Result",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

@@ -18,8 +18,16 @@ Output:
             {
                 "Available": true,
                 "AvailableRegion": [],
+                "CVMInstanceType": "GN7.2XLARGE32",
                 "CategoryId": "1024552",
+                "Cpu": 8000,
+                "Gpu": 100,
+                "GpuMemory": 1600,
                 "GpuType": "T4",
+                "InstanceFamily": "GN7",
+                "Memory": 32768,
+                "Pid": "1012332",
+                "QuotaAllowed": true,
                 "SpecAlias": "8C32GB GPU(T4)*1",
                 "SpecFeatures": [
                     "TurboCFS"

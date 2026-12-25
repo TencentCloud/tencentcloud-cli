@@ -8372,6 +8372,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号状态：LOCKED、UNLOCKED</p>",
+          "example": "UNLOCKED",
+          "member": "string",
+          "name": "AccountStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -11675,6 +11686,15 @@
           "example": "测试用",
           "member": "string",
           "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号状态：LOCKED、UNLOCKED</p>",
+          "example": "LOCKED",
+          "member": "string",
+          "name": "AccountStatus",
           "required": false,
           "type": "string"
         }

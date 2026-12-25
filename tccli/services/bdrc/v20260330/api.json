@@ -3725,7 +3725,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "源CVM ID",
+          "document": "<p>源CVM ID</p>",
           "example": "ins-eej84hs4",
           "member": "string",
           "name": "SourceInstanceId",
@@ -3734,7 +3734,7 @@
         },
         {
           "disabled": false,
-          "document": "实例计费模式",
+          "document": "<p>实例计费模式</p>",
           "example": "POSTPAID_BY_HOUR",
           "member": "string",
           "name": "InstanceChargeType",
@@ -3743,7 +3743,7 @@
         },
         {
           "disabled": false,
-          "document": "实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。",
+          "document": "<p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>",
           "example": "无",
           "member": "Placement",
           "name": "Placement",
@@ -3752,7 +3752,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像ID",
+          "document": "<p>镜像ID</p>",
           "example": "img-eej84hs4",
           "member": "string",
           "name": "ImageId",
@@ -3761,7 +3761,7 @@
         },
         {
           "disabled": false,
-          "document": "指定系统盘规格",
+          "document": "<p>指定系统盘规格</p>",
           "example": "无",
           "member": "DiskModel",
           "name": "SystemDisk",
@@ -3770,7 +3770,7 @@
         },
         {
           "disabled": false,
-          "document": "预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。",
+          "document": "<p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>",
           "example": "无",
           "member": "InstanceChargePrepaid",
           "name": "InstanceChargePrepaid",
@@ -3779,7 +3779,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "S5.MEDIUM4",
           "member": "string",
           "name": "InstanceType",
@@ -3788,7 +3788,7 @@
         },
         {
           "disabled": false,
-          "document": "指定数据盘规格列表",
+          "document": "<p>指定数据盘规格列表</p>",
           "example": "无",
           "member": "DiskModel",
           "name": "DataDisks",
@@ -3797,7 +3797,7 @@
         },
         {
           "disabled": false,
-          "document": "私有网络相关信息配置",
+          "document": "<p>私有网络相关信息配置</p>",
           "example": "无",
           "member": "VirtualPrivateCloud",
           "name": "VirtualPrivateCloud",
@@ -3806,7 +3806,7 @@
         },
         {
           "disabled": false,
-          "document": "公网带宽相关信息设置",
+          "document": "<p>公网带宽相关信息设置</p>",
           "example": "无",
           "member": "InternetAccessible",
           "name": "InternetAccessible",
@@ -3815,7 +3815,7 @@
         },
         {
           "disabled": false,
-          "document": "实例显示名称。不传则新实例名为\"未命名\"。最大长度不能超60个字节。",
+          "document": "<p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>",
           "example": "my-instance",
           "member": "string",
           "name": "InstanceName",
@@ -3824,7 +3824,7 @@
         },
         {
           "disabled": false,
-          "document": "实例登录设置",
+          "document": "<p>实例登录设置</p>",
           "example": "无",
           "member": "LoginSettings",
           "name": "LoginSettings",
@@ -3833,7 +3833,7 @@
         },
         {
           "disabled": false,
-          "document": "增强服务配置",
+          "document": "<p>增强服务配置</p>",
           "example": "无",
           "member": "EnhancedService",
           "name": "EnhancedService",
@@ -3842,7 +3842,7 @@
         },
         {
           "disabled": false,
-          "document": "竞价实例最高出价",
+          "document": "<p>竞价实例最高出价</p>",
           "example": "0.5",
           "member": "string",
           "name": "SpotPrice",
@@ -3851,7 +3851,7 @@
         },
         {
           "disabled": false,
-          "document": "实例主机名",
+          "document": "<p>实例主机名</p>",
           "example": "host-abc",
           "member": "string",
           "name": "HostName",
@@ -3860,7 +3860,7 @@
         },
         {
           "disabled": false,
-          "document": "提供给实例使用的用户数据",
+          "document": "<p>提供给实例使用的用户数据</p>",
           "example": "IyEvYmluL2Jhc2g=",
           "member": "string",
           "name": "UserData",
@@ -3869,7 +3869,7 @@
         },
         {
           "disabled": false,
-          "document": "放置群组ID",
+          "document": "<p>放置群组ID</p>",
           "example": "[\"drg-eej84hs4\"]",
           "member": "string",
           "name": "DisasterRecoverGroupIds",
@@ -3878,7 +3878,7 @@
         },
         {
           "disabled": false,
-          "document": "关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效",
+          "document": "<p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>",
           "example": "KEEP_CHARGING",
           "member": "string",
           "name": "StoppedMode",
@@ -3887,7 +3887,7 @@
         },
         {
           "disabled": false,
-          "document": "容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效",
+          "document": "<p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>",
           "example": "cvmcopypair-2zjmpdlb",
           "member": "string",
           "name": "CopyPairId",
@@ -3896,12 +3896,30 @@
         },
         {
           "disabled": false,
-          "document": "容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效",
+          "document": "<p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>",
           "example": "2026-03-31 08:00:00",
           "member": "string",
           "name": "RecoveryTime",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>",
+          "example": "无",
+          "member": "DiskKmsInfo",
+          "name": "DiskKmsInfos",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>",
+          "example": "[\"sg-ajhn9qtq\"]",
+          "member": "string",
+          "name": "SecurityGroupIds",
+          "required": false,
+          "type": "list"
         }
       ],
       "usage": "in"
@@ -7403,12 +7421,36 @@
       ],
       "usage": "out"
     },
+    "DiskKmsInfo": {
+      "document": "云盘 KMS 相关信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>生产端云盘ID</p>",
+          "example": "disk-bs8y1c4u",
+          "member": "string",
+          "name": "SourceDiskId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>",
+          "example": "2e35dfe0-b26d-11f1-979f-525400e72d5d",
+          "member": "string",
+          "name": "TargetKmsKeyId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
     "DiskModel": {
       "document": "云盘信息",
       "members": [
         {
           "disabled": false,
-          "document": "云盘类型",
+          "document": "<p>云盘类型</p>",
           "example": "CLOUD_SSD",
           "member": "string",
           "name": "DiskType",
@@ -7417,7 +7459,7 @@
         },
         {
           "disabled": false,
-          "document": "云盘大小（单位GB，范围 (0, 32000]）",
+          "document": "<p>云盘大小（单位GB，范围 (0, 32000]）</p>",
           "example": "100",
           "member": "int64",
           "name": "DiskSize",
@@ -7426,7 +7468,7 @@
         },
         {
           "disabled": false,
-          "document": "是否随实例删除（仅 DataDisks 元素能传）",
+          "document": "<p>是否随实例删除（仅 DataDisks 元素能传）</p>",
           "example": "true",
           "member": "bool",
           "name": "DeleteWithInstance",
@@ -8119,7 +8161,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。",
+          "document": "<p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>",
           "example": "TRAFFIC_POSTPAID_BY_HOUR",
           "member": "string",
           "name": "InternetChargeType",
@@ -8128,7 +8170,7 @@
         },
         {
           "disabled": false,
-          "document": "公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。",
+          "document": "<p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>",
           "example": "20",
           "member": "int64",
           "name": "InternetMaxBandwidthOut",
@@ -8137,7 +8179,7 @@
         },
         {
           "disabled": false,
-          "document": "是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。",
+          "document": "<p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>",
           "example": "false",
           "member": "bool",
           "name": "PublicIpAssigned",
@@ -8146,10 +8188,19 @@
         },
         {
           "disabled": false,
-          "document": "网络模式：移动:\"CMCC\"、电信:\"CTCC\"、联通:\"CUCC\"。",
+          "document": "<p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>",
           "example": "CTCC",
           "member": "string",
           "name": "InternetServiceProvider",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>",
+          "example": "bwp-rx0dqnxp",
+          "member": "string",
+          "name": "BandwidthPackageId",
           "required": false,
           "type": "string"
         }

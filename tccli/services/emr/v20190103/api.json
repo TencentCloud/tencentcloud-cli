@@ -25987,21 +25987,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>开始时间</p>",
+          "document": "<p>结束时间</p>",
           "example": "2026-12-02T22:19:24+08:00",
           "member": "datetime_iso",
           "name": "EndTime",
-          "output_required": true,
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "<p>结束时间</p>",
+          "document": "<p>开始时间</p>",
           "example": "2026-12-02T22:19:24+08:00",
           "member": "datetime_iso",
           "name": "StartTime",
-          "output_required": true,
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }

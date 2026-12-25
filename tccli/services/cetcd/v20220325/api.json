@@ -28,6 +28,20 @@
       "output": "DeleteEtcdInstanceResponse",
       "status": "online"
     },
+    "DeleteEtcdSnapshot": {
+      "document": "删除etcd快照",
+      "input": "DeleteEtcdSnapshotRequest",
+      "name": "删除etcd快照",
+      "output": "DeleteEtcdSnapshotResponse",
+      "status": "online"
+    },
+    "DeleteEtcdSnapshotPolicy": {
+      "document": "删除etcd快照策略",
+      "input": "DeleteEtcdSnapshotPolicyRequest",
+      "name": "删除etcd快照策略",
+      "output": "DeleteEtcdSnapshotPolicyResponse",
+      "status": "online"
+    },
     "DescribeEtcdAvailableVersions": {
       "document": "查看etcd可用版本",
       "input": "DescribeEtcdAvailableVersionsRequest",
@@ -478,6 +492,78 @@
     },
     "DeleteEtcdInstanceResponse": {
       "document": "DeleteEtcdInstance返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdSnapshotPolicyRequest": {
+      "document": "DeleteEtcdSnapshotPolicy请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>etcd实例id</p>",
+          "example": "etcd-abcd1234",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>快照策略名称</p>",
+          "example": "default-policy",
+          "member": "string",
+          "name": "SnapshotPolicyName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdSnapshotPolicyResponse": {
+      "document": "DeleteEtcdSnapshotPolicy返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdSnapshotRequest": {
+      "document": "DeleteEtcdSnapshot请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>etcd实例id</p>",
+          "example": "etcd-abcd1234",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>快照名称</p>",
+          "example": "default-backup",
+          "member": "string",
+          "name": "SnapshotName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteEtcdSnapshotResponse": {
+      "document": "DeleteEtcdSnapshot返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

@@ -12,22 +12,22 @@ Output:
 {
     "Response": {
         "CosAuditPayInfo": {
-            "AppId": 1302396215,
+            "AppId": 1234567890,
             "AutoRenew": 0,
-            "BeginTime": 1974533233000,
-            "BetaEndTime": 1974533233000,
-            "EndTime": 1974533233000,
+            "BeginTime": "2032-07-27 17:27:13",
+            "BetaEndTime": "2032-07-27 17:27:13",
+            "EndTime": "2032-07-27 17:27:13",
             "IsSelfBuy": 1,
             "IsShareToOther": 1,
             "BucketNum": 358,
-            "NickName": "声声乌龙",
+            "NickName": "示例账号",
             "OrderStatus": 1,
             "PayMode": 1,
-            "ResourceId": "cos-audit-wedr4yu7",
-            "TimeNow": 1974533233000,
+            "ResourceId": "cos-audit-xxxxxxxx",
+            "TimeNow": "2032-07-27 17:27:13",
             "TimeSpan": 1,
             "TimeUnit": "m",
-            "Uin": "100014592178"
+            "Uin": "100000000001"
         },
         "RequestId": "68d816ed-cf60-427f-b38a-8ac2a10a0acd"
     }

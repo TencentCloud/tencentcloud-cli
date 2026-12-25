@@ -630,6 +630,13 @@
       "output": "ModifyExtendedServiceResponse",
       "status": "online"
     },
+    "ModifyFlowApproverPinCodes": {
+      "document": "在已发起的合同中，可对 PIN 码授权签类型签署方（本方企业 PIN 码授权、他方企业 PIN 码授权、个人 PIN 码授权）的 PinCode 进行更新操作，主要分为以下两个层面：\n\n  1. <b> 批量层面</b>：单次最多可更新 100 个合同，各合同独立校验、独立返回结果，单个合同处理失败不影响其余合同。\n  2. <b> 签署方层面</b>：同一合同下各签署方独立校验、独立成败，<b>支持部分成功</b>；新 PIN 码与已记录一致的签署方幂等跳过，仍计为更新成功。\n\n典型的使用场景\n\n签署方进行 PIN码授权签署时 PIN 码校验失败（如签署人在合同发起后重置了 PIN 码），此时会通过 PIN码验证签署失败回调（PinCodeSignVerifyFailed）通知发起方；发起方在签署人设置好新 PIN 码后，可通过此接口更新合同中的 PIN 码凭据，更新成功后，若当前已轮到此签署方签署，则会重新触发签署；若尚未轮到，则会在轮到该签署方时使用更新后的 PIN码进行验证。注意签署是异步进行的，具体是否签署成功，可通过监听合同状态变更回调获取。\n\n  此接口存在以下限制：\n  1. 执行操作的员工须为<font  color=\"red\">发起方企业的超级管理员、法定代表人或合同发起人</font>。\n  2. 仅可操作<font  color=\"red\">本企业发起</font>的合同。\n  3. 合同不能处于<font  color=\"red\">已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等终态</font>。\n  4. 仅 PIN 码签类型的签署方支持更新，其他类型签署方该条更新失败。\n  5. 签署方不能处于<font  color=\"red\">已签署、已拒签、已过期、已取消、已终止、拒绝填写等终态</font>。\n  6. <font  color=\"red\">支持合同组，但须传子合同 ID</font>；由于各子合同的 FlowName 不同，PIN 码须按各子合同名称分别计算 HMAC 值。",
+      "input": "ModifyFlowApproverPinCodesRequest",
+      "name": "更新签署方PinCode",
+      "output": "ModifyFlowApproverPinCodesResponse",
+      "status": "online"
+    },
     "ModifyFlowDeadline": {
       "document": "在已启动的签署流程中，可对签署截止日期进行延期操作，主要分为以下两个层面：\n1. <b> 合同（流程）层面</b>：仅需提供签署流程ID。此操作将对整个签署流程以及未单独设置签署截止时间的签署人进行延期。\n2. <b> 签署人层面</b>  ：需提供流程ID和签署人ID。此操作针对特定签署人进行延期，特别是对于有序合同（流程），签署截止时间不得超过后续签署人的流程截止时间。\n\n此接口存在以下限制：\n1. 执行操作的员工须为<font  color=\"red\">发起方企业的超级管理员、法定代表人或签署流程发起人</font>。\n2. 延长整个签署流程时，<font  color=\"red\">应至少有一方尚未签署</font>（即签署流程不能处于已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等状态）。\n3. 延长整个签署流程时，新的签署截止日期应晚于已设定的签署截止日期和当前日期。\n4. 延长签署方截止时间时，<font  color=\"red\">签署方不能处于流程完结或已终止状态</font>（即签署人不能处于已签署、已拒签、已过期、已撤回、拒绝填写、已解除等状态）。\n5. 延长签署方截止时间时，新的签署截止日期应晚于当前日期和已设定的截止日期。若为有序合同，还需早于或等于下一签署人的截止日期，且早于签署流程整体的截止日期。\n6. <font  color=\"red\">不支持操作合同组，支持合同组里边的各个子合同单独修改</font>。\n\n合同（流程）层面截止时间子企业控制台展示的位置：\n![image](https://qcloudimg.tencent-cloud.cn/raw/f0f88c0eb49a926da9a86e5a6e9efa8b.png)",
       "input": "ModifyFlowDeadlineRequest",
@@ -967,6 +974,66 @@
         }
       ],
       "usage": "in"
+    },
+    "ApproverPinCode": {
+      "document": "签署方PinCode",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>签署方的参与角色 ID，为 32 位字符串</p>",
+          "example": "yDIETUUckp652af3UxBXwKPlV4GxQG3n",
+          "member": "string",
+          "name": "RecipientId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id=\"计算公式\">计算公式</h3>  <pre><code class=\"language-text\">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256(\"v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2\")，\"给张三的入职合同\")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color=\"#FF0000\">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>",
+          "example": "c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb",
+          "member": "string",
+          "name": "PinCode",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "ApproverPinUpdateResult": {
+      "document": "签署方PinCode更新结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>签署方的参与角色 ID，为 32 位字符串</p>",
+          "example": "yDIETUUckp652af3UxBXwKPlV4GxQG3n",
+          "member": "string",
+          "name": "RecipientId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否成功</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因，仅在更新失败时返回</p>",
+          "example": "合同已处于终态(已签署、已拒签、已撤回、已过期等)，无法更新PIN码",
+          "member": "string",
+          "name": "FailReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "ApproverRestriction": {
       "document": "指定签署人限制项",
@@ -11817,6 +11884,30 @@
       ],
       "usage": "out"
     },
+    "FlowApproverPinCodeInfo": {
+      "document": "合同中多个签署方PinCode信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>合同ID</p>",
+          "example": "yDIETUUckp652aftU1UxBXwKPv7Gp204",
+          "member": "string",
+          "name": "FlowId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>签署方PinCode信息</p>",
+          "example": "无",
+          "member": "ApproverPinCode",
+          "name": "ApproverPinCodes",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
+    },
     "FlowApproverUrlInfo": {
       "document": "签署人签署链接信息。",
       "members": [
@@ -12565,6 +12656,42 @@
       ],
       "usage": "in"
     },
+    "FlowPinUpdateResult": {
+      "document": "合同签署方PInCode更新结果\n同一合同下各签署方独立成败，允许部分成功",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>合同ID</p>",
+          "example": "yDIETUUckp652aftU1UxBXwKPv7Gp204",
+          "member": "string",
+          "name": "FlowId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功 </li><li>2： 全部失败</li></ul>",
+          "example": "2",
+          "member": "int64",
+          "name": "ResultStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>此合同下所有签署人PinCode更新的具体结果</p>",
+          "example": "无",
+          "member": "ApproverPinUpdateResult",
+          "name": "ApproverResults",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "FlowResourceUrlInfo": {
       "document": "流程对应资源链接信息",
       "members": [
@@ -13022,6 +13149,52 @@
           "name": "OperateUrl",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyFlowApproverPinCodesRequest": {
+      "document": "ModifyFlowApproverPinCodes请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用相关信息。 此接口Agent.ProxyOrganizationOpenId、Agent. ProxyOperator.OpenId、Agent.AppId 必填。</p>",
+          "example": "无",
+          "member": "Agent",
+          "name": "Agent",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>",
+          "example": "无",
+          "member": "FlowApproverPinCodeInfo",
+          "name": "FlowPinCodes",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyFlowApproverPinCodesResponse": {
+      "document": "ModifyFlowApproverPinCodes返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>",
+          "example": "无",
+          "member": "FlowPinUpdateResult",
+          "name": "FlowResults",
+          "output_required": true,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -15276,8 +15449,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。\t",
-          "example": "pages/guide?from=default&where=mini&autoJumpBack=true&to=CHANNEL_CONTRACT_COVER&xxx\t",
+          "document": "<p>跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。</p>",
+          "example": "pages/guide?from=default&where=mini&autoJumpBack=true&to=CHANNEL_CONTRACT_COVER&xxx",
           "member": "string",
           "name": "AppSignUrl",
           "output_required": true,
@@ -15286,7 +15459,7 @@
         },
         {
           "disabled": false,
-          "document": "签署链接有效时间，格式类似\"2022-08-05 15:55:01\"\t",
+          "document": "<p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>",
           "example": "2022-08-05 15:55:01",
           "member": "string",
           "name": "EffectiveTime",
@@ -15296,8 +15469,8 @@
         },
         {
           "disabled": false,
-          "document": "跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。\t",
-          "example": "https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=MSG&to=CHANNEL_CONTRACT_COVER&xxx\t",
+          "document": "<p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/cdn/xxxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>",
+          "example": "https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=MSG&to=CHANNEL_CONTRACT_COVER&xxx",
           "member": "string",
           "name": "HttpSignUrl",
           "output_required": true,

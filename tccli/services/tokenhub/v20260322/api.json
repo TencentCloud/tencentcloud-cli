@@ -279,7 +279,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API 密钥 ID。",
+          "document": "<p>API 密钥 ID。</p>",
           "example": "ak-20260320-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -289,7 +289,7 @@
         },
         {
           "disabled": false,
-          "document": "名称。",
+          "document": "<p>名称。</p>",
           "example": "my-api-key",
           "member": "string",
           "name": "Name",
@@ -299,7 +299,7 @@
         },
         {
           "disabled": false,
-          "document": "API 密钥值。接口返回脱敏值",
+          "document": "<p>API 密钥值。接口返回脱敏值</p>",
           "example": "sk-abc***defg",
           "member": "string",
           "name": "ApiKey",
@@ -309,7 +309,7 @@
         },
         {
           "disabled": false,
-          "document": "备注。",
+          "document": "<p>备注。</p>",
           "example": "test api key",
           "member": "string",
           "name": "Remark",
@@ -319,7 +319,7 @@
         },
         {
           "disabled": false,
-          "document": "平台类型。当前支持填值：maas",
+          "document": "<p>平台类型。当前支持填值：maas</p>",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -329,7 +329,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号。",
+          "document": "<p>主账号。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -339,7 +339,7 @@
         },
         {
           "disabled": false,
-          "document": "子账号。",
+          "document": "<p>子账号。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "SubUin",
@@ -349,7 +349,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。取值：enable（启用）、disable（禁用）。",
+          "document": "<p>状态。取值：enable（启用）、disable（禁用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -359,7 +359,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。",
+          "document": "<p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>",
           "example": "all",
           "member": "string",
           "name": "BindType",
@@ -369,7 +369,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "CreateTime",
@@ -379,7 +379,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -389,7 +389,7 @@
         },
         {
           "disabled": false,
-          "document": "应用 ID。",
+          "document": "<p>应用 ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -399,7 +399,7 @@
         },
         {
           "disabled": false,
-          "document": "是否可编辑。true 表示可编辑，false 表示不可编辑。",
+          "document": "<p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>",
           "example": "true",
           "member": "bool",
           "name": "Editable",
@@ -409,7 +409,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定资源列表，区分 endpoint 和 model 类型。",
+          "document": "<p>绑定资源列表，区分 endpoint 和 model 类型。</p>",
           "example": "无",
           "member": "BindingItem",
           "name": "BindingItems",
@@ -419,7 +419,7 @@
         },
         {
           "disabled": false,
-          "document": "IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。",
+          "document": "<p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>",
           "example": "[\"1.1.1.1\"]",
           "member": "string",
           "name": "IpWhitelist",
@@ -429,7 +429,7 @@
         },
         {
           "disabled": false,
-          "document": "当Platform为maas时该字段为空",
+          "document": "<p>当Platform为maas时该字段为空</p>",
           "example": "张三",
           "member": "string",
           "name": "Creator",
@@ -439,7 +439,7 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额信息多维度列表。未配置限额时不返回该字段。",
+          "document": "<p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>",
           "example": "无",
           "member": "QuotaInfo",
           "name": "QuotaSet",
@@ -449,10 +449,20 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽",
+          "document": "<p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>",
           "example": "active",
           "member": "string",
           "name": "QuotaStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属企业空间 ID。</p>",
+          "example": "ws-a1b2c3d4",
+          "member": "string",
+          "name": "WorkspaceId",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -2333,6 +2343,26 @@
           "example": "1000000",
           "member": "int64",
           "name": "TPMOutputReservePostPaidLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开通 Flex 低优模式</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "FlexEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前用户该模型生效的 Flex TPM 额度</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "FlexTpmLimit",
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
@@ -4979,7 +5009,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "限额包 ID。",
+          "document": "<p>限额包 ID。</p>",
           "example": "limit-6xaznx2ke5",
           "member": "string",
           "name": "PkgId",
@@ -4989,7 +5019,7 @@
         },
         {
           "disabled": false,
-          "document": "限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。",
+          "document": "<p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>",
           "example": "1",
           "member": "int64",
           "name": "Status",
@@ -4999,7 +5029,7 @@
         },
         {
           "disabled": false,
-          "document": "限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。",
+          "document": "<p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>",
           "example": "d",
           "member": "string",
           "name": "CycleUnit",
@@ -5009,7 +5039,7 @@
         },
         {
           "disabled": false,
-          "document": "维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。",
+          "document": "<p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>",
           "example": "1000",
           "member": "string",
           "name": "CycleCredits",
@@ -5019,7 +5049,7 @@
         },
         {
           "disabled": false,
-          "document": "维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。",
+          "document": "<p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>",
           "example": "0",
           "member": "string",
           "name": "CycleUsed",
@@ -5029,7 +5059,7 @@
         },
         {
           "disabled": false,
-          "document": "限额生效起始时间。",
+          "document": "<p>限额生效起始时间。</p>",
           "example": "2026-06-09T00:00:00+08:00",
           "member": "datetime_iso",
           "name": "StartTime",
@@ -5039,12 +5069,22 @@
         },
         {
           "disabled": false,
-          "document": "限额过期时间。",
+          "document": "<p>限额过期时间。</p>",
           "example": "2046-06-09T21:12:17+08:00",
           "member": "datetime_iso",
           "name": "ExpireTime",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度重置日，1–31；仅月度周期返回。</p>",
+          "example": "9",
+          "member": "int64",
+          "name": "MonthStartDay",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],

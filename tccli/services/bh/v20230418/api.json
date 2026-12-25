@@ -9234,8 +9234,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>",
-          "example": "20",
+          "document": "<p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>",
+          "example": "30",
           "member": "uint64",
           "name": "TimeOut",
           "output_required": true,
@@ -9293,6 +9293,17 @@
           "example": "0",
           "member": "uint64",
           "name": "EnableDeviceFingerprintVerify",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "Timeout",
           "output_required": false,
           "required": false,
           "type": "int",

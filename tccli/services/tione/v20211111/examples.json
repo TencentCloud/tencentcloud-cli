@@ -27,16 +27,16 @@
     "CreateBillingInstanceSemiCheckTask": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingInstanceSemiCheckTask\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"99f12be5-613e-4b06-9c9a-8436c58d8527\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingInstanceSemiCheckTask\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-n7b2xxp8\",\n    \"CVMInstanceIds\": [\n        \"ins-5b5yilbb\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskId\": \"46eda249-9589-4e98-a659-9b669acc0ebe\",\n        \"RequestId\": \"99f12be5-613e-4b06-9c9a-8436c58d8527\"\n    }\n}",
         "title": "创建纳管预检查任务"
       }
     ],
     "CreateBillingPostpaidSWInstances": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingPostpaidSWInstances\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d5405c55-a79d-4ecf-8b53-196859e45aa9\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBillingPostpaidSWInstances\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-12345678\",\n    \"CVMInstanceIds\": [\n        \"ins-noga764v\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FailedCVMInstances\": [\n            {\n                \"CVMInstanceId\": \"ins-zxc125\",\n                \"FailedErrorMessage\": \"节点状态异常\"\n            }\n        ],\n        \"RequestId\": \"d5405c55-a79d-4ecf-8b53-196859e45aa9\"\n    }\n}",
         "title": "创建按量计费的资源组纳管节点"
       }
     ],
@@ -475,8 +475,8 @@
     "DescribeAvailableSWInstances": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvailableSWInstances\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ABW-DescribeAvailableSWInstances\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvailableSWInstances\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-12345678\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Instances\": [\n            {\n                \"Id\": \"ins-oo0al2q6\",\n                \"Name\": \"tins-kbm9wnmx\",\n                \"Spec\": {\n                    \"SpecId\": \"sv_tio_platform_cloud_pre_gpu_8c32g_1t4_sw\",\n                    \"SpecName\": \"TI.SOFTWAREFEE.GN7.2XLARGE32.PRE\",\n                    \"SpecAlias\": \"8核32GB T4*1\",\n                    \"Available\": true,\n                    \"AvailableRegion\": [],\n                    \"SpecFeatures\": [\n                        \"VpcENI\",\n                        \"TurboCFS\",\n                        \"COS\",\n                        \"GooseFS\",\n                        \"EMR\",\n                        \"CBS\",\n                        \"CFS\"\n                    ],\n                    \"SpecType\": \"GPU\",\n                    \"GpuType\": \"T4\",\n                    \"Pid\": \"1012310\",\n                    \"CategoryId\": \"1024554\"\n                },\n                \"Price\": 500\n            },\n            {\n                \"Id\": \"ins-rbf9onba\",\n                \"Name\": \"eins-jxkgfp7f\",\n                \"Spec\": {\n                    \"SpecId\": \"sv_tio_platform_cloud_pre_gpu_28c116g_1a10_sw\",\n                    \"SpecName\": \"TI.SOFTWAREFEE.PNV4.7XLARGE116.PRE\",\n                    \"SpecAlias\": \"28核116GB A10*1\",\n                    \"Available\": true,\n                    \"AvailableRegion\": [],\n                    \"SpecFeatures\": [\n                        \"TurboCFS\",\n                        \"COS\",\n                        \"GooseFS\",\n                        \"CBS\",\n                        \"EMR\",\n                        \"VpcENI\",\n                        \"CFS\"\n                    ],\n                    \"SpecType\": \"GPU\",\n                    \"GpuType\": \"A10\",\n                    \"Pid\": \"1012310\",\n                    \"CategoryId\": \"1024554\"\n                },\n                \"Price\": 1140\n            }\n        ],\n        \"RequestId\": \"ABW-DescribeAvailableSWInstances\"\n    }\n}",
         "title": "查询CVM实例与TI配置项信息示例"
       }
     ],
@@ -507,8 +507,8 @@
     "DescribeBillingPermissionResourceGroups": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingPermissionResourceGroups\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"1959084930629697536\"\n}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c6eaf569-569d-4883-b172-84d2ecf07249\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingPermissionResourceGroups\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"1959084930629697536\",\n    \"ResourceGroupIds\": [\n        \"rsg-wxvs9qg9\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroups\": [\n            {\n                \"ResourceGroupId\": \"rsg-wxvs9qg9\",\n                \"SpaceEditEnabled\": false\n            }\n        ],\n        \"RequestId\": \"c6eaf569-569d-4883-b172-84d2ecf07249\"\n    }\n}",
         "title": "查询有权限的资源组"
       }
     ],
@@ -531,8 +531,8 @@
     "DescribeBillingResourceGroupRunningJobs": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingResourceGroupRunningJobs\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f6ff6f76-0527-4c55-88cd-78693c15f49c\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingResourceGroupRunningJobs\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-srld0000\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f6ff6f76-0527-4c55-88cd-78693c15f49c\",\n        \"ResourceGroupRunningJobInfos\": [\n            {\n                \"RunningSeconds\": 17912,\n                \"TaskId\": \"ms-zlj40000-1\",\n                \"TaskName\": \"test-ems\",\n                \"TaskResourceInfos\": [\n                    {\n                        \"CpuNum\": 2000,\n                        \"EnableRDMA\": false,\n                        \"GpuNum\": 0,\n                        \"GpuType\": \"\",\n                        \"InstanceCount\": 1,\n                        \"Memory\": 4096\n                    }\n                ],\n                \"TaskType\": \"Inference\"\n            }\n        ]\n    }\n}",
         "title": "查询资源组运行中任务"
       }
     ],
@@ -564,7 +564,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeBillingSpecs\n<公共请求参数>\n\n{\n    \"ChargeType\": \"POSTPAID_BY_HOUR\",\n    \"ResourceType\": \"GPU\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Specs\": [\n            {\n                \"Available\": true,\n                \"AvailableRegion\": [],\n                \"CategoryId\": \"1024552\",\n                \"GpuType\": \"T4\",\n                \"SpecAlias\": \"8C32GB GPU(T4)*1\",\n                \"SpecFeatures\": [\n                    \"TurboCFS\"\n                ],\n                \"SpecId\": \"sv_tio_platform_cloud_post_gpu_8c32g_1t4\",\n                \"SpecName\": \"TI.GN7.2XLARGE32.POST\",\n                \"SpecType\": \"GPU\"\n            }\n        ],\n        \"RequestId\": \"41cf032e-3bcd-4e60-8c97-98cb0812b505\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Specs\": [\n            {\n                \"Available\": true,\n                \"AvailableRegion\": [],\n                \"CVMInstanceType\": \"GN7.2XLARGE32\",\n                \"CategoryId\": \"1024552\",\n                \"Cpu\": 8000,\n                \"Gpu\": 100,\n                \"GpuMemory\": 1600,\n                \"GpuType\": \"T4\",\n                \"InstanceFamily\": \"GN7\",\n                \"Memory\": 32768,\n                \"Pid\": \"1012332\",\n                \"QuotaAllowed\": true,\n                \"SpecAlias\": \"8C32GB GPU(T4)*1\",\n                \"SpecFeatures\": [\n                    \"TurboCFS\"\n                ],\n                \"SpecId\": \"sv_tio_platform_cloud_post_gpu_8c32g_1t4\",\n                \"SpecName\": \"TI.GN7.2XLARGE32.POST\",\n                \"SpecType\": \"GPU\"\n            }\n        ],\n        \"RequestId\": \"41cf032e-3bcd-4e60-8c97-98cb0812b505\"\n    }\n}",
         "title": "查询可用的计算资源计费项规格"
       }
     ],
@@ -587,8 +587,8 @@
     "DescribeCVMSemiPrecheck": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCVMSemiPrecheck\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f079a5c8-ef79-4c03-a05e-9279a5497458\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCVMSemiPrecheck\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-mfbn6j2x\",\n    \"CVMInstanceIds\": [\n        \"ins-hsrsaxfo\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f079a5c8-ef79-4c03-a05e-9279a5497458\",\n        \"Result\": []\n    }\n}",
         "title": "在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求"
       }
     ],
@@ -1593,7 +1593,7 @@
     "ReleaseBillingPostpaidSWInstances": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ReleaseBillingPostpaidSWInstances\n<公共请求参数>\n\n{}",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ReleaseBillingPostpaidSWInstances\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"rsg-vcp4c6mm\",\n    \"InstanceIds\": [\n        \"sm-wtgf8mh9\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d3fd23rd2r423\"\n    }\n}",
         "title": "释放按量计费的纳管节点"
       }

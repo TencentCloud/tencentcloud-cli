@@ -1452,6 +1452,20 @@
         "title": "开通企业授权签署"
       }
     ],
+    "ModifyFlowApproverPinCodes": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFlowApproverPinCodes\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_open_organization_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"kevinlcheng\"\n        }\n    },\n    \"FlowPinCodes\": [\n        {\n            \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n            \"ApproverPinCodes\": [\n                {\n                    \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                    \"PinCode\": \"c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb\"\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowResults\": [\n            {\n                \"ApproverResults\": [\n                    {\n                        \"FailReason\": \"\",\n                        \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                        \"Success\": true\n                    }\n                ],\n                \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n                \"ResultStatus\": 0\n            }\n        ],\n        \"RequestId\": \"b233b250-c74e-4e97-9991-93e563514dc8\"\n    }\n}",
+        "title": "更新签署人PinCode成功"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFlowApproverPinCodes\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_open_organization_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"kevinlcheng\"\n        }\n    },\n    \"FlowPinCodes\": [\n        {\n            \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n            \"ApproverPinCodes\": [\n                {\n                    \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                    \"PinCode\": \"c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb\"\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowResults\": [\n            {\n                \"ApproverResults\": [\n                    {\n                        \"FailReason\": \"合同已处于终态(已签署、已拒签、已撤回、已过期等)，无法更新PIN码\",\n                        \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                        \"Success\": false\n                    }\n                ],\n                \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n                \"ResultStatus\": 2\n            }\n        ],\n        \"RequestId\": \"8f26f863-e27a-4f6e-b61e-b19b86509ca4\"\n    }\n}",
+        "title": "更新签署人PinCode 失败"
+      }
+    ],
     "ModifyFlowDeadline": [
       {
         "document": "1.将签署流程yDCNtUUckpvrezq3UudRJ1LEXDLa8Lga 中 签署人角色编号 yDwhyUUckp2cmuh4Uu2bfpvRH48OvSw7 对应的签署人设置的签署截止时间延长到1705976964",

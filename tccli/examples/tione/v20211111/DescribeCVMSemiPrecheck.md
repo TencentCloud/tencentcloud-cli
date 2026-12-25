@@ -5,13 +5,17 @@
 Input: 
 
 ```
-tccli tione DescribeCVMSemiPrecheck --cli-unfold-argument ```
+tccli tione DescribeCVMSemiPrecheck --cli-unfold-argument  \
+    --ResourceGroupId rsg-mfbn6j2x \
+    --CVMInstanceIds ins-hsrsaxfo
+```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "f079a5c8-ef79-4c03-a05e-9279a5497458"
+        "RequestId": "f079a5c8-ef79-4c03-a05e-9279a5497458",
+        "Result": []
     }
 }
 ```

@@ -80,6 +80,14 @@
         "title": "GetClusterSummary"
       }
     ],
+    "GetConsortiumMemberAuthData": [
+      {
+        "document": "",
+        "input": "https://tbaas.tencentcloudapi.com/?Action=GetConsortiumMemberAuthData\n&Module=consortium_mng\n&Operation=consortium_member_auth_data\n&MemberUin=257**2\n&MemberAppId=251**6\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08653cdb-55cb-45d0-a70f-33c834e30381\"\n    }\n}",
+        "title": "GetConsortiumMemberAuthData"
+      }
+    ],
     "GetInvokeTx": [
       {
         "document": "查询异步模式下Invoke接口的调用结果",
@@ -102,6 +110,14 @@
         "input": "https://tbaas.tencentcloudapi.com/?Action=GetTransactionDetailForUser\n&Module=transaction\n&Operation=transaction_detail_for_user\n&ClusterId=251005746bcd6xjfka7pi\n&GroupName=org2\n&ChannelName=tyler\n&BlockId=0\n&TransactionId=42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"BlockHash\": \"a0f1bd5819e1e664873c3d903d005f9f24661986c2c4c541a185f613fdeaff52\",\n        \"BlockHeight\": 1,\n        \"BlockId\": 0,\n        \"ChannelName\": \"tyler\",\n        \"ContractName\": \"fact\",\n        \"CreateOrgName\": \"org2\",\n        \"CreateTime\": \"2019-10-28 18:48:28\",\n        \"EndorserOrgList\": [\n            {\n                \"EndorserGroupName\": \"org2\",\n                \"EndorserPeerList\": [\n                    \"Admin.org2.bcd6xjfka7pi\"\n                ]\n            }\n        ],\n        \"RequestId\": \"a13c4aed-ba4a-4357-850a-66707d7d5e74\",\n        \"TransactionData\": \"{\\\"chaincode_spec\\\":{\\\"timeout\\\":0,\\\"type\\\":\\\"UNDEFINED\\\"}}\",\n        \"TransactionHash\": \"42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\",\n        \"TransactionId\": \"42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\",\n        \"TransactionStatus\": \"VALID\",\n        \"TransactionType\": \"CONFIG\"\n    }\n}",
         "title": "获取交易详情"
+      }
+    ],
+    "InviteConsortiumMember": [
+      {
+        "document": "",
+        "input": "https://tbaas.tencentcloudapi.com/?Action=InviteConsortiumMember\n&Module=consortium_mng\n&Operation=consortium_member_invite\n&MemberName=tencent123\n&MemberUin=257*2\n&PhoneNumber=*\n&Email=test@qq.com\n&Notes=test1\n&InviteReason=test1\n&ConsortiumId=10\n&MemberAppId=251006112\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08653cdb-55cb-45d0-a70f-33c834e30381\"\n    }\n}",
+        "title": "InviteConsortiumMember"
       }
     ],
     "InviteConsortiumMemberJoinFabricChannel": [
