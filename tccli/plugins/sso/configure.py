@@ -7,6 +7,7 @@ except ImportError:
 
 from tccli import sso
 from tccli.plugins.sso import texts, configs
+from tccli.utils import Utils
 
 
 def configure_command_entrypoint(args, parsed_globals):
@@ -15,9 +16,7 @@ def configure_command_entrypoint(args, parsed_globals):
         language = configs.DEFAULT_LANG
     texts.set_lang(language)
 
-    profile = parsed_globals.get("profile", "default")
-    if not profile:
-        profile = "default"
+    profile = sso.resolve_profile_name(parsed_globals)
 
     cred_data = {}
     try:
@@ -39,7 +38,6 @@ def configure_command_entrypoint(args, parsed_globals):
         return
 
     cred_data["sso"]["authUrl"] = auth_url
-    with open(sso.cred_path_of_profile(profile), "w") as cred_file:
-        json.dump(cred_data, cred_file, indent=4)
+    Utils.dump_json_msg(sso.cred_path_of_profile(profile), cred_data)
 
     print(texts.get("configure_succeed") % auth_url)

@@ -19,6 +19,7 @@ _spec = {
             "input": "configureRequest",
             "output": "configureResponse",
             "action_caller": configure_command_entrypoint,
+            "skip_credential_refresh": True,
         },
         "login": {
             "name": "登录",
@@ -26,6 +27,7 @@ _spec = {
             "input": "loginRequest",
             "output": "loginResponse",
             "action_caller": login_command_entrypoint,
+            "skip_credential_refresh": True,
         },
         "logout": {
             "name": "登出",
@@ -33,6 +35,7 @@ _spec = {
             "input": "logoutRequest",
             "output": "logoutResponse",
             "action_caller": logout_command_entrypoint,
+            "skip_credential_refresh": True,
         },
     },
     "objects": {

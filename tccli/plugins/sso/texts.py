@@ -18,6 +18,9 @@ texts = {
         "no_role": "当前成员账号不存在授权角色",
         "specified_uin_not_found": "未找到指定的 uin，uin=%s，all=[%s]",
         "specified_role_not_found": "未找到指定的 role, role=%s, all=[%s]",
+        "using_cached_session": "检测到有效的本地 SSO 登录会话缓存，跳过浏览器登录",
+        "cached_session_expired": "本地 SSO 登录会话缓存已失效并已清除，请重新执行 tccli sso login 登录",
+        "logout_cache_cleared": "共享 SSO 登录会话缓存已清除，关联 Profile 的现有临时凭证在过期后将不再自动刷新",
     },
     "en-US": {
         "invalid_auth_url": "The entered url is invalid: %s",
@@ -33,6 +36,9 @@ texts = {
         "no_role": "no role found in current account",
         "specified_uin_not_found": "Specified uin not found, uin=%s, all=[%s]",
         "specified_role_not_found": "Specified role not found, role=%s, all=[%s]",
+        "using_cached_session": "Using cached SSO login session, skipping browser sign-in",
+        "cached_session_expired": "Cached SSO login session has expired and been cleared, please run `tccli sso login` again",
+        "logout_cache_cleared": "Shared SSO login session cache cleared; existing temporary credentials of other profiles will no longer auto-refresh after expiration",
     }
 }
 

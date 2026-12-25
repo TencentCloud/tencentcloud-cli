@@ -17,6 +17,8 @@ from tccli.plugins.sso.texts import get as _
 _DURATION_MIN = 1800
 _DURATION_MAX = 43200
 _DURATION_DEFAULT = 7200
+_SSO_SESSION_DEFAULT_DUR = 3600 * 12
+
 
 
 def print_message(msg):
@@ -30,9 +32,7 @@ def login_command_entrypoint(args, parsed_globals):
         language = configs.DEFAULT_LANG
     texts.set_lang(language)
 
-    profile = parsed_globals.get("profile", "default")
-    if not profile:
-        profile = "default"
+    profile = sso.resolve_profile_name(parsed_globals)
 
     login(args, profile, language)
 
@@ -68,13 +68,21 @@ def login(args, profile, language):
     token = _get_token(auth_url, state, language)
 
     if token["State"] != state:
-        raise ValueError("invalid state %s" % token["state"])
+        raise ValueError("invalid state %s" % token["State"])
 
     print_message("")
 
+    from_cache = "FromCache" in token and bool(token["FromCache"])
     login_token = token["Token"]
     site = token["Site"]
-    accounts = sso.list_accounts_for_access_assignment(login_token, site)
+    try:
+        accounts = sso.list_accounts_for_access_assignment(login_token, site)
+    except Exception as e:
+        if from_cache and sso.is_token_expired_error(e):
+            sso.delete_session_cache(auth_url)
+            print_message(_("cached_session_expired"))
+        raise
+
     if not accounts:
         print_message(_("no_account"))
         return
@@ -119,29 +127,53 @@ def login(args, profile, language):
     saml_resp = sso.gen_saml_response(
         login_token, "RoleSAML", account["Uin"], "", role["RoleConfigurationId"], site)
 
-    token_info = sso.verify_login_skey(login_token, site)
+    cache_enabled = sso.is_session_cache_enabled()
+    if from_cache:
+        zone_id = token["ZoneId"]
+        sso_expires = token["ExpiresAt"]
+        duration = min(duration, max(sso._SKEY_REFRESH_SAFE_DUR, int(sso_expires - time.time())))
+    else:
+        zone_id = sso.verify_login_skey(login_token, site)["ZoneId"]
+        sso_expires = int(time.time()) + _SSO_SESSION_DEFAULT_DUR
+        if cache_enabled:
+            sso.save_session_cache(auth_url, login_token, site, zone_id, sso_expires)
 
     role_arn = "qcs::cam::uin/%s:roleName/TencentCloudSSO-%s" % (account["Uin"], role["RoleConfigurationName"])
-    principal_arn = "qcs::cam::uin/%s:saml-provider/TencentReservedSSO-%s" % (account["Uin"], token_info["ZoneId"])
+    principal_arn = "qcs::cam::uin/%s:saml-provider/TencentReservedSSO-%s" % (account["Uin"], zone_id)
     cred = sso.assume_role_with_saml(
         saml_resp["SAMLResponse"], principal_arn, role_arn, "ses-%s" % uuid.uuid4(), duration, site)
 
     sso_info = {
-        "token": login_token,
         "uin": account["Uin"],
         "roleConfigurationId": role["RoleConfigurationId"],
         "roleConfigurationName": role["RoleConfigurationName"],
-        "zoneId": token_info["ZoneId"],
+        "zoneId": zone_id,
         "site": site,
         "authUrl": auth_url,
-        "expiresAt": int(time.time()) + 3600 * 12,
     }
+    if not cache_enabled:
+        sso_info["token"] = login_token
+        sso_info["expiresAt"] = sso_expires
     sso.save_credential(cred, sso_info, profile)
 
     print_message(_("login_success") % sso.cred_path_of_profile(profile))
 
 
 def _get_token(auth_url, state, language):
+    """获取 SSO LoginToken；开启缓存开关且命中有效缓存时直接返回，否则打开浏览器认证并轮询。"""
+    if sso.is_session_cache_enabled():
+        cache = sso.load_session_cache(auth_url)
+        if cache and int(cache["expiresAt"] - time.time()) >= sso._SKEY_REFRESH_SAFE_DUR:
+            print_message(_("using_cached_session"))
+            return {
+                "State": state,
+                "Token": cache["token"],
+                "Site": cache["site"],
+                "ZoneId": cache["zoneId"],
+                "ExpiresAt": cache["expiresAt"],
+                "FromCache": True,
+            }
+
     cli_params = {
         "lang": language,
         "site": configs.SITE,
