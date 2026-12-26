@@ -6,6 +6,7 @@ import requests
 import uuid
 
 from tccli.utils import Utils
+from tccli.config_path import get_tccli_home
 
 _API_ENDPOINT = "https://cli.cloud.tencent.com"
 _CRED_REFRESH_SAFE_DUR = 60 * 5
@@ -93,7 +94,7 @@ def get_temp_cred(access_token, site):
 
 
 def cred_path_of_profile(profile):
-    return os.path.join(os.path.expanduser("~"), ".tccli", profile + ".credential")
+    return os.path.join(get_tccli_home(), profile + ".credential")
 
 
 def save_credential(token, new_cred, profile):

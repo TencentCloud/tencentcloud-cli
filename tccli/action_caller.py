@@ -18,6 +18,7 @@ from tccli import __version__
 from tccli.exceptions import ConfigurationError, ClientError, ParamError
 from tccli.loaders import Loader, BASE_TYPE
 from tccli.utils import Utils
+from tccli.config_path import get_tccli_home
 
 
 class GenericActionCaller(object):
@@ -180,7 +181,7 @@ class GenericActionCaller(object):
             is_exist_profile = False
             g_param["profile"] = os.environ.get("TCCLI_PROFILE", "default")
 
-        configure_path = os.path.join(os.path.expanduser("~"), ".tccli")
+        configure_path = get_tccli_home()
         is_conf_exist, conf_path = Utils.file_existed(configure_path, g_param["profile"] + ".configure")
         is_cred_exist, cred_path = Utils.file_existed(configure_path, g_param["profile"] + ".credential")
 
