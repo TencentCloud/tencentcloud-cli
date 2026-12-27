@@ -1,4 +1,32 @@
-**Example 1: 不带PublishCdnUrl测试用例**
+**Example 1: V-avatar-s3模型测试**
+
+
+
+Input: 
+
+```
+tccli live CreateAvatarEditingLive --cli-unfold-argument  \
+    --ChannelId live_editing_s3_test \
+    --Model V-avatar-s3 \
+    --ImageUrls https://********************c**.*************myqcloud.com/change/2.png \
+    --Prompt 把源视频中的人物，衣服换成本次传入的图片 \
+    --Enhance true
+```
+
+Output: 
+```
+{
+    "Response": {
+        "ChannelId": "live_editing_s3_test",
+        "LiveId": "1031835427209744384",
+        "RelayTaskId": "*****************************q***e***7**T*****************g*******I********************kNWWnBwA.",
+        "Status": "waiting",
+        "RequestId": "f7f6a008-4318-4016-bb2e-707c3061a7fa"
+    }
+}
+```
+
+**Example 2: 不带PublishCdnUrl测试用例**
 
 
 
@@ -24,7 +52,7 @@ Output:
 }
 ```
 
-**Example 2: 带有PublishCdnUrl测试用例**
+**Example 3: 带有PublishCdnUrl测试用例**
 
 
 
@@ -47,34 +75,6 @@ Output:
         "RelayTaskId": "****r***s*********9EpAkYLSOgJm4f********************FOpOYkgdM****kI********************CulnMbgA.",
         "Status": "waiting",
         "RequestId": "e2a6f4a7-9b78-43f6-b341-68eb9e365422"
-    }
-}
-```
-
-**Example 3: V-avatar-s3模型测试**
-
-
-
-Input: 
-
-```
-tccli live CreateAvatarEditingLive --cli-unfold-argument  \
-    --ChannelId live_editing_s3_test \
-    --Model V-avatar-s3 \
-    --ImageUrls https://********************c**.*************myqcloud.com/change/2.png \
-    --Prompt 把源视频中的人物，衣服换成本次传入的图片 \
-    --Enhance true
-```
-
-Output: 
-```
-{
-    "Response": {
-        "ChannelId": "live_editing_s3_test",
-        "LiveId": "1031835427209744384",
-        "RelayTaskId": "*****************************q***e***7**T*****************g*******I********************kNWWnBwA.",
-        "Status": "waiting",
-        "RequestId": "f7f6a008-4318-4016-bb2e-707c3061a7fa"
     }
 }
 ```

@@ -5240,6 +5240,16 @@
           "output_required": false,
           "type": "int",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "PasswordPolicyStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -8058,7 +8068,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "mssql-j8kv137v",
           "member": "string",
           "name": "InstanceId",
@@ -8073,7 +8083,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "mssql-j8kv137v",
           "member": "string",
           "name": "InstanceId",
@@ -8083,7 +8093,7 @@
         },
         {
           "disabled": false,
-          "document": "定期备份状态 enable-开启，disable-关闭",
+          "document": "<p>定期备份状态 enable-开启，disable-关闭</p>",
           "example": "enable",
           "member": "string",
           "name": "RegularBackupEnable",
@@ -8093,7 +8103,7 @@
         },
         {
           "disabled": false,
-          "document": "定期备份保留天数 [90 - 3650]天",
+          "document": "<p>定期备份保留天数 [90 - 3650]天</p>",
           "example": "90",
           "member": "uint64",
           "name": "RegularBackupSaveDays",
@@ -8103,7 +8113,7 @@
         },
         {
           "disabled": false,
-          "document": "定期备份策略 years-每年，quarters-每季度，months-每月",
+          "document": "<p>定期备份策略 years-每年，quarters-每季度，months-每月</p>",
           "example": "months",
           "member": "string",
           "name": "RegularBackupStrategy",
@@ -8113,7 +8123,7 @@
         },
         {
           "disabled": false,
-          "document": "定期备份保留个数",
+          "document": "<p>定期备份保留个数</p>",
           "example": "1",
           "member": "uint64",
           "name": "RegularBackupCounts",
@@ -8123,7 +8133,7 @@
         },
         {
           "disabled": false,
-          "document": "定期备份开始日期，格式-YYYY-MM-DD 默认当前日期",
+          "document": "<p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>",
           "example": "2022-10-10",
           "member": "string",
           "name": "RegularBackupStartTime",
@@ -8133,7 +8143,7 @@
         },
         {
           "disabled": false,
-          "document": "阻塞进程阈值，单位毫秒",
+          "document": "<p>阻塞进程阈值，单位毫秒</p>",
           "example": "0",
           "member": "int64",
           "name": "BlockedThreshold",
@@ -8143,7 +8153,7 @@
         },
         {
           "disabled": false,
-          "document": "慢SQL、阻塞、死锁扩展事件文件保留时长",
+          "document": "<p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>",
           "example": "7",
           "member": "int64",
           "name": "EventSaveDays",
@@ -8153,7 +8163,7 @@
         },
         {
           "disabled": false,
-          "document": "TDE透明数据加密配置",
+          "document": "<p>TDE透明数据加密配置</p>",
           "example": "无",
           "member": "TDEConfigAttribute",
           "name": "TDEConfig",
@@ -8163,7 +8173,7 @@
         },
         {
           "disabled": false,
-          "document": "SSL加密",
+          "document": "<p>SSL加密</p>",
           "example": "无",
           "member": "SSLConfig",
           "name": "SSLConfig",
@@ -8173,7 +8183,7 @@
         },
         {
           "disabled": false,
-          "document": "双节点备机只读信息",
+          "document": "<p>双节点备机只读信息</p>",
           "example": "无",
           "member": "DrReadableInfo",
           "name": "DrReadableInfo",
@@ -8183,7 +8193,7 @@
         },
         {
           "disabled": false,
-          "document": "等待回收的IP列表",
+          "document": "<p>等待回收的IP列表</p>",
           "example": "无",
           "member": "OldVip",
           "name": "OldVipList",
@@ -8193,7 +8203,7 @@
         },
         {
           "disabled": false,
-          "document": "操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中",
+          "document": "<p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>",
           "example": "disable",
           "member": "string",
           "name": "XEventStatus",
@@ -8203,7 +8213,7 @@
         },
         {
           "disabled": false,
-          "document": "多节点备机只读信息",
+          "document": "<p>多节点备机只读信息</p>",
           "example": "无",
           "member": "DrReadableInfo",
           "name": "MultiDrReadableInfo",
@@ -8213,7 +8223,7 @@
         },
         {
           "disabled": false,
-          "document": "是否开启磁盘加密，1-开启，0-未开启",
+          "document": "<p>是否开启磁盘加密，1-开启，0-未开启</p>",
           "example": "1",
           "member": "int64",
           "name": "IsDiskEncryptFlag",
@@ -8223,7 +8233,7 @@
         },
         {
           "disabled": false,
-          "document": "是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等",
+          "document": "<p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>",
           "example": "0",
           "member": "uint64",
           "name": "IsSafetyLimited",
@@ -8233,7 +8243,7 @@
         },
         {
           "disabled": false,
-          "document": "是否支持创建SA权限账号，0-不支持，1-支持",
+          "document": "<p>是否支持创建SA权限账号，0-不支持，1-支持</p>",
           "example": "0",
           "member": "uint64",
           "name": "IsSupportSA",
@@ -8243,13 +8253,23 @@
         },
         {
           "disabled": false,
-          "document": "慢SQL阈值，单位毫秒\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>慢SQL阈值，单位毫秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1000",
           "member": "int64",
           "name": "SlowLogThreshold",
           "output_required": false,
           "type": "int",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "PasswordPolicyStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -18753,7 +18773,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "SSL加密状态，\nenable-已开启\ndisable-未开启\nenable_doing-开启中\ndisable_doing-关闭中\nrenew_doing-更新中\nwait_doing-等待维护时间内执行",
+          "document": "<p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>",
           "example": "disable",
           "member": "string",
           "name": "Encryption",
@@ -18763,7 +18783,7 @@
         },
         {
           "disabled": false,
-          "document": "SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS",
+          "document": "<p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>",
           "example": "2023-10-01 12:00:00",
           "member": "string",
           "name": "SSLValidityPeriod",
@@ -18773,7 +18793,7 @@
         },
         {
           "disabled": false,
-          "document": "SSL证书有效性，0-无效，1-有效",
+          "document": "<p>SSL证书有效性，0-无效，1-有效</p>",
           "example": "0",
           "member": "uint64",
           "name": "SSLValidity",
@@ -18783,7 +18803,7 @@
         },
         {
           "disabled": false,
-          "document": "是否是KMS的CMK证书",
+          "document": "<p>是否是KMS的CMK证书</p>",
           "example": "0",
           "member": "int64",
           "name": "IsKMS",
@@ -18793,7 +18813,7 @@
         },
         {
           "disabled": false,
-          "document": "KMS中购买的用户主密钥ID（CMK）",
+          "document": "<p>KMS中购买的用户主密钥ID（CMK）</p>",
           "example": "38b504ae-877a-11ef-8a41-*****",
           "member": "string",
           "name": "CMKId",
@@ -18803,13 +18823,53 @@
         },
         {
           "disabled": false,
-          "document": "CMK所属的地域，不同地域的CMK数据不互通",
+          "document": "<p>CMK所属的地域，不同地域的CMK数据不互通</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "CMKRegion",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SSL证书来源（云端/自定义）</p>",
+          "example": "cloud",
+          "member": "string",
+          "name": "CertificateSource",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义SSL证书ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cz0U31zy",
+          "member": "string",
+          "name": "CertificateName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义SSL证书中携带的SAN信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"gamedb.de1000458.cdb.db\",\"db2.example.com\"]",
+          "member": "string",
+          "name": "SubjectAltName",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义SSL证书生效日期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2020-12-08 19:31:54",
+          "member": "string",
+          "name": "CertBeginTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"

@@ -120,7 +120,7 @@
       "status": "online"
     },
     "CreateParameterTemplate": {
-      "document": "本接口 (CreateParameterTemplate) 用于创建参数模板。",
+      "document": "本接口（CreateParameterTemplate）用于创建参数模板。可直接新建模板，也可复制已有模板或将实例当前的参数配置另存为模板。\n\n- 复制模板时，传入 SourceTemplateId。\n- 从实例另存时，传入 SourceInstanceId 和源实例所在的地域 Region。\n- SourceTemplateId 和 SourceInstanceId 不能同时传入。以上三种方式均可通过 ParamList 指定参数值。",
       "input": "CreateParameterTemplateRequest",
       "name": "创建参数模板",
       "output": "CreateParameterTemplateResponse",
@@ -3623,7 +3623,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@",
+          "document": "<p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>",
           "example": "test_template",
           "member": "string",
           "name": "TemplateName",
@@ -3632,7 +3632,7 @@
         },
         {
           "disabled": false,
-          "document": "数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取",
+          "document": "<p>数据库大版本号，例如：11，12，13。可通过<a href=\"https://cloud.tencent.com/document/api/409/89018\">DescribeDBVersions</a>接口获取</p>",
           "example": "13",
           "member": "string",
           "name": "DBMajorVersion",
@@ -3641,7 +3641,7 @@
         },
         {
           "disabled": false,
-          "document": "数据库引擎，例如：postgresql，mssql_compatible",
+          "document": "<p>数据库引擎，例如：postgresql，mssql_compatible</p>",
           "example": "postgresql",
           "member": "string",
           "name": "DBEngine",
@@ -3650,12 +3650,39 @@
         },
         {
           "disabled": false,
-          "document": "参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@",
+          "document": "<p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>",
           "example": "my_custom_template",
           "member": "string",
           "name": "TemplateDescription",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>",
+          "example": "a1b2c3d4-1234-4abc-8def-1234567890ab",
+          "member": "string",
+          "name": "SourceTemplateId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>",
+          "example": "postgres-xxxxxxxx",
+          "member": "string",
+          "name": "SourceInstanceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>",
+          "example": "无",
+          "member": "ParamEntry",
+          "name": "ParamList",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -3665,7 +3692,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "参数模板ID，用于唯一确认参数模板",
+          "document": "<p>参数模板ID，用于唯一确认参数模板</p>",
           "example": "497857b4-4676-5583-8359-b697fe5968d9",
           "member": "string",
           "name": "TemplateId",
@@ -12422,7 +12449,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "参数ID",
+          "document": "<p>参数ID</p>",
           "example": "0",
           "member": "int64",
           "name": "ID",
@@ -12432,8 +12459,8 @@
         },
         {
           "disabled": false,
-          "document": "参数名",
-          "example": "wal_level",
+          "document": "<p>参数名</p>",
+          "example": "work_mem",
           "member": "string",
           "name": "Name",
           "output_required": true,
@@ -12442,7 +12469,7 @@
         },
         {
           "disabled": false,
-          "document": "参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。\n当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定； \n当参数类型为bool（布尔型）时，参数设置值取值范围是true | false； \n当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。",
+          "document": "<p>参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。<br>当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；<br>当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；<br>当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。</p>",
           "example": "integer",
           "member": "string",
           "name": "ParamValueType",
@@ -12452,8 +12479,8 @@
         },
         {
           "disabled": false,
-          "document": "参数值 单位。参数没有单位时，该字段返回空",
-          "example": "ms",
+          "document": "<p>参数值 单位。参数没有单位时，该字段返回空</p>",
+          "example": "kB",
           "member": "string",
           "name": "Unit",
           "output_required": true,
@@ -12462,8 +12489,8 @@
         },
         {
           "disabled": false,
-          "document": "参数默认值。以字符串形式返回",
-          "example": "replica",
+          "document": "<p>参数默认值。以字符串形式返回</p>",
+          "example": "4096",
           "member": "string",
           "name": "DefaultValue",
           "output_required": true,
@@ -12472,8 +12499,8 @@
         },
         {
           "disabled": false,
-          "document": "参数当前运行值。以字符串形式返回",
-          "example": "replica",
+          "document": "<p>查询实例参数时返回当前运行值，公式表达式见 Func。查询模板时，固定值参数返回配置值，使用平台默认公式的参数返回空字符串，使用自定义公式的参数返回完整表达式。</p>",
+          "example": "8192",
           "member": "string",
           "name": "CurrentValue",
           "output_required": true,
@@ -12482,8 +12509,8 @@
         },
         {
           "disabled": false,
-          "document": "数值类型（integer、real）参数，取值下界",
-          "example": "0",
+          "document": "<p>数值类型参数允许的最大值。适用于 integer 和 real 类型。</p>",
+          "example": "65536",
           "member": "float",
           "name": "Max",
           "output_required": true,
@@ -12492,8 +12519,8 @@
         },
         {
           "disabled": false,
-          "document": "枚举类型参数，取值范围\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[replica,logical]",
+          "document": "<p>枚举类型参数的可选值列表。示例为 wal_level 参数的可选值。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"replica\",\"logical\"]",
           "member": "string",
           "name": "EnumValue",
           "output_required": true,
@@ -12502,8 +12529,8 @@
         },
         {
           "disabled": false,
-          "document": "数值类型（integer、real）参数，取值上界",
-          "example": "1000",
+          "document": "<p>数值类型参数允许的最小值。适用于 integer 和 real 类型。</p>",
+          "example": "64",
           "member": "float",
           "name": "Min",
           "output_required": true,
@@ -12512,8 +12539,8 @@
         },
         {
           "disabled": false,
-          "document": "参数中文描述",
-          "example": "此参数决定记录到日志的信息，不允许设置为minimal",
+          "document": "<p>参数中文描述</p>",
+          "example": "设置单个排序或哈希操作在写入临时文件前可使用的基础内存大小。",
           "member": "string",
           "name": "ParamDescriptionCH",
           "output_required": true,
@@ -12522,8 +12549,8 @@
         },
         {
           "disabled": false,
-          "document": "参数英文描述",
-          "example": "Set the level of information written to the WAL.",
+          "document": "<p>参数英文描述</p>",
+          "example": "Sets the base amount of memory available to a sort or hash operation before writing to temporary files.",
           "member": "string",
           "name": "ParamDescriptionEN",
           "output_required": true,
@@ -12532,7 +12559,7 @@
         },
         {
           "disabled": false,
-          "document": "参数修改，是否重启生效。（true为需要，false为不需要）",
+          "document": "<p>参数修改，是否重启生效。（true为需要，false为不需要）</p>",
           "example": "false",
           "member": "bool",
           "name": "NeedReboot",
@@ -12542,8 +12569,8 @@
         },
         {
           "disabled": false,
-          "document": "参数中文分类",
-          "example": "WAL",
+          "document": "<p>参数中文分类</p>",
+          "example": "资源使用",
           "member": "string",
           "name": "ClassificationCN",
           "output_required": true,
@@ -12552,8 +12579,8 @@
         },
         {
           "disabled": false,
-          "document": "参数英文分类",
-          "example": "Write-Ahead Log",
+          "document": "<p>参数英文分类</p>",
+          "example": "Resource Usage",
           "member": "string",
           "name": "ClassificationEN",
           "output_required": true,
@@ -12562,7 +12589,7 @@
         },
         {
           "disabled": false,
-          "document": "是否和规格相关。（true为相关，false为不想关）",
+          "document": "<p>参数是否与实例规格相关。true 表示相关，false 表示无关。</p>",
           "example": "false",
           "member": "bool",
           "name": "SpecRelated",
@@ -12572,7 +12599,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）",
+          "document": "<p>是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）</p>",
           "example": "false",
           "member": "bool",
           "name": "Advanced",
@@ -12582,7 +12609,7 @@
         },
         {
           "disabled": false,
-          "document": "参数最后一次修改时间",
+          "document": "<p>参数最后一次修改时间</p>",
           "example": "2021-08-01 02:03:04",
           "member": "string",
           "name": "LastModifyTime",
@@ -12592,7 +12619,7 @@
         },
         {
           "disabled": false,
-          "document": "参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大",
+          "document": "<p>参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大</p>",
           "example": "0",
           "member": "int64",
           "name": "StandbyRelated",
@@ -12602,8 +12629,8 @@
         },
         {
           "disabled": false,
-          "document": "参数版本关联信息，内容为相应内核版本下的参数详细信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "null",
+          "document": "<p>参数版本关联信息，内容为相应内核版本下的参数详细信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "ParamVersionRelation",
           "name": "VersionRelationSet",
           "output_required": true,
@@ -12612,13 +12639,63 @@
         },
         {
           "disabled": false,
-          "document": "参数规格关联信息，内容为相应规格下的参数详细信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "null",
+          "document": "<p>参数规格关联信息，内容为相应规格下的参数详细信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
           "member": "ParamSpecRelation",
           "name": "SpecRelationSet",
           "output_required": true,
           "type": "list",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该参数是否支持公式。<code>true</code> 表示支持公式。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SupportFunc",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该参数当前是否使用公式。<code>true</code> 表示当前使用公式。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsFunc",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公式模板。%d 表示可调整的系数，分数的分子和分母各占一个 %d。仅在参数支持公式时返回。</p>",
+          "example": "{MIN(MAX(DBInitMemory/%d, 4096), 65536)}",
+          "member": "string",
+          "name": "FuncPattern",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前使用的公式。采用公式模式且存在当前公式时返回。</p>",
+          "example": "{MIN(MAX(DBInitMemory/2097152, 4096), 65536)}",
+          "member": "string",
+          "name": "Func",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>平台默认公式的完整表达式，包含默认系数。仅在参数支持公式时返回。</p>",
+          "example": "{MIN(MAX(DBInitMemory/4194304, 4096), 65536)}",
+          "member": "string",
+          "name": "FuncPatternArgs",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

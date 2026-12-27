@@ -7748,6 +7748,15 @@
           "name": "ResourceRegion",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SelfBuilt",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -15554,7 +15563,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务并发上限</p>",
+          "document": "<p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>",
           "example": "1",
           "member": "int64",
           "name": "TasksMax",
@@ -15563,7 +15572,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据同步限流值上限</p>单位：MB/s",
+          "document": "<p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>",
           "example": "40",
           "member": "int64",
           "name": "SyncThrottleLimit",
@@ -15572,7 +15581,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>",
+          "document": "<p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>",
           "example": "false",
           "member": "bool",
           "name": "AutoExpandFlag",

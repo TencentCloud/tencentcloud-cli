@@ -106,7 +106,7 @@
     ],
     "DescribeApiKeyList": [
       {
-        "document": "查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。",
+        "document": "<p>查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。</p>",
         "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeApiKeyList\n<公共请求参数>\n\n{\n    \"Platform\": \"maas\",\n    \"Filters\": [\n        {\n            \"Name\": \"apiKeyName\",\n            \"Op\": \"EXACT\",\n            \"Values\": [\n                \"my-apikey\"\n            ]\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"ApiKeySet\": [\n            {\n                \"ApiKey\": \"sk-2b***3sQc\",\n                \"ApiKeyId\": \"ak-20260325-xxxxxx\",\n                \"AppId\": \"1300056794\",\n                \"BindType\": \"model_custom_endpoint_custom\",\n                \"BindingItems\": [\n                    {\n                        \"ResourceId\": \"deepseek-v3.2\",\n                        \"ResourceType\": \"model\"\n                    }\n                ],\n                \"CreateTime\": \"2026-03-25 19:50:56\",\n                \"Creator\": \"\",\n                \"Editable\": true,\n                \"Name\": \"my-apikey\",\n                \"Platform\": \"maas\",\n                \"Remark\": \"for test use\",\n                \"Status\": \"enable\",\n                \"SubUin\": \"1234556\",\n                \"Uin\": \"1234556\",\n                \"UpdateTime\": \"2026-03-25 19:50:56\"\n            }\n        ],\n        \"RequestId\": \"3ec32d91-3e21-40bf-8874-516fa9197d5b\",\n        \"TotalCount\": 1\n    }\n}",
         "title": "查询 API 密钥列表。"
@@ -116,7 +116,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: tokenhub.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeEndpoint\n<公共请求参数>\n\n{\n    \"EndpointId\": \"ep-uikic4v5\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Endpoint\": {\n            \"ChargeDetail\": \"{\\\"FreeQuota\\\":{\\\"TotalQuota\\\":200,\\\"UsedQuota\\\":0,\\\"UsagePercent\\\":0,\\\"ExpireTime\\\":\\\"2026-09-21T17:39:22.10566639+08:00\\\"}}\",\n            \"ChargeType\": \"FREE\",\n            \"EndpointId\": \"ep-test\",\n            \"EndpointName\": \"测试服务\",\n            \"ModelId\": \"deepseek-v3.2\",\n            \"ModelName\": \"deepseek-v3.2\",\n            \"PaymentEnabled\": false,\n            \"ServiceType\": \"TEXT_GENERATION\",\n            \"Status\": \"ACTIVE\"\n        },\n        \"RequestId\": \"6903b78b-a277-46c7-9bb6-805da0ec6a57\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Endpoint\": {\n            \"ChargeDetail\": \"{\\\"FreeQuota\\\":{\\\"TotalQuota\\\":200,\\\"UsedQuota\\\":0,\\\"UsagePercent\\\":0,\\\"ExpireTime\\\":\\\"2026-09-21T17:39:22.10566639+08:00\\\"}}\",\n            \"ChargeType\": \"FREE\",\n            \"EndpointId\": \"ep-test\",\n            \"EndpointName\": \"测试服务\",\n            \"ModelId\": \"deepseek-v3.2\",\n            \"ModelName\": \"deepseek-v3.2\",\n            \"PaymentEnabled\": false,\n            \"ServiceType\": \"TEXT_GENERATION\",\n            \"Status\": \"ACTIVE\",\n            \"WorkspaceId\": \"ws-a1b2c3d4\"\n        },\n        \"RequestId\": \"6903b78b-a277-46c7-9bb6-805da0ec6a57\"\n    }\n}",
         "title": "正常响应"
       }
     ],

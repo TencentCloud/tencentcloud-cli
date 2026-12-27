@@ -18420,6 +18420,56 @@
       ],
       "usage": "both"
     },
+    "CLSConfigDetailV2": {
+      "document": "CLS 接入配置详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号 AppId</p>",
+          "example": "1302396215",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CLS 账号 UIN</p>",
+          "example": "700002653567",
+          "member": "string",
+          "name": "Uin",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>地域</p>",
+          "example": "ap-guangzhou",
+          "member": "string",
+          "name": "Region",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员 ID</p>",
+          "example": "mem-68b8087a65268000",
+          "member": "string",
+          "name": "MemberId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CLSRegionGroupInfo": {
       "document": "cls日志地域分组信息",
       "members": [
@@ -63484,7 +63534,7 @@
         {
           "disabled": false,
           "document": "<p>集团账号的成员id</p>",
-          "example": "[\"mem-********************e429\"]",
+          "example": "[\"mem-tencent-4bae661b8428da1a\"]",
           "member": "string",
           "name": "MemberId",
           "required": false,
@@ -63496,6 +63546,46 @@
     "DescribeLogAnalysisCLSDeliveryResponse": {
       "document": "DescribeLogAnalysisCLSDelivery返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>多账号场景下数据来源成员AppId列表</p>",
+          "example": "[260208778]",
+          "member": "int64",
+          "name": "SourceAppIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CLS接入配置</p>",
+          "example": "无",
+          "member": "CLSConfigDetailV2",
+          "name": "CLSConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>按日志分类聚合的投递配置</p>",
+          "example": "无",
+          "member": "LogAnalysisDeliveryCategory",
+          "name": "DeliveryCategories",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>投递配置总数</p>",
+          "example": "71",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",

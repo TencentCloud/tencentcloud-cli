@@ -17896,7 +17896,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "慢日志开始时间，格式: \"yyyy-MM-dd HH:mm:ss\"",
+          "document": "<p>慢日志记录时间，当product=mysql时，如果数据库版本&lt;=8.0.14 记录的是慢sql完成时间，否则记录的是开始执行时间，格式: &quot;yyyy-MM-dd HH:mm:ss&quot;</p>",
           "example": "2023-03-31 10:47:35",
           "member": "string",
           "name": "Timestamp",
@@ -17906,7 +17906,7 @@
         },
         {
           "disabled": false,
-          "document": "sql语句",
+          "document": "<p>sql语句</p>",
           "example": "select * from t",
           "member": "string",
           "name": "SqlText",
@@ -17916,7 +17916,7 @@
         },
         {
           "disabled": false,
-          "document": "数据库",
+          "document": "<p>数据库</p>",
           "example": "information_schema",
           "member": "string",
           "name": "Database",
@@ -17926,7 +17926,7 @@
         },
         {
           "disabled": false,
-          "document": "User来源",
+          "document": "<p>User来源</p>",
           "example": "root",
           "member": "string",
           "name": "UserName",
@@ -17936,7 +17936,7 @@
         },
         {
           "disabled": false,
-          "document": "IP来源",
+          "document": "<p>IP来源</p>",
           "example": "127.0.0.1",
           "member": "string",
           "name": "UserHost",
@@ -17946,7 +17946,7 @@
         },
         {
           "disabled": false,
-          "document": "执行时间,单位秒",
+          "document": "<p>执行时间,单位秒</p>",
           "example": "12.1",
           "member": "float",
           "name": "QueryTime",
@@ -17956,7 +17956,7 @@
         },
         {
           "disabled": false,
-          "document": "锁时间,单位秒",
+          "document": "<p>锁时间,单位秒</p>",
           "example": "0.22",
           "member": "float",
           "name": "LockTime",
@@ -17966,7 +17966,7 @@
         },
         {
           "disabled": false,
-          "document": "扫描行数",
+          "document": "<p>扫描行数</p>",
           "example": "12",
           "member": "int64",
           "name": "RowsExamined",
@@ -17976,7 +17976,7 @@
         },
         {
           "disabled": false,
-          "document": "返回行数",
+          "document": "<p>返回行数</p>",
           "example": "122",
           "member": "int64",
           "name": "RowsSent",
