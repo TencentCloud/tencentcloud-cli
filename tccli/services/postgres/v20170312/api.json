@@ -3572,6 +3572,24 @@
           "name": "StorageType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义参数模板 ID（长度 0~64）</p>",
+          "example": "d8c0551c-b81b-5f01-b021-bd9007643125",
+          "member": "string",
+          "name": "TemplateId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>此次请求是否只执行预检</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "DryRun",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"

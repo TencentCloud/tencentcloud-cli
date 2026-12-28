@@ -760,7 +760,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "分账单元唯一标识",
+          "document": "<p>分账单元唯一标识</p>",
           "example": "100***-***",
           "member": "string",
           "name": "TreeNodeUniqKey",
@@ -770,7 +770,7 @@
         },
         {
           "disabled": false,
-          "document": "分账单元名称",
+          "document": "<p>分账单元名称</p>",
           "example": "数据产品一组",
           "member": "string",
           "name": "TreeNodeUniqKeyName",
@@ -780,7 +780,7 @@
         },
         {
           "disabled": false,
-          "document": "日期：结算日期",
+          "document": "<p>日期：结算日期</p>",
           "example": "2024-11-01",
           "member": "string",
           "name": "BillDate",
@@ -790,7 +790,7 @@
         },
         {
           "disabled": false,
-          "document": "支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识",
+          "document": "<p>支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>",
           "example": "909***",
           "member": "string",
           "name": "PayerUin",
@@ -800,7 +800,7 @@
         },
         {
           "disabled": false,
-          "document": "使用者 UIN：实际使用资源的账号 ID",
+          "document": "<p>使用者 UIN：实际使用资源的账号 ID</p>",
           "example": "909***",
           "member": "string",
           "name": "OwnerUin",
@@ -810,7 +810,7 @@
         },
         {
           "disabled": false,
-          "document": "操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）",
+          "document": "<p>操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）</p>",
           "example": "909***",
           "member": "string",
           "name": "OperateUin",
@@ -820,7 +820,7 @@
         },
         {
           "disabled": false,
-          "document": "产品编码",
+          "document": "<p>产品编码</p>",
           "example": "p_eks",
           "member": "string",
           "name": "BusinessCode",
@@ -830,7 +830,7 @@
         },
         {
           "disabled": false,
-          "document": "产品名称：用户所采购的各类云产品",
+          "document": "<p>产品名称：用户所采购的各类云产品</p>",
           "example": "Serverless 容器服务",
           "member": "string",
           "name": "BusinessCodeName",
@@ -840,7 +840,7 @@
         },
         {
           "disabled": false,
-          "document": "计费模式编码",
+          "document": "<p>计费模式编码</p>",
           "example": "postPay",
           "member": "string",
           "name": "PayMode",
@@ -850,7 +850,7 @@
         },
         {
           "disabled": false,
-          "document": "计费模式：资源的计费模式，区分为包年包月和按量计费",
+          "document": "<p>计费模式：资源的计费模式，区分为包年包月和按量计费</p>",
           "example": "按量计费",
           "member": "string",
           "name": "PayModeName",
@@ -860,7 +860,7 @@
         },
         {
           "disabled": false,
-          "document": "项目ID",
+          "document": "<p>项目ID</p>",
           "example": "0",
           "member": "uint64",
           "name": "ProjectId",
@@ -870,7 +870,7 @@
         },
         {
           "disabled": false,
-          "document": "项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目",
+          "document": "<p>项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目</p>",
           "example": "默认项目",
           "member": "string",
           "name": "ProjectName",
@@ -880,7 +880,7 @@
         },
         {
           "disabled": false,
-          "document": "地域ID",
+          "document": "<p>地域ID</p>",
           "example": "1",
           "member": "uint64",
           "name": "RegionId",
@@ -890,7 +890,7 @@
         },
         {
           "disabled": false,
-          "document": "地域名称：资源所属地域",
+          "document": "<p>地域名称：资源所属地域</p>",
           "example": "华南地区（广州）",
           "member": "string",
           "name": "RegionName",
@@ -900,7 +900,7 @@
         },
         {
           "disabled": false,
-          "document": "可用区ID",
+          "document": "<p>可用区ID</p>",
           "example": "100004",
           "member": "uint64",
           "name": "ZoneId",
@@ -910,7 +910,7 @@
         },
         {
           "disabled": false,
-          "document": "可用区：资源所属可用区",
+          "document": "<p>可用区：资源所属可用区</p>",
           "example": "广州四区",
           "member": "string",
           "name": "ZoneName",
@@ -920,7 +920,7 @@
         },
         {
           "disabled": false,
-          "document": "资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名",
+          "document": "<p>资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>",
           "example": "eks-ol7qsgnw",
           "member": "string",
           "name": "ResourceId",
@@ -930,7 +930,7 @@
         },
         {
           "disabled": false,
-          "document": "实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名",
+          "document": "<p>实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名</p>",
           "example": "资源名称",
           "member": "string",
           "name": "ResourceName",
@@ -940,7 +940,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型编码",
+          "document": "<p>实例类型编码</p>",
           "example": "exclusiveSale",
           "member": "string",
           "name": "InstanceType",
@@ -950,7 +950,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”",
+          "document": "<p>实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”</p>",
           "example": "包销实例",
           "member": "string",
           "name": "InstanceTypeName",
@@ -960,8 +960,8 @@
         },
         {
           "disabled": true,
-          "document": "分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "909619400-3d6f2a1c8b45e7901a2c4f6b8d0e3a7c",
           "member": "string",
           "name": "SplitItemId",
           "output_required": false,
@@ -970,8 +970,8 @@
         },
         {
           "disabled": true,
-          "document": "分拆项名称：涉及分拆产品的分拆后的分拆项\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>分拆项名称：涉及分拆产品的分拆后的分拆项</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cdn.example.com",
           "member": "string",
           "name": "SplitItemName",
           "output_required": false,
@@ -980,7 +980,7 @@
         },
         {
           "disabled": false,
-          "document": "子产品编码",
+          "document": "<p>子产品编码</p>",
           "example": "sp_eks_supernode_intel_pod",
           "member": "string",
           "name": "ProductCode",
@@ -990,7 +990,7 @@
         },
         {
           "disabled": false,
-          "document": "子产品名称：用户采购的具体产品细分类型",
+          "document": "<p>子产品名称：用户采购的具体产品细分类型</p>",
           "example": "TKE - 超级节点- Intel Pod按量计费",
           "member": "string",
           "name": "ProductCodeName",
@@ -1000,7 +1000,7 @@
         },
         {
           "disabled": false,
-          "document": "交易类型编码",
+          "document": "<p>交易类型编码</p>",
           "example": "postpay_deduct_h",
           "member": "string",
           "name": "ActionType",
@@ -1010,7 +1010,7 @@
         },
         {
           "disabled": false,
-          "document": "交易类型：明细交易类型",
+          "document": "<p>交易类型：明细交易类型</p>",
           "example": "按量计费小时结",
           "member": "string",
           "name": "ActionTypeName",
@@ -1020,7 +1020,7 @@
         },
         {
           "disabled": false,
-          "document": "订单 ID：包年包月计费模式下订购的订单号\n",
+          "document": "<p>订单 ID：包年包月计费模式下订购的订单号</p>",
           "example": "20241101****",
           "member": "string",
           "name": "OrderId",
@@ -1030,7 +1030,7 @@
         },
         {
           "disabled": false,
-          "document": "交易 ID：结算扣费单号",
+          "document": "<p>交易 ID：结算扣费单号</p>",
           "example": "20241101****",
           "member": "string",
           "name": "BillId",
@@ -1040,7 +1040,7 @@
         },
         {
           "disabled": false,
-          "document": "扣费时间：结算扣费时间",
+          "document": "<p>扣费时间：结算扣费时间</p>",
           "example": "2024-11-01 08:00:00",
           "member": "string",
           "name": "PayTime",
@@ -1050,7 +1050,7 @@
         },
         {
           "disabled": false,
-          "document": "开始使用时间：产品服务开始使用时间",
+          "document": "<p>开始使用时间：产品服务开始使用时间</p>",
           "example": "2024-11-01 00:00:00",
           "member": "string",
           "name": "FeeBeginTime",
@@ -1060,7 +1060,7 @@
         },
         {
           "disabled": false,
-          "document": "结束使用时间：产品服务结束使用时间",
+          "document": "<p>结束使用时间：产品服务结束使用时间</p>",
           "example": "2024-11-01 00:59:59",
           "member": "string",
           "name": "FeeEndTime",
@@ -1070,7 +1070,7 @@
         },
         {
           "disabled": false,
-          "document": "组件类型编码",
+          "document": "<p>组件类型编码</p>",
           "example": "v_eks_pod_mem",
           "member": "string",
           "name": "ComponentCode",
@@ -1080,7 +1080,7 @@
         },
         {
           "disabled": false,
-          "document": "组件类型：用户购买的产品或服务对应的组件大类",
+          "document": "<p>组件类型：用户购买的产品或服务对应的组件大类</p>",
           "example": "pod 内存",
           "member": "string",
           "name": "ComponentCodeName",
@@ -1090,7 +1090,7 @@
         },
         {
           "disabled": false,
-          "document": "组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）",
+          "document": "<p>组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）</p>",
           "example": "0.00001389",
           "member": "string",
           "name": "SinglePrice",
@@ -1100,7 +1100,7 @@
         },
         {
           "disabled": false,
-          "document": "组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣",
+          "document": "<p>组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣</p>",
           "example": "0.00000321",
           "member": "string",
           "name": "ContractPrice",
@@ -1110,7 +1110,7 @@
         },
         {
           "disabled": false,
-          "document": "组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位",
+          "document": "<p>组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位</p>",
           "example": "元/GiB/秒",
           "member": "string",
           "name": "SinglePriceUnit",
@@ -1120,7 +1120,7 @@
         },
         {
           "disabled": false,
-          "document": "组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）",
+          "document": "<p>组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "UsedAmount",
@@ -1130,7 +1130,7 @@
         },
         {
           "disabled": false,
-          "document": "组件用量单位：组件用量对应的单位",
+          "document": "<p>组件用量单位：组件用量对应的单位</p>",
           "example": "GiB",
           "member": "string",
           "name": "UsedAmountUnit",
@@ -1140,7 +1140,7 @@
         },
         {
           "disabled": false,
-          "document": "使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）",
+          "document": "<p>使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）</p>",
           "example": "3599.00000000",
           "member": "string",
           "name": "TimeSpan",
@@ -1150,7 +1150,7 @@
         },
         {
           "disabled": false,
-          "document": "时长单位：资源使用时长的单位",
+          "document": "<p>时长单位：资源使用时长的单位</p>",
           "example": "秒",
           "member": "string",
           "name": "TimeUnit",
@@ -1160,7 +1160,7 @@
         },
         {
           "disabled": false,
-          "document": "备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息",
+          "document": "<p>备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息</p>",
           "example": "reserve",
           "member": "string",
           "name": "ReserveDetail",
@@ -1170,7 +1170,7 @@
         },
         {
           "disabled": false,
-          "document": "分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）",
+          "document": "<p>分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "SplitRatio",
@@ -1180,7 +1180,7 @@
         },
         {
           "disabled": false,
-          "document": "组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式",
+          "document": "<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式，单位为元</p>",
           "example": "0.04999011",
           "member": "string",
           "name": "TotalCost",
@@ -1190,7 +1190,7 @@
         },
         {
           "disabled": false,
-          "document": "预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长",
+          "document": "<p>预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "RITimeSpan",
@@ -1200,7 +1200,7 @@
         },
         {
           "disabled": false,
-          "document": "预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额",
+          "document": "<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额，单位为元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "RICost",
@@ -1210,7 +1210,7 @@
         },
         {
           "disabled": false,
-          "document": "节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率",
+          "document": "<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率，单位为元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "SPCost",
@@ -1220,7 +1220,7 @@
         },
         {
           "disabled": false,
-          "document": "折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）",
+          "document": "<p>折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）</p>",
           "example": "0.20000200",
           "member": "string",
           "name": "Discount",
@@ -1230,7 +1230,7 @@
         },
         {
           "disabled": false,
-          "document": "混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价",
+          "document": "<p>混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价</p>",
           "example": "0.20000200",
           "member": "string",
           "name": "BlendedDiscount",
@@ -1240,7 +1240,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率",
+          "document": "<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率，单位为元</p>",
           "example": "0.01155781",
           "member": "string",
           "name": "RealTotalCost",
@@ -1250,7 +1250,7 @@
         },
         {
           "disabled": false,
-          "document": "现金账户支出(元)：通过现金账户支付的金额",
+          "document": "<p>现金账户支出(元)：通过现金账户支付的金额</p>",
           "example": "0.01155781",
           "member": "string",
           "name": "CashPayAmount",
@@ -1260,7 +1260,7 @@
         },
         {
           "disabled": false,
-          "document": "代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额",
+          "document": "<p>代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -1270,7 +1270,7 @@
         },
         {
           "disabled": false,
-          "document": "赠送账户支出(元)：使用赠送金支付的金额",
+          "document": "<p>赠送账户支出(元)：使用赠送金支付的金额</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -1280,7 +1280,7 @@
         },
         {
           "disabled": false,
-          "document": "分成账户支出(元)：通过分成金账户支付的金额",
+          "document": "<p>分成账户支出(元)：通过分成金账户支付的金额</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "TransferPayAmount",
@@ -1290,8 +1290,8 @@
         },
         {
           "disabled": false,
-          "document": "分账标签：资源绑定的标签",
-          "example": "[{\"TagKey\":\"标签建\",\"TagValue\":\"标签值\"}]",
+          "document": "<p>分账标签：资源绑定的标签</p>",
+          "example": "无",
           "member": "BillTag",
           "name": "Tag",
           "output_required": true,
@@ -1300,7 +1300,7 @@
         },
         {
           "disabled": false,
-          "document": "国内国际编码",
+          "document": "<p>国内国际编码</p>",
           "example": "domestic",
           "member": "string",
           "name": "RegionType",
@@ -1310,7 +1310,7 @@
         },
         {
           "disabled": false,
-          "document": "国内国际：资源所属区域类型（国内、国际）",
+          "document": "<p>国内国际：资源所属区域类型（国内、国际）</p>",
           "example": "国内",
           "member": "string",
           "name": "RegionTypeName",
@@ -1320,7 +1320,7 @@
         },
         {
           "disabled": false,
-          "document": "组件名称编码",
+          "document": "<p>组件名称编码</p>",
           "example": "sv_eks_pod_mem_intel",
           "member": "string",
           "name": "ItemCode",
@@ -1330,7 +1330,7 @@
         },
         {
           "disabled": false,
-          "document": "组件名称：用户购买的产品或服务，所包含的具体组件",
+          "document": "<p>组件名称：用户购买的产品或服务，所包含的具体组件</p>",
           "example": "超级节点 Intel Pod 内存",
           "member": "string",
           "name": "ItemCodeName",
@@ -1340,8 +1340,8 @@
         },
         {
           "disabled": false,
-          "document": "关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等",
-          "example": "{ \"PrepayPurchase\":\"20230707400000439953321\", \"PrepayRenew\":\"20230707400000440668101,20230707400000440730331,20230707400000440886501\" }\t",
+          "document": "<p>关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等</p>",
+          "example": "{ \"PrepayPurchase\":\"20230707400000439953321\", \"PrepayRenew\":\"20230707400000440668101,20230707400000440730331,20230707400000440886501\" }",
           "member": "string",
           "name": "AssociatedOrder",
           "output_required": false,
@@ -1350,8 +1350,8 @@
         },
         {
           "disabled": false,
-          "document": "价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息",
-          "example": "[\"操作系统\"：\"linux\"，\"连续使用时长T\"：\"第三阶梯\"，\"平台\"：\"云平\"]",
+          "document": "<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>",
+          "example": "[\"操作系统: linux\",\"连续使用时长T: 第三阶梯\",\"平台: 云平\"]",
           "member": "string",
           "name": "PriceInfo",
           "output_required": false,
@@ -1360,7 +1360,7 @@
         },
         {
           "disabled": false,
-          "document": "计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配",
+          "document": "<p>计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配</p>",
           "example": "\"退款：686.51元，现金券： 0元,代金券/折扣券不退（订单号20230707400000439953321\"",
           "member": "string",
           "name": "Formula",
@@ -1370,7 +1370,7 @@
         },
         {
           "disabled": false,
-          "document": "计费规则：各产品详细的计费规则官网说明链接",
+          "document": "<p>计费规则：各产品详细的计费规则官网说明链接</p>",
           "example": "https://buy.cloud.tencent.com/price/cvm",
           "member": "string",
           "name": "FormulaUrl",
@@ -1380,7 +1380,7 @@
         },
         {
           "disabled": false,
-          "document": "原始用量/时长：组件被资源包抵扣前的原始用量\n（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）",
+          "document": "<p>原始用量/时长：组件被资源包抵扣前的原始用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "RealTotalMeasure",
@@ -1390,7 +1390,7 @@
         },
         {
           "disabled": false,
-          "document": "抵扣用量/时长（含资源包）：组件被资源包抵扣的用量\n（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）",
+          "document": "<p>抵扣用量/时长（含资源包）：组件被资源包抵扣的用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "DeductedMeasure",
@@ -1400,7 +1400,7 @@
         },
         {
           "disabled": false,
-          "document": "配置描述：资源配置规格信息",
+          "document": "<p>配置描述：资源配置规格信息</p>",
           "example": "[{\"name\":\"运算组件\",\"value\":\"2核CPU、4GB内存\"}]",
           "member": "string",
           "name": "ComponentConfig",
@@ -1410,7 +1410,7 @@
         },
         {
           "disabled": false,
-          "document": "费用归集类型：费用来源类型，分摊、归集、未分配\n0 - 分摊\n1 - 归集\n2 - 未分配",
+          "document": "<p>费用归集类型：费用来源类型，分摊、归集、未分配<br>0 - 分摊<br>1 - 归集<br>2 - 未分配</p>",
           "example": "1",
           "member": "uint64",
           "name": "AllocationType",
@@ -1420,7 +1420,7 @@
         },
         {
           "disabled": false,
-          "document": "当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。",
+          "document": "<p>当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。</p>",
           "example": "common",
           "member": "string",
           "name": "DiscountObject",
@@ -1430,7 +1430,7 @@
         },
         {
           "disabled": false,
-          "document": "当前消费项的优惠类型，例如：折扣、合同价。",
+          "document": "<p>当前消费项的优惠类型，例如：折扣、合同价。</p>",
           "example": "0",
           "member": "string",
           "name": "DiscountType",
@@ -1440,7 +1440,7 @@
         },
         {
           "disabled": false,
-          "document": "对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。",
+          "document": "<p>对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。</p>",
           "example": "0",
           "member": "string",
           "name": "DiscountContent",
@@ -1450,7 +1450,7 @@
         },
         {
           "disabled": false,
-          "document": "SPDeduction",
+          "document": "<p>节省计划抵扣金额，单位为元</p><p>节省计划抵扣金额：本产品或服务使用节省计划包抵扣的面值金额，单位为元</p>",
           "example": "0",
           "member": "string",
           "name": "SPDeduction",
@@ -1460,7 +1460,7 @@
         },
         {
           "disabled": false,
-          "document": "SPDeduction",
+          "document": "<p>节省计划抵扣率</p><p>节省计划抵扣率：节省计划包抵扣面值占节省计划抵扣组件原价的比例</p>",
           "example": "0",
           "member": "string",
           "name": "SPDeductionRate",
@@ -1470,7 +1470,7 @@
         },
         {
           "disabled": false,
-          "document": "账单月",
+          "document": "<p>账单月</p>",
           "example": "2024-10",
           "member": "string",
           "name": "BillMonth",
@@ -9399,8 +9399,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户分账标签键",
-          "example": "testTag",
+          "document": "<p>用户分账标签键</p>",
+          "example": "[\"部门\"]",
           "member": "string",
           "name": "TagKey",
           "required": true,
@@ -10256,7 +10256,7 @@
         {
           "disabled": false,
           "document": "<p>月份，不传默认当前月</p>",
-          "example": "月份，默认当前月",
+          "example": "2024-02",
           "member": "string",
           "name": "Month",
           "required": false,
@@ -10283,7 +10283,7 @@
         {
           "disabled": false,
           "document": "用户分账标签键",
-          "example": "运营部门",
+          "example": "[\"部门\"]",
           "member": "string",
           "name": "TagKey",
           "required": true,
@@ -10412,7 +10412,7 @@
         {
           "disabled": false,
           "document": "<p>月份，不传默认当前月</p>",
-          "example": "2022-10-01 00:00:00",
+          "example": "2022-10",
           "member": "string",
           "name": "Month",
           "required": false,
@@ -11639,7 +11639,7 @@
         {
           "disabled": false,
           "document": "<p>月份，不传默认当前月</p>",
-          "example": "2022-10-01 00:00:00",
+          "example": "2022-10",
           "member": "string",
           "name": "Month",
           "required": false,

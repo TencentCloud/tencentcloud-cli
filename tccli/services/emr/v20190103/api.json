@@ -11552,6 +11552,17 @@
         },
         {
           "disabled": false,
+          "document": "<p>已存在的存储卷</p>",
+          "example": "无",
+          "member": "ExistingPVCVolume",
+          "name": "ExistingPVCVolumes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>挂载卷列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "VolumeMount",
@@ -11929,6 +11940,28 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>gpu算力</p>",
+          "example": "50",
+          "member": "uint64",
+          "name": "PodGpuCore",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>显存</p>",
+          "example": "1024",
+          "member": "uint64",
+          "name": "PodGpuMemory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -12129,6 +12162,39 @@
           "example": "fafdkyUIAHJH==",
           "member": "string",
           "name": "RayStartParams",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>gpu算力</p>",
+          "example": "50",
+          "member": "int64",
+          "name": "GpuCore",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>显存</p>",
+          "example": "1024",
+          "member": "int64",
+          "name": "GpuMemory",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>类型</p>",
+          "example": "vgpu",
+          "member": "string",
+          "name": "GpuShareScheme",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -13121,6 +13187,34 @@
           "output_required": true,
           "required": true,
           "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ExistingPVCVolume": {
+      "document": "已有PVC存储卷",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>k8s存储名</p>",
+          "example": "cos-vol",
+          "member": "string",
+          "name": "VolumeName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>pvc名</p>",
+          "example": "cos-pvc",
+          "member": "string",
+          "name": "PVCName",
+          "output_required": false,
+          "required": true,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -14368,7 +14462,7 @@
           "value_allowed_null": false
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>用户名</p>",
           "example": "username",
           "member": "string",
@@ -15856,7 +15950,7 @@
           "example": "[\"sqoop-1.4.6\\r\\n\"]",
           "member": "string",
           "name": "SoftInfo",
-          "required": true,
+          "required": false,
           "type": "list"
         },
         {
@@ -15975,6 +16069,42 @@
           "name": "MetaDBGroupInfo",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>应开启日志采集的组件全集</p>",
+          "example": "[\"spark\",\"spark-job\",\"hiveserver2\"]",
+          "member": "string",
+          "name": "LogCollectionServices",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>应开启指标采集的组件全集</p>",
+          "example": "[\"spark\",\"spark-job\",\"hiveserver2\"]",
+          "member": "string",
+          "name": "MetricsCollectionServices",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>prometheus实例ID</p>",
+          "example": "prom-xxxx",
+          "member": "string",
+          "name": "PrometheusInstanceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志存储store ID</p>",
+          "example": "space-xxxx",
+          "member": "string",
+          "name": "LogStoreID",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -17239,6 +17369,15 @@
           "example": "无",
           "member": "COSVolume",
           "name": "COSVolumes",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>已存在的存储卷</p>",
+          "example": "无",
+          "member": "ExistingPVCVolume",
+          "name": "ExistingPVCVolumes",
           "required": false,
           "type": "list"
         },
@@ -21184,6 +21323,17 @@
           "example": "无",
           "member": "COSVolume",
           "name": "COSVolumes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已存在的存储卷</p>",
+          "example": "无",
+          "member": "ExistingPVCVolume",
+          "name": "ExistingPVCVolumes",
           "output_required": false,
           "required": false,
           "type": "list",

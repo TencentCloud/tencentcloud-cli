@@ -7858,12 +7858,62 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>",
+          "example": "melody",
+          "member": "string",
+          "name": "ReferenceType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AigcAudioReferenceImageInfo": {
+      "document": "用于AIGC音频生成的参考图片素材。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>",
+          "example": "Url",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href=\"/document/product/266/7830\">视频上传完成事件通知</a> 或 <a href=\"https://console.cloud.tencent.com/vod/media\">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>",
+          "example": "9662**********9964",
+          "member": "string",
+          "name": "FileId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>",
+          "example": "https://**********.vod2.myqcloud.com/6cab4d4****************/84ec9***********14443623575/**********gA.png",
+          "member": "string",
+          "name": "Url",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
     },
     "AigcAudioReferenceVideoInfo": {
-      "document": "用于AIGC视频生成的参考视频素材。",
+      "document": "用于AIGC音频生成的参考视频素材。",
       "members": [
         {
           "disabled": false,
@@ -8046,6 +8096,16 @@
           "example": "无",
           "member": "AigcAudioReferenceAudioInfo",
           "name": "AudioInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>参考图片信息。</p>",
+          "example": "无",
+          "member": "AigcAudioReferenceImageInfo",
+          "name": "ImageInfos",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -16505,6 +16565,15 @@
           "example": "无",
           "member": "AigcAudioReferenceVideoInfo",
           "name": "VideoInfos",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>参考图片信息</p>",
+          "example": "无",
+          "member": "AigcAudioReferenceImageInfo",
+          "name": "ImageInfos",
           "required": false,
           "type": "list"
         },

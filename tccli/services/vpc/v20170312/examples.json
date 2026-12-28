@@ -1663,7 +1663,7 @@
     "DescribeCrossBorderCompliance": [
       {
         "document": "",
-        "input": "https://vpc.tencentcloudapi.com/?Action=DescribeCrossBorderCompliance\n&ServiceProvider=UNICOM\n&Company=腾讯科技（广州）有限公司\n&UniformSocialCreditCode=91440101327598294H\n&LegalPerson=张颖\n&IssuingAuthority=广州市海珠区市场监督管理局\n&BusinessAddress=广州市海珠区新港中路397号自编72号(商业街F5-1)\n&PostCode=510320\n&Manager=李四\n&ManagerId=360732199007108888\n&ManagerAddress=广州市海珠区新港中路8888号\n&ManagerTelephone=020-81167888\n&Email=test@tencent.com\n&ServiceStartDate=2020-07-29\n&ServiceEndDate=2021-07-29\n&<公共请求参数>",
+        "input": "POST / HTTP/1.1\nHost: vpc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeCrossBorderCompliance\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"CrossBorderComplianceSet\": [\n            {\n                \"ComplianceId\": 10013,\n                \"ServiceProvider\": \"UNICOM\",\n                \"Company\": \"腾讯科技（广州）有限公司\",\n                \"UniformSocialCreditCode\": \"91440101327598294H\",\n                \"LegalPerson\": \"张颖\",\n                \"IssuingAuthority\": \"广州市海珠区市场监督管理局\",\n                \"BusinessLicense\": \"************************************************************\",\n                \"BusinessAddress\": \"广州市海珠区新港中路397号自编72号(商业街F5-1)\",\n                \"PostCode\": 510320,\n                \"Manager\": \"李四\",\n                \"ManagerId\": \"360732199007108888\",\n                \"ManagerIdCard\": \"************************************************************\",\n                \"ManagerAddress\": \"广州市海珠区新港中路8888号\",\n                \"ManagerTelephone\": \"020-81167888\",\n                \"Email\": \"test@tencent.com\",\n                \"ServiceHandlingForm\": \"************************************************************\",\n                \"AuthorizationLetter\": \"************************************************************\",\n                \"SafetyCommitment\": \"************************************************************\",\n                \"ServiceStartDate\": \"2020-07-29\",\n                \"ServiceEndDate\": \"2021-07-29\",\n                \"State\": \"PENDING\",\n                \"CreatedTime\": \"2020-08-03 16:59:45\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"c3e0aa8b-5dce-467d-a63f-242126b3eabf\"\n    }\n}",
         "title": "查询合规化审批单"
       }
@@ -3346,6 +3346,12 @@
         "input": "POST / HTTP/1.1\nHost: vpc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyNetworkInterfaceAttribute\n<公共请求参数>\n\n{\n    \"NetworkInterfaceId\": \"eni-emcijdrf\",\n    \"NetworkInterfaceName\": \"eni-emcijdrf\",\n    \"NetworkInterfaceDescription\": \"eni-emcijdrf\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d788c349-f806-4778-9d42-89be6e4e8ab9\"\n    }\n}",
         "title": "修改弹性网卡属性"
+      },
+      {
+        "document": "只修改填写的字段，其余超时时间保持不变",
+        "input": "POST / HTTP/1.1\nHost: vpc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyNetworkInterfaceAttribute\n<公共请求参数>\n\n{\n    \"NetworkInterfaceId\": \"eni-emcijdrf\",\n    \"ConnectionTrackingSpecification\": {\n        \"TcpTimeWaitTimeout\": 30\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d788c349-f806-4778-9d42-89be6e4e8ab9\"\n    }\n}",
+        "title": "修改弹性网卡连接跟踪超时时间"
       }
     ],
     "ModifyNetworkInterfaceQos": [

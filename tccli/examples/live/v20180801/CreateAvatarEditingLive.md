@@ -8,9 +8,9 @@ Input:
 tccli live CreateAvatarEditingLive --cli-unfold-argument  \
     --ChannelId live_editing_s3_test \
     --Model V-avatar-s3 \
-    --ImageUrls https://********************c**.*************myqcloud.com/change/2.png \
-    --Prompt 把源视频中的人物，衣服换成本次传入的图片 \
-    --Enhance true
+    --Images https://************************************.myqcloud.com/change/2.png \
+    --Prompt 把源视频中的人物，衣服换成本次传入的图片,背景和动作不变 \
+    --Enhance True
 ```
 
 Output: 
@@ -18,41 +18,15 @@ Output:
 {
     "Response": {
         "ChannelId": "live_editing_s3_test",
-        "LiveId": "1031835427209744384",
-        "RelayTaskId": "*****************************q***e***7**T*****************g*******I********************kNWWnBwA.",
+        "LiveId": "1035090032148365312",
+        "RelayTaskId": "D0e38YhRsgb5c2z4+Idmoh5h4h5UU4AfVbB-p7FuTpgGm+Iw9pP0FOpOYkgdMNK52kIoPlhHxcfuxltDvlGLa437xqyh9AA.",
         "Status": "waiting",
-        "RequestId": "f7f6a008-4318-4016-bb2e-707c3061a7fa"
+        "RequestId": "030a8271-1e96-412b-b89c-67727e2c6a32"
     }
 }
 ```
 
-**Example 2: 不带PublishCdnUrl测试用例**
-
-
-
-Input: 
-
-```
-tccli live CreateAvatarEditingLive --cli-unfold-argument  \
-    --ChannelId *******_editing_test_2 \
-    --ImageUrl https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png \
-    --EditingType virtual_tryon \
-    --ImageUrls https://************************************.myqcloud.com/change/2.png
-```
-
-Output: 
-```
-{
-    "Response": {
-        "ChannelId": "*******_editing_test_2",
-        "LiveId": "1008224608114978816",
-        "Status": "waiting",
-        "RequestId": "0c104bce-d2f4-4363-b463-cf46fab5519e"
-    }
-}
-```
-
-**Example 3: 带有PublishCdnUrl测试用例**
+**Example 2: 带有PublishCdnUrl测试用例**
 
 
 

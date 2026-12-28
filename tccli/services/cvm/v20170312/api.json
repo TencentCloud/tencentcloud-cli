@@ -11029,7 +11029,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。",
+          "document": "<p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href=\"https://cloud.tencent.com/document/product/213/15707\">DescribeZones</a>接口获取可用区列表。</p>",
           "example": "ap-guangzhou-7",
           "member": "string",
           "name": "Zone",
@@ -11038,7 +11038,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。",
+          "document": "<p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>",
           "example": "S9.8XLARGE64",
           "member": "string",
           "name": "InstanceType",
@@ -11047,7 +11047,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。",
+          "document": "<p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>",
           "example": "1",
           "member": "uint64",
           "name": "InstanceCount",
@@ -11056,7 +11056,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包的时长，单位：月。取值范围：1-60。",
+          "document": "<p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>",
           "example": "1",
           "member": "uint64",
           "name": "Period",
@@ -11065,7 +11065,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池类型。取值范围：\n<li>EXCLUSIVE：独享（默认值）</li>\n<li>SHARED：共享</li>\n注意：第一期仅支持EXCLUSIVE类型。",
+          "document": "<p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。",
           "example": "EXCLUSIVE",
           "member": "string",
           "name": "ResourcePoolPackType",
@@ -11074,7 +11074,7 @@
         },
         {
           "disabled": false,
-          "document": "自动放置开关，默认开启（true）。\n<li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>\n<li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>",
+          "document": "<p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>",
           "example": "true",
           "member": "bool",
           "name": "AutoPlacement",
@@ -11083,7 +11083,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线\"-\"、下划线\"_\"。",
+          "document": "<p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>",
           "example": "测试实例资源池",
           "member": "string",
           "name": "DedicatedResourcePoolPackName",
@@ -11092,7 +11092,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标识。取值范围：\n<li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>\n<li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>\n<li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>",
+          "document": "<p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>",
           "example": "NOTIFY_AND_MANUAL_RENEW",
           "member": "string",
           "name": "RenewFlag",
@@ -11101,7 +11101,7 @@
         },
         {
           "disabled": false,
-          "document": "试运行，用于校验请求参数是否正确。默认为false。\n<li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>\n<li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>",
+          "document": "<p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>",
           "example": "false",
           "member": "bool",
           "name": "DryRun",
@@ -11116,7 +11116,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "创建的实例资源池ID列表。形如：rpp-39kj2fsb。",
+          "document": "<p>创建的实例资源池ID列表。形如：rpp-39kj2fsb。</p>",
           "example": "[\"rpp-2gyonkx7\"]",
           "member": "string",
           "name": "DedicatedResourcePackIdSet",
@@ -12025,7 +12025,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例资源池ID。形如：rpp-rn99mzt2。",
+          "document": "<p>实例资源池ID。形如：rpp-rn99mzt2。</p>",
           "example": "rpp-mzeh03bj",
           "member": "string",
           "name": "DedicatedResourcePackId",
@@ -12035,7 +12035,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池的名称。",
+          "document": "<p>实例资源池的名称。</p>",
           "example": "自动放置池测试",
           "member": "string",
           "name": "DedicatedResourcePackName",
@@ -12045,7 +12045,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包所在可用区。形如：ap-guangzhou-6。\n返回项：<a href=\"https://cloud.tencent.com/document/product/213/6091\">可用区列表</a>",
+          "document": "<p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。<br>返回项：<a href=\"https://cloud.tencent.com/document/product/213/6091\">可用区列表</a></p>",
           "example": "ap-guangzhou-2",
           "member": "string",
           "name": "Zone",
@@ -12055,7 +12055,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。",
+          "document": "<p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>",
           "example": "SA9.96XLARGE1152",
           "member": "string",
           "name": "InstanceType",
@@ -12065,7 +12065,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包的实例类型。形如：SA9。",
+          "document": "<p>实例资源池预扣包的实例类型。形如：SA9。</p>",
           "example": "SA9",
           "member": "string",
           "name": "InstanceFamily",
@@ -12075,7 +12075,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池类型。\n返回项：EXCLUSIVE (独享) | SHARED (共享)。",
+          "document": "<p>实例资源池类型。<br>返回项：EXCLUSIVE (独享) | SHARED (共享)。</p>",
           "example": "EXCLUSIVE",
           "member": "string",
           "name": "ResourcePoolPackType",
@@ -12085,7 +12085,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池状态。\n返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。",
+          "document": "<p>实例资源池状态。<br>返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。</p>",
           "example": "ACTIVE",
           "member": "string",
           "name": "Status",
@@ -12095,7 +12095,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池总容量。",
+          "document": "<p>实例资源池总容量。</p>",
           "example": "无",
           "member": "ResourceCount",
           "name": "TotalCapacity",
@@ -12105,7 +12105,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池剩余容量。",
+          "document": "<p>实例资源池剩余容量。</p>",
           "example": "无",
           "member": "ResourceCount",
           "name": "AvailableCapacity",
@@ -12115,7 +12115,7 @@
         },
         {
           "disabled": false,
-          "document": "底层物理机IP（已加密）。",
+          "document": "<p>底层物理机IP（已加密）。</p>",
           "example": "3E7A16039D8E141849DE7C837DE70ECC",
           "member": "string",
           "name": "HostIp",
@@ -12125,7 +12125,7 @@
         },
         {
           "disabled": false,
-          "document": "机架ID（已加密）。",
+          "document": "<p>机架ID（已加密）。</p>",
           "example": "3E5BA837F9B5FFD91DCC02DBF501C7A7",
           "member": "string",
           "name": "RackId",
@@ -12135,7 +12135,7 @@
         },
         {
           "disabled": false,
-          "document": "交换机ID（已加密）。",
+          "document": "<p>交换机ID（已加密）。</p>",
           "example": "7E87DEECE245155C880A7CF5355CD81F",
           "member": "string",
           "name": "SwitchId",
@@ -12145,7 +12145,7 @@
         },
         {
           "disabled": false,
-          "document": "自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。",
+          "document": "<p>自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</p>",
           "example": "true",
           "member": "bool",
           "name": "AutoPlacement",
@@ -12155,7 +12155,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标识。\n返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。",
+          "document": "<p>自动续费标识。<br>返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。</p>",
           "example": "NOTIFY_AND_MANUAL_RENEW",
           "member": "string",
           "name": "RenewFlag",
@@ -12165,7 +12165,7 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池预扣包创建时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。",
+          "document": "<p>实例资源池预扣包创建时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>",
           "example": "2026-01-14T06:47:14Z",
           "member": "datetime_iso",
           "name": "StartTime",
@@ -12175,11 +12175,21 @@
         },
         {
           "disabled": false,
-          "document": "实例资源池到期时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。",
-          "example": "2026-01-14T06:47:14Z",
+          "document": "<p>实例资源池到期时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>",
+          "example": "2027-01-14T08:22:41Z",
           "member": "datetime_iso",
           "name": "EndTime",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>专有预扣资源实例的物理机ID。</p><p>参数格式：pm-6prezzv7。</p>",
+          "example": "pm-6prezzv7",
+          "member": "string",
+          "name": "PhysicalMachineId",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -13215,11 +13225,20 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。",
+          "document": "<p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>",
           "example": "[\"rpp-6rk3550n\"]",
           "member": "string",
           "name": "DedicatedResourcePackIds",
-          "required": true,
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>",
+          "example": "[\"pm-6prezzv7\"]",
+          "member": "string",
+          "name": "PhysicalMachineIds",
+          "required": false,
           "type": "list"
         }
       ],

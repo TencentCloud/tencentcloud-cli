@@ -5266,7 +5266,7 @@
           "type": "list"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>标准时区，如 <code>Asia/Shanghai</code></p>",
           "example": "Asia/Shanghai",
           "member": "string",
@@ -5307,6 +5307,15 @@
           "example": "WECOM_PUSH,GOVERNANCE",
           "member": "string",
           "name": "Tags",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
           "required": false,
           "type": "string"
         }
@@ -7514,6 +7523,24 @@
           "member": "string",
           "name": "WorkspaceId",
           "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
+          "required": false,
           "type": "string"
         }
       ],
@@ -12020,6 +12047,24 @@
           "name": "FetchOption",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -22363,7 +22408,7 @@
           "value_allowed_null": false
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>标准时区</p>",
           "example": "Asia/Shanghai",
           "member": "string",
@@ -22412,6 +22457,17 @@
           "example": "WECOM_PUSH,GOVERNANCE",
           "member": "string",
           "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -27164,7 +27220,7 @@
           "type": "list"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>标准时区</p>",
           "example": "Asia/Shanghai",
           "member": "string",
@@ -27205,6 +27261,24 @@
           "example": "870276404603285504",
           "member": "string",
           "name": "AnalysisSpaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>",
+          "example": "tag1,tag2",
+          "member": "string",
+          "name": "Tags",
           "required": false,
           "type": "string"
         }
@@ -27901,6 +27975,24 @@
           "example": "这是描述信息",
           "member": "string",
           "name": "NewComment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
           "required": false,
           "type": "string"
         }
@@ -31223,6 +31315,28 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAM用户绑定的手机号</p>",
+          "example": "177****9454",
+          "member": "string",
+          "name": "PhoneNum",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAM用户绑定的邮箱地址</p>",
+          "example": "clar*******@tencent.com",
+          "member": "string",
+          "name": "Email",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

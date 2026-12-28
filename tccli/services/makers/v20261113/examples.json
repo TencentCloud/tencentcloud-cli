@@ -416,6 +416,14 @@
         "title": "修改绑定别名"
       }
     ],
+    "ModifyDomainHttpConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: makers.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDomainHttpConfig\n<公共请求参数>\n\n{\n    \"ZoneId\": \"zone-3******l5b0k\",\n    \"Domain\": \"capi-http-********************\",\n    \"Ipv6\": {\n        \"Switch\": \"on\"\n    },\n    \"Http2\": {\n        \"Switch\": \"on\"\n    },\n    \"OcspStapling\": {\n        \"Switch\": \"on\"\n    },\n    \"ForceRedirect\": {\n        \"Switch\": \"on\",\n        \"RedirectStatusCode\": 301\n    },\n    \"Hsts\": {\n        \"Switch\": \"on\",\n        \"MaxAge\": 31536000,\n        \"IncludeSubDomains\": \"on\",\n        \"Preload\": \"on\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"00000000-0000-0000-0000-000000000000\"\n    }\n}",
+        "title": "修改域名 HTTP 配置"
+      }
+    ],
     "ModifyEnvironment": [
       {
         "document": "",

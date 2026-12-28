@@ -1799,6 +1799,13 @@
       "output": "SwitchClusterEndpointResponse",
       "status": "online"
     },
+    "SyncClusterSecurityGroupVpcCIDRs": {
+      "document": "修改独占CLB绑定的自定义安全组",
+      "input": "SyncClusterSecurityGroupVpcCIDRsRequest",
+      "name": "集群核心安全组规则允许VPC辅助网段同步",
+      "output": "SyncClusterSecurityGroupVpcCIDRsResponse",
+      "status": "online"
+    },
     "SyncPrometheusTemp": {
       "document": "同步模板到实例或者集群，针对V2版本实例",
       "input": "SyncPrometheusTempRequest",
@@ -4279,7 +4286,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否开启内网访问LB",
+          "document": "<p>是否开启内网访问LB</p>",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -4290,7 +4297,7 @@
         },
         {
           "disabled": false,
-          "document": "内网访问LB关联的子网Id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>内网访问LB关联的子网Id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "subnet-l6gtb5p0",
           "member": "string",
           "name": "SubnetId",
@@ -4692,7 +4699,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否开启公网访问LB",
+          "document": "<p>是否开启公网访问LB</p>",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -4703,8 +4710,8 @@
         },
         {
           "disabled": false,
-          "document": "允许访问的来源CIDR列表",
-          "example": "172.168.1.0/24",
+          "document": "<p>允许访问的来源CIDR列表</p>",
+          "example": "[\"172.168.1.0/24\",\"172.168.2.0/24\"]",
           "member": "string",
           "name": "AllowFromCidrs",
           "output_required": false,
@@ -4714,18 +4721,7 @@
         },
         {
           "disabled": false,
-          "document": "安全策略放通单个IP或CIDR(例如: \"192.168.1.0/24\",默认为拒绝所有)",
-          "example": "[\"172.168.1.0/24\"]",
-          "member": "string",
-          "name": "SecurityPolicies",
-          "output_required": false,
-          "required": false,
-          "type": "list",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "外网访问相关的扩展参数，格式为json",
+          "document": "<p>外网访问相关的扩展参数，格式为json</p>",
           "example": "{\"key1\":\"value1\"}}",
           "member": "string",
           "name": "ExtraParam",
@@ -4736,13 +4732,24 @@
         },
         {
           "disabled": false,
-          "document": "新内外网功能，需要传递安全组",
+          "document": "<p>新内外网功能，需要传递安全组</p>",
           "example": "sg-1cghhuuu",
           "member": "string",
           "name": "SecurityGroup",
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>",
+          "example": "[\"172.168.1.0/24\",\"172.168.2.0/24\"]",
+          "member": "string",
+          "name": "SecurityPolicies",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -29797,6 +29804,33 @@
         }
       ],
       "usage": "out"
+    },
+    "SyncClusterSecurityGroupVpcCIDRsRequest": {
+      "document": "SyncClusterSecurityGroupVpcCIDRs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群ID</p>",
+          "example": "cls-8o3em1qo",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "SyncClusterSecurityGroupVpcCIDRsResponse": {
+      "document": "SyncClusterSecurityGroupVpcCIDRs返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "SyncPrometheusTempRequest": {
       "document": "SyncPrometheusTemp请求参数结构体",

@@ -5131,10 +5131,30 @@
         },
         {
           "disabled": false,
+          "document": "<p>解说视频FileId。</p>",
+          "example": "966263619404358321",
+          "member": "string",
+          "name": "VideoFileId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>解说视频路径列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoPath</code>返回一个文件路径，<code>VideoPaths</code>也会填充同样路径的一个元素。</li><li>当返回多个文件时，<code>VideoPath</code>返回为空字符串，<code>VideoPaths</code>返回多文件路径列表。</li></ol>",
           "example": "[\"/output/dub-result-0.mp4\", \"/output/dub-result-1.mp4\"]",
           "member": "string",
           "name": "VideoPaths",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>解说视频FileId列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoFileId</code>返回一个文件FileId，<code>VideoFileIds</code>也会填充同样FileId的一个元素。</li><li>当返回多个文件时，<code>VideoFileId</code>返回为空字符串，<code>VideoFileIds</code>返回多文件FileId列表。</li></ol>",
+          "example": "[\"966263619404358321\"]",
+          "member": "string",
+          "name": "VideoFileIds",
           "output_required": false,
           "type": "list",
           "value_allowed_null": false
@@ -5146,6 +5166,16 @@
           "member": "string",
           "name": "ScriptPath",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>脚本文件FileId。</p>",
+          "example": "966263619404358321",
+          "member": "string",
+          "name": "ScriptFileId",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         },
@@ -36321,6 +36351,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>vod结果Fileld</p>",
+          "example": "966263620170138699",
+          "member": "string",
+          "name": "FileId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>转码后的视频文件路径。</p>",
           "example": "/output/test.mp4",
           "member": "string",
@@ -49958,6 +49998,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>字幕压制视频FileId。</p>",
+          "example": "966263620170148777",
+          "member": "string",
+          "name": "SubtitleEmbedFileId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -50382,9 +50433,19 @@
         {
           "disabled": false,
           "document": "<p>字幕文件FileId。</p>",
-          "example": "966263619047610987",
+          "example": "966263619404358321",
           "member": "string",
           "name": "SubtitleFileId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>翻译字幕压制视频FileId</p>",
+          "example": "966263619404358322",
+          "member": "string",
+          "name": "SubtitleEmbedFileId",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -50862,7 +50923,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>",
+          "document": "<p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播存储 </li>",
           "example": "COS",
           "member": "string",
           "name": "Type",
@@ -50895,7 +50956,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理点播存储输出位置。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "VODOutputStorage",
           "name": "VODOutputStorage",
@@ -53543,6 +53604,17 @@
           "output_required": false,
           "required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>vod区域。<br>注意：对vod区域没有特殊要求的可以不填</p>",
+          "example": "ap-beijing",
+          "member": "string",
+          "name": "AccessRegion",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

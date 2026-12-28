@@ -19,7 +19,7 @@ Output:
             "CreateTime": "2023-11-06T11:33:12Z",
             "Description": "testversion",
             "GroupId": "cg-2p9unsmt54uw",
-            "GroupType": "l7_acceleration",
+            "GroupType": "L7AccelerationConfig",
             "Status": "inactive",
             "VersionId": "ver-2pn240kqwgti",
             "VersionNumber": "1"

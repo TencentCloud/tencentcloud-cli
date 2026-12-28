@@ -744,7 +744,7 @@
         },
         {
           "disabled": false,
-          "document": "此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)",
+          "document": "<p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>",
           "example": "pass",
           "member": "string",
           "name": "StepStatus",
@@ -1329,7 +1329,7 @@
         {
           "disabled": false,
           "document": "<p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[\"full\",\"increment\"]",
+          "example": "[\"full\",\"increment\",\"incrementRange\"]",
           "member": "string",
           "name": "CompareMode",
           "output_required": false,
@@ -1901,6 +1901,15 @@
           "name": "ConsumerSubnetId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费接入点安全组 ids</p>",
+          "example": "[\"sg-5lqnlu6l\"]",
+          "member": "string",
+          "name": "ConsumerSecurityGroupIds",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -5637,7 +5646,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>",
+          "document": "<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>",
           "example": "normal",
           "member": "string",
           "name": "Status",
@@ -5974,6 +5983,16 @@
           "output_required": false,
           "type": "bool",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>消费接入点安全组 ids</p>",
+          "example": "[\"sg-5lqnlu6l\"]",
+          "member": "string",
+          "name": "ConsumerSecurityGroupIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -6892,7 +6911,7 @@
         },
         {
           "disabled": false,
-          "document": "pass(通过)，failed(失败), warning(校验有警告，但仍通过)",
+          "document": "<p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>",
           "example": "failed",
           "member": "string",
           "name": "CheckResult",
@@ -6948,6 +6967,36 @@
           "name": "SkipInfo",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>检查项 ID</p>",
+          "example": "1024",
+          "member": "int64",
+          "name": "CheckItemId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>conductor 检查类型</p>",
+          "example": "FOREIGN_KEY_DEPENDENCY",
+          "member": "string",
+          "name": "CheckItemType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否允许跳过</p><p>仅 true 时输出</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Skippable",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -8411,7 +8460,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "增量起始位点",
+          "document": "<p>增量起始位点</p>",
           "example": "2025-06-03 12:00:00",
           "member": "string",
           "name": "StartPosition",
@@ -8421,7 +8470,7 @@
         },
         {
           "disabled": false,
-          "document": "增量当前位点",
+          "document": "<p>增量当前位点</p>",
           "example": "2025-06-03 12:00:00",
           "member": "string",
           "name": "CurrentPosition",
@@ -8431,7 +8480,7 @@
         },
         {
           "disabled": false,
-          "document": "已校验行数",
+          "document": "<p>已校验行数</p>",
           "example": "100",
           "member": "uint64",
           "name": "CheckedRecord",
@@ -8441,7 +8490,7 @@
         },
         {
           "disabled": false,
-          "document": "不一致行数",
+          "document": "<p>不一致行数</p>",
           "example": "10",
           "member": "uint64",
           "name": "DiffRecord",
@@ -8451,10 +8500,40 @@
         },
         {
           "disabled": false,
-          "document": "不一致表的数量",
+          "document": "<p>不一致表的数量</p>",
           "example": "1",
           "member": "uint64",
           "name": "DiffTable",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>",
+          "example": "1798094928",
+          "member": "int64",
+          "name": "StartPositionTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>",
+          "example": "1798094928",
+          "member": "int64",
+          "name": "CurrentPositionTime",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳过校验记录数：无主键表等场景未校验的记录数</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "UnavailableRecord",
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
@@ -10739,6 +10818,56 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>检查项 ID</p>",
+          "example": "1024",
+          "member": "int64",
+          "name": "CheckItemId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>检查项名称</p>",
+          "example": "外键依赖完整性",
+          "member": "string",
+          "name": "CheckItemName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>conductor 检查类型</p>",
+          "example": "FOREIGN_KEY_DEPENDENCY",
+          "member": "string",
+          "name": "CheckItemType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>检查项状态</p>",
+          "example": "failed",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否允许跳过</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Skippable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -10996,7 +11125,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>增量导入RPS，目前仅支持mongodb链路</p>",
+          "document": "<p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>",
           "example": "3000",
           "member": "int64",
           "name": "CurrentSinkerRps",
@@ -11018,7 +11147,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>当前导入BPS，暂时只有redis在用，单位MB/s</p>",
+          "document": "<p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>",
           "example": "80",
           "member": "int64",
           "name": "CurrentLoadBps",
@@ -11029,7 +11158,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>目标库分片数，暂时只有redis在用</p>",
+          "document": "<p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>",
           "example": "3",
           "member": "int64",
           "name": "CurrentDstShardCount",
@@ -11040,7 +11169,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>",
+          "document": "<p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>",
           "example": "80",
           "member": "int64",
           "name": "CurrentDumpBps",
@@ -11051,7 +11180,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>",
+          "document": "<p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>",
           "example": "80",
           "member": "int64",
           "name": "CurrentSinkerBps",

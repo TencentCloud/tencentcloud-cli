@@ -8171,6 +8171,56 @@
       ],
       "usage": "out"
     },
+    "ConnectionTrackingSpecification": {
+      "document": "弹性网卡连接跟踪超时时间配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>",
+          "example": "1200",
+          "member": "uint64",
+          "name": "TcpEstablishedTimeout",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>",
+          "example": "60",
+          "member": "uint64",
+          "name": "TcpTimeWaitTimeout",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "TcpClosedTimeout",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>",
+          "example": "180",
+          "member": "uint64",
+          "name": "UdpTimeout",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CreateAddressTemplateGroupRequest": {
       "document": "CreateAddressTemplateGroup请求参数结构体",
       "members": [
@@ -17346,7 +17396,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "（精确匹配）服务商，可选值：`UNICOM`。",
+          "document": "<p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>",
           "example": "UNICOM",
           "member": "string",
           "name": "ServiceProvider",
@@ -17355,7 +17405,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）合规化审批单`ID`。",
+          "document": "<p>（精确匹配）合规化审批单<code>ID</code>。</p>",
           "example": "10002",
           "member": "uint64",
           "name": "ComplianceId",
@@ -17364,7 +17414,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）公司名称。",
+          "document": "<p>（模糊查询）公司名称。</p>",
           "example": "腾讯科技（广州）有限公司",
           "member": "string",
           "name": "Company",
@@ -17373,7 +17423,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）统一社会信用代码。",
+          "document": "<p>（精确匹配）统一社会信用代码。</p>",
           "example": "91440101327598294H",
           "member": "string",
           "name": "UniformSocialCreditCode",
@@ -17382,7 +17432,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）法定代表人。",
+          "document": "<p>（模糊查询）法定代表人。</p>",
           "example": "张颖",
           "member": "string",
           "name": "LegalPerson",
@@ -17391,7 +17441,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确查询）法人身份证号。",
+          "document": "<p>（精确查询）法人身份证号。</p>",
           "example": "360732199007108888",
           "member": "string",
           "name": "LegalPersonId",
@@ -17400,7 +17450,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）发证机关。",
+          "document": "<p>（模糊查询）发证机关。</p>",
           "example": "广州市海珠区市场监督管理局",
           "member": "string",
           "name": "IssuingAuthority",
@@ -17409,7 +17459,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）营业执照住所。",
+          "document": "<p>（模糊查询）营业执照住所。</p>",
           "example": "广州市海珠区新港中路397号自编72号(商业街F5-1)",
           "member": "string",
           "name": "BusinessAddress",
@@ -17418,7 +17468,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）邮编。",
+          "document": "<p>（精确匹配）邮编。</p>",
           "example": "510320",
           "member": "uint64",
           "name": "PostCode",
@@ -17427,7 +17477,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）经办人。",
+          "document": "<p>（模糊查询）经办人。</p>",
           "example": "李四",
           "member": "string",
           "name": "Manager",
@@ -17436,7 +17486,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确查询）经办人身份证号。",
+          "document": "<p>（精确查询）经办人身份证号。</p>",
           "example": "360732199007108888",
           "member": "string",
           "name": "ManagerId",
@@ -17445,7 +17495,7 @@
         },
         {
           "disabled": false,
-          "document": "（模糊查询）经办人身份证地址。",
+          "document": "<p>（模糊查询）经办人身份证地址。</p>",
           "example": "广州市海珠区新港中路8888号",
           "member": "string",
           "name": "ManagerAddress",
@@ -17454,7 +17504,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）经办人联系电话。",
+          "document": "<p>（精确匹配）经办人联系电话。</p>",
           "example": "020-81167888",
           "member": "string",
           "name": "ManagerTelephone",
@@ -17463,7 +17513,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）电子邮箱。",
+          "document": "<p>（精确匹配）电子邮箱。</p>",
           "example": "test@tencent.com",
           "member": "string",
           "name": "Email",
@@ -17472,7 +17522,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）服务开始日期，如：`2020-07-28`。",
+          "document": "<p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>",
           "example": "2020-07-29",
           "member": "string",
           "name": "ServiceStartDate",
@@ -17481,7 +17531,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）服务结束日期，如：`2021-07-28`。",
+          "document": "<p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>",
           "example": "2021-07-29",
           "member": "string",
           "name": "ServiceEndDate",
@@ -17490,7 +17540,7 @@
         },
         {
           "disabled": false,
-          "document": "（精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。",
+          "document": "<p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>",
           "example": "PENDING",
           "member": "string",
           "name": "State",
@@ -17499,7 +17549,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量",
+          "document": "<p>偏移量</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -17508,7 +17558,7 @@
         },
         {
           "disabled": false,
-          "document": "返回数量",
+          "document": "<p>返回数量</p>",
           "example": "20",
           "member": "uint64",
           "name": "Limit",
@@ -17523,7 +17573,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "合规化审批单列表。",
+          "document": "<p>合规化审批单列表。</p>",
           "example": "无",
           "member": "CrossBorderCompliance",
           "name": "CrossBorderComplianceSet",
@@ -17533,7 +17583,7 @@
         },
         {
           "disabled": false,
-          "document": "合规化审批单总数。",
+          "document": "<p>合规化审批单总数。</p>",
           "example": "1",
           "member": "uint64",
           "name": "TotalCount",
@@ -31584,7 +31634,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。\n",
+          "document": "<p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href=\"https://cloud.tencent.com/document/product/215/15817\">DescribeNetworkInterfaces</a>接口获取。</p>",
           "example": "eni-afo43z61",
           "member": "string",
           "name": "NetworkInterfaceId",
@@ -31593,7 +31643,7 @@
         },
         {
           "disabled": false,
-          "document": "弹性网卡名称，最大长度不能超过60个字节。",
+          "document": "<p>弹性网卡名称，最大长度不能超过60个字节。</p>",
           "example": "NetworkInterfaceName1",
           "member": "string",
           "name": "NetworkInterfaceName",
@@ -31602,7 +31652,7 @@
         },
         {
           "disabled": false,
-          "document": "弹性网卡描述，可任意命名，但不得超过60个字符。",
+          "document": "<p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>",
           "example": "NetworkInterfaceDescription1",
           "member": "string",
           "name": "NetworkInterfaceDescription",
@@ -31611,7 +31661,7 @@
         },
         {
           "disabled": false,
-          "document": "指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。\n",
+          "document": "<p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href=\"https://cloud.tencent.com/document/product/215/15808\">DescribeSecurityGroups</a>接口获取。</p>",
           "example": "[\"sg-h0fk8lfc\"]",
           "member": "string",
           "name": "SecurityGroupIds",
@@ -31620,12 +31670,21 @@
         },
         {
           "disabled": false,
-          "document": "网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。",
+          "document": "<p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>",
           "example": "Enable",
           "member": "string",
           "name": "TrunkingFlag",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>",
+          "example": "无",
+          "member": "ConnectionTrackingSpecification",
+          "name": "ConnectionTrackingSpecification",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"

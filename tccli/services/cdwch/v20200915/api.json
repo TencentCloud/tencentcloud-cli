@@ -3876,7 +3876,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "IP地址",
+          "document": "<p>IP地址</p>",
           "example": "10.0.0.1",
           "member": "string",
           "name": "Ip",
@@ -3886,7 +3886,7 @@
         },
         {
           "disabled": false,
-          "document": "机型，如 S1",
+          "document": "<p>机型，如 S1</p>",
           "example": "SCH1",
           "member": "string",
           "name": "Spec",
@@ -3896,7 +3896,7 @@
         },
         {
           "disabled": false,
-          "document": "cpu核数",
+          "document": "<p>cpu核数</p>",
           "example": "2",
           "member": "int64",
           "name": "Core",
@@ -3906,7 +3906,7 @@
         },
         {
           "disabled": false,
-          "document": "内存大小",
+          "document": "<p>内存大小</p>",
           "example": "4",
           "member": "int64",
           "name": "Memory",
@@ -3916,7 +3916,7 @@
         },
         {
           "disabled": false,
-          "document": "磁盘类型",
+          "document": "<p>磁盘类型</p>",
           "example": "CLOUD_HSSD",
           "member": "string",
           "name": "DiskType",
@@ -3926,7 +3926,7 @@
         },
         {
           "disabled": false,
-          "document": "磁盘大小",
+          "document": "<p>磁盘大小</p>",
           "example": "100",
           "member": "int64",
           "name": "DiskSize",
@@ -3936,7 +3936,7 @@
         },
         {
           "disabled": false,
-          "document": "所属clickhouse cluster名称",
+          "document": "<p>所属clickhouse cluster名称</p>",
           "example": "default_cluster",
           "member": "string",
           "name": "Cluster",
@@ -3946,7 +3946,7 @@
         },
         {
           "disabled": false,
-          "document": "节点所属的分组信息",
+          "document": "<p>节点所属的分组信息</p>",
           "example": "无",
           "member": "GroupInfo",
           "name": "NodeGroups",
@@ -3956,7 +3956,7 @@
         },
         {
           "disabled": false,
-          "document": "VPC IP",
+          "document": "<p>VPC IP</p>",
           "example": "192.168.1.1",
           "member": "string",
           "name": "Rip",
@@ -3966,7 +3966,7 @@
         },
         {
           "disabled": false,
-          "document": "ture的时候表示该节点上部署了chPROXY进程",
+          "document": "<p>ture的时候表示该节点上部署了chPROXY进程</p>",
           "example": "true",
           "member": "bool",
           "name": "IsCHProxy",
@@ -3976,7 +3976,7 @@
         },
         {
           "disabled": false,
-          "document": "节点状态",
+          "document": "<p>节点状态</p>",
           "example": "状态",
           "member": "string",
           "name": "Status",
@@ -3986,7 +3986,7 @@
         },
         {
           "disabled": false,
-          "document": "节点uuid",
+          "document": "<p>节点uuid</p>",
           "example": "唯一id",
           "member": "string",
           "name": "UUID",
@@ -3996,7 +3996,7 @@
         },
         {
           "disabled": false,
-          "document": "区",
+          "document": "<p>区</p>",
           "example": "ap-guangzhou-7",
           "member": "string",
           "name": "Zone",
@@ -4006,7 +4006,7 @@
         },
         {
           "disabled": false,
-          "document": "去描述",
+          "document": "<p>去描述</p>",
           "example": "广州七区",
           "member": "string",
           "name": "ZoneDesc",
@@ -4016,7 +4016,7 @@
         },
         {
           "disabled": false,
-          "document": "真实资源id",
+          "document": "<p>真实资源id</p>",
           "example": "ins-379ozssh",
           "member": "string",
           "name": "RealResourceId",
@@ -4026,10 +4026,20 @@
         },
         {
           "disabled": false,
-          "document": "子网信息",
+          "document": "<p>子网信息</p>",
           "example": "subnet-gyp9541s",
           "member": "string",
           "name": "SubnetId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>私有链接的直连ip</p>",
+          "example": "192.168.1.24",
+          "member": "string",
+          "name": "DirectIP",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

@@ -569,6 +569,16 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>额外信息</p>",
+          "example": "无",
+          "member": "Cust",
+          "name": "ExtraInfo",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -651,6 +661,16 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>额外信息</p>",
+          "example": "无",
+          "member": "Cust",
+          "name": "ExtraInfo",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"

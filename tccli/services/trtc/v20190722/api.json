@@ -1404,6 +1404,15 @@
           "name": "LanguageCode",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -12311,6 +12320,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>json字符串，用于拓展用法</p>",
           "example": "\"{\\\"fieldA\\\": \\\"test\\\"}\"",
           "member": "string",
@@ -12454,6 +12472,15 @@
           "example": "0",
           "member": "uint64",
           "name": "AlignmentMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
           "required": false,
           "type": "int"
         },

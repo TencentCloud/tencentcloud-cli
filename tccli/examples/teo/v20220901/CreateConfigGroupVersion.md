@@ -1,4 +1,26 @@
-**Example 1: 基于指定版本创建配置组新版本**
+**Example 1: 使用已上传文件创建配置组新版本**
+
+先调用 CreateLargeContentUpload 获取上传链接并完成配置文件上传，再在站点 zone-3yb6rlgk53dq 下配置组 ID 为 cg-3yb6w3782nj9 的配置组，使用返回的上传编号 cu-ls4gjuy5esifupg7tjng 创建新版本。
+
+Input: 
+
+```
+tccli teo CreateConfigGroupVersion --cli-unfold-argument  \
+    --ZoneId zone-3yb6i1gk53dq \
+    --GroupId cg-3yb6w3782njo
+```
+
+Output: 
+```
+{
+    "Response": {
+        "VersionId": "ver-3yyablgt5odw",
+        "RequestId": "f6a9a148-fab4-46cf-aafb-11f96ba03680"
+    }
+}
+```
+
+**Example 2: 基于指定版本创建配置组新版本**
 
 在站点 zone-m2kplohsdc4b 下配置组 ID 为 cg-2p9unsmt54uw 的配置组创建一个来源于 ver-5ksglmhghsu3 版本的新版本。
 

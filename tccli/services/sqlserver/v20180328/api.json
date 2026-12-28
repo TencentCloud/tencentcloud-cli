@@ -504,6 +504,20 @@
       "output": "DescribeLogInstanceListResponse",
       "status": "online"
     },
+    "DescribeLoginEventHistory": {
+      "document": "本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。",
+      "input": "DescribeLoginEventHistoryRequest",
+      "name": "查询账号登录登出事件历史明细",
+      "output": "DescribeLoginEventHistoryResponse",
+      "status": "online"
+    },
+    "DescribeLoginEventStatistics": {
+      "document": "本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。",
+      "input": "DescribeLoginEventStatisticsRequest",
+      "name": "查询账号登录登出事件统计",
+      "output": "DescribeLoginEventStatisticsResponse",
+      "status": "online"
+    },
     "DescribeLogs": {
       "document": "查询日志",
       "input": "DescribeLogsRequest",
@@ -791,6 +805,13 @@
       "output": "ModifyDBInstanceNoteResponse",
       "status": "online"
     },
+    "ModifyDBInstancePasswordPolicy": {
+      "document": "为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。",
+      "input": "ModifyDBInstancePasswordPolicyRequest",
+      "name": "修改实例密码策略",
+      "output": "ModifyDBInstancePasswordPolicyResponse",
+      "status": "online"
+    },
     "ModifyDBInstanceProject": {
       "document": "本接口（ModifyDBInstanceProject）用于修改数据库实例所属项目。",
       "input": "ModifyDBInstanceProjectRequest",
@@ -901,6 +922,13 @@
       "input": "ModifyLogRequest",
       "name": "修改日志",
       "output": "ModifyLogResponse",
+      "status": "online"
+    },
+    "ModifyLoginStatus": {
+      "document": "修改账号锁定状态",
+      "input": "ModifyLoginStatusRequest",
+      "name": "修改账号锁定状态",
+      "output": "ModifyLoginStatusResponse",
       "status": "online"
     },
     "ModifyMaintenanceSpan": {
@@ -10023,6 +10051,265 @@
       ],
       "type": "object"
     },
+    "DescribeLoginEventHistoryRequest": {
+      "document": "DescribeLoginEventHistory请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "实例ID，形如 mssql-xxxxxxxx",
+          "example": "mssql-j8kv137v",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "账号名精确匹配；空=全部账号",
+          "example": "Super",
+          "member": "string",
+          "name": "LoginName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部",
+          "example": "LGIS",
+          "member": "string",
+          "name": "ActionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）",
+          "example": "2026-10-08 00:00:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天",
+          "example": "2026-10-14 00:00:00",
+          "member": "string",
+          "name": "EndTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "页码，取值 [1, 100]，默认 1",
+          "example": "1",
+          "member": "uint64",
+          "name": "PageIndex",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "每页大小，取值 [1, 200]，默认 20",
+          "example": "20",
+          "member": "uint64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal",
+          "example": "EventTimeLocal",
+          "member": "string",
+          "name": "SortColumn",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "排序方向（asc-升序，desc-降序），默认 desc",
+          "example": "desc",
+          "member": "string",
+          "name": "SortDirection",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLoginEventHistoryResponse": {
+      "document": "DescribeLoginEventHistory返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "实例ID",
+          "example": "mssql-j8kv137v",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "查询窗口内符合条件的总记录数（用于前端分页）",
+          "example": "122",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前页明细列表（≤ PageSize 行）",
+          "example": "无",
+          "member": "LoginEventRecord",
+          "name": "EventHistorySet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLoginEventStatisticsRequest": {
+      "document": "DescribeLoginEventStatistics请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "实例ID，形如 mssql-xxxxxxxx",
+          "example": "mssql-j8kv137v",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "账号名精确匹配；空=全部账号",
+          "example": "Super",
+          "member": "string",
+          "name": "LoginName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天",
+          "example": "2026-10-07 00:00:00",
+          "member": "string",
+          "name": "StartTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间",
+          "example": "2026-10-14 23:59:59",
+          "member": "string",
+          "name": "EndTime",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "PerLoginEventSet 分页页码，取值 [1, 100]，默认 1",
+          "example": "1",
+          "member": "uint64",
+          "name": "PageIndex",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "PerLoginEventSet 每页大小，取值 [1, 200]，默认 20",
+          "example": "20",
+          "member": "uint64",
+          "name": "PageSize",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName",
+          "example": "LoginName",
+          "member": "string",
+          "name": "SortColumn",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc",
+          "example": "asc",
+          "member": "string",
+          "name": "SortDirection",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLoginEventStatisticsResponse": {
+      "document": "DescribeLoginEventStatistics返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "实例ID",
+          "example": "mssql-j8kv137v",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "PerLoginEventSet 符合条件的总行数（用于前端分页）",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "整体概览结果集（通常 1 行，不受分页影响）",
+          "example": "无",
+          "member": "LoginEventOverall",
+          "name": "OverallEventSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "账号维度聚合结果集（当前页 ≤ PageSize 行）",
+          "example": "无",
+          "member": "LoginEventPerLogin",
+          "name": "PerLoginEventSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeLogsRequest": {
       "document": "DescribeLogs请求参数结构体",
       "members": [
@@ -14312,6 +14599,335 @@
       ],
       "usage": "both"
     },
+    "LoginEventOverall": {
+      "document": "账号登录事件整体概览（通常 1 行，不受分页影响）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号名，ALL 表示全部账号聚合</p>",
+          "example": "ALL",
+          "member": "string",
+          "name": "LoginName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录失败次数（LGIF）</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "LoginFailedCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录成功次数（LGIS）</p>",
+          "example": "48",
+          "member": "int64",
+          "name": "LoginSuccessCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录总次数（LGIF + LGIS）</p>",
+          "example": "48",
+          "member": "int64",
+          "name": "LoginCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登出次数（LGO）</p>",
+          "example": "38",
+          "member": "int64",
+          "name": "LogoutCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录失败率（固定 2 位小数，如 12.34）</p>",
+          "example": "0.00",
+          "member": "float",
+          "name": "LoginFailedPercentage",
+          "output_required": true,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录成功率（固定 2 位小数，如 87.66）</p>",
+          "example": "100.00",
+          "member": "float",
+          "name": "LoginSuccessPercentage",
+          "output_required": true,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>独立来源 IP 数</p>",
+          "example": "14",
+          "member": "int64",
+          "name": "DistinctIpCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>独立主机名数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DistinctHostCount",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "LoginEventPerLogin": {
+      "document": "账号登录事件按账号聚合（分页后 ≤ PageSize 行）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号名</p>",
+          "example": "Super",
+          "member": "string",
+          "name": "LoginName",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录失败次数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "LoginFailedCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录成功次数</p>",
+          "example": "24",
+          "member": "int64",
+          "name": "LoginSuccessCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录总次数</p>",
+          "example": "24",
+          "member": "int64",
+          "name": "LoginCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登出次数</p>",
+          "example": "19",
+          "member": "int64",
+          "name": "LogoutCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>独立来源 IP 数</p>",
+          "example": "9",
+          "member": "int64",
+          "name": "DistinctIpCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>独立主机名数</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "DistinctHostCount",
+          "output_required": true,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录失败率（固定 2 位小数）</p>",
+          "example": "0.00",
+          "member": "float",
+          "name": "LoginFailedPercentage",
+          "output_required": true,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>登录成功率（固定 2 位小数）</p>",
+          "example": "100.00",
+          "member": "float",
+          "name": "LoginSuccessPercentage",
+          "output_required": true,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>",
+          "example": "2026-10-09 06:30:17.303",
+          "member": "string",
+          "name": "LastLoginSuccessTimeUtc",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>",
+          "example": "2026-10-09 14:30:17.303",
+          "member": "string",
+          "name": "LastLoginSuccessTimeLocal",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LoginEventRecord": {
+      "document": "账号登录事件单条明细",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>账号名</p>",
+          "example": "Super",
+          "member": "string",
+          "name": "LoginName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>",
+          "example": "LGIS",
+          "member": "string",
+          "name": "ActionId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>",
+          "example": "LOGIN SUCCEEDED",
+          "member": "string",
+          "name": "ActionIdDesc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>",
+          "example": "2026-10-09 06:30:17.303",
+          "member": "string",
+          "name": "EventTimeUtc",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>",
+          "example": "2026-10-09 14:30:17.303",
+          "member": "string",
+          "name": "EventTimeLocal",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SQL Server 会话 ID</p>",
+          "example": "58",
+          "member": "int64",
+          "name": "SessionId",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端主机名（SQL Server 2014 版本可能为空）</p>",
+          "example": "DESKTOP-ABC123",
+          "member": "string",
+          "name": "HostName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端来源 IP</p>",
+          "example": "100.108.52.34",
+          "member": "string",
+          "name": "ClientIp",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>客户端应用名（SQL Server 2014 版本可能为空）</p>",
+          "example": "SQLServerCEIP",
+          "member": "string",
+          "name": "ApplicationName",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否成功：1-成功，0-失败</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "Succeeded",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "MigrateDB": {
       "document": "需要迁移的DB列表",
       "members": [
@@ -15649,6 +16265,33 @@
       ],
       "type": "object"
     },
+    "ModifyDBInstancePasswordPolicyRequest": {
+      "document": "ModifyDBInstancePasswordPolicy请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "ModifyDBInstancePasswordPolicyResponse": {
+      "document": "ModifyDBInstancePasswordPolicy返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>流程id</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "FlowId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyDBInstanceProjectRequest": {
       "document": "ModifyDBInstanceProject请求参数结构体",
       "members": [
@@ -16551,6 +17194,51 @@
     },
     "ModifyLogResponse": {
       "document": "ModifyLog返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLoginStatusRequest": {
+      "document": "ModifyLoginStatus请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID</p>",
+          "example": "mssql-9yefamu9",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号名列表，批量操作</p>",
+          "example": "[\"Login1\"]",
+          "member": "string",
+          "name": "AccountSet",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>",
+          "example": "enable",
+          "member": "string",
+          "name": "LoginStatus",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLoginStatusResponse": {
+      "document": "ModifyLoginStatus返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

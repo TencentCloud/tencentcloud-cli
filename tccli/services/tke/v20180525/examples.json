@@ -2224,6 +2224,14 @@
         "title": "切换集群网络访问链路为直连"
       }
     ],
+    "SyncClusterSecurityGroupVpcCIDRs": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tke.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: SyncClusterSecurityGroupVpcCIDRs\n<公共请求参数>\n\n{\n    \"ClusterId\": \"cls-8o3em1qo\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a441515a-5dd7-45f9-afdc-fe64fcceffdc\"\n    }\n}",
+        "title": "集群核心安全组规则允许VPC辅助网段同步"
+      }
+    ],
     "SyncPrometheusTemp": [
       {
         "document": "",

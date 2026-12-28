@@ -1876,6 +1876,13 @@
       "output": "DescribeRansomDefenseTrendResponse",
       "status": "online"
     },
+    "DescribeRaspAutoOpenConfig": {
+      "document": "查询新增资产自动开启应用防护配置",
+      "input": "DescribeRaspAutoOpenConfigRequest",
+      "name": "查询新增资产自动开启应用防护的开关与防护配置",
+      "output": "DescribeRaspAutoOpenConfigResponse",
+      "status": "online"
+    },
     "DescribeRaspEventCWP": {
       "document": "应用防护事件列表接口",
       "input": "DescribeRaspEventCWPRequest",
@@ -3379,6 +3386,13 @@
       "input": "ModifyRansomDefenseStrategyStatusRequest",
       "name": "批量修改防勒索策略状态",
       "output": "ModifyRansomDefenseStrategyStatusResponse",
+      "status": "online"
+    },
+    "ModifyRaspAutoOpenConfig": {
+      "document": "新增或修改新增资产自动开启应用防护的开关与防护配置",
+      "input": "ModifyRaspAutoOpenConfigRequest",
+      "name": "新增或修改新增资产自动开启应用防护的开关与防护配置",
+      "output": "ModifyRaspAutoOpenConfigResponse",
       "status": "online"
     },
     "ModifyRaspMaxCpu": {
@@ -12360,6 +12374,26 @@
           "example": "filemon",
           "member": "string",
           "name": "BashType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整版执行命令</p>",
+          "example": "rm",
+          "member": "string",
+          "name": "LargeCmd",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整版执行命令(解码后)</p>",
+          "example": "rm",
+          "member": "string",
+          "name": "LargeCmdDecoded",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -31384,6 +31418,53 @@
           "name": "CompanyCount",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeRaspAutoOpenConfigRequest": {
+      "document": "DescribeRaspAutoOpenConfig请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeRaspAutoOpenConfigResponse": {
+      "document": "DescribeRaspAutoOpenConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "HostSwitch",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "ContainerSwitch",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>防护配置，未配置时为默认配置</p>",
+          "example": "无",
+          "member": "RaspAutoOpenProtectionConfig",
+          "name": "Config",
+          "output_required": true,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -51176,6 +51257,51 @@
       ],
       "type": "object"
     },
+    "ModifyRaspAutoOpenConfigRequest": {
+      "document": "ModifyRaspAutoOpenConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "HostSwitch",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "ContainerSwitch",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>防护配置</p>",
+          "example": "无",
+          "member": "RaspAutoOpenProtectionConfig",
+          "name": "Config",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyRaspAutoOpenConfigResponse": {
+      "document": "ModifyRaspAutoOpenConfig返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyRaspMaxCpuRequest": {
       "document": "ModifyRaspMaxCpu请求参数结构体",
       "members": [
@@ -55957,6 +56083,100 @@
         }
       ],
       "usage": "out"
+    },
+    "RaspAutoOpenProtectionConfig": {
+      "document": "新增资产自动开启应用防护时使用的防护配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "VulDefEnable",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "VulDefMode",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "VulDefAction",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "MemShellDefEnable",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "SafeInject",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>",
+          "example": "90",
+          "member": "uint64",
+          "name": "PerformanceLimitCpu",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>",
+          "example": "90",
+          "member": "uint64",
+          "name": "PerformanceLimitMem",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>",
+          "example": "500",
+          "member": "uint64",
+          "name": "PerformanceLimitMemAmount",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "RaspEvent": {
       "document": "应用防护事件",

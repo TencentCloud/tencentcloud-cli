@@ -56,12 +56,28 @@
         "title": "编辑策略"
       }
     ],
+    "BatchModifyImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        1\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"31bb6a28-c2a6-4fd2-9c48-2562d581e711\"\n    }\n}",
+        "title": "批量修改容器镜像构建指令风险白名单"
+      }
+    ],
     "BatchModifyImageRegistryTimedScanTaskConfig": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageRegistryTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": [\n        5\n    ],\n    \"Enable\": false,\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            2\n        ],\n        \"StartTime\": \"12:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Timeout\": 3600\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"96918abb-84c4-4eba-ba93-9cce36777935\"\n    }\n}",
         "title": "批量修改镜像仓库定时扫描任务配置"
+      }
+    ],
+    "BatchModifyImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        2\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"33b30c4c-b6b9-4c90-9307-d993fc04ac8c\"\n    }\n}",
+        "title": "批量修改容器镜像敏感文件白名单"
       }
     ],
     "BatchModifyImageSensitiveWhitelist": [
@@ -86,6 +102,46 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyImageVulWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        120\n    ],\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Status\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"696d0201-24ce-4785-88a1-613c078eb32f\"\n    }\n}",
         "title": "批量修改容器镜像漏洞白名单"
+      }
+    ],
+    "BatchModifyLocalImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyLocalImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"RuleId\": [\n        53\n    ],\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"cad74432-e1e9-4afb-b9ba-1226b3d288ca\"\n    }\n}",
+        "title": "批量修改本地镜像构建指令风险白名单"
+      }
+    ],
+    "BatchModifyLocalImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyLocalImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ],\n    \"RuleId\": [\n        63\n    ],\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7714cd68-ff07-495e-825f-c647baa0b7d7\"\n    }\n}",
+        "title": "批量修改本地镜像敏感文件白名单"
+      }
+    ],
+    "BatchModifyLocalImageTimedScanTaskConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyLocalImageTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Enable\": true,\n    \"Id\": [\n        992161\n    ],\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"ScanType\": [\n        \"VIRUS\"\n    ],\n    \"Schedule\": {\n        \"CycleDays\": [\n            6\n        ],\n        \"CycleType\": \"MONTHLY\",\n        \"StartTime\": \"14:20\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Timeout\": 7200\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"4a7c9d26-cd59-44cc-855e-bfa39862abef\"\n    }\n}",
+        "title": "批量修改本地镜像定时扫描任务配置"
+      }
+    ],
+    "BatchModifyLocalImageVirusWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyLocalImageVirusWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        54\n    ],\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bf497665-8962-4fc7-af55-894756d9b3a3\"\n    }\n}",
+        "title": "批量修改本地镜像木马白名单"
+      }
+    ],
+    "BatchModifyLocalImageVulWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: BatchModifyLocalImageVulWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        364\n    ],\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"bb931d19-9bfd-423a-a004-6d0303fb244a\"\n    }\n}",
+        "title": "批量修改本地镜像漏洞白名单"
       }
     ],
     "CancelEdrAlertIgnore": [
@@ -672,6 +728,38 @@
         "title": "创建镜像关联主机资产列表导出任务"
       }
     ],
+    "CreateImageAssociatedSuperNodeListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageAssociatedSuperNodeListExportJob\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 1,\n    \"Save\": 1,\n    \"ExportName\": \"super_node_export_save\"\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"7fdde599-5823-4d73-9b90-54c70a21f912\",\n        \"RequestId\": \"d3172e7a-64a9-46f8-b6b7-095abc944589\"\n    }\n}",
+        "title": "创建镜像关联超级节点导出任务"
+      }
+    ],
+    "CreateImageBuildRiskListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageBuildRiskListExportJob\n<公共请求参数>\n\n{\n    \"Save\": 1,\n    \"ExportName\": \"build_risk_export\"\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"2750d046-22a0-427b-968f-4acd6c4cf5a4\",\n        \"RequestId\": \"d6ffa645-19f9-4611-ab7e-7e439120e0b1\"\n    }\n}",
+        "title": "创建镜像构建指令风险列表导出任务"
+      }
+    ],
+    "CreateImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"BuildRuleIds\": [\n        1\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"928fc81c-de63-43c0-a635-e813f6e54392\"\n    }\n}",
+        "title": "创建容器镜像构建指令风险白名单"
+      }
+    ],
+    "CreateImageCICDAccessToken": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageCICDAccessToken\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Name\": \"v*******-test*****\",\n    \"Period\": 30\n}",
+        "output": "{\n    \"Response\": {\n        \"Token\": \"f871c274-15c0-4b16-b9bc-7dfbd3297ac2\",\n        \"RequestId\": \"6a81b5d8-8d82-417b-a25f-194af0f27f31\"\n    }\n}",
+        "title": "创建镜像扫描CICD访问Token"
+      }
+    ],
     "CreateImageComponentListExportJob": [
       {
         "document": "",
@@ -718,6 +806,22 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageRegistryTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Name\": \"手动定时任务1\",\n    \"Enable\": false,\n    \"ScanType\": [\n        \"0\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            3\n        ],\n        \"StartTime\": \"16:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Target\": {\n        \"Mode\": \"AUTO_MATCH\",\n        \"ExcludeImages\": [\n            \"1\"\n        ],\n        \"Images\": [\n            \"2\"\n        ],\n        \"AutoMatch\": {\n            \"Modes\": [\n                \"BY_CLUSTER\"\n            ],\n            \"Clusters\": [\n                \"cls-ed8yg8pq\"\n            ]\n        }\n    },\n    \"Timeout\": 600\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"7c5c2594-1c4e-4717-93cf-8571534dfc59\"\n    }\n}",
         "title": "创建镜像仓库镜像扫描任务配置"
+      }
+    ],
+    "CreateImageSensitiveFileListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageSensitiveFileListExportJob\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Save\": 1,\n    \"ExportName\": \"sensitive*****_export\"\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"ed7fb30f-f4a3-4924-ad67-5c2eaaea0a57\",\n        \"RequestId\": \"29c692e7-0bee-4b7a-831d-95f191ba9fea\"\n    }\n}",
+        "title": "创建镜像敏感文件列表导出任务"
+      }
+    ],
+    "CreateImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"SecretFileAggIds\": [\n        \"b353bf6150c9f1298e1722c9df3001c3\"\n    ],\n    \"Scope\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"062555a3-21e8-44cf-a1c7-8b05510b0f49\"\n    }\n}",
+        "title": "创建容器镜像敏感文件白名单"
       }
     ],
     "CreateImageSensitiveInfoListExportJob": [
@@ -774,6 +878,166 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateImageVulWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"PocId\": [\n        \"tvd736\"\n    ],\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 1,\n    \"Status\": 1,\n    \"Remark\": \"tvd白名单\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"21b05fc7-5807-4786-89c4-8b292e1c5d81\"\n    }\n}",
         "title": "创建容器镜像漏洞白名单"
+      }
+    ],
+    "CreateLocalImageAssetComponentListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssetComponentListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Name\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"postgresql-15\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"f8ecfebd-5b01-431d-afcb-3f6489a8399c\",\n        \"RequestId\": \"95750fd5-db56-45f4-b0fe-00790a6ca9e2\"\n    }\n}",
+        "title": "创建本地镜像资产中组件列表导出任务"
+      }
+    ],
+    "CreateLocalImageAssetComponentRelatedImageListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssetComponentRelatedImageListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ImageName\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"ccr.ccs.tencentyun.com/csip/openclaw:latest\"\n                ]\n            }\n        ],\n        \"Offset\": 0\n    },\n    \"Id\": \"15448402\",\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"deac548b-3816-46ca-bb00-5012403acab2\",\n        \"RequestId\": \"93eeaf8c-1100-4fdb-b8d7-3add23a39b16\"\n    }\n}",
+        "title": "创建本地镜像组件关联镜像列表导出任务"
+      }
+    ],
+    "CreateLocalImageAssetListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssetListExportJob\n<公共请求参数>\n\n{\n    \"ExportName\": \"zz_bug167037646_pos\",\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Id\",\n                \"Values\": [\n                    \"2735\"\n                ],\n                \"OperatorType\": 7\n            }\n        ],\n        \"Limit\": 5,\n        \"Offset\": 0\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"49b9697c-7898-4b27-9193-ca5edf870f0c\",\n        \"RequestId\": \"12333306-22d8-46f9-8041-62c2bda6ff7b\"\n    }\n}",
+        "title": "创建本地镜像资产列表导出任务"
+      }
+    ],
+    "CreateLocalImageAssociatedClusterListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssociatedClusterListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"Id\": 2578,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"cfaf84f2-d1f0-407a-b735-810510f97c8b\",\n        \"RequestId\": \"2bfed316-0de9-4e33-85c7-686e5b6d5da5\"\n    }\n}",
+        "title": "创建本地镜像关联集群信息导出任务"
+      }
+    ],
+    "CreateLocalImageAssociatedContainerListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssociatedContainerListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ContainerId\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"c34fafb222f94ba2ce881e6e24dca9128b8bb12638f34818122242449dffe007\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"Id\": 1091085,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"800b5c45-9227-42b0-b319-e48756187bb3\",\n        \"RequestId\": \"edcd54fb-66e9-40df-b503-20c34bae44f0\"\n    }\n}",
+        "title": "创建本地镜像关联容器资产导出任务"
+      }
+    ],
+    "CreateLocalImageAssociatedHostListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssociatedHostListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"Id\": 6844,\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"4416753a-1a8d-47f8-a909-a98c0875edbb\",\n        \"RequestId\": \"277af2f6-e023-4dc6-af16-1d8cd73ef4e1\"\n    }\n}",
+        "title": "创建本地镜像关联主机资产列表导出任务"
+      }
+    ],
+    "CreateLocalImageAssociatedSuperNodeListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageAssociatedSuperNodeListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"NodeId\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"eklet-subnet-8jlooniu-63kpht5v\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"Id\": 2561,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"01a77f7d-d17a-42b0-a06f-d9cb4493a5f2\",\n        \"RequestId\": \"1868ecaa-af67-453e-ab7d-d98786930231\"\n    }\n}",
+        "title": "创建本地镜像关联超级节点导出任务"
+      }
+    ],
+    "CreateLocalImageBuildRiskListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageBuildRiskListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"RuleName\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"代码应避免硬编码密码和密钥\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ],\n    \"Save\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"f025e6a1-f36d-48f3-afbf-41f2af4e8523\",\n        \"RequestId\": \"ed459cab-4db6-4ad7-8a50-14371a92d737\"\n    }\n}",
+        "title": "创建本地镜像构建指令风险列表导出任务"
+      }
+    ],
+    "CreateLocalImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"BuildRuleIds\": [\n        26\n    ],\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"Remark\": \"\",\n    \"Scope\": 1,\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"9480f5df-4b79-43a0-9229-fd245bc7597c\"\n    }\n}",
+        "title": "创建本地镜像构建指令风险白名单"
+      }
+    ],
+    "CreateLocalImageComponentListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageComponentListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Type\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"APP_COMPONENT\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"Id\": \"2560\",\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"b1d8371b-8c82-49e4-bf13-ebb493aec266\",\n        \"RequestId\": \"b76be56b-90ee-47b3-97f4-c43916232785\"\n    }\n}",
+        "title": "创建本地镜像组件列表导出任务"
+      }
+    ],
+    "CreateLocalImageScanTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageScanTask\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ],\n    \"Name\": \"20261201_151237\",\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Target\": {\n        \"ExcludeImages\": [\n            \"1089470\"\n        ],\n        \"Mode\": \"ALL\"\n    },\n    \"Timeout\": 18000\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"72509666-bb55-43e8-8649-3e93dac60ea1\"\n    }\n}",
+        "title": "创建本地镜像扫描任务"
+      }
+    ],
+    "CreateLocalImageSensitiveFileListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageSensitiveFileListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"FileName\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"credentials\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ],\n    \"Save\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"840d2d9c-1b4d-4299-a112-5b8a635d5d9c\",\n        \"RequestId\": \"08b0a828-1662-4f17-b974-177b4db83410\"\n    }\n}",
+        "title": "创建本地镜像敏感文件列表导出任务"
+      }
+    ],
+    "CreateLocalImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"Remark\": \"镜像详情-敏感文件-批量加白\",\n    \"Scope\": 1,\n    \"SecretFileAggIds\": [\n        \"b767554048017345e032aa0d94f93dc3\"\n    ],\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d92bc0aa-23eb-4de4-856f-31afc820a1b3\"\n    }\n}",
+        "title": "创建本地镜像敏感文件白名单"
+      }
+    ],
+    "CreateLocalImageSyncTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageSyncTask\n<公共请求参数>\n\n{\n    \"ClusterCaMd5\": [\n        \"6c3967fcdabc3697ca38dec1c24bfc07\"\n    ],\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"SyncMode\": \"CLUSTER\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ff761a10-98e7-4c41-a6df-74acb6e5ecf4\"\n    }\n}",
+        "title": "创建本地镜像同步任务"
+      }
+    ],
+    "CreateLocalImageTimedScanTaskConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Enable\": true,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"Name\": \"管****************t_20261203_205720\",\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"StartTime\": \"20:57\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Target\": {\n        \"Mode\": \"ALL\"\n    },\n    \"Timeout\": 18000\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"34197950-d9b6-48b7-a283-e75f63a6b889\"\n    }\n}",
+        "title": "创建本地镜像扫描任务配置"
+      }
+    ],
+    "CreateLocalImageVirusListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageVirusListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"FileName\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"specimen_5e603a1984f404d3cf9b95031ee670c1\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ],\n    \"Save\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"553c8a4a-243b-4b78-aee9-3964021ae9ec\",\n        \"RequestId\": \"8f366461-dcb4-44b3-8f25-3a31e8a6b904\"\n    }\n}",
+        "title": "创建本地镜像木马病毒列表导出任务"
+      }
+    ],
+    "CreateLocalImageVirusWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageVirusWhitelist\n<公共请求参数>\n\n{\n    \"Name\": \"specimen_d6465b338d68af74d759dff13ef0d671\",\n    \"Remark\": \"全部镜像新增镜像\",\n    \"Scope\": 1,\n    \"Status\": 1,\n    \"VirusId\": [\n        990233\n    ],\n    \"Md5List\": [\n        \"d*********00b204e9800********272\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c917d32c-19f1-4e79-9b00-3230e0024756\"\n    }\n}",
+        "title": "创建本地镜像木马白名单"
+      }
+    ],
+    "CreateLocalImageVulListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageVulListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Id\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"2527\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"b1341755-1504-4da0-9f2f-8163d84e725b\",\n        \"RequestId\": \"d214b365-f6ec-46b1-a8b8-de85f86aaae9\"\n    }\n}",
+        "title": "创建本地镜像漏洞列表导出任务"
+      }
+    ],
+    "CreateLocalImageVulSummaryListExportJob": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageVulSummaryListExportJob\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"VulName\",\n                \"OperatorType\": 9,\n                \"Values\": [\n                    \"zlib 安全漏洞 (CVE-2022-37434)\"\n                ]\n            }\n        ],\n        \"Limit\": 5000000,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"JobID\": \"f30da5b0-6f4f-4789-803f-ccc250d3cdbe\",\n        \"RequestId\": \"aad47e32-b162-4590-a9ed-7dcc98a99eea\"\n    }\n}",
+        "title": "创建本地镜像漏洞概览列表导出任务"
+      }
+    ],
+    "CreateLocalImageVulWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateLocalImageVulWhitelist\n<公共请求参数>\n\n{\n    \"PocId\": [\n        \"TVD-2022-5035\"\n    ],\n    \"Remark\": \"全部镜像-新增验证\",\n    \"Scope\": 1,\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"15b0cc29-9573-4726-b210-bb28c03f47ae\"\n    }\n}",
+        "title": "创建本地镜像漏洞白名单"
       }
     ],
     "CreatePodContainerListExportJob": [
@@ -1192,6 +1456,22 @@
         "title": "示例1"
       }
     ],
+    "DeleteImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RuleId\": [\n        1\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"93a43910-b60d-4f9a-9ae5-6ee267dbe0d9\"\n    }\n}",
+        "title": "删除容器镜像构建指令风险白名单"
+      }
+    ],
+    "DeleteImageCICDAccessToken": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageCICDAccessToken\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": [\n        10238\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"aa57ce2d-17af-46e3-82ea-c439d91a6e7f\"\n    }\n}",
+        "title": "删除镜像扫描CICD访问token"
+      }
+    ],
     "DeleteImageRegistry": [
       {
         "document": "",
@@ -1216,6 +1496,14 @@
         "title": "删除镜像仓库定时扫描任务配置"
       }
     ],
+    "DeleteImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RuleId\": [\n        1\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"099ae214-bcfe-4ccf-8f45-a1cffc90d0c0\"\n    }\n}",
+        "title": "删除容器镜像敏感文件白名单"
+      }
+    ],
     "DeleteImageSensitiveWhitelist": [
       {
         "document": "",
@@ -1238,6 +1526,54 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteImageVulWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"RuleId\": [\n        2\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"09d549a9-7e54-4141-bb80-8ce9e5ec13ef\"\n    }\n}",
         "title": "删除容器镜像漏洞白名单"
+      }
+    ],
+    "DeleteLocalImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-0e09e9a8aa88b35a\"\n    ],\n    \"RuleId\": [\n        52\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"6ff1235d-a568-404f-a792-85ed9b319f8d\"\n    }\n}",
+        "title": "删除本地镜像构建指令风险白名单"
+      }
+    ],
+    "DeleteLocalImageScanTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageScanTask\n<公共请求参数>\n\n{\n    \"TaskId\": [\n        1100849\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"37313fe5-20b9-4704-8c10-7bcc9a71b12a\"\n    }\n}",
+        "title": "删除本地镜像扫描任务"
+      }
+    ],
+    "DeleteLocalImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"RuleId\": [\n        60\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"509e9b22-a680-4de1-8f22-a666b0cb0d86\"\n    }\n}",
+        "title": "删除本地镜像敏感文件白名单"
+      }
+    ],
+    "DeleteLocalImageTimedScanTaskConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Ids\": [\n        992247\n    ],\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"edc4a072-a3ad-4dec-91dd-456510c89115\"\n    }\n}",
+        "title": "删除本地镜像定时扫描任务配置"
+      }
+    ],
+    "DeleteLocalImageVirusWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageVirusWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": [\n        54\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"b641f1cc-bdc1-47f4-83da-3229a2d6fbbd\"\n    }\n}",
+        "title": "删除本地镜像木马白名单"
+      }
+    ],
+    "DeleteLocalImageVulWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteLocalImageVulWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-27051d6e361ec69a\"\n    ],\n    \"RuleId\": [\n        340\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"653ef647-6aed-436d-a0c4-d68c050e0088\"\n    }\n}",
+        "title": "删除本地镜像漏洞白名单"
       }
     ],
     "DeleteLoginWhiteCustomEDR": [
@@ -2476,6 +2812,14 @@
         "title": "查询容器关联Web服务列表示例"
       }
     ],
+    "DescribeClusterDefendQuotaInfo": [
+      {
+        "document": "两个账号共用订单账号的额度，另一个账号仅自购主机旗舰版授权",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeClusterDefendQuotaInfo\n<公共请求参数>\n\n{\n    \"AppIDList\": [\n        1302114600,\n        1302114615,\n        1302114620\n    ],\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\",\n        \"mem-85fo0fzks4\",\n        \"mem-95fo0fzks5\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"GroupList\": [\n            {\n                \"AppIDList\": [\n                    1302114600,\n                    1302114615\n                ],\n                \"HostLicense\": {\n                    \"HasOrder\": true,\n                    \"IsTrial\": false,\n                    \"ElasticEnabled\": true,\n                    \"OwnerAppID\": 1302114600,\n                    \"OwnerUin\": \"100011132100\",\n                    \"OwnerNickName\": \"飞快的云镜\",\n                    \"CanExpand\": true,\n                    \"Total\": 20,\n                    \"Used\": 13,\n                    \"Remain\": 7,\n                    \"SharedAppList\": [\n                        {\n                            \"AppID\": 1302114615,\n                            \"Uin\": \"100011132179\",\n                            \"NickName\": \"青提乌龙\"\n                        }\n                    ]\n                },\n                \"ContainerCore\": {\n                    \"HasOrder\": true,\n                    \"IsTrial\": false,\n                    \"ElasticEnabled\": true,\n                    \"OwnerAppID\": 1302114600,\n                    \"OwnerUin\": \"100011132100\",\n                    \"OwnerNickName\": \"飞快的云镜\",\n                    \"CanExpand\": true,\n                    \"Total\": 500,\n                    \"Used\": 400,\n                    \"Remain\": 100,\n                    \"SharedAppList\": [\n                        {\n                            \"AppID\": 1302114615,\n                            \"Uin\": \"100011132179\",\n                            \"NickName\": \"青提乌龙\"\n                        }\n                    ]\n                }\n            },\n            {\n                \"AppIDList\": [\n                    1302114620\n                ],\n                \"HostLicense\": {\n                    \"HasOrder\": true,\n                    \"IsTrial\": false,\n                    \"ElasticEnabled\": true,\n                    \"OwnerAppID\": 1302114620,\n                    \"OwnerUin\": \"100011132180\",\n                    \"OwnerNickName\": \"声声乌龙\",\n                    \"CanExpand\": false,\n                    \"Total\": 10,\n                    \"Used\": 3,\n                    \"Remain\": 7,\n                    \"SharedAppList\": []\n                },\n                \"ContainerCore\": {\n                    \"HasOrder\": false,\n                    \"IsTrial\": false,\n                    \"ElasticEnabled\": false,\n                    \"OwnerAppID\": 0,\n                    \"OwnerUin\": \"\",\n                    \"OwnerNickName\": \"\",\n                    \"CanExpand\": false,\n                    \"Total\": 0,\n                    \"Used\": 0,\n                    \"Remain\": 0,\n                    \"SharedAppList\": []\n                }\n            }\n        ],\n        \"RequestId\": \"6f2b9e1a-3c4d-4e5f-8a7b-1c2d3e4f5a6b\"\n    }\n}",
+        "title": "查询共享账号与自购账号的防护额度"
+      }
+    ],
     "DescribeClusterDetail": [
       {
         "document": "",
@@ -3656,6 +4000,14 @@
         "title": "查询云边界分析-暴露路径下主机节点的高危基线风险列表"
       }
     ],
+    "DescribeHostImageList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeHostImageList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-*********f66e429\"\n    ],\n    \"ClusterCaMD5\": \"5f6523d********************63e8a\"\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"AppID\": 260083796,\n                \"ContainerCount\": 1,\n                \"HostCount\": 3,\n                \"ImageId\": \"sha256:da51256fd3e194ef4debeec281cf2a27dc66181e0195b9b0521d25569659565e\",\n                \"ImageName\": \"ccr.ccs.tencentyun.com/yunjing_agent/agent:dev-latest\",\n                \"ImageSize\": 96151768,\n                \"ImageVersion\": \"dev-latest\",\n                \"NickName\": \"多账号-管理员\",\n                \"UpdateTime\": \"2026-08-10T08:28:56Z\"\n            }\n        ],\n        \"TotalCount\": 9,\n        \"RequestId\": \"e46d8dcc-2c4d-4f0c-bbb7-da4077a86124\"\n    }\n}",
+        "title": "1"
+      }
+    ],
     "DescribeHostKBRiskList": [
       {
         "document": "获取kb风险概览",
@@ -3776,6 +4128,46 @@
         "title": "查询镜像关联主机资产"
       }
     ],
+    "DescribeImageAssociatedSuperNodeList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageAssociatedSuperNodeList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 180\n}",
+        "output": "{\n    \"Response\": {\n        \"NodeList\": [\n            {\n                \"ClientStatus\": \"ONLINE\",\n                \"ClusterCaMd5\": \"814f********************471e26ae\",\n                \"ClusterId\": \"cls-********\",\n                \"NodeId\": \"eklet-subnet-********-orebkbhj\",\n                \"NodeName\": \"eklet-subnet-9*******-orebkbhj\",\n                \"OwnerAccountName\": \"****管理员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RunStatus\": \"Running\",\n                \"UniqueID\": \"024b377d****************a85820f8\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"8d07928e-7536-4597-bc03-c8c041cbbe3f\"\n    }\n}",
+        "title": "查询镜像关联超级节点"
+      }
+    ],
+    "DescribeImageBuildRiskDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageBuildRiskDetail\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": \"1055\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"AffectedCICDImageCount\": 0,\n            \"AffectedRegistryImageCount\": 1,\n            \"Description\": \"应用程序代码中不应硬编码密码或密钥。将密码、API 密钥或其他敏感凭证直接写入代码会带来严重安全风险：代码上传到版本控制系统后，攻击者可获取敏感信息访问数据库或第三方服务。硬编码的凭证难以轮换，也增加运维复杂度。正确做法是使用密钥管理服务存储敏感信息，通过文件挂载或运行时注入提供给应用程序。\",\n            \"FirstFoundTime\": \"2026-10-17T03:38:04+08:00\",\n            \"FixSuggestion\": \"将密码和密钥移至密钥管理服务（如 Vault、云 KMS）或通过 Kubernetes Secrets 以文件方式挂载，避免硬编码在代码或环境变量中。\",\n            \"Id\": 1055,\n            \"ImageId\": 1512,\n            \"ImageName\": \"43.***.**.***/******/***-test-***:***\",\n            \"ImageTag\": \"v07\",\n            \"Instruction\": \"RUN /bin/sh -c echo \\\"$AK\\\"=************************************ * ********\",\n            \"LatestFoundTime\": \"2026-10-19T03:44:03+08:00\",\n            \"LayerId\": \"sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1\",\n            \"LayerIndex\": 4,\n            \"Level\": \"HIGH\",\n            \"RuleId\": 1,\n            \"RuleName\": \"代码应避免硬编码密码和密钥\"\n        },\n        \"RequestId\": \"a7a9b8c2-ba5b-4233-80c7-e9c00665b80a\"\n    }\n}",
+        "title": "DescribeImageBuildRiskDetail"
+      }
+    ],
+    "DescribeImageBuildRiskList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageBuildRiskList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"BuildRiskList\": [\n            {\n                \"AffectedCICDImageCount\": 0,\n                \"AffectedRegistryImageCount\": 1,\n                \"Description\": \"应用程序代码中不应硬编码密码或密钥。将密码、API 密钥或其他敏感凭证直接写入代码会带来严重安全风险：代码上传到版本控制系统后，攻击者可获取敏感信息访问数据库或第三方服务。硬编码的凭证难以轮换，也增加运维复杂度。正确做法是使用密钥管理服务存储敏感信息，通过文件挂载或运行时注入提供给应用程序。\",\n                \"FirstFoundTime\": \"2026-10-17T03:40:04+08:00\",\n                \"Id\": 1078,\n                \"ImageId\": 1515,\n                \"Instruction\": \"ENV RSYNC_PASSWORD=***********\",\n                \"LatestFoundTime\": \"2026-10-19T03:44:04+08:00\",\n                \"LayerId\": \"\",\n                \"LayerIndex\": 7,\n                \"Level\": \"HIGH\",\n                \"RuleId\": 1,\n                \"RuleName\": \"代码应避免硬编码密码和密钥\"\n            }\n        ],\n        \"TotalCount\": 1349,\n        \"RequestId\": \"3a014576-1980-40ca-b533-b61c246546a0\"\n    }\n}",
+        "title": "查询镜像构建指令风险列表"
+      }
+    ],
+    "DescribeImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"BuildRuleId\": 1,\n                \"Name\": \"测试白名单\",\n                \"OwnerAccountName\": \"多账号-管理员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"测试白名单\",\n                \"RuleId\": 1,\n                \"RuleName\": \"代码应避免硬编码密码和密钥\",\n                \"Scope\": 1,\n                \"Status\": 1,\n                \"UpdateTime\": \"2026-10-20T16:47:00+08:00\"\n            }\n        ],\n        \"RequestId\": \"cd81f664-aded-4705-aa8b-d298779949e0\"\n    }\n}",
+        "title": "查询容器镜像构建指令风险白名单"
+      }
+    ],
+    "DescribeImageCICDAccessTokenList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageCICDAccessTokenList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Name\",\n                \"Values\": [\n                    \"vincen\"\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TokenList\": [\n            {\n                \"CICDScanFailReason\": \"请求仓库信息或下载镜像失败，网络连接失败或镜像不存在\",\n                \"CICDScanSolution\": \"检查仓库安全组配置或重新同步镜像信息后重试\",\n                \"IaCFileCnt\": 0,\n                \"Id\": 10241,\n                \"ImageCnt\": 2,\n                \"LastCICDScanStatus\": \"FINISHED\",\n                \"LastCICDScanTime\": \"2026-09-15T17:57:12+08:00\",\n                \"LastIaCScanStatus\": \"NOT_SCANNED\",\n                \"LastScanStatus\": \"SCANNED\",\n                \"Name\": \"v*************1\",\n                \"OwnerAccountName\": \"多账号-管理员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Period\": 90,\n                \"Token\": \"15a440b8-****-****-****-****0eb1\"\n            }\n        ],\n        \"TotalCount\": 4,\n        \"RequestId\": \"62fb58d0-ce53-425a-b224-3032f460740f\"\n    }\n}",
+        "title": "查询镜像扫描CICD访问token列表"
+      }
+    ],
     "DescribeImageComponentList": [
       {
         "document": "",
@@ -3870,6 +4262,38 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageRegistryTimedScanTaskPreview\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"TaskId\": 1123,\n    \"TargetType\": \"MANUAL_CONFIG\"\n}",
         "output": "{\n    \"Response\": {\n        \"Images\": [\n            {\n                \"Id\": 43428,\n                \"ImageId\": \"sha256*************0433f2e69028fdbdaae4bf922ead8af36db5d60fa1523b49f6cc\",\n                \"ImageName\": \"myimages-v05\",\n                \"ImageRepoAddress\": \"43.***.**.***:****/****-test/myimages-v05\",\n                \"ImageTag\": \"v05\",\n                \"IsLatestImage\": true,\n                \"OwnerAccountName\": \"多**-管理*\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RegistryType\": \"harbor\"\n            }\n        ],\n        \"PreviewUpdatedAt\": \"2026-08-12T20:43:06+08:00\",\n        \"TotalCount\": 9,\n        \"RequestId\": \"aa0dade0-d8e0-4488-8a3e-ac00ee4e817d\"\n    }\n}",
         "title": "查询镜像仓库定时扫描任务预览"
+      }
+    ],
+    "DescribeImageSensitiveFileCategoryList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveFileCategoryList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"Category\": \"凭据\",\n                \"CategoryEn\": \"Credential\"\n            }\n        ],\n        \"RequestId\": \"f2e36e6f-7e04-4aea-8e13-e254f049357e\"\n    }\n}",
+        "title": "查询镜像敏感文件分类列表"
+      }
+    ],
+    "DescribeImageSensitiveFileDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveFileDetail\n<公共请求参数>\n\n{\n    \"SecretFileAggId\": \"00261f80ca4558bc143c68c52fae7950\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"Category\": [\n                \"令牌\"\n            ],\n            \"FileMd5\": \"1130ea1f84ef364c038f1de885655fd3\",\n            \"FileName\": \"secret.cfg\",\n            \"FilePath\": \"/secret_test/secret.cfg\",\n            \"FirstFoundTime\": \"2026-10-12T10:58:15+08:00\",\n            \"Id\": 6,\n            \"LatestFoundTime\": \"2026-10-12T13:47:06+08:00\",\n            \"LayerId\": \"sha256:22c*****************edfe78ff4ac0a24ec691bd0d20905458bc1ec059e9cb\",\n            \"Level\": \"CRITICAL\",\n            \"MatchDetails\": [\n                {\n                    \"Category\": \"密钥\",\n                    \"Description\": \"源分类: AWS ******************\",\n                    \"EndLine\": 4,\n                    \"FixSuggestion\": \"移除硬编码密钥，改用环境变量或密钥管理服务注入，并立即吊销轮换该密钥\",\n                    \"Level\": \"LOW\",\n                    \"MatchData\": \"AWS_ACCESS_KEY_ID=******************** \",\n                    \"RuleId\": \"aws-access-key-id\",\n                    \"RuleName\": \"AWS 访问密钥 ID\",\n                    \"StartLine\": 4\n                }\n            ],\n            \"SecretFileAggId\": \"00261f80ca4558bc143c68c52fae7950\"\n        },\n        \"RequestId\": \"1e20ce3d-b9cd-4d17-838d-2a75b82f88e2\"\n    }\n}",
+        "title": "查询镜像敏感文件详情"
+      }
+    ],
+    "DescribeImageSensitiveFileList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveFileList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"LayerId\",\n                \"Values\": [\n                    \"sha256:86244a7a02573d8287b99ea532c533441a86d3f5454199850ceee4fbf62a8bb1\"\n                ]\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SensitiveFileList\": [],\n        \"TotalCount\": 0,\n        \"RequestId\": \"15d68c3a-f5f4-40d7-8adf-416268ca1fbe\"\n    }\n}",
+        "title": "查询镜像敏感文件列表"
+      }
+    ],
+    "DescribeImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"Md5\": \"615fbab***************3253ebba3c\",\n                \"Name\": \"测试规则\",\n                \"OwnerAccountName\": \"****管理员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"测试规则\",\n                \"RuleId\": 1,\n                \"Scope\": 1,\n                \"Status\": 1,\n                \"UpdateTime\": \"2026-10-08T16:27:41+08:00\"\n            }\n        ],\n        \"RequestId\": \"e7a91add-d1ac-4ef3-b34b-dae8288bd1d9\"\n    }\n}",
+        "title": "查询容器镜像敏感文件白名单"
       }
     ],
     "DescribeImageSensitiveInfoList": [
@@ -4022,6 +4446,222 @@
         "title": "示例1"
       }
     ],
+    "DescribeLocalImageAssetComponentList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssetComponentList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ComponentList\": [\n            {\n                \"AffectedLocalImageCount\": 1,\n                \"FirstFoundTime\": \"2026-12-01T05:30:01+08:00\",\n                \"Id\": \"181\",\n                \"LatestFoundTime\": \"2026-12-01T11:41:33+08:00\",\n                \"Name\": \"setuptools\",\n                \"OwnerAccountName\": \"成*******1\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Type\": \"APP_COMPONENT\",\n                \"Version\": \"39.2.0\"\n            }\n        ],\n        \"TotalCount\": 329,\n        \"RequestId\": \"45cdad16-81a4-4f5e-b23b-880e2f23914d\"\n    }\n}",
+        "title": "查询本地镜像资产中组件列表"
+      }
+    ],
+    "DescribeLocalImageAssetComponentRelatedImageList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssetComponentRelatedImageList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": \"14829942\",\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ImageList\": [\n            {\n                \"BuildRiskCnt\": 8,\n                \"CriticalLevelBuildRiskCnt\": 0,\n                \"CriticalLevelSecretFileCnt\": 0,\n                \"CriticalLevelVirusCnt\": 0,\n                \"CriticalLevelVulCnt\": 0,\n                \"EmergencyVulCnt\": 0,\n                \"HighLevelBuildRiskCnt\": 1,\n                \"HighLevelSecretFileCnt\": 0,\n                \"HighLevelVirusCnt\": 0,\n                \"HighLevelVulCnt\": 0,\n                \"Id\": \"3316\",\n                \"ImageCreateTime\": \"2025-03-24T15:47:39+08:00\",\n                \"ImageDigest\": \"sha256:0c938b7a0cad0ac423da577e35959afba789fc64350aae4cb415b200cf1fe479\",\n                \"ImageId\": \"sha256:99ad318377a9d7c09ea90f5764d9de4dc52c372547efc51884f6bd7fe3dee666\",\n                \"ImageName\": \"ccr.ccs.tencentyun.com/tkeimages/hyperkube:v1.30.0-tke.8\",\n                \"ImageRepoAddress\": \"ccr.ccs.tencentyun.com/tkeimages/hyperkube\",\n                \"ImageSize\": 197056128,\n                \"ImageTag\": \"v1.30.0-tke.8\",\n                \"IsLatestImage\": false,\n                \"LatestScanTime\": \"2026-11-30T10:09:39+08:00\",\n                \"LowLevelVirusCnt\": 0,\n                \"LowLevelVulCnt\": 0,\n                \"MediumLevelVirusCnt\": 0,\n                \"MediumLevelVulCnt\": 0,\n                \"OwnerAccountName\": \"多*****员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RiskCnt\": 8,\n                \"ScanStatus\": \"FINISHED\",\n                \"SecretFileCnt\": 0,\n                \"VirusCnt\": 0,\n                \"VulCnt\": 0\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"fe23a443-1dd3-4a2c-a8e5-3696570ab2bc\"\n    }\n}",
+        "title": "查询本地镜像组件关联镜像列表"
+      }
+    ],
+    "DescribeLocalImageAssetDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssetDetail\n<公共请求参数>\n\n{\n    \"Id\": \"2735\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"BuildRiskCnt\": 0,\n            \"CriticalLevelVirusCnt\": 0,\n            \"CriticalLevelVulCnt\": 0,\n            \"EmergencyVulCnt\": 0,\n            \"HighLevelVirusCnt\": 0,\n            \"HighLevelVulCnt\": 0,\n            \"Id\": \"2735\",\n            \"ImageCreateTime\": \"2026-08-24T15:11:05+08:00\",\n            \"ImageDigest\": \"sha256:0a22eb8f3c19cae88adf7f5ff7349b8d81745ef881f6e147c8a6ce48ba25beac\",\n            \"ImageId\": \"sha256:5bc70a9bd7d7d849d7eb429cb5de648af079870e892be779642d6bb63464946a\",\n            \"ImageName\": \"ccr.ccs.tencentyun.com/tkeimages/csi-tencentcloud-cbs:v2.3.20\",\n            \"ImageRepoAddress\": \"ccr.ccs.tencentyun.com/tkeimages/csi-tencentcloud-cbs\",\n            \"ImageSize\": 84203378,\n            \"ImageTag\": \"v2.3.20\",\n            \"LowLevelVirusCnt\": 0,\n            \"LowLevelVulCnt\": 0,\n            \"MediumLevelVirusCnt\": 0,\n            \"MediumLevelVulCnt\": 0,\n            \"OwnerAccountName\": \"cwptest\",\n            \"OwnerAppId\": 260082268,\n            \"OwnerUin\": \"700002332361\",\n            \"ScanStatus\": 11,\n            \"SecretFileCnt\": 0,\n            \"VirusCnt\": 0,\n            \"VulCnt\": 0\n        },\n        \"RequestId\": \"bce9321a-fc4d-4740-8bc1-655bb05c4faa\"\n    }\n}",
+        "title": "查询本地镜像资产详情"
+      }
+    ],
+    "DescribeLocalImageAssetList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssetList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 50,\n        \"Offset\": 50\n    },\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ImageList\": [\n            {\n                \"BuildRiskCnt\": 0,\n                \"CriticalLevelBuildRiskCnt\": 0,\n                \"CriticalLevelSecretFileCnt\": 0,\n                \"CriticalLevelVirusCnt\": 0,\n                \"CriticalLevelVulCnt\": 0,\n                \"EmergencyVulCnt\": 0,\n                \"HighLevelBuildRiskCnt\": 0,\n                \"HighLevelSecretFileCnt\": 0,\n                \"HighLevelVirusCnt\": 0,\n                \"HighLevelVulCnt\": 0,\n                \"Id\": \"1089101\",\n                \"ImageCreateTime\": \"2021-09-16T02:20:05+08:00\",\n                \"ImageDigest\": \"\",\n                \"ImageId\": \"sha256:5d0da3dc976460b72c77d94c8a1ad043720b0416bfc16c52c45d4847e53fadb6\",\n                \"ImageName\": \"centos:latest\",\n                \"ImageRepoAddress\": \"centos\",\n                \"ImageSize\": 231268856,\n                \"ImageTag\": \"latest\",\n                \"IsLatestImage\": false,\n                \"LatestScanTime\": \"2026-12-07T11:15:00+08:00\",\n                \"LowLevelVirusCnt\": 0,\n                \"LowLevelVulCnt\": 0,\n                \"MediumLevelVirusCnt\": 0,\n                \"MediumLevelVulCnt\": 0,\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RiskCnt\": 0,\n                \"ScanFailReason\": \"扫描额度不足\",\n                \"ScanSolution\": \"请扩容后重试\",\n                \"ScanStatus\": \"SCAN_EXCEPTION\",\n                \"SecretFileCnt\": 0,\n                \"VirusCnt\": 0,\n                \"VulCnt\": 0\n            }\n        ],\n        \"TotalCount\": 103,\n        \"RequestId\": \"44c807bf-8ba8-4ef3-b783-4de407171293\"\n    }\n}",
+        "title": "查询本地镜像资产列表"
+      }
+    ],
+    "DescribeLocalImageAssetOverview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssetOverview\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"BuildRiskCnt\": 0,\n        \"ComponentCnt\": 329,\n        \"ImageCnt\": 34,\n        \"ImageScannedCnt\": 32,\n        \"RemainingQuota\": 9,\n        \"RiskImageCnt\": 2,\n        \"SecretFileCnt\": 6,\n        \"TimedScanTaskConfigCnt\": 7,\n        \"TotalQuota\": 28,\n        \"TrialQuota\": 0,\n        \"UsedQuota\": 19,\n        \"VirusCnt\": 0,\n        \"VulCnt\": 336,\n        \"RequestId\": \"e367e91d-87f3-473b-9634-941d7f1e17ec\"\n    }\n}",
+        "title": "查询本地镜像资产总览"
+      }
+    ],
+    "DescribeLocalImageAssociatedAssetCount": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssociatedAssetCount\n<公共请求参数>\n\n{\n    \"Id\": [\n        1089101\n    ],\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ImageCountList\": [\n            {\n                \"ClusterCount\": 1,\n                \"ContainerCount\": 0,\n                \"HostCount\": 3,\n                \"Id\": 1089101,\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260199972,\n                \"OwnerUin\": \"700002653567\",\n                \"SuperNodeHostCount\": 0\n            }\n        ],\n        \"RequestId\": \"83ed751a-aac3-4170-b3a6-ecaa6350df11\"\n    }\n}",
+        "title": "查询本地镜像关联资产数"
+      }
+    ],
+    "DescribeLocalImageAssociatedClusterList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssociatedClusterList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": 1089008,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ClusterList\": [\n            {\n                \"ClusterCaMd5\": \"6c3967fcdabc3697ca38dec1c24bfc07\",\n                \"ClusterId\": \"cls-p7x5kfz2\",\n                \"ClusterName\": \"t1\",\n                \"ClusterStatus\": \"Running\",\n                \"ClusterType\": \"TKE_MANAGED_CLUSTER\",\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"69076971-2b0b-4b9f-b40d-b5f8eac3944d\"\n    }\n}",
+        "title": "查询本地镜像关联集群信息"
+      }
+    ],
+    "DescribeLocalImageAssociatedContainerList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssociatedContainerList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": 3107\n}",
+        "output": "{\n    \"Response\": {\n        \"ContainerList\": [\n            {\n                \"ClusterCaMd5\": \"2d7d2b78d2b825b3bd1c5f9e66e16b02\",\n                \"ClusterId\": \"cls-8zpdqrfe\",\n                \"ClusterName\": \"11\",\n                \"ClusterStatus\": \"Running\",\n                \"Cmd\": \"\",\n                \"ContainerId\": \"97c3ae3b0de72a1e1661f3f7808f7f86bf0b2118d73cbc65d232ff4fe2ec3b85\",\n                \"ContainerName\": \"csi-attacher\",\n                \"OwnerAccountName\": \"成*******1\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PodId\": \"3c42115b8ab18ed8ad7532586b369d6d\",\n                \"PodIp\": \"172.16.16.64\",\n                \"PodName\": \"csi-cbs-controller-5c765cbb87-8xd22\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"0f57e8d0-5387-4aa7-a82c-6459b29cae07\"\n    }\n}",
+        "title": "查询本地镜像关联容器资产"
+      }
+    ],
+    "DescribeLocalImageAssociatedHostList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssociatedHostList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": 1089089,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"HostList\": [\n            {\n                \"AgentStatus\": \"ONLINE\",\n                \"HostName\": \"k8s-master\",\n                \"InnerIp\": \"172.16.0.3\",\n                \"InstanceID\": \"ins-p3tlsdag\",\n                \"InstanceState\": \"RUNNING\",\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PublicIp\": \"109.244.101.230\",\n                \"QUuid\": \"9688eda8-789a-4e78-9f81-0e59876c157d\",\n                \"Uuid\": \"5a0ea074-c373-4d2e-82db-a8d293b09984\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"ec884cae-ee4e-42f8-a629-b480b2f6fef4\"\n    }\n}",
+        "title": "查询本地镜像关联主机资产列表"
+      }
+    ],
+    "DescribeLocalImageAssociatedSuperNodeList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageAssociatedSuperNodeList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": 3347,\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"NodeList\": [\n            {\n                \"CidrBlock\": \"172.16.0.0/20\",\n                \"ClientStatus\": \"ONLINE\",\n                \"ClusterCaMd5\": \"814fe1612b3df5b197bf9129471e26ae\",\n                \"ClusterId\": \"cls-pde9e0s0\",\n                \"InstanceId\": \"eklet-subnet-9hwe9oeo-orebkbhj\",\n                \"InstanceName\": \"eklet-subnet-9hwe9oeo-orebkbhj\",\n                \"NodeId\": \"eklet-subnet-9hwe9oeo-orebkbhj\",\n                \"NodeName\": \"eklet-subnet-9hwe9oeo-orebkbhj\",\n                \"OwnerAccountName\": \"多*****员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RunStatus\": \"Running\",\n                \"UniqueID\": \"024b377d3781a4265e5089b9a85820f8\"\n            }\n        ],\n        \"TotalCount\": 3,\n        \"RequestId\": \"63e192a3-6085-4bc5-959c-e94deafbec3f\"\n    }\n}",
+        "title": "查询本地镜像关联超级节点"
+      }
+    ],
+    "DescribeLocalImageBuildRiskList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageBuildRiskList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ImageId\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"1089008\"\n                ]\n            }\n        ],\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"BuildRiskList\": [\n            {\n                \"AffectedLocalImageCount\": 1,\n                \"Description\": \"应用程序代码中不应硬编码密码或密钥。覆盖三类：① 明文口令——变量名含 PASSWORD / PASSWD / PWD / PASS / PASSPHRASE；② 云 API 密钥——AWS AKIA、腾讯云 SecretId、阿里云 AccessKeyId、SECRET_KEY 等；③ 含内联凭据的连接串与 PEM 私钥块。变量名是弱特征：PWD 类变量值为连接串时应按内嵌凭据处理。整改：口令与密钥走密钥管理服务或构建期 ARG；连接串迁至配置中心；私钥改为挂载。\",\n                \"FirstFoundTime\": \"2026-11-26T11:45:08+08:00\",\n                \"Id\": 673,\n                \"ImageId\": 1089008,\n                \"Instruction\": \"ENV PWD=postgresql://1.1.1.1:xxx@yyy\",\n                \"LatestFoundTime\": \"2026-11-30T22:05:09+08:00\",\n                \"Level\": \"HIGH\",\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"RuleId\": 1,\n                \"RuleName\": \"代码应避免硬编码密码和密钥\"\n            }\n        ],\n        \"TotalCount\": 3,\n        \"RequestId\": \"d615ce76-57f2-4ad5-ac62-28cac7c14857\"\n    }\n}",
+        "title": "查询本地镜像构建指令风险列表"
+      }
+    ],
+    "DescribeLocalImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 20,\n        \"WhiteList\": [\n            {\n                \"BuildRuleId\": 26,\n                \"Name\": \"最终 USER 应为非 Root 用户\",\n                \"OwnerAccountName\": \"TC_CSIP_*************\",\n                \"OwnerAppId\": 1370000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"\",\n                \"RuleId\": 56,\n                \"Scope\": 1,\n                \"Status\": 0,\n                \"UpdateTime\": \"2026-12-07T21:15:53+08:00\"\n            }\n        ],\n        \"RequestId\": \"bc2bd238-8140-47f6-a0ea-c299af3f3531\"\n    }\n}",
+        "title": "查询本地镜像构建指令风险白名单"
+      }
+    ],
+    "DescribeLocalImageComponentList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageComponentList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"Id\": \"3346\",\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ComponentList\": [\n            {\n                \"ComponentId\": 181,\n                \"Id\": \"5358\",\n                \"ImageID\": \"3346\",\n                \"Name\": \"setuptools\",\n                \"Path\": \"usr/lib/python3.6/site-packages/setuptools-39.2.0.dist-info\",\n                \"Type\": \"APP_COMPONENT\",\n                \"Version\": \"39.2.0\",\n                \"VulCount\": 1\n            }\n        ],\n        \"TotalCount\": 183,\n        \"RequestId\": \"80c209e0-f8b2-4bf8-b64c-b427561cb034\"\n    }\n}",
+        "title": "查询本地镜像组件列表"
+      }
+    ],
+    "DescribeLocalImageLastSyncTime": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageLastSyncTime\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"IsSyncing\": true,\n        \"LastSyncTime\": \"2026-12-07T18:19:35+08:00\",\n        \"RequestId\": \"5fdfbdde-8034-43a2-b18f-1dec47735c5a\"\n    }\n}",
+        "title": "查询本地镜像最后同步时间"
+      }
+    ],
+    "DescribeLocalImageLayerList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageLayerList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 2000,\n        \"Offset\": 0\n    },\n    \"Id\": \"3346\",\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"LayerList\": [\n            {\n                \"LayerCmd\": \"/bin/sh -c #(nop)  CMD [\\\"/bin/bash\\\"]\",\n                \"LayerCreateTime\": \"2021-09-16T02:20:05+08:00\",\n                \"LayerId\": \"\",\n                \"LayerIndex\": 3,\n                \"Size\": 0\n            }\n        ],\n        \"TotalCount\": 3,\n        \"RequestId\": \"088480cb-7f88-4eef-b970-4a6e1f6a12a4\"\n    }\n}",
+        "title": "查询本地镜像层信息列表"
+      }
+    ],
+    "DescribeLocalImageScanSubTaskList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageScanSubTaskList\n<公共请求参数>\n\n{\n    \"TaskId\": 10\n}",
+        "output": "{\n    \"Response\": {\n        \"SubTaskList\": [\n            {\n                \"FailedReason\": \"\",\n                \"ImageId\": \"sha256:0a6fd0c56e0183c9df94162d8dfafecbbacd17b2d6164ee9c3de8e0f327b32ff\",\n                \"ImageName\": \"ccr.ccs.tencentyun.com/tkeimages/monitor-agent@sha256:7917aac8d7e899066a77fcd91894e191183253b18930cec8b1aaece1ee52ea93\",\n                \"OwnerAppId\": 260000000,\n                \"ScanStatus\": \"SUCCESS\",\n                \"Solution\": \"\",\n                \"SubTaskId\": 81\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"a7ba01d7-f263-40a7-848f-193946cee9b5\"\n    }\n}",
+        "title": "查询本地镜像扫描子任务信息"
+      }
+    ],
+    "DescribeLocalImageScanTaskList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageScanTaskList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskList\": [\n            {\n                \"CancelReason\": \"\",\n                \"CancelledImageCount\": 0,\n                \"FailureImageCount\": 0,\n                \"Id\": 1101237,\n                \"IgnoredImageCount\": 0,\n                \"Name\": \"手动扫描_20261204111041\",\n                \"OwnerAccountName\": \"成*******1\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"ScanImageCount\": 1,\n                \"ScanStartTime\": \"2026-12-04T11:10:41+08:00\",\n                \"ScanType\": [\n                    \"SECRET\"\n                ],\n                \"Status\": \"RUNNING\",\n                \"SuccessImageCount\": 0,\n                \"Target\": {\n                    \"Images\": [\n                        \"1091092\"\n                    ],\n                    \"Mode\": \"MANUAL\"\n                },\n                \"TimedScanConfigId\": 0,\n                \"Timeout\": 18000,\n                \"TriggerType\": \"MANUAL\"\n            }\n        ],\n        \"TotalCount\": 54,\n        \"RequestId\": \"740912f8-0e4d-41cd-a250-3d59dafdb092\"\n    }\n}",
+        "title": "查询本地镜像扫描任务列表"
+      }
+    ],
+    "DescribeLocalImageSensitiveFileDetail": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageSensitiveFileDetail\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ],\n    \"SecretFileAggId\": \"21e47d0286542732bef1f41159b61f92\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Detail\": {\n            \"AffectedLocalImageCount\": 2,\n            \"Category\": [\n                \"密钥\"\n            ],\n            \"FileMd5\": \"987973e50178aa79858c0d1bf576814f\",\n            \"FileName\": \"azure-storage-account-key.txt\",\n            \"FilePath\": \"/samples/by-rule/azure-storage-account-key.txt\",\n            \"FirstFoundTime\": \"2026-11-30T17:38:45+08:00\",\n            \"Id\": 70,\n            \"LatestFoundTime\": \"2026-12-01T16:31:19+08:00\",\n            \"Level\": \"CRITICAL\",\n            \"MatchDetails\": [\n                {\n                    \"Category\": \"密钥\",\n                    \"Description\": \"源分类: Azure\",\n                    \"EndLine\": 1,\n                    \"FixSuggestion\": \"移除硬编码密钥，改用环境变量或密钥管理服务注入，并立即吊销轮换该密钥\",\n                    \"Level\": \"CRITICAL\",\n                    \"MatchData\": \"ntName=demostorage;AccountKey=****************************************************************************************;EndpointSuffix=core\",\n                    \"RuleId\": \"azure-storage-account-key\",\n                    \"RuleName\": \"Azure Storage Account 密钥\",\n                    \"StartLine\": 1\n                }\n            ],\n            \"SecretFileAggId\": \"21e47d0286542732bef1f41159b61f92\"\n        },\n        \"RequestId\": \"07dc2aa1-9744-4a86-b560-778962ba69fc\"\n    }\n}",
+        "title": "查询本地镜像敏感文件详情"
+      }
+    ],
+    "DescribeLocalImageSensitiveFileList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageSensitiveFileList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ImageId\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"1091919\"\n                ]\n            }\n        ],\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"SensitiveFileList\": [\n            {\n                \"AffectedLocalImageCount\": 2,\n                \"Category\": [\n                    \"密钥\"\n                ],\n                \"FileMd5\": \"987973e50178aa79858c0d1bf576814f\",\n                \"FileName\": \"azure-storage-account-key.txt\",\n                \"FilePath\": \"/samples/by-rule/azure-storage-account-key.txt\",\n                \"FirstFoundTime\": \"2026-12-02T19:53:26+08:00\",\n                \"Id\": 81,\n                \"LatestFoundTime\": \"2026-12-02T19:53:26+08:00\",\n                \"Level\": \"CRITICAL\",\n                \"SecretFileAggId\": \"21e47d0286542732bef1f41159b61f92\"\n            }\n        ],\n        \"TotalCount\": 7,\n        \"RequestId\": \"d09327f0-429f-4521-a362-dd39287cea16\"\n    }\n}",
+        "title": "查询本地镜像敏感文件列表"
+      }
+    ],
+    "DescribeLocalImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"Md5\": \"12c434dfe5220101c5244a430d32b1d3\",\n                \"Name\": \"\",\n                \"OwnerAccountName\": \"多*****员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"\",\n                \"RuleId\": 43,\n                \"Scope\": 1,\n                \"Status\": 0,\n                \"UpdateTime\": \"2026-11-22T20:06:37+08:00\"\n            }\n        ],\n        \"RequestId\": \"42a068ba-e9a9-41c3-ab03-2516f0615f9a\"\n    }\n}",
+        "title": "查询本地镜像敏感文件白名单"
+      }
+    ],
+    "DescribeLocalImageTimedScanTaskConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"Enable\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"true\"\n                ]\n            }\n        ],\n        \"Limit\": 1\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TaskInfo\": [\n            {\n                \"CreateTime\": \"2026-12-04T19:32:31+08:00\",\n                \"Enable\": true,\n                \"Id\": 992321,\n                \"Name\": \"管****************t_20261204_193220\",\n                \"OwnerAccountName\": \"管****************t\",\n                \"OwnerAppId\": 260199972,\n                \"OwnerUin\": \"700002653567\",\n                \"ScanType\": [\n                    \"VUL\"\n                ],\n                \"Schedule\": {\n                    \"CycleDays\": [\n                        1\n                    ],\n                    \"CycleType\": \"MONTHLY\",\n                    \"StartTime\": \"19:32\",\n                    \"Timezone\": \"Asia/Shanghai\"\n                },\n                \"Target\": {\n                    \"Mode\": \"ALL\"\n                },\n                \"Timeout\": 18000,\n                \"UpdateTime\": \"2026-12-04T19:32:31+08:00\"\n            }\n        ],\n        \"TotalCount\": 5,\n        \"RequestId\": \"94b88e58-ef47-48cc-97a8-da3f239c03ea\"\n    }\n}",
+        "title": "查看本地镜像定时扫描任务配置"
+      }
+    ],
+    "DescribeLocalImageTimedScanTaskPreview": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageTimedScanTaskPreview\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"TargetType\": \"EXCLUDE_CONFIG\",\n    \"TaskId\": 990346\n}",
+        "output": "{\n    \"Response\": {\n        \"Images\": [],\n        \"PreviewUpdatedAt\": \"2026-11-27T14:40:10+08:00\",\n        \"TotalCount\": 0,\n        \"RequestId\": \"a90fdf92-1de3-4972-9c79-19b34a9de559\"\n    }\n}",
+        "title": "查询本地镜像定时扫描任务预览"
+      }
+    ],
+    "DescribeLocalImageVirusList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageVirusList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ImageId\",\n                \"OperatorType\": 7,\n                \"Values\": [\n                    \"1091230\"\n                ]\n            }\n        ],\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 8,\n        \"VirusList\": [\n            {\n                \"AffectedLocalImageCount\": 1,\n                \"Category\": \"Engine_11,Engine_13,VDC,Engine_9,TAV,Engine_29\",\n                \"CheckPlatform\": \"Engine_11,Engine_13,VDC,Engine_9,TAV,Engine_29\",\n                \"Description\": \"Ramnit 是一个活跃多年的恶意软件家族，主要针对 Windows 系统。它被归类为多组件病毒，兼具蠕虫、木马和僵尸网络僵尸的功能。Ramnit 的主要感染途径是通过可移动驱动器（如U盘）和网络共享传播，并能窃取用户敏感信息（如浏览器Cookie、网上银行凭证）。它还会在受感染机器上开设后门，允许攻击者远程控制，构成严重安全威胁。\",\n                \"FileMd5\": \"d4687724d096d6ba420884040bc8101c\",\n                \"FileName\": \"specimen_d4687724d096d6ba420884040bc8101c\",\n                \"FileSize\": 336764,\n                \"FileType\": \"SCRIPT\",\n                \"FirstDetectedTime\": \"2026-12-01T11:14:17+08:00\",\n                \"Id\": 990224,\n                \"ImageId\": \"1091230\",\n                \"LatestDetectedTime\": \"2026-12-01T11:30:53+08:00\",\n                \"OwnerAccountName\": \"成*******1\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Path\": \"/samples/specimen_d4687724d096d6ba420884040bc8101c\",\n                \"RiskLevel\": \"HIGH\",\n                \"Suggestion\": \"一旦发现 Ramnit 感染，应立即断开网络连接以防数据外泄。使用专业的反恶意软件工具进行全盘扫描和清除，推荐使用具备专门清除工具的主流杀毒软件。更改所有重要账户的密码，并检查系统关键文件是否被篡改。为预防未来感染，应保持操作系统和软件更新，避免使用来历不明的U盘，并培养良好的网络安全意识，不要随意点击可疑链接或邮件附件。\",\n                \"Tags\": \"SCRIPT\",\n                \"VirusName\": \"Win32.Virus.Ramnit.Hajl\",\n                \"VirusType\": \"Virus\"\n            }\n        ],\n        \"RequestId\": \"39b7008c-d8cd-43f0-a5a4-7d1ac44e4c43\"\n    }\n}",
+        "title": "查询本地镜像木马病毒列表"
+      }
+    ],
+    "DescribeLocalImageVirusWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageVirusWhitelist\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 1,\n        \"WhiteList\": [\n            {\n                \"Md5\": \"5bcda72998b2a1193b5c213b17cfc7fd\",\n                \"Name\": \"specimen_5bcda72998b2a1193b5c213b17cfc7fd\",\n                \"OwnerAccountName\": \"cwp****\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"Remark\": \"详情加白\",\n                \"RuleId\": 20,\n                \"Scope\": 1,\n                \"Status\": 1,\n                \"UpdateTime\": \"2026-11-26T16:12:29+08:00\"\n            }\n        ],\n        \"RequestId\": \"15bafa24-831a-448a-be44-0b4d2fe22384\"\n    }\n}",
+        "title": "查询本地镜像木马白名单"
+      }
+    ],
+    "DescribeLocalImageVulList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageVulList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Filters\": [\n            {\n                \"Name\": \"ComponentId\",\n                \"Values\": [\n                    \"152\"\n                ],\n                \"OperatorType\": 7\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"ImageVulList\": [\n            {\n                \"FirstFoundTime\": \"2026-11-26T11:25:03+08:00\",\n                \"ID\": 2722,\n                \"ImageId\": \"3346\",\n                \"LatestFoundTime\": \"2026-11-30T10:38:30+08:00\",\n                \"OwnerAccountName\": \"多*****员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"webkitgtk,debian_linux,debian_linux\",\n                    \"AffectVendor\": \"webkitgtk,debian,debian\",\n                    \"CVEID\": \"CVE-2022-30293\",\n                    \"CVSSLevel\": \"HIGH\",\n                    \"Category\": \"LINUX\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"7.5\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.00186,\n                    \"FixSolution\": \"1. 升级版本：官方已发布漏洞补丁及修复版本，请评估业务是否受影响后，升级 WebKitGTK 至 2.36.0 以上的安全版本。\\n2. 系统升级建议：对于受影响的 Debian 10.0 和 Debian 11.0 系统，请及时执行系统更新命令（如 apt update && apt upgrade）以获取包含修复补丁的最新 WebKitGTK 软件包。\",\n                    \"KVERecord\": false,\n                    \"Label\": [\n                        \"远程利用\"\n                    ],\n                    \"Mechanism\": \"\",\n                    \"Name\": \"WebKitGTK 缓冲区错误漏洞(CVE-2022-30293)\",\n                    \"PocId\": \"TVD-2022-10298\",\n                    \"Precondition\": \"利用此漏洞需交互\\n\",\n                    \"PublishTime\": \"2022-05-06 13:15:00\",\n                    \"RefLink\": \"https://github.com/ChijinZ/security_advisories/tree/master/webkitgtk-2.36.0,https://bugs.webkit.org/show_bug.cgi?id=237187,https://www.debian.org/security/2022/dsa-5155,https://www.debian.org/security/2022/dsa-5154,http://www.openwall.com/lists/oss-security/2022/05/30/1,https://security.gentoo.org/glsa/202208-39\",\n                    \"Remark\": \"\",\n                    \"Summary\": \"WebKitGTK是WebKit渲染引擎的全功能端口，适用于需要任何类型的Web集成的项目，包括混合HTML / CSS应用程序到成熟的Web浏览器。它提供WebKit的全部功能，适用于从台式计算机到手机，平板电脑和电视等嵌入式系统的各种系统。 WebKitGTK 2.36.0版本及之前版本存在安全漏洞，该漏洞源于WebCore/platform/graphics/texmap/TextureMapperLayer.cpp中的WebCore::TextureMapperLayer::setContentsLayer存在基于堆的缓冲区溢出。\",\n                    \"SupportFix\": true\n                }\n            }\n        ],\n        \"TotalCount\": 17,\n        \"RequestId\": \"bfc532af-7284-4d3b-b9ba-8c0909fd3d8b\"\n    }\n}",
+        "title": "查询本地镜像漏洞列表"
+      }
+    ],
+    "DescribeLocalImageVulSummaryList": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageVulSummaryList\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 20,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ImageVulSummaryList\": [\n            {\n                \"AffectedLocalImageCount\": 1,\n                \"FirstFoundTime\": \"2026-12-01T05:30:03+08:00\",\n                \"ID\": 6799,\n                \"LatestFoundTime\": \"2026-12-01T11:41:34+08:00\",\n                \"OwnerAccountName\": \"****test1\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"VulInfo\": {\n                    \"AffectProduct\": \"python,python,python,python,python\",\n                    \"AffectVendor\": \"python,python,python,python,python\",\n                    \"CVEID\": \"CVE-2007-4559\",\n                    \"CVSSLevel\": \"CRITICAL\",\n                    \"Category\": \"LINUX\",\n                    \"CheckMethod\": \"VersionCompare\",\n                    \"CvssScore\": \"9.8\",\n                    \"DefendStatus\": \"NOT_ENABLED\",\n                    \"EPSSScore\": 0.8971,\n                    \"FixSolution\": \"目前厂商已经发布了升级补丁以修复这个安全问题，补丁下载链接：PythonSoftwareFoundationhttp://bugs.python.org/issue1044\",\n                    \"KVERecord\": false,\n                    \"Label\": [\n                        \"远程利用\"\n                    ],\n                    \"Mechanism\": \"\",\n                    \"Name\": \"Python tarfile 模块路径遍历漏洞(CVE-2007-4559)\",\n                    \"PocId\": \"TVD-2007-9685\",\n                    \"Precondition\": \"\",\n                    \"PublishTime\": \"2007-08-28 09:17:00\",\n                    \"RefLink\": \"http://mail.python.org/pipermail/python-dev/2007-August/074290.html,http://mail.python.org/pipermail/python-dev/2007-August/074292.html,https://bugzilla.redhat.com/show_bug.cgi?id=263261,http://secunia.com/advisories/26623,http://www.vupen.com/english/advisories/2007/3022,https://security.gentoo.org/glsa/202309-06\",\n                    \"Remark\": \"\",\n                    \"Summary\": \"Python是Python基金会的一套开源的、面向对象的程序设计语言。该语言具有可扩展、支持模块和包、支持多种平台等特点。 Python tarfile模块中的(1)extract和(2)extractall函数存在路径遍历漏洞，该漏洞允许用户辅助远程攻击者通过..TAR存档文件中文件名中的(dot dot)序列，该漏洞与CVE-2001-1267相关。\",\n                    \"SupportFix\": true\n                }\n            }\n        ],\n        \"TotalCount\": 336,\n        \"RequestId\": \"12c078aa-a438-4a03-b325-cd5b0eb49d44\"\n    }\n}",
+        "title": "查询本地镜像漏洞概览列表"
+      }
+    ],
+    "DescribeLocalImageVulWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLocalImageVulWhitelist\n<公共请求参数>\n\n{\n    \"Filter\": {\n        \"Limit\": 100,\n        \"Offset\": 0\n    },\n    \"MemberId\": [\n        \"mem-tencent-0d116f33cfd9e503\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"TotalCount\": 345,\n        \"WhiteList\": [\n            {\n                \"OwnerAccountName\": \"多*****员\",\n                \"OwnerAppId\": 260000000,\n                \"OwnerUin\": \"70000*******\",\n                \"PocId\": \"TVD-2016-17163\",\n                \"Remark\": \"\",\n                \"RuleId\": 346,\n                \"Scope\": 1,\n                \"Status\": 1,\n                \"UpdateTime\": \"2026-11-26T17:48:15+08:00\",\n                \"VulName\": \"libxml2 跨站脚本漏洞(CVE-2016-3709)\"\n            }\n        ],\n        \"RequestId\": \"fbeeb5ba-8f67-4dd3-a07c-ec0463d75652\"\n    }\n}",
+        "title": "查询本地镜像漏洞白名单"
+      }
+    ],
     "DescribeLogAnalysisAccessAutoSyncConfig": [
       {
         "document": "",
@@ -4122,6 +4762,20 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisPayInfo\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-********************4624\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"AppID\": 260083796,\n        \"Uin\": \"700002365149\",\n        \"NickName\": \"多账号-管理员\",\n        \"LogIngestion\": 1000,\n        \"LogStorage\": 1000,\n        \"UsedLogStorage\": 0,\n        \"BeginTime\": \"2026-08-01 00:00:00\",\n        \"EndTime\": \"2026-08-31 23:59:59\",\n        \"TimeNow\": \"2026-08-20 13:00:00\",\n        \"IsSelfBuy\": 1,\n        \"IsShareToOther\": 2,\n        \"BetaEndTime\": \"\",\n        \"Items\": [\n            {\n                \"ItemType\": \"paid\",\n                \"LogStorage\": 1000,\n                \"LogIngestion\": 1000,\n                \"BeginTime\": \"2026-08-01 00:00:00\",\n                \"EndTime\": \"2026-08-31 23:59:59\",\n                \"OrderStatus\": 1,\n                \"PayMode\": 1,\n                \"AutoRenew\": 0,\n                \"TimeSpan\": 1,\n                \"TimeUnit\": \"m\",\n                \"ResourceId\": \"loganalysis-a1b2c3d4\"\n            }\n        ],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
         "title": "查询日志分析权益信息"
+      }
+    ],
+    "DescribeLogAnalysisSearch": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisSearch\n<公共请求参数>\n\n{\n    \"Topics\": [\n        {\n            \"TopicId\": \"csip-test-logaccess-251308491-tcss-container_assets\"\n        }\n    ],\n    \"From\": 1776300037000,\n    \"To\": 1776310037000,\n    \"Query\": \"*\",\n    \"SyntaxRule\": 1,\n    \"Sort\": \"\",\n    \"Limit\": 10,\n    \"Offset\": 0,\n    \"SamplingRate\": 1,\n    \"HighLight\": false,\n    \"UseNewAnalysis\": false,\n    \"QueryOptimize\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"Analysis\": false,\n        \"AnalysisResults\": [],\n        \"ColNames\": [],\n        \"Context\": \"Y29udGV4dC1mMzI5ZTc0Ny05NzM1LTRmNDQtYjk4NS1hMDA2NjcwNDMwYWIxNzc2MzEwNjMyMzU2\",\n        \"ListOver\": false,\n        \"Results\": [\n            {\n                \"FileName\": \"\",\n                \"HighLights\": [],\n                \"HostName\": \"\",\n                \"IndexStatus\": \"\",\n                \"LogJson\": \"{\\\"quuid\\\":\\\"95a59821-0b97-4114-a8c6-a42f73ff752e\\\",\\\"insert_time\\\":\\\"1775739716\\\",\\\"host_inner_ip\\\":\\\"172.18.10.7\\\",\\\"table_id\\\":\\\"65490569\\\",\\\"table_name\\\":\\\"asset_host_info\\\",\\\"uuid\\\":\\\"95a59821-0b97-4114-a8c6-a42f73ff752e\\\",\\\"hostname\\\":\\\"QTA_VM\\\",\\\"update_time\\\":\\\"1776310035\\\",\\\"event_type\\\":\\\"TCSS_ASSET_HOST\\\",\\\"appid\\\":\\\"251196288\\\",\\\"cls_event_type\\\":\\\"asset_host_info\\\",\\\"event_mod\\\":\\\"MOD\\\",\\\"event_time\\\":\\\"1776310035\\\",\\\"status\\\":\\\"ONLINE\\\"}\",\n                \"PkgId\": \"\",\n                \"PkgLogId\": \"\",\n                \"RawLog\": \"\",\n                \"Source\": \"21.215.132.152\",\n                \"Time\": 1776310036000,\n                \"TopicId\": \"89cc4300-c3c5-4011-92c4-6214f59a6169\",\n                \"TopicName\": \"csip-test-logaccess-251308491-tcss-container_assets\"\n            }\n        ],\n        \"SamplingRate\": 0,\n        \"Topics\": {\n            \"Errors\": [],\n            \"Infos\": [\n                {\n                    \"Context\": \"Y29udGV4dC1mMzI5ZTc0Ny05NzM1LTRmNDQtYjk4NS1hMDA2NjcwNDMwYWIxNzc2MzEwNjMyMzU2\",\n                    \"Period\": 180,\n                    \"TopicId\": \"csip-test-logaccess-251308491-tcss-container_assets\"\n                }\n            ]\n        },\n        \"RequestId\": \"f353404c-3828-442c-9385-5b3373b20c4b\"\n    }\n}",
+        "title": "DescribeLogAnalysisSearch-test1"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLogAnalysisSearch\n<公共请求参数>\n\n{\n    \"From\": 1776300037000,\n    \"To\": 1776310037000,\n    \"Query\": \"*\",\n    \"SyntaxRule\": 1,\n    \"Topics\": [\n        {\n            \"TopicId\": \"topic-cls-testq\",\n            \"Context\": \"context-aa\"\n        }\n    ],\n    \"Sort\": \"desc\",\n    \"Limit\": 10,\n    \"Offset\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"Analysis\": false,\n        \"AnalysisRecords\": [\n            \"{\\\"level\\\":\\\"INFO\\\",\\\"count\\\":1}\"\n        ],\n        \"AnalysisResults\": [\n            {\n                \"Data\": [\n                    {\n                        \"Key\": \"level\",\n                        \"Value\": \"INFO\"\n                    }\n                ]\n            }\n        ],\n        \"ColNames\": [\n            \"level\"\n        ],\n        \"Columns\": [\n            {\n                \"Name\": \"level\",\n                \"Type\": \"text\"\n            }\n        ],\n        \"Context\": \"mock-context\",\n        \"ListOver\": true,\n        \"Results\": [\n            {\n                \"FileName\": \"/var/log/mock.log\",\n                \"HighLights\": [\n                    {\n                        \"Key\": \"msg\",\n                        \"Values\": [\n                            \"mock\"\n                        ]\n                    }\n                ],\n                \"HostName\": \"mock-host\",\n                \"IndexStatus\": \"Success\",\n                \"LogJson\": \"{\\\"level\\\":\\\"INFO\\\",\\\"msg\\\":\\\"mock log\\\"}\",\n                \"PkgId\": \"mock-pkg-id\",\n                \"PkgLogId\": \"0\",\n                \"RawLog\": \"mock raw log\",\n                \"Source\": \"127.0.0.1\",\n                \"Time\": 1715692800000,\n                \"TopicId\": \"mock-topic-251308491\",\n                \"TopicName\": \"mock-topic-251308491\"\n            }\n        ],\n        \"SamplingRate\": 1,\n        \"Topics\": {\n            \"Errors\": [\n                {\n                    \"ErrorCodeStr\": \"MockError\",\n                    \"ErrorMsg\": \"mock error message\",\n                    \"TopicId\": \"mock-topic-251308491\"\n                }\n            ],\n            \"Infos\": [\n                {\n                    \"Context\": \"mock-context\",\n                    \"Period\": 7,\n                    \"TopicId\": \"mock-topic-251308491\"\n                }\n            ]\n        },\n        \"RequestId\": \"b7423c66-9780-4a31-9190-f493c64a81b7\"\n    }\n}",
+        "title": "DescribeLogAnalysisSearch-test2"
       }
     ],
     "DescribeLogAnalysisSplunkDelivery": [
@@ -4430,6 +5084,14 @@
         "title": "查询当前账号下端口扫描任务次数"
       }
     ],
+    "DescribePostPayStatus": [
+      {
+        "document": "对象存储异常检测后付费正常，Skill 安全检测后付费未开通。",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribePostPayStatus\n<公共请求参数>\n\n{\n    \"ModuleList\": [\n        \"COS_AUDIT_POST\",\n        \"SKILL_SCAN_POST\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": [\n            {\n                \"Module\": \"COS_AUDIT_POST\",\n                \"Status\": \"NORMAL\",\n                \"ResourceId\": \"cos-audit-100-deal-001\",\n                \"BeginTime\": \"2026-10-22T00:00:00Z\",\n                \"InquireKeys\": [\n                    \"sv_soccloud_dspm_cos_anomaly_pay_go\"\n                ]\n            },\n            {\n                \"Module\": \"SKILL_SCAN_POST\",\n                \"Status\": \"NOT_OPENED\",\n                \"ResourceId\": \"\",\n                \"BeginTime\": \"1970-01-01T00:00:00Z\",\n                \"InquireKeys\": []\n            }\n        ],\n        \"RequestId\": \"5cd96106-1d72-466c-9bcf-9876543210ab\"\n    }\n}",
+        "title": "批量查询后付费资源状态"
+      }
+    ],
     "DescribePreventUninstallGlobalConf": [
       {
         "document": "查询防卸载配置",
@@ -4649,7 +5311,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRiskLoginDetectConfigEDR\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"AutoLearnEnable\": 1,\n        \"ExcludeQuuids\": [],\n        \"IsDefault\": false,\n        \"ModifyTime\": \"2026-09-16T16:29:33+08:00\",\n        \"OffWorkTimeEnable\": 1,\n        \"OffWorkTimeLevel\": 1,\n        \"OverseasIPEnable\": 1,\n        \"OverseasIPLevel\": 1,\n        \"Quuids\": [],\n        \"Scope\": 1,\n        \"TagIds\": [],\n        \"UnusualAreaEnable\": 1,\n        \"UnusualAreaLevel\": 1,\n        \"WorkDays\": \"1,2,3,4,5\",\n        \"WorkTimeEnd\": \"18:00\",\n        \"WorkTimeStart\": \"08:00\",\n        \"RequestId\": \"289a4b2e-7d60-40ea-bd07-516b3f77dadd\"\n    }\n}",
-        "title": "查询异常登陆配置"
+        "title": "查询异常登录配置"
       }
     ],
     "DescribeRiskRuleDetail": [
@@ -4900,6 +5562,20 @@
         "title": "获取安全评分规则"
       }
     ],
+    "DescribeShareQuotaInfo": [
+      {
+        "document": "管理员勾选两个组织成员账号后回显各模块共享状态",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeShareQuotaInfo\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\",\n        \"mem-85fo0fzks4\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"Module\": \"DNS\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [\n                    116732198\n                ],\n                \"ShareableAppIDList\": [\n                    116732198\n                ],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [\n                    1302114615\n                ],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"SDL\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [\n                    1302114615,\n                    116732198\n                ],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"CWP\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"\"\n            }\n        ],\n        \"AppInfoList\": [\n            {\n                \"AppID\": 116732198,\n                \"Uin\": \"100011132178\",\n                \"NickName\": \"多账号-成员二\",\n                \"CloudType\": 0\n            },\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"CloudType\": 0\n            }\n        ],\n        \"RequestId\": \"3a7e0b47-0671-4021-9a11-8aeb1c03e460\"\n    }\n}",
+        "title": "管理员查询共享配额回显"
+      },
+      {
+        "document": "为单个成员账号查询各模块共享状态与不可共享原因",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeShareQuotaInfo\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"Module\": \"DNS\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            },\n            {\n                \"Module\": \"DSPM\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            },\n            {\n                \"Module\": \"AKSK\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [\n                    116732198\n                ],\n                \"ShareableAppIDList\": [\n                    116732198\n                ],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"SHARED_BY_OTHER\"\n            },\n            {\n                \"Module\": \"SDL\",\n                \"HasOrder\": true,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [\n                    116732198\n                ],\n                \"NonShareableReason\": \"\"\n            },\n            {\n                \"Module\": \"CWP\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            },\n            {\n                \"Module\": \"CONTAINER\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            },\n            {\n                \"Module\": \"NET_SCAN\",\n                \"HasOrder\": false,\n                \"SharedAppIDList\": [],\n                \"ShareableAppIDList\": [],\n                \"NonShareableReason\": \"NO_ORDER\"\n            }\n        ],\n        \"AppInfoList\": [\n            {\n                \"AppID\": 116732198,\n                \"Uin\": \"100011132178\",\n                \"NickName\": \"多账号-成员二\",\n                \"CloudType\": 0\n            }\n        ],\n        \"RequestId\": \"9c1e2b34-5a6d-4e0f-8b21-3c9d0a7f4e55\"\n    }\n}",
+        "title": "单账号查询不可共享原因"
+      }
+    ],
     "DescribeSkillScanAlertDetail": [
       {
         "document": "",
@@ -4956,6 +5632,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSkillScanTaskList\n<公共请求参数>\n\n{\n    \"Offset\": 0,\n    \"Limit\": 10,\n    \"StartTime\": \"2026-08-01 00:00:00\",\n    \"EndTime\": \"2026-08-26 23:59:59\"\n}",
         "output": "{\n    \"Response\": {\n        \"TotalCount\": 2,\n        \"TaskList\": [\n            {\n                \"InsertTime\": \"2026-08-20T10:30:00+08:00\",\n                \"SkillName\": \"git-helper\",\n                \"DeductCount\": 37\n            },\n            {\n                \"InsertTime\": \"2026-08-15T09:00:00+08:00\",\n                \"SkillName\": \"code-review\",\n                \"DeductCount\": 12\n            }\n        ],\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
         "title": "查询 Skill 扫描任务列表"
+      }
+    ],
+    "DescribeSkillScanUsageStat": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeSkillScanUsageStat\n<公共请求参数>\n\n{\n    \"StartTime\": \"2026-08-01 00:00:00\",\n    \"EndTime\": \"2026-08-26 23:59:59\"\n}",
+        "output": "{\n    \"Response\": {\n        \"DeductCount\": 49,\n        \"PrepaidCount\": 30,\n        \"PostpaidCount\": 19,\n        \"RequestId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\"\n    }\n}",
+        "title": "统计 Skill 扫描用量"
       }
     ],
     "DescribeSourceIPAsset": [
@@ -5094,12 +5778,40 @@
         "title": "获取账号dspm信息列表"
       }
     ],
+    "DescribeUserImageScanInfoList": [
+      {
+        "document": "管理员（AppID 1300448058）自行购买并共享给成员一，成员二无配额",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserImageScanInfoList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\",\n        \"mem-85fo0fzks4\",\n        \"mem-9kfo0fzks5\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"AppID\": 116732198,\n                \"Uin\": \"100011132178\",\n                \"NickName\": \"多账号-成员二\",\n                \"ImageScanNum\": 0,\n                \"UsedCount\": 0,\n                \"TrialStatus\": 0,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 0,\n                \"ShareFromNickName\": \"\",\n                \"Role\": \"member\",\n                \"Department\": \"\",\n                \"CloudType\": 0\n            },\n            {\n                \"AppID\": 1300448058,\n                \"Uin\": \"100011132177\",\n                \"NickName\": \"多账号-管理员\",\n                \"ImageScanNum\": 1000,\n                \"UsedCount\": 30,\n                \"TrialStatus\": 0,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 1,\n                \"ShareFromAppID\": 1300448058,\n                \"ShareFromNickName\": \"多账号-管理员\",\n                \"Role\": \"admin\",\n                \"Department\": \"安全部\",\n                \"CloudType\": 0\n            },\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"ImageScanNum\": 1000,\n                \"UsedCount\": 30,\n                \"TrialStatus\": 0,\n                \"IsShared\": 1,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 1300448058,\n                \"ShareFromNickName\": \"多账号-管理员\",\n                \"Role\": \"member\",\n                \"Department\": \"安全部\",\n                \"CloudType\": 0\n            }\n        ],\n        \"Count\": 3,\n        \"RequestId\": \"5b2c9e1a-7d3f-4c8b-9a10-2e6f4d8c1b37\"\n    }\n}",
+        "title": "查询多个成员账号的配额信息"
+      },
+      {
+        "document": "未传 MemberId，查询当前登录账号自身；账号无配额时配额字段为 0",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserImageScanInfoList\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"AppID\": 1300448058,\n                \"Uin\": \"100011132177\",\n                \"NickName\": \"多账号-管理员\",\n                \"ImageScanNum\": 0,\n                \"UsedCount\": 0,\n                \"TrialStatus\": 0,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 0,\n                \"ShareFromNickName\": \"\",\n                \"Role\": \"admin\",\n                \"Department\": \"\",\n                \"CloudType\": 0\n            }\n        ],\n        \"Count\": 1,\n        \"RequestId\": \"8e4f1a2b-3c5d-4e6f-9a7b-0c1d2e3f4a5b\"\n    }\n}",
+        "title": "单账号查询"
+      }
+    ],
     "DescribeUserInfo": [
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserInfo\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"UserInfo\": {\n            \"AccountType\": 0,\n            \"AppID\": 260095525,\n            \"CostQuota\": 3,\n            \"PayType\": 2,\n            \"Providers\": [\n                \"te***nt\"\n            ],\n            \"TotalQuota\": 16000\n        },\n        \"RequestId\": \"16e725ad-6742-4216-bf74-b4f04d175c66\"\n    }\n}",
         "title": "获取用户版本和配额信息"
+      }
+    ],
+    "DescribeUserNetScanInfoList": [
+      {
+        "document": "管理员（AppID 1300448058）自行购买并共享给成员一，成员二无配额",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserNetScanInfoList\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\",\n        \"mem-85fo0fzks4\",\n        \"mem-9kfo0fzks5\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"AppID\": 116732198,\n                \"Uin\": \"100011132178\",\n                \"NickName\": \"多账号-成员二\",\n                \"NetScanNum\": 0,\n                \"UsedCount\": 0,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 0,\n                \"Role\": \"member\",\n                \"Department\": \"\",\n                \"CloudType\": 0\n            },\n            {\n                \"AppID\": 1300448058,\n                \"Uin\": \"100011132177\",\n                \"NickName\": \"多账号-管理员\",\n                \"NetScanNum\": 5000,\n                \"UsedCount\": 120,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 1,\n                \"ShareFromAppID\": 1300448058,\n                \"Role\": \"admin\",\n                \"Department\": \"安全部\",\n                \"CloudType\": 0\n            },\n            {\n                \"AppID\": 1302114615,\n                \"Uin\": \"100011132179\",\n                \"NickName\": \"多账号-成员一\",\n                \"NetScanNum\": 5000,\n                \"UsedCount\": 120,\n                \"IsShared\": 1,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 1300448058,\n                \"Role\": \"member\",\n                \"Department\": \"安全部\",\n                \"CloudType\": 0\n            }\n        ],\n        \"Count\": 3,\n        \"RequestId\": \"3f1c7a2e-9b4d-4e8a-8c61-5d2f0b7e9a13\"\n    }\n}",
+        "title": "查询多个成员账号的配额信息"
+      },
+      {
+        "document": "未传 MemberId，查询当前登录账号自身；账号无配额时配额字段为 0",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserNetScanInfoList\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"List\": [\n            {\n                \"AppID\": 1300448058,\n                \"Uin\": \"100011132177\",\n                \"NickName\": \"多账号-管理员\",\n                \"NetScanNum\": 0,\n                \"UsedCount\": 0,\n                \"IsShared\": 2,\n                \"IsSelfBuy\": 2,\n                \"ShareFromAppID\": 0,\n                \"Role\": \"admin\",\n                \"Department\": \"\",\n                \"CloudType\": 0\n            }\n        ],\n        \"Count\": 1,\n        \"RequestId\": \"a7d2e4f1-6c3b-4b9e-8f20-1e5d9c3a7b46\"\n    }\n}",
+        "title": "单账号查询"
       }
     ],
     "DescribeUserSecurityLakeInfoList": [
@@ -6044,6 +6756,22 @@
         "title": "示例1"
       }
     ],
+    "ModifyImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Scope\": 1,\n    \"Remark\": \"白名单remark\",\n    \"Status\": 1,\n    \"Name\": \"测试白名单\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"53c24bd8-a3b3-495d-9a38-e720d47a66d5\"\n    }\n}",
+        "title": "修改容器镜像构建指令风险白名单"
+      }
+    ],
+    "ModifyImageCICDAccessToken": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageCICDAccessToken\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 10241,\n    \"Period\": 90\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"09f7a1c1-bd8e-41fb-8eec-d0750368b6a2\"\n    }\n}",
+        "title": "修改镜像扫描CICD访问Token"
+      }
+    ],
     "ModifyImageRegistry": [
       {
         "document": "",
@@ -6058,6 +6786,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageRegistryTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Id\": 3,\n    \"Name\": \"定时扫描任务7\",\n    \"Enable\": false,\n    \"ScanType\": [\n        \"VUL\"\n    ],\n    \"Schedule\": {\n        \"CycleType\": \"DAILY\",\n        \"CycleDays\": [\n            1\n        ],\n        \"StartTime\": \"16:00\",\n        \"Timezone\": \"Asia/Shanghai\"\n    },\n    \"Target\": {\n        \"Mode\": \"MANUAL\",\n        \"ExcludeImages\": [\n            518\n        ],\n        \"Images\": [\n            573\n        ],\n        \"AutoMatch\": {\n            \"Clusters\": [\n                \"1\"\n            ]\n        }\n    },\n    \"Filter\": {\n        \"RegistryType\": [\n            \"ccr\"\n        ],\n        \"Namespace\": [\n            \"openclaw\"\n        ]\n    },\n    \"Timeout\": 1800\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"ceb5ef9d-f276-4406-b5fc-b0f95083ea6f\"\n    }\n}",
         "title": "修改镜像仓库定时扫描任务配置"
+      }
+    ],
+    "ModifyImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"Remark\": \"测试**\",\n    \"Status\": 1,\n    \"Name\": \"测试**\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"e67b9638-d2e7-4225-ae11-c810cab44976\"\n    }\n}",
+        "title": "修改容器镜像敏感文件白名单"
       }
     ],
     "ModifyImageSensitiveWhitelist": [
@@ -6082,6 +6818,46 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyImageVulWhitelist\n<公共请求参数>\n\n{\n    \"RuleId\": 1,\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"PocId\": \"tvd736\",\n    \"ImageIds\": [\n        \"1\"\n    ],\n    \"Scope\": 1,\n    \"Status\": 1,\n    \"Remark\": \"漏洞白名单\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c3c0132-cfb2-4ceb-872a-90a7cc8110c2\"\n    }\n}",
         "title": "修改容器镜像漏洞白名单"
+      }
+    ],
+    "ModifyLocalImageBuildRiskWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLocalImageBuildRiskWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-4370aa5d04113461\"\n    ],\n    \"RuleId\": 55,\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"5f18eafe-1fd2-4124-837e-5090523b4c9c\"\n    }\n}",
+        "title": "修改本地镜像构建指令风险白名单"
+      }
+    ],
+    "ModifyLocalImageSensitiveFileWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLocalImageSensitiveFileWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-1eea1069187aa5a6\"\n    ],\n    \"RuleId\": 63,\n    \"Status\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ca250d63-8289-4210-8288-f1a7cebe0f21\"\n    }\n}",
+        "title": "修改本地镜像敏感文件白名单"
+      }
+    ],
+    "ModifyLocalImageTimedScanTaskConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLocalImageTimedScanTaskConfig\n<公共请求参数>\n\n{\n    \"Enable\": false,\n    \"Id\": 992156,\n    \"MemberId\": [\n        \"mem-tencent-54213b157ddf7170\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"1e4ffd9d-7db7-4fc7-be55-3368df0f326d\"\n    }\n}",
+        "title": "修改本地镜像定时扫描任务配置"
+      }
+    ],
+    "ModifyLocalImageVirusWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLocalImageVirusWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-tencent-0d116f33cfd9e503\"\n    ],\n    \"RuleId\": 55,\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"fcce8d8a-7da6-4510-9ef8-67855626f247\"\n    }\n}",
+        "title": "修改本地镜像木马白名单"
+      }
+    ],
+    "ModifyLocalImageVulWhitelist": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLocalImageVulWhitelist\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-aws-60591177eb3c87cb\"\n    ],\n    \"RuleId\": 345,\n    \"Status\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"4ba1c36c-d4bb-4268-8846-3bb347d44097\"\n    }\n}",
+        "title": "修改本地镜像漏洞白名单"
       }
     ],
     "ModifyLogAnalysisAccessAutoSyncConfig": [
@@ -6393,7 +7169,7 @@
         "document": "",
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRiskLoginDetectConfigEDR\n<公共请求参数>\n\n{\n    \"OverseasIPEnable\": 1,\n    \"OverseasIPLevel\": 1,\n    \"UnusualAreaEnable\": 1,\n    \"UnusualAreaLevel\": 1,\n    \"OffWorkTimeEnable\": 1,\n    \"OffWorkTimeLevel\": 1,\n    \"WorkTimeStart\": \"08:00\",\n    \"WorkTimeEnd\": \"18:00\",\n    \"AutoLearnEnable\": 1,\n    \"Scope\": 1,\n    \"MemberId\": [\n        \"mem-tencent-e74488e0ba0cd8fe\"\n    ],\n    \"WorkDays\": \"1,2,3,4,5\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"bdcc5b3f-7b38-4e65-beb8-b994d81e3fb0\"\n    }\n}",
-        "title": "修改异常登陆配置"
+        "title": "修改异常登录配置"
       }
     ],
     "ModifyRiskRuleParams": [
@@ -6498,6 +7274,20 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySecurityScoreRule\n<公共请求参数>\n\n{\n    \"Rules\": [],\n    \"MemberId\": [\n        \"mem-*********************429\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"Rules\": [],\n        \"RequestId\": \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n    }\n}",
         "title": "修改安全评分规则"
+      }
+    ],
+    "ModifyShareQuota": [
+      {
+        "document": "AKSK 共享两个账号（其中一个已自购被剔除），CSPM 关闭共享",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyShareQuota\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\",\n        \"mem-85fo0fzks4\"\n    ],\n    \"ModuleList\": [\n        {\n            \"Module\": \"AKSK\",\n            \"SharedAppIDList\": [\n                1302114615,\n                116732198\n            ]\n        },\n        {\n            \"Module\": \"CSPM\",\n            \"SharedAppIDList\": []\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"success\",\n        \"ModuleResults\": [\n            {\n                \"Module\": \"AKSK\",\n                \"Status\": true,\n                \"Msg\": \"success\",\n                \"SuccessAppIDList\": [\n                    1302114615\n                ],\n                \"SkippedAppIDList\": [\n                    {\n                        \"AppID\": 116732198,\n                        \"Reason\": \"SELF_BOUGHT\"\n                    }\n                ]\n            },\n            {\n                \"Module\": \"CSPM\",\n                \"Status\": true,\n                \"Msg\": \"success\",\n                \"SuccessAppIDList\": [],\n                \"SkippedAppIDList\": []\n            }\n        ],\n        \"RequestId\": \"4a5e197b-1f6d-4e9f-8407-a2a54555716c\"\n    }\n}",
+        "title": "批量编辑多模块共享账号"
+      },
+      {
+        "document": "IMAGE_SCAN 无有效订单导致该模块写入失败，CWP 正常写入",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyShareQuota\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-6wfo0fzks3\"\n    ],\n    \"ModuleList\": [\n        {\n            \"Module\": \"CWP\",\n            \"SharedAppIDList\": [\n                1302114615\n            ]\n        },\n        {\n            \"Module\": \"IMAGE_SCAN\",\n            \"SharedAppIDList\": [\n                1302114615\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Result\": 0,\n        \"Msg\": \"partial failure: IMAGE_SCAN\",\n        \"ModuleResults\": [\n            {\n                \"Module\": \"CWP\",\n                \"Status\": true,\n                \"Msg\": \"success\",\n                \"SuccessAppIDList\": [\n                    1302114615\n                ],\n                \"SkippedAppIDList\": []\n            },\n            {\n                \"Module\": \"IMAGE_SCAN\",\n                \"Status\": false,\n                \"Msg\": \"no active order\",\n                \"SuccessAppIDList\": [],\n                \"SkippedAppIDList\": []\n            }\n        ],\n        \"RequestId\": \"b8f2c6d1-9064-4a53-8ff2-1c2f0e7a9d31\"\n    }\n}",
+        "title": "部分模块失败"
       }
     ],
     "ModifyShareUserAK": [
@@ -6738,6 +7528,14 @@
         "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopImageRegistryScanTask\n<公共请求参数>\n\n{\n    \"MemberId\": [\n        \"mem-12e1se11\"\n    ],\n    \"ImageId\": [\n        \"3389\"\n    ],\n    \"TaskId\": 2040\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"5a42ec41-0e6a-4e67-b8ab-45d53616095f\"\n    }\n}",
         "title": "停止镜像仓库镜像扫描任务"
+      }
+    ],
+    "StopLocalImageScanTask": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: csip.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopLocalImageScanTask\n<公共请求参数>\n\n{\n    \"ImageId\": [\n        \"1089151\"\n    ],\n    \"MemberId\": [\n        \"mem-tencent-6f5795752f66e429\"\n    ],\n    \"TaskId\": 1101114\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"a8b77450-3c06-4a7a-a9e9-d45de7629838\"\n    }\n}",
+        "title": "停止本地镜像扫描任务"
       }
     ],
     "StopPreventUninstall": [
