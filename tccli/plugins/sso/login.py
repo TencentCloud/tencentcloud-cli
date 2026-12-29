@@ -17,6 +17,8 @@ from tccli.plugins.sso.texts import get as _
 _DURATION_MIN = 1800
 _DURATION_MAX = 43200
 _DURATION_DEFAULT = 7200
+_SSO_SESSION_DEFAULT_DUR = 3600 * 12
+
 
 
 def print_message(msg):
@@ -30,9 +32,7 @@ def login_command_entrypoint(args, parsed_globals):
         language = configs.DEFAULT_LANG
     texts.set_lang(language)
 
-    profile = parsed_globals.get("profile", "default")
-    if not profile:
-        profile = "default"
+    profile = sso.resolve_profile_name(parsed_globals)
 
     login(args, profile, language)
 
@@ -65,16 +65,25 @@ def login(args, profile, language):
     characters = string.ascii_letters + string.digits
     state = ''.join(random.choice(characters) for x in range(32))
 
-    token = _get_token(auth_url, state, language)
+    token = _get_token(auth_url, state, language, profile)
 
     if token["State"] != state:
-        raise ValueError("invalid state %s" % token["state"])
+        raise ValueError("invalid state %s" % token["State"])
 
     print_message("")
 
+    from_cache = "FromCache" in token and bool(token["FromCache"])
     login_token = token["Token"]
     site = token["Site"]
-    accounts = sso.list_accounts_for_access_assignment(login_token, site)
+    try:
+        accounts = sso.list_accounts_for_access_assignment(login_token, site)
+    except Exception as e:
+        if from_cache and sso.is_token_expired_error(e):
+            sso.delete_session_cache(auth_url)
+            sso.clear_inline_login_token(profile)
+            print_message(_("cached_session_expired"))
+        raise
+
     if not accounts:
         print_message(_("no_account"))
         return
@@ -100,11 +109,14 @@ def login(args, profile, language):
         return
 
     specified_role = args.get("rolename", "")
+    specified_role_id = args.get("roleid", "")
+    role_key = "RoleConfigurationId" if specified_role_id else "RoleConfigurationName"
+    specified_role = specified_role_id or specified_role
     if specified_role:
-        role = next((x for x in roles if x["RoleConfigurationName"] == specified_role), None)
+        role = next((x for x in roles if x[role_key] == specified_role), None)
         if not role:
             print_message(
-                _("specified_role_not_found") % (specified_role, ",".join(x["RoleConfigurationName"] for x in roles)))
+                _("specified_role_not_found") % (specified_role, ",".join(x[role_key] for x in roles)))
             return
     else:
         default_idx = 0
@@ -115,33 +127,74 @@ def login(args, profile, language):
         role = roles[idx]
 
     print_message("role: %s" % role["RoleConfigurationName"])
+    print_message("role id: %s" % role["RoleConfigurationId"])
 
     saml_resp = sso.gen_saml_response(
         login_token, "RoleSAML", account["Uin"], "", role["RoleConfigurationId"], site)
 
-    token_info = sso.verify_login_skey(login_token, site)
+    cache_enabled = sso.is_session_cache_enabled()
+    if from_cache:
+        zone_id = token.get("ZoneId")
+        if not zone_id:
+            zone_id = sso.verify_login_skey(login_token, site)["ZoneId"]
+        sso_expires = token["ExpiresAt"]
+        duration = min(duration, max(sso._SKEY_REFRESH_SAFE_DUR, int(sso_expires - time.time())))
+    else:
+        token_info = sso.verify_login_skey(login_token, site)
+        zone_id = token_info["ZoneId"]
+        sso_expires = int(token_info.get("ExpiresAt") or 0) or int(time.time()) + _SSO_SESSION_DEFAULT_DUR
+        if cache_enabled:
+            sso.save_session_cache(auth_url, login_token, site, zone_id, sso_expires)
 
     role_arn = "qcs::cam::uin/%s:roleName/TencentCloudSSO-%s" % (account["Uin"], role["RoleConfigurationName"])
-    principal_arn = "qcs::cam::uin/%s:saml-provider/TencentReservedSSO-%s" % (account["Uin"], token_info["ZoneId"])
+    principal_arn = "qcs::cam::uin/%s:saml-provider/TencentReservedSSO-%s" % (account["Uin"], zone_id)
     cred = sso.assume_role_with_saml(
         saml_resp["SAMLResponse"], principal_arn, role_arn, "ses-%s" % uuid.uuid4(), duration, site)
 
     sso_info = {
-        "token": login_token,
         "uin": account["Uin"],
         "roleConfigurationId": role["RoleConfigurationId"],
         "roleConfigurationName": role["RoleConfigurationName"],
-        "zoneId": token_info["ZoneId"],
+        "zoneId": zone_id,
         "site": site,
         "authUrl": auth_url,
-        "expiresAt": int(time.time()) + 3600 * 12,
     }
+    if not cache_enabled:
+        sso_info["token"] = login_token
+        sso_info["expiresAt"] = sso_expires
     sso.save_credential(cred, sso_info, profile)
 
     print_message(_("login_success") % sso.cred_path_of_profile(profile))
 
 
-def _get_token(auth_url, state, language):
+def _get_token(auth_url, state, language, profile=None):
+    """获取 SSO LoginToken：优先复用共享缓存（开关开启时）或当前 profile 内联缓存的有效登录态，否则打开浏览器认证。"""
+    if sso.is_session_cache_enabled():
+        cache = sso.load_session_cache(auth_url)
+        if cache and int(cache["expiresAt"] - time.time()) >= sso._SKEY_REFRESH_SAFE_DUR:
+            print_message(_("using_cached_session"))
+            return {
+                "State": state,
+                "Token": cache["token"],
+                "Site": cache["site"],
+                "ZoneId": cache["zoneId"],
+                "ExpiresAt": cache["expiresAt"],
+                "FromCache": True,
+            }
+
+    if profile:
+        cached = sso.load_login_token(profile)
+        if cached and (cached["expiresAt"] - time.time()) >= sso._SKEY_REFRESH_SAFE_DUR:
+            print_message(_("login_token_valid") % max(0, int((cached["expiresAt"] - time.time()) / 60)))
+            return {
+                "State": state,
+                "Token": cached["token"],
+                "Site": cached["site"],
+                "ZoneId": cached.get("zoneId", ""),
+                "ExpiresAt": cached["expiresAt"],
+                "FromCache": True,
+            }
+
     cli_params = {
         "lang": language,
         "site": configs.SITE,
