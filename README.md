@@ -413,3 +413,51 @@ tccli cvm DescribeInstancesStatus --region ap-hongkong --waiter "{'expr':'Instan
     "InstanceIdSet": null
 }
 ```
+## SSO 登录与会话共享
+TCCLI 支持通过腾讯云组织 SSO 登录获取临时访问凭证。
+
+1. 基础用法（默认模式，各 Profile 独立登录）：
+```bash
+# 配置 SSO 认证地址
+tccli sso configure --url https://your-sso-domain.com [--profile my-profile]
+
+# 登录获取临时凭证（可选指定 --uin、--rolename、--duration）
+tccli sso login [--profile my-profile] [--uin <UIN>] [--rolename <RoleName>] [--duration 7200]
+
+# 登出并删除当前 Profile 的临时凭证
+tccli sso logout [--profile my-profile]
+```
+
+2. 开启 SSO 会话共享缓存模式（避免多 Profile / 多账号重复浏览器登录）：
+
+默认关闭。通过设置环境变量 `TCCLI_SSO_SESSION_CACHE`（取值为 `1`、`true`、`yes`、`on`，不区分大小写）即可开启：
+```bash
+# Linux / macOS
+export TCCLI_SSO_SESSION_CACHE=1
+
+# Windows (CMD)
+set TCCLI_SSO_SESSION_CACHE=1
+```
+
+开启后的行为说明：
+- **一次登录多 Profile 共享**：同一 SSO 认证地址（`authUrl`）首次浏览器登录后，在有效期内为其他 Profile 或不同 `--uin`/`--rolename` 执行 `tccli sso login` 时会自动复用会话，无需重复打开浏览器。
+- **失效自动清理**：若缓存会话在服务端提前过期，登录报错时会自动清除失效缓存，重新执行 `tccli sso login` 即可重新浏览器认证。
+- **登出行为**：执行 `tccli sso logout` 会删除当前 Profile 凭证及对应 `authUrl` 的共享会话缓存；其他 Profile 已有临时凭证在有效期内仍可用，过期后不再自动刷新。
+
+多 Profile 使用示例：
+```bash
+# 开启共享会话缓存
+export TCCLI_SSO_SESSION_CACHE=1
+
+# 初始化两个 Profile 的基础配置与 SSO 地址
+tccli configure set region ap-guangzhou output json --profile p1
+tccli configure set region ap-guangzhou output json --profile p2
+tccli sso configure --url https://your-sso-domain.com --profile p1
+tccli sso configure --url https://your-sso-domain.com --profile p2
+
+# 首次登录 p1（弹出一次浏览器并写入共享会话缓存）
+tccli sso login --profile p1 --uin <UIN_1> --rolename <Role_1>
+
+# 登录 p2（命中共享缓存，跳过浏览器直接签发临时凭证）
+tccli sso login --profile p2 --uin <UIN_2> --rolename <Role_2>
+```
