@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import hashlib
 import json
+import sys
 import os
 import time
 import uuid
@@ -146,12 +147,12 @@ def maybe_refresh_credential(profile):
         save_credential(new_cred, sso_info, profile)
 
     except KeyError as e:
-        print("failed to refresh credential, your credential file(%s) is corrupted, %s" % (cred_path, e))
+        sys.stderr.write("failed to refresh credential, your credential file(%s) is corrupted, %s\n" % (cred_path, e))
 
     except Exception as e:
         if using_cache and is_token_expired_error(e):
             delete_session_cache(auth_url)
-        print("failed to refresh credential, %s" % e)
+        sys.stderr.write("failed to refresh credential, %s\n" % e)
 
 
 def verify_login_skey(token, site):
@@ -169,7 +170,7 @@ def verify_login_skey(token, site):
             raise ValueError(http_response.content)
         return resp
     except Exception:
-        print(http_response.content)
+        sys.stderr.write("%s\n" % http_response.content)
         raise
 
 
@@ -199,7 +200,7 @@ def list_accounts_for_access_assignment(token, site):
 
             page_num += 1
         except Exception:
-            print(http_response.content)
+            sys.stderr.write("%s\n" % http_response.content)
             raise
 
     return accounts
@@ -233,7 +234,7 @@ def list_role_configurations_for_account(uin, token, site):
 
             next_token = resp["NextToken"]
         except Exception:
-            print(http_response.content)
+            sys.stderr.write("%s\n" % http_response.content)
             raise
 
     return configs
@@ -259,7 +260,7 @@ def gen_saml_response(token, login_type, uin, user_id, conf_id, site):
 
         return resp
     except Exception:
-        print(http_response.content)
+        sys.stderr.write("%s\n" % http_response.content)
         raise
 
 
@@ -282,7 +283,7 @@ def assume_role_with_saml(saml_assertion, principal_arn, role_arn, role_ses_name
             raise ValueError(http_response.content)
         return resp
     except Exception:
-        print(http_response.content)
+        sys.stderr.write("%s\n" % http_response.content)
         raise
 
 
@@ -315,6 +316,66 @@ def cred_path_of_profile(profile):
     return os.path.join(os.path.expanduser("~"), ".tccli", profile + ".credential")
 
 
+def load_login_token(profile):
+    """读取凭证内联或共享缓存中的 SSO 登录态，仍可用时返回 dict(token/site/zoneId/expiresAt)，否则返回 None。"""
+    cred_path = cred_path_of_profile(profile)
+    try:
+        with open(cred_path, "r") as cred_file:
+            cred = json.load(cred_file)
+    except (IOError, OSError, ValueError):
+        return None
+
+    if not isinstance(cred, dict) or cred.get("type") != "sso":
+        return None
+
+    sso_info = cred.get("sso") or {}
+    site = sso_info.get("site", "")
+    auth_url = sso_info.get("authUrl", "")
+    token = sso_info.get("token")
+    expires_at = sso_info.get("expiresAt") or 0
+    zone_id = sso_info.get("zoneId", "")
+
+    if not token and auth_url:
+        cache = load_session_cache(auth_url)
+        if cache:
+            token = cache["token"]
+            expires_at = cache["expiresAt"]
+            site = site or cache.get("site", "")
+            zone_id = zone_id or cache.get("zoneId", "")
+
+    if not token or not site:
+        return None
+
+    try:
+        remaining = float(expires_at) - time.time()
+    except (TypeError, ValueError):
+        return None
+    if remaining < _SKEY_REFRESH_SAFE_DUR:
+        return None
+
+    return {"token": token, "site": site, "zoneId": zone_id, "expiresAt": expires_at}
+
+
+def clear_inline_login_token(profile):
+    """清除凭证文件中内联的 SSO 登录态（不影响 STS 密钥字段与共享缓存文件）。"""
+    cred_path = cred_path_of_profile(profile)
+    try:
+        with open(cred_path, "r") as cred_file:
+            cred = json.load(cred_file)
+    except (IOError, OSError, ValueError):
+        return
+
+    if not isinstance(cred, dict) or cred.get("type") != "sso":
+        return
+    sso_info = cred.get("sso") or {}
+    if "token" not in sso_info and "expiresAt" not in sso_info:
+        return
+    sso_info.pop("token", None)
+    sso_info.pop("expiresAt", None)
+    cred["sso"] = sso_info
+    Utils.dump_json_msg(cred_path, cred)
+
+
 def check_login_state(state):
     api_endpoint = _API_ENDPOINT + "/api/sso/check_login_state"
 
@@ -326,5 +387,5 @@ def check_login_state(state):
     try:
         return http_response.json()
     except Exception:
-        print(http_response.content)
+        sys.stderr.write("%s\n" % http_response.content)
         raise
