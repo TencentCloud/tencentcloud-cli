@@ -922,6 +922,14 @@
         "title": "批量注册三家企业,企业名称重复,无法创建,返回错误提示"
       }
     ],
+    "CreateBatchSignPinsUrl": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBatchSignPinsUrl\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_*****************_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"z********e\"\n        }\n    },\n    \"UserInfo\": {\n        \"Name\": \"叶**\",\n        \"Mobile\": \"15*******90\",\n        \"IdCardNumber\": \"44**************1X\"\n    },\n    \"OrganizationOpenIds\": [\n        \"ess_*****************_1\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ExpireTime\": 1798686684,\n        \"OperateLongUrl\": \"https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yDI**************************XVn\",\n        \"OperateShortUrl\": \"https://test.essurl.cn/V********H\",\n        \"RequestId\": \"0e873996-468d-4117-a744-ac61e93c83ab\"\n    }\n}",
+        "title": "创建批量设置员工pin码链接"
+      }
+    ],
     "CreateChannelFlowEvidenceReport": [
       {
         "document": "通过已完成签署的流程FlowId，发起出证请求，获取出证报告的ID。",

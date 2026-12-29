@@ -181,7 +181,7 @@
     "CreateAigcHunyuan3DTask": [
       {
         "document": "通过提示词生成 3D",
-        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAigcHunyuan3DTask\n<公共请求参数>\n\n{\n    \"SubAppId\": 250000002,\n    \"Prompt\": \"a warrior holding a sword\",\n    \"KeepUV\": \"Enabled\",\n    \"Style\": \"cyberpunk\",\n    \"OutputConfig\": {\n        \"StorageMode\": \"Temporary\"\n    },\n    \"SessionId\": \"my*******Id\",\n    \"SessionContext\": \"*********Context\",\n    \"TasksPriority\": 1\n}",
+        "input": "POST / HTTP/1.1\nHost: vod.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAigcHunyuan3DTask\n<公共请求参数>\n\n{\n    \"SubAppId\": 250000002,\n    \"Prompt\": \"a warrior holding a sword\",\n    \"KeepUV\": \"Enabled\",\n    \"Style\": \"cyberpunk\",\n    \"OutputConfig\": {\n        \"StorageMode\": \"Temporary\"\n    },\n    \"SessionId\": \"my*******Id\",\n    \"SessionContext\": \"*********Context\",\n    \"TasksPriority\": 1,\n    \"Footnote\": \"image****\"\n}",
         "output": "{\n    \"Response\": {\n        \"TaskId\": \"251******-AigcHunyuan3DTask-7bf97*************afcdb0f0342fc2t\",\n        \"RequestId\": \"a92d6730-19ec-4c3f-b579-44097aab0fc2\"\n    }\n}",
         "title": "文生 3D"
       }

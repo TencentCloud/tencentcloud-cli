@@ -140,6 +140,14 @@
         "title": "删除云硬盘备份点"
       }
     ],
+    "DeleteDiskSecurityConfigurations": [
+      {
+        "document": "删除默认绑定定期快照策略配置",
+        "input": "https://cbs.tencentcloudapi.com/?Action=DeleteDiskSecurityConfigurations\n&BindAutoSnapshotPolicy=true\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8faedc8f-7941-4d24-b4ba-e23999asdsafsd\"\n    }\n}",
+        "title": "删除云盘安全配置项"
+      }
+    ],
     "DeleteSnapshotGroup": [
       {
         "document": "删除快照组，并同时删除快照组绑定的镜像。",
@@ -194,6 +202,14 @@
         "input": "POST / HTTP/1.1\nHost: cbs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeDiskConfigQuota\n<公共请求参数>\n\n{\n    \"InquiryType\": \"INQUIRY_CBS_CONFIG\",\n    \"DiskChargeType\": \"POSTPAID_BY_HOUR\",\n    \"Zones\": [\n        \"ap-shanghai-5\"\n    ],\n    \"DiskTypes\": [\n        \"CLOUD_PREMIUM\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"DiskConfigSet\": [\n            {\n                \"Available\": true,\n                \"MaxDiskSize\": 32000,\n                \"Zone\": \"ap-shanghai-5\",\n                \"InstanceFamily\": null,\n                \"DiskType\": \"CLOUD_PREMIUM\",\n                \"StepSize\": 1,\n                \"ExtraPerformanceRange\": null,\n                \"DeviceClass\": null,\n                \"DiskUsage\": \"DATA_DISK\",\n                \"MinDiskSize\": 10,\n                \"DiskChargeType\": \"PREPAID\",\n                \"Price\": {\n                    \"DiscountPriceHigh\": \"81\",\n                    \"DiscountPrice\": 1.0,\n                    \"UnitPriceHigh\": \"1.00\",\n                    \"UnitPriceDiscountHigh\": \"1.00\",\n                    \"OriginalPriceHigh\": \"10\",\n                    \"ChargeUnit\": \"H\",\n                    \"OriginalPrice\": 1.0,\n                    \"UnitPriceDiscount\": 0.21,\n                    \"UnitPrice\": 0.21\n                }\n            }\n        ],\n        \"RequestId\": \"50346458-c053-47f1-b60f-5507e7cc5b26\"\n    }\n}",
         "title": "查询上海五区高性能云硬盘的可售卖规格"
+      }
+    ],
+    "DescribeDiskSecurityConfigurations": [
+      {
+        "document": "查询云硬盘安全配置项",
+        "input": "https://cbs.tencentcloudapi.com/?Action=DescribeDiskSecurityConfigurations\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"BindAutoSnapshotPolicy\": [\n            \"ap-guangzhou-1\",\n            \"ap-shanghai-1\"\n        ],\n        \"BackupDeleteDisk\": [],\n        \"RequestId\": \"9c112e22-96c6-4300-831e-5d52c8d361fc\"\n    }\n}",
+        "title": "查询云硬盘安全配置项"
       }
     ],
     "DescribeDiskStoragePool": [
@@ -424,6 +440,14 @@
         "input": "POST / HTTP/1.1\nHost: cbs.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDiskExtraPerformance\n<公共请求参数>\n\n{\n  \"ThroughputPerformance\": 1,\n  \"DiskId\": \"disk-xx\"\n}\n\n{\n    \"ThroughputPerformance\": \"300\",\n    \"DiskId\": \"disk-dritwhhm\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"d010c751-3edb-4388-878c-123fe111d1111owngrade400\"\n    }\n}",
         "title": "500G TSSD 额外购买300M性能"
+      }
+    ],
+    "ModifyDiskSecurityConfigurations": [
+      {
+        "document": "修改云硬盘安全配置项",
+        "input": "https://cbs.tencentcloudapi.com/?Action=ModifyDiskSecurityConfigurations\n&BindAutoSnapshotPolicy.0=ap-singapore-1\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"8faedc8f-7941-4d24-b4ba-e23999c3c1a5\"\n    }\n}",
+        "title": "修改云硬盘安全配置项"
       }
     ],
     "ModifyDisksChargeType": [

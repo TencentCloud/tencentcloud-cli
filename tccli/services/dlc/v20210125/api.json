@@ -8324,6 +8324,15 @@
           "name": "PublicKey",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>",
+          "example": "ssh",
+          "member": "string",
+          "name": "Scope",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -8497,6 +8506,16 @@
           "example": "https://cls-841hbnuq.tcray-gateway.ap-chongqing.cloud.tencent.com/dlc-p-vfgcxddm/raylab-20261208153123-pscd/",
           "member": "string",
           "name": "DashboardUrl",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>",
+          "example": "ssh",
+          "member": "string",
+          "name": "Scope",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

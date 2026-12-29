@@ -112,6 +112,13 @@
       "output": "DeleteDiskBackupsResponse",
       "status": "online"
     },
+    "DeleteDiskSecurityConfigurations": {
+      "document": "本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置",
+      "input": "DeleteDiskSecurityConfigurationsRequest",
+      "name": "删除用户云盘安全配置",
+      "output": "DeleteDiskSecurityConfigurationsResponse",
+      "status": "online"
+    },
     "DeleteSnapshotGroup": {
       "document": "本接口（DeleteSnapshotGroup）用于删除快照组，一次调用仅支持删除一个快照组。\n* 默认会删除快照组内的所有快照；\n* 如果快照组内的快照有关联镜像，则删除失败，所有快照均不会删除；如果需要同时删除快照绑定的镜像，可传入参数DeleteBindImages等于true。",
       "input": "DeleteSnapshotGroupRequest",
@@ -159,6 +166,13 @@
       "input": "DescribeDiskConfigQuotaRequest",
       "name": "查询云硬盘配额",
       "output": "DescribeDiskConfigQuotaResponse",
+      "status": "online"
+    },
+    "DescribeDiskSecurityConfigurations": {
+      "document": "本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置",
+      "input": "DescribeDiskSecurityConfigurationsRequest",
+      "name": "查询用户云硬盘安全配置",
+      "output": "DescribeDiskSecurityConfigurationsResponse",
       "status": "online"
     },
     "DescribeDiskStoragePool": {
@@ -334,6 +348,13 @@
       "input": "ModifyDiskExtraPerformanceRequest",
       "name": "调整云硬盘额外性能",
       "output": "ModifyDiskExtraPerformanceResponse",
+      "status": "online"
+    },
+    "ModifyDiskSecurityConfigurations": {
+      "document": "本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置",
+      "input": "ModifyDiskSecurityConfigurationsRequest",
+      "name": "修改云硬盘安全配置",
+      "output": "ModifyDiskSecurityConfigurationsResponse",
       "status": "online"
     },
     "ModifyDisksChargeType": {
@@ -1970,6 +1991,42 @@
       ],
       "type": "object"
     },
+    "DeleteDiskSecurityConfigurationsRequest": {
+      "document": "DeleteDiskSecurityConfigurations请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "是否删除BindAutoSnapshotPolicy项配置， 为true时，删除",
+          "example": "true",
+          "member": "bool",
+          "name": "BindAutoSnapshotPolicy",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "是否删除BackupDeleteDisk项配置， 为true时，删除",
+          "example": "true",
+          "member": "bool",
+          "name": "BackupDeleteDisk",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteDiskSecurityConfigurationsResponse": {
+      "document": "DeleteDiskSecurityConfigurations返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteSnapshotGroupRequest": {
       "document": "DeleteSnapshotGroup请求参数结构体",
       "members": [
@@ -2415,6 +2472,43 @@
           "example": "无",
           "member": "DiskConfig",
           "name": "DiskConfigSet",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDiskSecurityConfigurationsRequest": {
+      "document": "DescribeDiskSecurityConfigurations请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeDiskSecurityConfigurationsResponse": {
+      "document": "DescribeDiskSecurityConfigurations返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "默认绑定定期快照策略的可用区集合",
+          "example": "[]",
+          "member": "string",
+          "name": "BindAutoSnapshotPolicy",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "默认执行被动销毁时快照备份的可用区集合",
+          "example": "[]",
+          "member": "string",
+          "name": "BackupDeleteDisk",
           "output_required": true,
           "type": "list",
           "value_allowed_null": false
@@ -4659,6 +4753,42 @@
     },
     "ModifyDiskExtraPerformanceResponse": {
       "document": "ModifyDiskExtraPerformance返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDiskSecurityConfigurationsRequest": {
+      "document": "ModifyDiskSecurityConfigurations请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>默认绑定定期快照策略的可用区集合</p>",
+          "example": "[\"ap-singapore-1\"]",
+          "member": "string",
+          "name": "BindAutoSnapshotPolicy",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>默认执行被动销毁时快照备份的可用区集合</p>",
+          "example": "[\"ap-singapore-1\"]",
+          "member": "string",
+          "name": "BackupDeleteDisk",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDiskSecurityConfigurationsResponse": {
+      "document": "ModifyDiskSecurityConfigurations返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

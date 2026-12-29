@@ -8,14 +8,6 @@
         "title": "发送播报文本"
       }
     ],
-    "CreateAgeDetectTask": [
-      {
-        "document": "提交年龄语音识别任务",
-        "input": "https://gme.tencentcloudapi.com/?Action=CreateAgeDetectTask\n&BizId=123456\n&Callback=https://xxx.com/callback\n&Tasks.0.DataId=6330xxxx-9xx7-11ed-98e3-52xxxxe4ac3b\n&Tasks.0.Url=https://yy.com/xx.wav\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"TaskId\": \"6330xxxx-9xx7-11ed-98e3-52xxxxe4ac3b\",\n        \"RequestId\": \"ecefce57a9ae2087d0cbf7fcc0e27bac\"\n    }\n}",
-        "title": "提交年龄语音识别任务"
-      }
-    ],
     "CreateApp": [
       {
         "document": "创建GME应用123，开启实时语音服务，使用高音质；开启离线语音服务； 关闭语音过滤服务；关闭ASR语音转文本服务。",
@@ -86,14 +78,6 @@
         "input": "POST / HTTP/1.1\nHost: gme.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAIConversation\n<公共请求参数>\n\n{\n    \"TaskId\": \"SV1FR+XTtvzAjRxZZ+aof1DfJF00VSBBNE0zR9W-PEpgCPBmt402BbnqMCdom79LtZO-VbLyV1nhVY1pFauWgrW12BevPvJ5Zn010RnD6vj3hgfbV0.\"\n}",
         "output": "{\n    \"Response\": {\n        \"StartTime\": \"abc\",\n        \"Status\": \"1\",\n        \"RequestId\": \"40e323b2-f0e7-402c-be5d-b02aef40d887\"\n    }\n}",
         "title": "查询对话任务状态"
-      }
-    ],
-    "DescribeAgeDetectTask": [
-      {
-        "document": "查询年龄语音识别任务结果",
-        "input": "https://gme.tencentcloudapi.com/?Action=DescribeAgeDetectTask\n&BizId=1400000000\n&TaskId=6330xxxx-9xx7-11ed-98e3-52xxxxe4ac3b\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"TaskId\": \"6330xxxx-9xx7-11ed-98e3-52xxxxe4ac3b\",\n        \"Results\": [\n            {\n                \"DataId\": \"1400000000_test_data_id\",\n                \"Url\": \"https://yy.com\",\n                \"Status\": 2,\n                \"Age\": 1\n            }\n        ],\n        \"RequestId\": \"c72659a3-841d-4e42-b5ea-040f4577cc67\"\n    }\n}",
-        "title": "查询年龄语音识别任务结果"
       }
     ],
     "DescribeAppStatistics": [

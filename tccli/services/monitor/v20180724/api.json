@@ -6644,21 +6644,30 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>",
-          "example": "[\"nchannel-abcd1234\"]",
-          "member": "string",
-          "name": "ChannelIDs",
-          "required": true,
-          "type": "list"
-        },
-        {
-          "disabled": false,
           "document": "<p>Grafana 实例 ID，例如：grafana-abcdefgh</p>",
           "example": "my-instance",
           "member": "string",
           "name": "InstanceId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": true,
+          "document": "<p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>",
+          "example": "[\"nchannel-abcd1234\"]",
+          "member": "string",
+          "name": "ChannelIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>",
+          "example": "[\"nchannel-abcd1234\"]",
+          "member": "string",
+          "name": "ChannelIds",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -10465,11 +10474,20 @@
           "type": "string"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>告警通道 ID，例如：nchannel-abcd1234</p>",
-          "example": "[\"crule-123\"]",
+          "example": "[\"nchannel-abcd1234\"]",
           "member": "string",
           "name": "ChannelIDs",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警通道 ID</p>",
+          "example": "[\"nchannel-abcd1234\"]",
+          "member": "string",
+          "name": "ChannelIds",
           "required": false,
           "type": "list"
         },
@@ -17043,6 +17061,26 @@
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Target名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "PodMonitor",
+          "member": "string",
+          "name": "MonitorName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "prom-abcd/xyz-exporter",
+          "member": "string",
+          "name": "MonitorType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"

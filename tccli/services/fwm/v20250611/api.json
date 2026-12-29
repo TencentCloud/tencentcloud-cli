@@ -384,7 +384,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "租户appid",
+          "document": "<p>租户appid</p>",
           "example": "12500000",
           "member": "string",
           "name": "AppId",
@@ -394,7 +394,7 @@
         },
         {
           "disabled": false,
-          "document": "租户uin",
+          "document": "<p>租户uin</p>",
           "example": "10000001",
           "member": "string",
           "name": "Uin",
@@ -404,7 +404,7 @@
         },
         {
           "disabled": false,
-          "document": "剩余可用额度",
+          "document": "<p>剩余可用额度</p>",
           "example": "1000",
           "member": "int64",
           "name": "RemainQuota",
@@ -414,7 +414,7 @@
         },
         {
           "disabled": false,
-          "document": "租户名称",
+          "document": "<p>租户名称</p>",
           "example": "天空之蓝",
           "member": "string",
           "name": "Nickname",
@@ -424,7 +424,7 @@
         },
         {
           "disabled": false,
-          "document": "下发规则数",
+          "document": "<p>下发规则数</p>",
           "example": "100",
           "member": "int64",
           "name": "DispatchRuleNum",
@@ -434,7 +434,7 @@
         },
         {
           "disabled": false,
-          "document": "产品已有规则数",
+          "document": "<p>产品已有规则数</p>",
           "example": "100",
           "member": "int64",
           "name": "OriginRuleNum",
@@ -444,7 +444,7 @@
         },
         {
           "disabled": false,
-          "document": "总额度",
+          "document": "<p>总额度</p>",
           "example": "10000",
           "member": "int64",
           "name": "TotalQuota",
@@ -454,12 +454,22 @@
         },
         {
           "disabled": false,
-          "document": "成员Id",
+          "document": "<p>成员Id</p>",
           "example": "mem-1300846651-100011616646",
           "member": "string",
           "name": "MemberId",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>成员信息</p>",
+          "example": "无",
+          "member": "MemberInfo",
+          "name": "Member",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         }
       ],
@@ -2298,6 +2308,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。",
+          "example": "Zw==",
+          "member": "string",
+          "name": "OccupiedBitmap",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -2409,6 +2429,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。",
+          "example": "Zw==",
+          "member": "string",
+          "name": "OccupiedBitmap",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -2488,6 +2518,16 @@
           "member": "OrganMemberItem",
           "name": "Members",
           "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>共享者列表</p>",
+          "example": "无",
+          "member": "MemberInfo",
+          "name": "WafSharerCandidates",
+          "output_required": false,
           "type": "list",
           "value_allowed_null": false
         },
@@ -3113,6 +3153,16 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。",
+          "example": "Zw==",
+          "member": "string",
+          "name": "OccupiedBitmap",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -3467,6 +3517,16 @@
           "name": "AllTotalCount",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。",
+          "example": "Zw==",
+          "member": "string",
+          "name": "OccupiedBitmap",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -5394,6 +5454,66 @@
           "output_required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>",
+          "example": "1",
+          "member": "int64",
+          "name": "WafPayStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>waf 角色</p>",
+          "example": "sharer",
+          "member": "string",
+          "name": "WafShareRole",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>共享者信息</p>",
+          "example": "无",
+          "member": "MemberInfo",
+          "name": "WafSharer",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>作为共享者时使用者列表</p>",
+          "example": "无",
+          "member": "MemberInfo",
+          "name": "WafSharedUsers",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>",
+          "example": "0",
+          "member": "int64",
+          "name": "WafShareTaskPending",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>设置waf共享使用者中的用户列表</p>",
+          "example": "无",
+          "member": "MemberInfo",
+          "name": "WafPendingUsers",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -5732,7 +5852,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "租户 uin",
+          "document": "<p>租户 uin</p>",
           "example": "100000001",
           "member": "string",
           "name": "Uin",
@@ -5743,7 +5863,7 @@
         },
         {
           "disabled": false,
-          "document": "租户名称",
+          "document": "<p>租户名称</p>",
           "example": "腾讯云",
           "member": "string",
           "name": "Nickname",
@@ -5754,7 +5874,7 @@
         },
         {
           "disabled": false,
-          "document": "0=账号uin，1=账号组",
+          "document": "<p>0=账号uin，1=账号组</p>",
           "example": "1",
           "member": "int64",
           "name": "ReceiverType",
@@ -5765,13 +5885,24 @@
         },
         {
           "disabled": false,
-          "document": "只有ReceiverType 是 1 时 才返回账号列表",
+          "document": "<p>只有ReceiverType 是 1 时 才返回账号列表</p>",
           "example": "无",
           "member": "MemberInfo",
           "name": "Members",
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户Id</p>",
+          "example": "1300448058",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

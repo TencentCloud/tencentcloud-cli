@@ -16193,7 +16193,26 @@
     },
     "LockAccountRequest": {
       "document": "LockAccount请求参数结构体",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID，格式如：cdb-c1nl9rpv</p>",
+          "example": "cdb-a9wg1kdn",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待锁定的账号列表，支持批量操作</p>",
+          "example": "无",
+          "member": "Account",
+          "name": "Accounts",
+          "required": true,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "LockAccountResponse": {
@@ -23147,7 +23166,26 @@
     },
     "UnlockAccountRequest": {
       "document": "UnlockAccount请求参数结构体",
-      "members": [],
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID，格式如：cdb-c1nl9rpv</p>",
+          "example": "cdb-a9wg1kdn",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待解锁的账号列表，支持批量操作</p>",
+          "example": "无",
+          "member": "Account",
+          "name": "Accounts",
+          "required": true,
+          "type": "list"
+        }
+      ],
       "type": "object"
     },
     "UnlockAccountResponse": {

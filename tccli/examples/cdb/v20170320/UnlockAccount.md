@@ -5,7 +5,11 @@
 Input: 
 
 ```
-tccli cdb UnlockAccount --cli-unfold-argument ```
+tccli cdb UnlockAccount --cli-unfold-argument  \
+    --InstanceId cdb-a9wg1kdn \
+    --Accounts.0.User wyang_test \
+    --Accounts.0.Host %
+```
 
 Output: 
 ```

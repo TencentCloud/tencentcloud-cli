@@ -22,14 +22,14 @@
       "status": "online"
     },
     "DescribeSavingPlanOverview": {
-      "document": "查用当前用户明细节省计划总览查询时段内的使用情况",
+      "document": "查询当前用户在指定时段内的节省计划总览明细数据",
       "input": "DescribeSavingPlanOverviewRequest",
       "name": "查询节省计划总览明细",
       "output": "DescribeSavingPlanOverviewResponse",
       "status": "online"
     },
     "DescribeSavingPlanUsage": {
-      "document": "查用当前用户明细节省计划查询时段内的使用情况",
+      "document": "查询当前用户在指定时段内的节省计划使用率明细数据",
       "input": "DescribeSavingPlanUsageRequest",
       "name": "查询节省计划使用率明细",
       "output": "DescribeSavingPlanUsageResponse",
@@ -66,7 +66,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预费</li><li>2： 部分预付</li><li>3： 不预付</li></ul>",
+          "document": "<p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预付</li><li>2： 部分预付</li><li>3： 不预付</li></ul>",
           "example": "1",
           "member": "string",
           "name": "PrePayType",
@@ -129,7 +129,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写是默认是小时结算包</p>",
+          "document": "<p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写时默认为小时结算包</p>",
           "example": "1",
           "member": "int64",
           "name": "CommitmentPeriod",
@@ -655,7 +655,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>节省计划覆盖金额（即节省计划支付金额）</p>",
+          "document": "<p>节省计划覆盖金额（即节省计划支付金额）</p><p>单位：元</p>",
           "example": "1.0",
           "member": "float",
           "name": "SpCoveredAmount",
@@ -666,7 +666,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>节省计划未覆盖金额（即优惠后总价）</p>",
+          "document": "<p>节省计划未覆盖金额（即优惠后总价）</p><p>单位：元</p>",
           "example": "2.0",
           "member": "float",
           "name": "SpUncoveredAmount",
@@ -677,7 +677,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p>",
+          "document": "<p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p><p>单位：元</p>",
           "example": "3.0",
           "member": "float",
           "name": "TotalRealAmount",
@@ -688,7 +688,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>按量计费预期金额（即折前价 * 折扣）</p>",
+          "document": "<p>按量计费预期金额（即折前价 * 折扣）</p><p>单位：元</p>",
           "example": "3.0",
           "member": "float",
           "name": "ExpectedAmount",
@@ -1232,7 +1232,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>使用率</p>",
+          "document": "<p>使用率</p><p>单位：%</p><p>取值范围为[0, 100]，保留两位小数</p>",
           "example": "90.01",
           "member": "float",
           "name": "UtilizationRate",

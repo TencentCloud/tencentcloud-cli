@@ -1195,7 +1195,7 @@
       "document": "airflow git鉴权配置",
       "members": [
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>用户名</p>",
           "example": "cayo",
           "member": "string",
@@ -4309,6 +4309,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>访问TCLake所使用的角色</p>",
+          "example": "EMR_QCSLinkedRoleInApplicationTCLakeAccess",
+          "member": "string",
+          "name": "TCLakeApplicationRole",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>",
           "example": "无",
           "member": "VPCSettings",
@@ -4484,6 +4493,33 @@
           "example": "[\"sg-xxx\"]",
           "member": "string",
           "name": "SgIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Prometheus实例ID</p>",
+          "example": "prom-xxxx",
+          "member": "string",
+          "name": "PrometheusInstanceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启指标采集的服务</p>",
+          "example": "[\"spark\",\"zookeeper\"]",
+          "member": "string",
+          "name": "MetricsCollectionServices",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>开启日志采集的服务</p>",
+          "example": "[\"spark\",\"zookeeper\"]",
+          "member": "string",
+          "name": "LogCollectionServices",
           "required": false,
           "type": "list"
         }

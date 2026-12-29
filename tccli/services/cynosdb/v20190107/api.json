@@ -3370,8 +3370,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "客户端地址。",
-          "example": "192.168.0.1",
+          "document": "<p>客户端地址。</p>",
+          "example": "[\"192.168.0.1\"]",
           "member": "string",
           "name": "Host",
           "required": false,
@@ -3379,7 +3379,7 @@
         },
         {
           "disabled": false,
-          "document": "用户名。",
+          "document": "<p>用户名。</p>",
           "example": "[\"user\"]",
           "member": "string",
           "name": "User",
@@ -3388,7 +3388,7 @@
         },
         {
           "disabled": false,
-          "document": "数据库名称。",
+          "document": "<p>数据库名称。</p>",
           "example": "[\"db_test\"]",
           "member": "string",
           "name": "DBName",
@@ -3397,7 +3397,7 @@
         },
         {
           "disabled": false,
-          "document": "表名称。",
+          "document": "<p>表名称。</p>",
           "example": "[\"table_test\"]",
           "member": "string",
           "name": "TableName",
@@ -3406,7 +3406,7 @@
         },
         {
           "disabled": false,
-          "document": "审计策略名称。",
+          "document": "<p>审计策略名称。</p>",
           "example": "[\"policy_test\"]",
           "member": "string",
           "name": "PolicyName",
@@ -3415,7 +3415,7 @@
         },
         {
           "disabled": false,
-          "document": "SQL 语句。支持模糊匹配。",
+          "document": "<p>SQL 语句。支持模糊匹配。</p>",
           "example": "ALTER TABLE",
           "member": "string",
           "name": "Sql",
@@ -3424,7 +3424,7 @@
         },
         {
           "disabled": false,
-          "document": "SQL 类型。目前支持：\"SELECT\", \"INSERT\", \"UPDATE\", \"DELETE\", \"CREATE\", \"DROP\", \"ALTER\", \"SET\", \"REPLACE\", \"EXECUTE\"。",
+          "document": "<p>SQL 类型。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>",
           "example": "SELECT",
           "member": "string",
           "name": "SqlType",
@@ -3433,7 +3433,7 @@
         },
         {
           "disabled": false,
-          "document": "执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。",
+          "document": "<p>执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。</p>",
           "example": "100",
           "member": "int64",
           "name": "ExecTime",
@@ -3442,7 +3442,7 @@
         },
         {
           "disabled": false,
-          "document": "影响行数。表示筛选影响行数大于该值的审计日志。",
+          "document": "<p>影响行数。表示筛选影响行数大于该值的审计日志。</p>",
           "example": "10",
           "member": "int64",
           "name": "AffectRows",
@@ -3451,7 +3451,7 @@
         },
         {
           "disabled": false,
-          "document": "SQL 类型。支持多个类型同时查询。目前支持：\"SELECT\", \"INSERT\", \"UPDATE\", \"DELETE\", \"CREATE\", \"DROP\", \"ALTER\", \"SET\", \"REPLACE\", \"EXECUTE\"。",
+          "document": "<p>SQL 类型。支持多个类型同时查询。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>",
           "example": "[\"SELECT\"]",
           "member": "string",
           "name": "SqlTypes",
@@ -3460,8 +3460,8 @@
         },
         {
           "disabled": false,
-          "document": "SQL 语句。支持传递多个sql语句。",
-          "example": "\"DELETE FROM test\"",
+          "document": "<p>SQL 语句。支持传递多个sql语句。</p>",
+          "example": "[\"DELETE FROM test\"]",
           "member": "string",
           "name": "Sqls",
           "required": false,
@@ -3469,7 +3469,7 @@
         },
         {
           "disabled": false,
-          "document": "返回行数。",
+          "document": "<p>返回行数。</p>",
           "example": "2",
           "member": "uint64",
           "name": "SentRows",
@@ -3478,7 +3478,7 @@
         },
         {
           "disabled": false,
-          "document": "线程ID。",
+          "document": "<p>线程ID。</p>",
           "example": "[\"49354\"]",
           "member": "string",
           "name": "ThreadId",
@@ -13651,7 +13651,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例 ID。",
+          "document": "<p>实例 ID。</p>",
           "example": "cynosdbmysql-ins-xx",
           "member": "string",
           "name": "InstanceId",
@@ -13660,7 +13660,7 @@
         },
         {
           "disabled": false,
-          "document": "开始时间，格式为：\"2017-07-12 10:29:20\"。",
+          "document": "<p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>",
           "example": "2017-07-12 10:29:20",
           "member": "string",
           "name": "StartTime",
@@ -13669,7 +13669,7 @@
         },
         {
           "disabled": false,
-          "document": "结束时间，格式为：\"2017-07-12 10:29:20\"。",
+          "document": "<p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>",
           "example": "2017-07-12 10:29:20",
           "member": "string",
           "name": "EndTime",
@@ -13678,7 +13678,7 @@
         },
         {
           "disabled": false,
-          "document": "排序方式。支持值包括：\"ASC\" - 升序，\"DESC\" - 降序。",
+          "document": "<p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>",
           "example": "ASC",
           "member": "string",
           "name": "Order",
@@ -13687,8 +13687,8 @@
         },
         {
           "disabled": false,
-          "document": "排序字段。支持值包括：\n\"timestamp\" - 时间戳；\n\"affectRows\" - 影响行数；\n\"execTime\" - 执行时间。",
-          "example": "timestap",
+          "document": "<p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>",
+          "example": "timestamp",
           "member": "string",
           "name": "OrderBy",
           "required": false,
@@ -13696,7 +13696,7 @@
         },
         {
           "disabled": true,
-          "document": "已废弃。",
+          "document": "<p>已废弃。</p>",
           "example": "无",
           "member": "AuditLogFilter",
           "name": "Filter",
@@ -13705,7 +13705,7 @@
         },
         {
           "disabled": false,
-          "document": "分页参数，单次返回的数据条数。默认值为100，最大值为100。",
+          "document": "<p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>",
           "example": "1",
           "member": "int64",
           "name": "Limit",
@@ -13714,7 +13714,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量。\n说明：Limit 和 Offset 的取值之和需小于等于65536。",
+          "document": "<p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -13723,7 +13723,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件。多个值之前是且的关系。",
+          "document": "<p>过滤条件。多个值之间是且的关系。</p>",
           "example": "无",
           "member": "InstanceAuditLogFilter",
           "name": "LogFilter",
@@ -13738,7 +13738,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "符合条件的审计日志条数。",
+          "document": "<p>符合条件的审计日志条数。</p>",
           "example": "1",
           "member": "int64",
           "name": "TotalCount",
@@ -13748,7 +13748,7 @@
         },
         {
           "disabled": false,
-          "document": "审计日志详情。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>审计日志详情。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "AuditLog",
           "name": "Items",
@@ -22420,7 +22420,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤项。目前支持以下搜索条件：\n\n包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id\n\n等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；\n\n等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；\n\n范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。",
+          "document": "<p>过滤项。目前支持以下搜索条件：</p><p>包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id</p><p>等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；</p><p>等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；</p><p>范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。</p>",
           "example": "host",
           "member": "string",
           "name": "Type",
@@ -22429,7 +22429,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件。支持以下条件：\nWINC-包含（分词维度），\nWEXC-不包含（分词维度）,\nINC - 包含,\nEXC - 不包含,\nEQS - 等于,\nNEQ - 不等于,\nRA - 范围。",
+          "document": "<p>过滤条件。支持以下条件：<br>WINC-包含（分词维度），<br>WEXC-不包含（分词维度）,<br>INC - 包含,<br>EXC - 不包含,<br>EQS - 等于,<br>NEQ - 不等于,<br>RA - 范围。</p>",
           "example": "INC",
           "member": "string",
           "name": "Compare",
@@ -22438,8 +22438,8 @@
         },
         {
           "disabled": false,
-          "document": "过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系。",
-          "example": "100.0.",
+          "document": "<p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>",
+          "example": "[\"100.0\"]",
           "member": "string",
           "name": "Value",
           "required": true,
@@ -25312,7 +25312,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤项。",
+          "document": "<p>过滤项。</p>",
           "example": "User",
           "member": "string",
           "name": "Type",
@@ -25321,7 +25321,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。",
+          "document": "<p>过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。</p>",
           "example": "INC",
           "member": "string",
           "name": "Compare",
@@ -25330,7 +25330,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系",
+          "document": "<p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>",
           "example": "[\"user-name\"]",
           "member": "string",
           "name": "Value",

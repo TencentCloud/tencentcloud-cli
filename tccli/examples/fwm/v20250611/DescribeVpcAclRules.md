@@ -41,7 +41,8 @@ Output:
                 "LastHitTime": "2026-09-17 07:30:00"
             }
         ],
-        "TotalCount": 1
+        "TotalCount": 1,
+        "OccupiedBitmap": "Zw=="
     }
 }
 ```

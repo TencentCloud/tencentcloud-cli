@@ -591,8 +591,8 @@
     "DeleteDevice": [
       {
         "document": "删除设备",
-        "input": "https://iotexplorer.tencentcloudapi.com/?Action=DeleteDevice\n&ProductId=KO9JAFB9W5\n&DeviceName=dev\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"ResultCode\": \"fail\",\n        \"ResultMessage\": \"device has binded family\",\n        \"RequestId\": \"3edc-7ujm-89jfa\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: iotexplorer.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDevice\n<公共请求参数>\n\n{\n    \"ProductId\": \"EBO****EDM\",\n    \"DeviceName\": \"test-*****reate\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResultCode\": \"\",\n        \"ResultMessage\": \"\",\n        \"RequestId\": \"48633104-9a17-461c-a922-d03af2260f01\"\n    }\n}",
         "title": "删除设备"
       }
     ],
@@ -607,8 +607,8 @@
     "DeleteDevices": [
       {
         "document": "批量删除设备",
-        "input": "POST / HTTP/1.1\nHost: iotexplorer.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDevices\n<公共请求参数>\n\n{\n    \"DevicesItems\": [\n        {\n            \"DeviceName\": \"d1\",\n            \"ProductId\": \"Uj9JF5R4\"\n        }\n    ]\n}",
-        "output": "{\n    \"Response\": {\n        \"ResultCode\": \"fail\",\n        \"ResultMessage\": \"device has binded family\",\n        \"RequestId\": \"3edc-6yh0-8tghs\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: iotexplorer.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteDevices\n<公共请求参数>\n\n{\n    \"DevicesItems\": [\n        {\n            \"ProductId\": \"4AHM***89Y\",\n            \"DeviceName\": \"dev01\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ResultCode\": \"\",\n        \"ResultMessage\": \"\",\n        \"RequestId\": \"6a9b4b98-2eb5-4508-be6a-d505d79b592d\"\n    }\n}",
         "title": "批量删除设备"
       }
     ],

@@ -6,19 +6,26 @@ Input:
 
 ```
 tccli cam GetSAMLProvider --cli-unfold-argument  \
-    --Name okta
+    --Name role_saml
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "Name": "okta",
-        "Description": "okta",
-        "CreateTime": "2018-09-17 17:18:03",
-        "ModifyTime": "2018-09-17 17:18:03",
-        "SAMLMetadata": "U0FNTE1ldGFkYXRh",
-        "RequestId": "fea0ebe5-3062-4b5a-b95e-8cce5a3b0512"
+        "Certificates": [
+            {
+                "Fingerprint": "13ECCA4******************100982CBB5",
+                "NotAfter": "2035-07-24 00:19:36",
+                "NotBefore": "2025-07-24 00:18:36"
+            }
+        ],
+        "CreateTime": "2022-11-30 15:44:02",
+        "Description": "",
+        "ModifyTime": "2022-11-30 15:44:02",
+        "Name": "role_saml",
+        "SAMLMetadata": "PD94bWwgdmVyc2lvbj0c***********************tZDpFbnRpdHlEZXNjcmlwdG9yPg==",
+        "RequestId": "cdf922ff-006f-4420-9ef3-d0f553c1feb1"
     }
 }
 ```

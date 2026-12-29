@@ -56,9 +56,9 @@ Output:
                     "ErrorMessage": "",
                     "OpStatus": true,
                     "RunActionId": "cmd_20260807235246_000001",
-                    "WorkflowId": "8e0e3485-2736-4530-92ed-932e019898f1_1786115878097",
+                    "WorkflowId": "8e0e3485-2736-4530-92ed-932e019898f1",
                     "WorkflowName": "",
-                    "WorkflowRunId": ""
+                    "WorkflowRunId": "8e0e3485-2736-4530-92ed-932e019898f1_1786115878097"
                 }
             ]
         },
@@ -67,16 +67,16 @@ Output:
 }
 ```
 
-**Example 3: 终止所有运行中的实例**
+**Example 3: 终止该工作流下所有未进入终态的运行**
 
-KillAllRuns=true 时终止该工作流全部运行中实例
+
 
 Input: 
 
 ```
 tccli databuddy KillWorkflowRun --cli-unfold-argument  \
     --WorkspaceId 17623497097012366 \
-    --WorkflowId 8e116990-d2b2-451a-84d3-2f890b38de4f \
+    --WorkflowId af39770f-8090-435c-8121-b65bb20abf21 \
     --KillAllRuns True
 ```
 
@@ -89,14 +89,14 @@ Output:
                 {
                     "ErrorMessage": "",
                     "OpStatus": true,
-                    "RunActionId": "cmd_20260923172209_000001",
-                    "WorkflowId": "8e116990-d2b2-451a-84d3-2f890b38de4f",
+                    "RunActionId": "cmd_20261211225854_000001",
+                    "WorkflowId": "af39770f-8090-435c-8121-b65bb20abf21",
                     "WorkflowName": "",
-                    "WorkflowRunId": "8e116990-d2b2-451a-84d3-2f890b38de4f_1790155291965"
+                    "WorkflowRunId": "af39770f-8090-435c-8121-b65bb20abf21_1797001047018_p4f132c84acfa2e9c"
                 }
             ]
         },
-        "RequestId": "c227081f-3a22-43e7-8ca6-557cc006efbc"
+        "RequestId": "c6e14507-27d2-47c4-96a9-38f10511f74f"
     }
 }
 ```

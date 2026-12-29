@@ -6,7 +6,7 @@ Input:
 
 ```
 tccli monitor DeleteGrafanaNotificationChannel --cli-unfold-argument  \
-    --InstanceId grafana-abcdefgh \
+    --InstanceId grafana-ab***fgh \
     --ChannelIDs nchannel-abcd1234
 ```
 

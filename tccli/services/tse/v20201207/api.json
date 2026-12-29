@@ -5569,7 +5569,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "控制台类型。",
+          "document": "<p>控制台类型。</p>",
           "example": "Kong",
           "member": "string",
           "name": "ConsoleType",
@@ -5579,7 +5579,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTP链接地址。",
+          "document": "<p>HTTP链接地址。</p>",
           "example": "http://127.0.0.1:8000/",
           "member": "string",
           "name": "HttpUrl",
@@ -5589,7 +5589,7 @@
         },
         {
           "disabled": false,
-          "document": "HTTPS链接地址。",
+          "document": "<p>HTTPS链接地址。</p>",
           "example": "https://127.0.0.1:8443/",
           "member": "string",
           "name": "HttpsUrl",
@@ -5599,7 +5599,7 @@
         },
         {
           "disabled": false,
-          "document": "网络类型, Open|Internal。",
+          "document": "<p>网络类型, Open|Internal。</p>",
           "example": "Open",
           "member": "string",
           "name": "NetType",
@@ -5609,7 +5609,7 @@
         },
         {
           "disabled": false,
-          "document": "管理员用户名。",
+          "document": "<p>管理员用户名。</p>",
           "example": "admin",
           "member": "string",
           "name": "AdminUser",
@@ -5619,8 +5619,8 @@
         },
         {
           "disabled": false,
-          "document": "管理员密码。",
-          "example": "tse@tencent",
+          "document": "<p>管理员密码。</p>",
+          "example": "your_password",
           "member": "string",
           "name": "AdminPassword",
           "output_required": true,
@@ -5629,7 +5629,7 @@
         },
         {
           "disabled": false,
-          "document": "网络状态, Open|Closed|Updating",
+          "document": "<p>网络状态, Open|Closed|Updating</p>",
           "example": "Open",
           "member": "string",
           "name": "Status",
@@ -5639,7 +5639,7 @@
         },
         {
           "disabled": false,
-          "document": "网络访问策略\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>网络访问策略</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "NetworkAccessControl",
           "name": "AccessControl",
@@ -5649,7 +5649,7 @@
         },
         {
           "disabled": false,
-          "document": "内网子网 ID",
+          "document": "<p>内网子网 ID</p>",
           "example": "subnet-xxxxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -5659,7 +5659,7 @@
         },
         {
           "disabled": false,
-          "document": "内网VPC ID",
+          "document": "<p>内网VPC ID</p>",
           "example": "vpc-xxxxxxx",
           "member": "string",
           "name": "VpcId",
@@ -5669,7 +5669,7 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡的描述",
+          "document": "<p>负载均衡的描述</p>",
           "example": "公网入口",
           "member": "string",
           "name": "Description",
@@ -5679,7 +5679,7 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡的规格类型",
+          "document": "<p>负载均衡的规格类型</p>",
           "example": "clb.c4.small",
           "member": "string",
           "name": "SlaType",
@@ -5689,7 +5689,7 @@
         },
         {
           "disabled": false,
-          "document": "clb规格名称",
+          "document": "<p>clb规格名称</p>",
           "example": "超强型1规格",
           "member": "string",
           "name": "SlaName",
@@ -5699,7 +5699,7 @@
         },
         {
           "disabled": false,
-          "document": "clb vip",
+          "document": "<p>clb vip</p>",
           "example": "152.41.25.2",
           "member": "string",
           "name": "Vip",
@@ -5709,7 +5709,7 @@
         },
         {
           "disabled": false,
-          "document": "带宽",
+          "document": "<p>带宽</p>",
           "example": "5",
           "member": "uint64",
           "name": "InternetMaxBandwidthOut",
@@ -5719,7 +5719,7 @@
         },
         {
           "disabled": false,
-          "document": "是否多可用区",
+          "document": "<p>是否多可用区</p>",
           "example": "false",
           "member": "bool",
           "name": "MultiZoneFlag",
@@ -5729,7 +5729,7 @@
         },
         {
           "disabled": false,
-          "document": "主可用区",
+          "document": "<p>主可用区</p>",
           "example": "ap-guangzhou-1",
           "member": "string",
           "name": "MasterZoneId",
@@ -5739,7 +5739,7 @@
         },
         {
           "disabled": false,
-          "document": "备可用区",
+          "document": "<p>备可用区</p>",
           "example": "ap-guangzhou-3",
           "member": "string",
           "name": "SlaveZoneId",
@@ -5749,7 +5749,7 @@
         },
         {
           "disabled": false,
-          "document": "主可用区名称",
+          "document": "<p>主可用区名称</p>",
           "example": "广州一区",
           "member": "string",
           "name": "MasterZoneName",
@@ -5759,7 +5759,7 @@
         },
         {
           "disabled": false,
-          "document": "备可用区名称",
+          "document": "<p>备可用区名称</p>",
           "example": "广州三区",
           "member": "string",
           "name": "SlaveZoneName",
@@ -5769,7 +5769,7 @@
         },
         {
           "disabled": false,
-          "document": "网络 id",
+          "document": "<p>网络 id</p>",
           "example": "network-1obc76ux",
           "member": "string",
           "name": "NetworkId",
@@ -5779,7 +5779,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为新 ipv6 CLB",
+          "document": "<p>是否为新 ipv6 CLB</p>",
           "example": "false",
           "member": "bool",
           "name": "IPV6FullChain",
@@ -5789,13 +5789,83 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡个性化配置内容",
+          "document": "<p>负载均衡个性化配置内容</p>",
           "example": "send_timeout 1800s;\\nproxy_read_timeout 1800s;\\nproxy_send_timeout 1800s;\\nclient_max_body_size 256M;",
           "member": "string",
           "name": "CustomizedConfigContent",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启了HTTPS强制跳转</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ForceHTTPSRedirect",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTPS强制跳转任务的状态</p><p>枚举值：</p><ul><li>Finished： 任务完成</li><li>Updating： 任务更新中</li><li>Failed： 任务失败</li></ul>",
+          "example": "Finished",
+          "member": "string",
+          "name": "ForceHTTPSRedirectTaskStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>能否配置HTTPS强制跳转</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ForceHTTPSRedirectConfigurable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>云防火墙终端节点 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "vpce-sk38kw",
+          "member": "string",
+          "name": "CloudFirewallEndPointId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>云防火墙终端节点服务 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "vpcsvc-380sj3",
+          "member": "string",
+          "name": "CloudFirewallEndPointServiceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网 CLB 类型：L4 / L7（ResolveAclLoadBalancerType 权威口径）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "L7",
+          "member": "string",
+          "name": "LoadBalancerType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否可切换类型（云梯=false、状态非 Open=false）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "LoadBalancerTypeEditable",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -24212,6 +24282,56 @@
       ],
       "usage": "in"
     },
+    "HostCertStatus": {
+      "document": "路由 Host 维度证书状态",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>域名</p>",
+          "example": "tencent.com",
+          "member": "string",
+          "name": "Host",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书状态</p>",
+          "example": "active",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cert-xxxxxx",
+          "member": "string",
+          "name": "CertId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书来源：ssl=可跳 / native=不可跳</p>",
+          "example": "ssl",
+          "member": "string",
+          "name": "CertSource",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "InstancePort": {
       "document": "实例监听端口信息",
       "members": [
@@ -24751,7 +24871,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>HTTP 方法列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"GET\"]",
           "member": "string",
           "name": "Methods",
@@ -24762,7 +24882,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>路径列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"/v1/users\"]",
           "member": "string",
           "name": "Paths",
@@ -24773,7 +24893,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>域名列表。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[\"tencent.com\"]",
           "member": "string",
           "name": "Hosts",
@@ -24784,7 +24904,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>协议列表。</p>",
           "example": "[\"http\"]",
           "member": "string",
           "name": "Protocols",
@@ -24795,7 +24915,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>是否保留 Host 头。</p>",
           "example": "true",
           "member": "bool",
           "name": "PreserveHost",
@@ -24806,7 +24926,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>HTTPS 重定向状态码。</p>",
           "example": "426",
           "member": "int64",
           "name": "HttpsRedirectStatusCode",
@@ -24817,7 +24937,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>是否去除匹配的路径前缀。</p>",
           "example": "true",
           "member": "bool",
           "name": "StripPath",
@@ -24828,7 +24948,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>创建时间。</p>",
           "example": "2024-11-25 10:49:23",
           "member": "string",
           "name": "CreatedTime",
@@ -24883,7 +25003,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>路由的Headers</p>",
+          "document": "<p>路由匹配的 Headers 键值列表</p>",
           "example": "无",
           "member": "KVMapping",
           "name": "Headers",
@@ -24979,6 +25099,28 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>路由各 Host 的证书状态列表</p>",
+          "example": "无",
+          "member": "HostCertStatus",
+          "name": "HostCerts",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "route",
+          "member": "string",
+          "name": "BreakerBadge",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -25296,6 +25438,28 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "service",
+          "member": "string",
+          "name": "BreakerBadge",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "referenced",
+          "member": "string",
+          "name": "FallbackTargetBadge",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -25477,7 +25641,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>CVM实例ID</p>",
+          "document": "<p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>",
           "example": "ins-ze3124da",
           "member": "string",
           "name": "CvmInstanceId",
@@ -25549,7 +25713,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "IP或域名",
+          "document": "<p>IP或域名</p>",
           "example": "www.test.com",
           "member": "string",
           "name": "Host",
@@ -25560,7 +25724,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "80",
           "member": "int64",
           "name": "Port",
@@ -25571,7 +25735,7 @@
         },
         {
           "disabled": false,
-          "document": "服务来源ID",
+          "document": "<p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>",
           "example": "ins-102555d0",
           "member": "string",
           "name": "SourceID",
@@ -25582,7 +25746,7 @@
         },
         {
           "disabled": false,
-          "document": "命名空间",
+          "document": "<p>命名空间</p>",
           "example": "Default",
           "member": "string",
           "name": "Namespace",
@@ -25593,7 +25757,7 @@
         },
         {
           "disabled": false,
-          "document": "服务（注册中心或Kubernetes中的服务）名字",
+          "document": "<p>服务（注册中心或Kubernetes中的服务）名字</p>",
           "example": "demo-service",
           "member": "string",
           "name": "ServiceName",
@@ -25604,7 +25768,7 @@
         },
         {
           "disabled": false,
-          "document": "服务后端类型是IPList时提供\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>服务后端类型是IPList时提供</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "KongTarget",
           "name": "Targets",
@@ -25615,7 +25779,7 @@
         },
         {
           "disabled": false,
-          "document": "服务来源类型",
+          "document": "<p>服务来源类型</p>",
           "example": "TKE",
           "member": "string",
           "name": "SourceType",
@@ -25626,7 +25790,7 @@
         },
         {
           "disabled": false,
-          "document": "SCF函数类型",
+          "document": "<p>SCF函数类型</p>",
           "example": "event",
           "member": "string",
           "name": "ScfType",
@@ -25637,7 +25801,7 @@
         },
         {
           "disabled": false,
-          "document": "SCF函数命名空间",
+          "document": "<p>SCF函数命名空间</p>",
           "example": "Default",
           "member": "string",
           "name": "ScfNamespace",
@@ -25648,7 +25812,7 @@
         },
         {
           "disabled": false,
-          "document": "SCF函数名",
+          "document": "<p>SCF函数名</p>",
           "example": "helloworld",
           "member": "string",
           "name": "ScfLambdaName",
@@ -25659,7 +25823,7 @@
         },
         {
           "disabled": false,
-          "document": "SCF函数版本",
+          "document": "<p>SCF函数版本</p>",
           "example": "$LATEST",
           "member": "string",
           "name": "ScfLambdaQualifier",
@@ -25670,7 +25834,7 @@
         },
         {
           "disabled": false,
-          "document": "冷启动时间，单位秒",
+          "document": "<p>冷启动时间，单位秒</p>",
           "example": "60",
           "member": "int64",
           "name": "SlowStart",
@@ -25681,7 +25845,7 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing",
+          "document": "<p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>",
           "example": "round-robin",
           "member": "string",
           "name": "Algorithm",
@@ -25692,7 +25856,62 @@
         },
         {
           "disabled": false,
-          "document": "CVM弹性伸缩组ID",
+          "document": "<p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>",
+          "example": "ip",
+          "member": "string",
+          "name": "HashOn",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>",
+          "example": "HEADER",
+          "member": "string",
+          "name": "HashOnHeader",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>",
+          "example": "cookie",
+          "member": "string",
+          "name": "HashOnCookie",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>",
+          "example": "/",
+          "member": "string",
+          "name": "HashOnCookiePath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>",
+          "example": "10000",
+          "member": "int64",
+          "name": "Slots",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>",
           "example": "as-4se0czf7",
           "member": "string",
           "name": "AutoScalingGroupID",
@@ -25703,7 +25922,7 @@
         },
         {
           "disabled": false,
-          "document": "CVM弹性伸缩组端口",
+          "document": "<p>CVM弹性伸缩组端口</p>",
           "example": "80",
           "member": "uint64",
           "name": "AutoScalingCvmPort",
@@ -25714,7 +25933,7 @@
         },
         {
           "disabled": false,
-          "document": "CVM弹性伸缩组使用的CVM TAT命令状态",
+          "document": "<p>CVM弹性伸缩组使用的CVM TAT命令状态</p>",
           "example": "Normal",
           "member": "string",
           "name": "AutoScalingTatCmdStatus",
@@ -25725,7 +25944,7 @@
         },
         {
           "disabled": false,
-          "document": "CVM弹性伸缩组生命周期挂钩状态",
+          "document": "<p>CVM弹性伸缩组生命周期挂钩状态</p>",
           "example": "Normal",
           "member": "string",
           "name": "AutoScalingHookStatus",
@@ -25736,7 +25955,7 @@
         },
         {
           "disabled": false,
-          "document": "服务来源的名字",
+          "document": "<p>服务来源的名字</p>",
           "example": "tse-polaris",
           "member": "string",
           "name": "SourceName",
@@ -25747,7 +25966,7 @@
         },
         {
           "disabled": false,
-          "document": "精确的服务来源类型，新建服务来源时候传入的类型",
+          "document": "<p>精确的服务来源类型，新建服务来源时候传入的类型</p>",
           "example": "TKE",
           "member": "string",
           "name": "RealSourceType",
@@ -25758,7 +25977,7 @@
         },
         {
           "disabled": false,
-          "document": "upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）",
+          "document": "<p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>",
           "example": "HEALTHY",
           "member": "string",
           "name": "HealthStatus",
@@ -25769,7 +25988,7 @@
         },
         {
           "disabled": false,
-          "document": "云函数是否开启CAM鉴权，不填时默认为开启(true)",
+          "document": "<p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>",
           "example": "true",
           "member": "bool",
           "name": "ScfCamAuthEnable",
@@ -25780,7 +25999,7 @@
         },
         {
           "disabled": false,
-          "document": "云函数是否开启Base64编码，默认为false",
+          "document": "<p>云函数是否开启Base64编码，默认为false</p>",
           "example": "false",
           "member": "bool",
           "name": "ScfIsBase64Encoded",
@@ -25791,7 +26010,7 @@
         },
         {
           "disabled": false,
-          "document": "云函数是否开启响应集成，默认为false",
+          "document": "<p>云函数是否开启响应集成，默认为false</p>",
           "example": "false",
           "member": "bool",
           "name": "ScfIsIntegratedResponse",

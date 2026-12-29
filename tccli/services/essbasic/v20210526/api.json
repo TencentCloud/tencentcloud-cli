@@ -371,6 +371,13 @@
       "output": "CreateBatchOrganizationRegistrationTasksResponse",
       "status": "online"
     },
+    "CreateBatchSignPinsUrl": {
+      "document": "通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。\n\n注意事项：\n- 使用此接口生成链接，需要贵企业先开通 <font color=\"red\">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。\n- OrganizationOpenIds中的企业需要在**同一个应用**下。\n- 一次最多可以对**50**个企业设置pin码。",
+      "input": "CreateBatchSignPinsUrlRequest",
+      "name": "获取跳转至腾讯电子签小程序的批量设置员工授权pin码链接",
+      "output": "CreateBatchSignPinsUrlResponse",
+      "status": "online"
+    },
     "CreateChannelFlowEvidenceReport": {
       "document": "提交申请出证报告任务并返回报告ID。\n\n出证报告的示例样式可以参考 [出证报告.PDF](https://qcloudimg.tencent-cloud.cn/raw/a55214fcddaebbd1582cc9c57cc6cf1b.pdf)\n\n注意：\n- 使用此功能**需搭配出证套餐**  ，使用前请联系对接的客户经理沟通。\n- 操作人必须是**发起方或者签署方企业的(非走授权书认证)法人或者超管**。\n- 合同流程必须**所有参与方已经签署完成**。\n- 出证过程需一定时间，建议在**提交出证任务后的24小时之后**，通过<a href=\"https://qian.tencent.com/developers/partnerApis/certificate/DescribeChannelFlowEvidenceReport\" target=\"_blank\">获取出证报告任务执行结果</a>接口进行查询执行结果和出证报告的下载URL。\n\n\n![image](https://qcloudimg.tencent-cloud.cn/raw/1b4307ed143a992940c41d61192d3a0f/channel_CreateChannelFlowEvidenceReport.png)",
       "input": "CreateChannelFlowEvidenceReportRequest",
@@ -7342,6 +7349,90 @@
           "name": "ErrorMessages",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBatchSignPinsUrlRequest": {
+      "document": "CreateBatchSignPinsUrl请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>关于渠道应用的相关信息，包括渠道应用标识、第三方平台子客企业标识及第三方平台子客企业中的员工标识等内容，您可以参阅开发者中心所提供的 Agent 结构体以获取详细定义。</p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  Agent.AppId</li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId</li></ul>第三方平台子客企业和员工必须已经过实名认证",
+          "example": "无",
+          "member": "Agent",
+          "name": "Agent",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>",
+          "example": "无",
+          "member": "UserInfo",
+          "name": "Operator",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>员工信息。</p>",
+          "example": "无",
+          "member": "StaffInfo",
+          "name": "UserInfo",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>企业OpenId列表。</p><p>入参限制：企业OpenId数量范围: 1-50</p>",
+          "example": "[\"ess_*****************_1\"]",
+          "member": "string",
+          "name": "OrganizationOpenIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBatchSignPinsUrlResponse": {
+      "document": "CreateBatchSignPinsUrl返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳。</p>",
+          "example": "1798686684",
+          "member": "int64",
+          "name": "ExpireTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yDI**************************XVn",
+          "member": "string",
+          "name": "OperateLongUrl",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://test.essurl.cn/V********H",
+          "member": "string",
+          "name": "OperateShortUrl",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -15741,6 +15832,39 @@
         }
       ],
       "usage": "out"
+    },
+    "StaffInfo": {
+      "document": "员工基本信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>指定员工姓名。</p>",
+          "example": "叶**",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工手机号。</p>",
+          "example": "15*******90",
+          "member": "string",
+          "name": "Mobile",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工证件号。</p><p>证件号码，应符合以下规则</p><p>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>",
+          "example": "4****************X",
+          "member": "string",
+          "name": "IdCardNumber",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
     },
     "StaffRole": {
       "document": "第三方应用集成员工角色信息",

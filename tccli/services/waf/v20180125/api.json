@@ -17579,7 +17579,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名",
+          "document": "<p>域名</p>",
           "example": "randy.qcloudwaf.com",
           "member": "string",
           "name": "Domain",
@@ -17588,7 +17588,7 @@
         },
         {
           "disabled": false,
-          "document": "域名id",
+          "document": "<p>域名id</p>",
           "example": "7d58ebf3db7e5f7e8f91eb047c6a7b32",
           "member": "string",
           "name": "DomainId",
@@ -17597,7 +17597,7 @@
         },
         {
           "disabled": false,
-          "document": "实例id",
+          "document": "<p>实例id</p>",
           "example": "waf_2kw31jgy0928e5j1",
           "member": "string",
           "name": "InstanceId",
@@ -17612,7 +17612,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "域名详情",
+          "document": "<p>域名详情</p>",
           "example": "无",
           "member": "DomainsPartInfo",
           "name": "DomainsPartInfo",

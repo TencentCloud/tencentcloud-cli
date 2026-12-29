@@ -19,16 +19,16 @@ Output:
                 "ActiveTime": "1686554927",
                 "CreateTime": "1685673786",
                 "Description": "测试00-00",
-                "DeviceId": "mna-2x2tllhb18",
-                "DeviceName": "test-vendor-hardware-00-00",
+                "DeviceId": "mna*******hb18",
+                "DeviceName": "test-v**************-00-00",
                 "FlowTrunc": 0,
                 "GroupId": "",
                 "GroupName": "",
                 "LicenseChargingMode": 2,
                 "LicensePayMode": 0,
                 "Payer": 1,
-                "SN": "test-vendor-hardware-00",
-                "VendorDescription": "测试00"
+                "SN": "test-v**************-00",
+                "VendorDescription": "测***"
             }
         ],
         "Length": 107,

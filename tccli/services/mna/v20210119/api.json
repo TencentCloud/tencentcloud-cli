@@ -3944,7 +3944,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "页码",
+          "document": "<p>页码</p>",
           "example": "1",
           "member": "int64",
           "name": "PageNumber",
@@ -3953,7 +3953,7 @@
         },
         {
           "disabled": false,
-          "document": "页面设备数量",
+          "document": "<p>页面设备数量</p>",
           "example": "10",
           "member": "int64",
           "name": "PageSize",
@@ -3962,7 +3962,7 @@
         },
         {
           "disabled": false,
-          "document": "关键字",
+          "document": "<p>关键字</p>",
           "example": "keywords",
           "member": "string",
           "name": "Keyword",
@@ -3977,7 +3977,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "硬件信息列表",
+          "document": "<p>硬件信息列表</p>",
           "example": "无",
           "member": "HardwareInfo",
           "name": "HardwareInfos",
@@ -3987,7 +3987,7 @@
         },
         {
           "disabled": false,
-          "document": "硬件总数",
+          "document": "<p>硬件总数</p>",
           "example": "12",
           "member": "int64",
           "name": "Length",
@@ -3997,7 +3997,7 @@
         },
         {
           "disabled": false,
-          "document": "总页数",
+          "document": "<p>总页数</p>",
           "example": "3",
           "member": "int64",
           "name": "TotalPage",
@@ -4971,7 +4971,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "设备ID",
+          "document": "<p>设备ID</p>",
           "example": "mna-dev1",
           "member": "string",
           "name": "DeviceId",
@@ -4981,7 +4981,7 @@
         },
         {
           "disabled": false,
-          "document": "设备名称",
+          "document": "<p>设备名称</p>",
           "example": "dev-name",
           "member": "string",
           "name": "DeviceName",
@@ -4991,7 +4991,7 @@
         },
         {
           "disabled": false,
-          "document": "激活时间",
+          "document": "<p>激活时间</p>",
           "example": "1676800844",
           "member": "string",
           "name": "ActiveTime",
@@ -5001,7 +5001,7 @@
         },
         {
           "disabled": false,
-          "document": "最后在线时间",
+          "document": "<p>最后在线时间</p>",
           "example": "1676800844",
           "member": "string",
           "name": "LastOnlineTime",
@@ -5011,7 +5011,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "this is descript",
           "member": "string",
           "name": "Description",
@@ -5021,7 +5021,7 @@
         },
         {
           "disabled": false,
-          "document": "厂商备注",
+          "document": "<p>厂商备注</p>",
           "example": "厂商备注",
           "member": "string",
           "name": "VendorDescription",
@@ -5031,7 +5031,7 @@
         },
         {
           "disabled": false,
-          "document": "license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权\n注：后续将废弃此参数，新接入请使用LicensePayMode和Payer",
+          "document": "<p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>",
           "example": "1",
           "member": "int64",
           "name": "LicenseChargingMode",
@@ -5041,7 +5041,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "1676800844",
           "member": "string",
           "name": "CreateTime",
@@ -5051,7 +5051,7 @@
         },
         {
           "disabled": false,
-          "document": "硬件序列号",
+          "document": "<p>硬件序列号</p>",
           "example": "AN",
           "member": "string",
           "name": "SN",
@@ -5061,7 +5061,7 @@
         },
         {
           "disabled": false,
-          "document": "license授权有效期 \n0：月度授权 \n1：永久授权",
+          "document": "<p>license授权有效期<br>0：月度授权<br>1：永久授权</p>",
           "example": "0",
           "member": "int64",
           "name": "LicensePayMode",
@@ -5071,7 +5071,7 @@
         },
         {
           "disabled": false,
-          "document": "付费方 \n0：客户付费 \n1：厂商付费",
+          "document": "<p>付费方<br>0：客户付费<br>1：厂商付费</p>",
           "example": "1",
           "member": "int64",
           "name": "Payer",
@@ -5081,7 +5081,7 @@
         },
         {
           "disabled": false,
-          "document": "设备分组ID",
+          "document": "<p>设备分组ID</p>",
           "example": "\"group-1\"",
           "member": "string",
           "name": "GroupId",
@@ -5091,7 +5091,7 @@
         },
         {
           "disabled": false,
-          "document": "设备分组名称",
+          "document": "<p>设备分组名称</p>",
           "example": "\"g-name\"",
           "member": "string",
           "name": "GroupName",
@@ -5101,12 +5101,62 @@
         },
         {
           "disabled": false,
-          "document": "设备无流量包处理方式，0: 按量付费，1: 截断加速\t",
+          "document": "<p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>",
           "example": "0",
           "member": "int64",
           "name": "FlowTrunc",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>厂商设备ID</p>",
+          "example": "cp*****",
+          "member": "string",
+          "name": "HardwareId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>",
+          "example": "0",
+          "member": "uint64",
+          "name": "AccessScope",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生效的可接入自有网关集群 ID 列表</p>",
+          "example": "[\"clu*********s6a39r\"]",
+          "member": "string",
+          "name": "AllowedClusterIds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可接入集群配置来源</p>",
+          "example": "Device",
+          "member": "string",
+          "name": "AccessClustersSource",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可接入网关地域</p>",
+          "example": "[\"ap*******g\"]",
+          "member": "string",
+          "name": "AllowedRegions",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],

@@ -266,6 +266,14 @@
         "title": "集团主企业代子企业创建H5批量签署链接"
       }
     ],
+    "CreateBatchSignPinsUrl": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: ess.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBatchSignPinsUrl\n<公共请求参数>\n\n{\n    \"Operator\": {\n        \"UserId\": \"yDCH5UUckpax3h9wUxHw4XzSpBev1wRg\"\n    },\n    \"UserInfo\": {\n        \"Name\": \"叶**\",\n        \"Mobile\": \"15*******90\",\n        \"IdCardNumber\": \"44**************1X\"\n    },\n    \"OrganizationIds\": [\n        \"yDw**************************ixm\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ExpireTime\": 1798683183,\n        \"OperateLongUrl\": \"https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yD***************************h1H\",\n        \"OperateShortUrl\": \"https://test.essurl.cn/ES******x0\",\n        \"RequestId\": \"84bea223-7563-4891-85de-a283e891c4ff\"\n    }\n}",
+        "title": "创建批量设置员工pin码链接"
+      }
+    ],
     "CreateBatchSignUrl": [
       {
         "document": "合同（yDR1AUUgygja******uO4zjEB8zAkJEFN）中的参与方为：【姓名：张三 ，手机号：18888888888】，发起的时候并未填入证件号且18888888888手机号并未在腾讯电子签注册实名。\n\n此时，如果使用 【姓名：张三，手机号：17777777777】生成批量签署链接，且FlowIds参数传入（yDR1AUUgygja******uO4zjEB8zAkJEFN）时，会报错，提示签署方信息不存在。因为手机号不同，无法定位到签署方。\n\n此时，除了将手机号修改成 18888888888 之外来解决问题，也可以在发起合同和生成链接的时候传入证件信息，保证姓名和证件一致的情况下，手机号可以不相同。\n",

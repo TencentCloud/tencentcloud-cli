@@ -3294,7 +3294,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "SAML元数据文档",
+          "document": "<p>SAML元数据文档</p>",
           "example": "metadataDocumentDemo",
           "member": "string",
           "name": "SAMLMetadata",
@@ -3304,7 +3304,7 @@
         },
         {
           "disabled": false,
-          "document": "状态：0:未设置，11:已开启，2:已禁用",
+          "document": "<p>状态：0:未设置，11:已开启，2:已禁用</p>",
           "example": "11",
           "member": "uint64",
           "name": "Status",
@@ -3314,12 +3314,22 @@
         },
         {
           "disabled": false,
-          "document": "辅助域名",
+          "document": "<p>辅助域名</p>",
           "example": "xx.com",
           "member": "string",
           "name": "AuxiliaryDomain",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SAML身份提供商的 X.509 证书概要信息</p>",
+          "example": "无",
+          "member": "IdPMetadataCertificate",
+          "name": "Certificates",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -4020,7 +4030,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "SAML身份提供商名称",
+          "document": "<p>SAML身份提供商名称</p>",
           "example": "okta",
           "member": "string",
           "name": "Name",
@@ -4035,52 +4045,62 @@
       "members": [
         {
           "disabled": false,
-          "document": "SAML身份提供商名称",
+          "document": "<p>SAML身份提供商名称</p>",
           "example": "okta",
           "member": "string",
           "name": "Name",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "SAML身份提供商描述",
+          "document": "<p>SAML身份提供商描述</p>",
           "example": "okta",
           "member": "string",
           "name": "Description",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "SAML身份提供商创建时间",
+          "document": "<p>SAML身份提供商创建时间</p>",
           "example": "2018-09-17 17:18:03",
           "member": "datetime",
           "name": "CreateTime",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "SAML身份提供商上次修改时间",
+          "document": "<p>SAML身份提供商上次修改时间</p>",
           "example": "2018-09-17 17:18:03",
           "member": "datetime",
           "name": "ModifyTime",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "SAML身份提供商元数据文档",
+          "document": "<p>SAML身份提供商元数据文档</p>",
           "example": "U0FNTE1ldGFkYXRh",
           "member": "string",
           "name": "SAMLMetadata",
-          "required": true,
+          "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SAML身份提供商的 X.509 证书概要信息</p>",
+          "example": "无",
+          "member": "IdPMetadataCertificate",
+          "name": "Certificates",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -4531,7 +4551,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "子用户 Uid。",
+          "document": "<p>子用户 Uid。</p>",
           "example": "100000001",
           "member": "uint64",
           "name": "Uid",
@@ -4541,7 +4561,7 @@
         },
         {
           "disabled": false,
-          "document": "子用户 Uin。",
+          "document": "<p>子用户 Uin。</p>",
           "example": "100000001",
           "member": "uint64",
           "name": "Uin",
@@ -4551,7 +4571,7 @@
         },
         {
           "disabled": false,
-          "document": "子用户名称。",
+          "document": "<p>子用户名称。</p>",
           "example": "userName",
           "member": "string",
           "name": "Name",
@@ -4561,7 +4581,7 @@
         },
         {
           "disabled": false,
-          "document": "手机号。",
+          "document": "<p>手机号。</p>",
           "example": "13600000001",
           "member": "string",
           "name": "PhoneNum",
@@ -4571,7 +4591,7 @@
         },
         {
           "disabled": false,
-          "document": "手机区域代码。",
+          "document": "<p>手机区域代码。</p>",
           "example": "86",
           "member": "string",
           "name": "CountryCode",
@@ -4581,7 +4601,7 @@
         },
         {
           "disabled": false,
-          "document": "是否已验证手机。0-未验证  1-验证",
+          "document": "<p>是否已验证手机。0-未验证  1-验证</p>",
           "example": "0",
           "member": "uint64",
           "name": "PhoneFlag",
@@ -4591,7 +4611,7 @@
         },
         {
           "disabled": false,
-          "document": "邮箱地址。",
+          "document": "<p>邮箱地址。</p>",
           "example": "email@qq.com",
           "member": "string",
           "name": "Email",
@@ -4601,7 +4621,7 @@
         },
         {
           "disabled": false,
-          "document": "是否已验证邮箱。0-未验证  1-验证",
+          "document": "<p>是否已验证邮箱。0-未验证  1-验证</p>",
           "example": "1",
           "member": "uint64",
           "name": "EmailFlag",
@@ -4611,7 +4631,7 @@
         },
         {
           "disabled": false,
-          "document": "用户类型。1-全局协作者 2-项目协作者 3-消息接收者",
+          "document": "<p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>",
           "example": "1",
           "member": "uint64",
           "name": "UserType",
@@ -4621,7 +4641,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。",
+          "document": "<p>创建时间。</p>",
           "example": "2021-11-11 19:38:01",
           "member": "string",
           "name": "CreateTime",
@@ -4631,7 +4651,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为主消息接收人。0-否 1-是",
+          "document": "<p>是否为主消息接收人。0-否 1-是</p>",
           "example": "1",
           "member": "uint64",
           "name": "IsReceiverOwner",
@@ -4641,16 +4661,65 @@
         },
         {
           "disabled": false,
-          "document": "昵称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>昵称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "备注",
           "member": "string",
           "name": "Remark",
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户组员添加时间。</p>",
+          "example": "2026-11-30 16:29:44",
+          "member": "string",
+          "name": "JoinTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
+    },
+    "IdPMetadataCertificate": {
+      "document": "SAML身份提供商的 X.509 证书概要信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>证书的 SHA-256 指纹。</p>",
+          "example": "13ECCA4A**********************************************100982CBB5",
+          "member": "string",
+          "name": "Fingerprint",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>",
+          "example": "2025-07-24 00:18:36",
+          "member": "string",
+          "name": "NotBefore",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>",
+          "example": "2035-07-24 00:19:36",
+          "member": "string",
+          "name": "NotAfter",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "IpPolicy": {
       "document": "IP限制策略",

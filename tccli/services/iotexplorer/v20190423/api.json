@@ -7732,7 +7732,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "产品ID。",
+          "document": "<p>产品ID。</p>",
           "example": "KO9JAFB9W5",
           "member": "string",
           "name": "ProductId",
@@ -7741,7 +7741,7 @@
         },
         {
           "disabled": false,
-          "document": "设备名称。",
+          "document": "<p>设备名称。</p>",
           "example": "dev1",
           "member": "string",
           "name": "DeviceName",
@@ -7750,7 +7750,7 @@
         },
         {
           "disabled": false,
-          "document": "是否删除绑定设备",
+          "document": "<p>是否删除绑定设备</p>",
           "example": "false",
           "member": "bool",
           "name": "ForceDelete",
@@ -7765,8 +7765,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "删除的结果代码",
-          "example": "fail",
+          "document": "<p>删除的结果代码</p>",
+          "example": "APP_ALREADY_HAS_BIND_FAMILY_BY_OTHER",
           "member": "string",
           "name": "ResultCode",
           "output_required": true,
@@ -7775,8 +7775,8 @@
         },
         {
           "disabled": false,
-          "document": "删除的结果信息",
-          "example": "device has binded family",
+          "document": "<p>删除的结果信息</p>",
+          "example": "设备已被绑定",
           "member": "string",
           "name": "ResultMessage",
           "output_required": true,
@@ -7833,7 +7833,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "多个设备标识",
+          "document": "<p>多个设备标识</p>",
           "example": "无",
           "member": "DevicesItem",
           "name": "DevicesItems",
@@ -7848,8 +7848,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "删除的结果代码",
-          "example": "fail",
+          "document": "<p>删除的结果代码</p>",
+          "example": "APP_ALREADY_HAS_BIND_FAMILY_BY_OTHER",
           "member": "string",
           "name": "ResultCode",
           "output_required": true,
@@ -7858,8 +7858,8 @@
         },
         {
           "disabled": false,
-          "document": "删除的结果信息",
-          "example": "device has binded family",
+          "document": "<p>删除的结果信息</p>",
+          "example": "设备已被绑定",
           "member": "string",
           "name": "ResultMessage",
           "output_required": true,

@@ -440,6 +440,28 @@
         "title": "请求示例"
       }
     ],
+    "CreateManagedEditingLive": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateManagedEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_managed_artc_test\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/4.png\",\n    \"EditingType\": \"virtual_tryon\",\n    \"RtmpUrls\": [\n        \"rtmp://**************myqcloud.com/live/*******_editing_test?txSecr**=********************************&txTime=********\"\n    ],\n    \"Images\": [\n        \"https://*********1303**3********a***********.myqcloud.com/change/4.png\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"vidu_managed_artc_test\",\n        \"LiveId\": \"1029894253708328960\",\n        \"Model\": \"vidu-s2\",\n        \"RenderUid\": \"live-video-push-893323338682748928-1029894253708328960\",\n        \"Rtc\": {\n            \"AppId\": \"4f495dcd-d225-49d5-8b54-31d7ed6c3321\",\n            \"ChannelId\": \"live-user-1029894253708328960\",\n            \"Provider\": \"artc\",\n            \"Token\": \"eyJh*******************kLWQyMjUtNDlkNS04YjU0LTMxZDdl*****zMyMSIsImNoYW5uZWxpZCI6Imxpd**tdXNlci0xMDI5ODk0MjUzNzA4MzI4O****i*i**9*Y*U*************c3RhbXAiOjE3OTcyMjU4MzksInRva2VuIjoiMmUzODJiMDlmNzExMDk1MmE3OTY1ZWJmNGIwMGEwZmE0ZjMwOTgwN**5*W**N*******************YzRiMSIsInVzZXJpZCI6ImxpdmUtdXNlci04OTMz*j*zMzg2OD****g5Mjg********************yODk*****\",\n            \"TokenExpireAt\": \"1797225839\",\n            \"UserId\": \"live-user-893323338682748928-1029894253708328960\"\n        },\n        \"Status\": \"waiting\",\n        \"RequestId\": \"7fd79c44-4d90-436a-b384-44d9457cde00\"\n    }\n}",
+        "title": "创建托管实时编辑"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateManagedEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_editing_s3_test\",\n    \"Model\": \"V-avatar-s3\",\n    \"Prompt\": \"替换视频中人物身上的衣服,动作背景保持不变\",\n    \"Images\": [\n        \"https://************************************.myqcloud.com/change/4.png\"\n    ],\n    \"Enhance\": true,\n    \"Resolution\": \"1080p\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_editing_s3_test\",\n        \"LiveId\": \"1035053881471545344\",\n        \"RenderUid\": \"live-video-push-893323338682748928-1035053881471545344\",\n        \"Rtc\": {\n            \"AppId\": \"4f495dcd-d225-49d5-8b54-31d7ed6c3321\",\n            \"ChannelId\": \"live-user-1035053881471545344\",\n            \"Provider\": \"artc\",\n            \"Token\": \"*********CI6*************************************************SI*****************Imx****td***********************NTQ1*******************************************************************************************************************************************yYmJjYTNhMiIsInVzZXJpZCI6ImxpdmUtdXNlci04OTMzMjMzMzg2ODI3NDg5MjgtMTAzNTA1Mzg4MTQ3MTU0NTM0NCJ9\",\n            \"TokenExpireAt\": \"1798462590\",\n            \"UserId\": \"live-user-893323338682748928-1035053881471545344\"\n        },\n        \"Status\": \"waiting\",\n        \"RequestId\": \"74f399f0-d2ea-4013-811f-7dcb21a1aa53\"\n    }\n}",
+        "title": "V-avatar-s3测试用例"
+      }
+    ],
+    "CreateManagedRealtimeSession": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateManagedRealtimeSession\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_avatar_s3_test\",\n    \"ImageUrl\": \"https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/ai_room/avatar_female.png\",\n    \"Persona\": \"你是一个带货的甜美主播\",\n    \"IdleMotionEnabled\": \"ture\",\n    \"Resolution\": \"1080p\",\n    \"RtmpUrls\": [\n        \"rtmp://*************.myqcloud.com/live/live_editing_s3_test?txSecret=********************************&txTime=********\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_avatar_s3_test\",\n        \"LiveId\": \"1033529483719614464\",\n        \"Rtc\": {\n            \"AppId\": \"4f495dcd-d225-49d5-8b54-31d7ed6c3321\",\n            \"ChannelId\": \"live-user-1033529483719614464\",\n            \"Provider\": \"artc\",\n            \"Token\": \"eyJhcHBpZCI6IjRmNDk1ZGNkLWQyMjUtNDlkNS04YjU0LTMxZDdlZDZjMzMyMSIsImNoYW5uZWxpZCI6ImxpdmUtdXNlci0xMDMzNTI5NDgzNzE5NjE0NDY0Iiwibm9uY2UiOiIiLCJ0aW1lc3RhbXAiOjE3OTgxNzExNDYsInRva2VuIjoiNTdjZDJhOWIwNDM1YmZkMGJkY2U1Y2Q4ZjUxNzkyYWZmYjQ4Y2EyZDZjMGJmZmNjNTI5MzlhZmE3MTcyY2E3MiIsInVzZXJpZCI6ImxpdmUtdXNlci04OTMzMjMzMzg2ODI3NDg5MjgtMTAzMzUyOTQ4MzcxOTYxNDQ2NCJ9\",\n            \"TokenExpireAt\": \"1798171146\",\n            \"UserId\": \"live-user-893323338682748928-1033529483719614464\"\n        },\n        \"Status\": \"waiting\",\n        \"RequestId\": \"9db18001-4034-4565-8531-2ae190838cb4\"\n    }\n}",
+        "title": "托管实时会话"
+      }
+    ],
     "CreatePullStreamConfig": [
       {
         "document": "",
@@ -886,6 +908,14 @@
         "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvatarEditingLive\n<公共请求参数>\n\n{\n    \"ChannelId\": \"vidu_s2_editing_test_2\"\n}",
         "output": "{\n    \"Response\": {\n        \"CallMode\": \"video\",\n        \"ChannelId\": \"vidu_s2_editing_test_2\",\n        \"CreatedAt\": \"1792050995\",\n        \"EndTime\": \"0\",\n        \"LiveId\": \"1008224608114978816\",\n        \"Phase\": \"active\",\n        \"StartTime\": \"1792050998\",\n        \"Status\": \"on_live\",\n        \"TraceId\": \"82e7b0074f492b41ca0152ae7e608ef3\",\n        \"RequestId\": \"e568960c-4894-4670-9e30-e3242f0ee5da\"\n    }\n}",
         "title": "查询实时会话状态"
+      }
+    ],
+    "DescribeAvatarEditingSwitchResult": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAvatarEditingSwitchResult\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_editing_s3_test\",\n    \"SwitchId\": \"06a30c4e-f505-49c5-a609-ce1bc05f28f5\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ChannelId\": \"live_editing_s3_test\",\n        \"Code\": \"\",\n        \"ConnId\": \"1\",\n        \"FinishTime\": \"1797680609785\",\n        \"LiveId\": \"1031835427209744384\",\n        \"Message\": \"\",\n        \"SeqId\": \"7\",\n        \"Status\": \"success\",\n        \"SubmitTime\": \"\",\n        \"SwitchId\": \"06a30c4e-f505-49c5-a609-ce1bc05f28f5\",\n        \"RequestId\": \"45c781c8-81ae-4224-91ee-10e5cc8650de\"\n    }\n}",
+        "title": "查询编辑后结果"
       }
     ],
     "DescribeAvatarRealtimeSession": [
@@ -1822,6 +1852,14 @@
         "input": "POST / HTTP/1.1\nHost:live.tencentcloudapi.com\nContent-Type:application/json\nX-TC-Action: EnableOptimalSwitching\n<公共请求参数>\n\n{\n    \"StreamName\": \"stream1\",\n    \"EnableSwitch\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"1047d0dc-6dc8-4898-a7f3-03726a822b0e\"\n    }\n}",
         "title": "请求示例"
+      }
+    ],
+    "EnhanceAvatarEditingPrompt": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: live.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: EnhanceAvatarEditingPrompt\n<公共请求参数>\n\n{\n    \"ChannelId\": \"live_editing_s3_test\",\n    \"ImageUrls\": [\n        \"https://************************************.myqcloud.com/change/4.png\"\n    ],\n    \"Prompt\": \"图中的衣服替换到视频中的模特身上\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Prompt\": \"# Multimodal Input Description\\n<Video1>: The reference source video for local clothing editing. Preserve source subject positions, poses, motion trajectories, interactions, camera movement, framing, action order and timing. Retain source content, scene structure and spatial relationships outside the declared edits.\\n\\n# Style and Tone\\nPreserve the source video's overall visual style and scene lighting outside the declared edits.\\nApply any specified visual treatment to the target clothing. Coordinate the item's local shading, shadows and edges with its surroundings.\\n\\n# Subject and Scene\\n<Subject1>: the clothing from the image.\\n<Scene1>: The original environment and background in <Video1>.\\n\\n# Retention Analysis\\n<Subject1>: Replace only the existing clothing worn by the model in the video in <Video1> with <Subject1>. Limit the clothing change to the clothing worn by the model in the video. Apply this edit only in source shots where the selected wearer and the specified region are visible. Use the specified design and appearance. Preserve the wearer's identity and other clothing outside the declared edits.\\n<Scene1>: Preserve the source background and underlying geometry and layout outside the declared edits.\\n<Video1>: fully_preserved for source subject positions, poses, motion trajectories, interactions, camera movement, framing, action order and timing. Retain original content outside the declared edit scopes.\\n\\n# Overlays\\nPreserve existing screen overlays outside the declared edit scope.\\n\\n# Summary\\nReplace only the existing clothing worn by the model in the video in <Video1> with <Subject1>. Limit the clothing change to the clothing worn by the model in the video. Outside the explicitly edited attributes, preserve original identities, other appearance, scene, motion, camera and timing.\",\n        \"RequestId\": \"8b1a588a-503e-4466-bb15-13bc391e4c91\"\n    }\n}",
+        "title": "调用提示词增强"
       }
     ],
     "ForbidLiveDomain": [

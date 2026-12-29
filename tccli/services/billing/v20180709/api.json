@@ -540,7 +540,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后总价",
+          "document": "<p>优惠后总价，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "RealTotalCost",
@@ -550,7 +550,7 @@
         },
         {
           "disabled": false,
-          "document": "现金账户支出：通过现金账户支付的金额",
+          "document": "<p>现金账户支出：通过现金账户支付的金额，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "CashPayAmount",
@@ -560,7 +560,7 @@
         },
         {
           "disabled": false,
-          "document": "赠送账户支出：使用赠送金支付的金额",
+          "document": "<p>赠送账户支出：使用赠送金支付的金额，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -570,7 +570,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额",
+          "document": "<p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -580,7 +580,7 @@
         },
         {
           "disabled": false,
-          "document": "分成金账户支出：通过分成金账户支付的金额",
+          "document": "<p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "TransferPayAmount",
@@ -671,7 +671,7 @@
         },
         {
           "disabled": false,
-          "document": "调整金额",
+          "document": "<p>调整金额</p><p>单位：元</p>",
           "example": "333.00000000",
           "member": "float",
           "name": "AdjustAmount",
@@ -708,7 +708,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(折后总额)平均值",
+          "document": "<p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>",
           "example": "104464.66",
           "member": "string",
           "name": "RealTotalCost",
@@ -744,7 +744,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)",
+          "document": "<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>",
           "example": "26496.75",
           "member": "string",
           "name": "RealTotalCost",
@@ -1486,7 +1486,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "归集费用(现金)：基于归集规则直接归集到分账单元的现金",
+          "document": "<p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>",
           "example": "2.00000000",
           "member": "string",
           "name": "GatherCashPayAmount",
@@ -1596,7 +1596,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)",
+          "document": "<p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>",
           "example": "2.00000000",
           "member": "string",
           "name": "TotalTransferPayAmount",
@@ -1606,7 +1606,7 @@
         },
         {
           "disabled": false,
-          "document": "归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价",
+          "document": "<p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>",
           "example": "2.00000000",
           "member": "string",
           "name": "GatherRealCost",
@@ -1616,7 +1616,7 @@
         },
         {
           "disabled": false,
-          "document": "分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价",
+          "document": "<p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>",
           "example": "2.00000000",
           "member": "string",
           "name": "AllocateRealCost",
@@ -1626,7 +1626,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)",
+          "document": "<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>",
           "example": "2.00000000",
           "member": "string",
           "name": "RealTotalCost",
@@ -1782,7 +1782,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)",
+          "document": "<p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "TotalCashPayAmount",
@@ -1792,7 +1792,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)",
+          "document": "<p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "TotalVoucherPayAmount",
@@ -1822,7 +1822,7 @@
         },
         {
           "disabled": false,
-          "document": "归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价",
+          "document": "<p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "GatherRealCost",
@@ -1832,7 +1832,7 @@
         },
         {
           "disabled": false,
-          "document": "分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价",
+          "document": "<p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "AllocateRealCost",
@@ -1842,7 +1842,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)",
+          "document": "<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "RealTotalCost",
@@ -1954,7 +1954,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "25941.65000000",
           "member": "string",
           "name": "RealTotalCost",
@@ -1964,7 +1964,7 @@
         },
         {
           "disabled": false,
-          "document": "现金： 现金费用合计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "25801.94000000",
           "member": "string",
           "name": "CashPayAmount",
@@ -1974,7 +1974,7 @@
         },
         {
           "disabled": false,
-          "document": "赠送金：赠送金费用合计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.00000000",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -1984,7 +1984,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠券：优惠券费用合计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "139.71000000",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -1994,7 +1994,7 @@
         },
         {
           "disabled": false,
-          "document": "分成金：分成金费用合计\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "0.00000000",
           "member": "string",
           "name": "TransferPayAmount",
@@ -2077,8 +2077,8 @@
         },
         {
           "disabled": false,
-          "document": "分账维度规则\n枚举值：\nin - 是\nnot in - 不是",
-          "example": "=",
+          "document": "<p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>",
+          "example": "in",
           "member": "string",
           "name": "Operator",
           "output_required": false,
@@ -2419,7 +2419,7 @@
         },
         {
           "disabled": false,
-          "document": "合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)",
+          "document": "<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "RealTotalCost",
@@ -2479,7 +2479,7 @@
         },
         {
           "disabled": false,
-          "document": "组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式",
+          "document": "<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "TotalCost",
@@ -2489,7 +2489,7 @@
         },
         {
           "disabled": false,
-          "document": "预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额",
+          "document": "<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "RICost",
@@ -2499,7 +2499,7 @@
         },
         {
           "disabled": false,
-          "document": "节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率",
+          "document": "<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "SPCost",
@@ -2549,7 +2549,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率",
+          "document": "<p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>",
           "example": "1.00000000",
           "member": "string",
           "name": "AllocationRealTotalCost",
@@ -2825,7 +2825,7 @@
         },
         {
           "disabled": false,
-          "document": "组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式",
+          "document": "<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>",
           "example": "0.00054100",
           "member": "string",
           "name": "TotalCost",
@@ -2845,7 +2845,7 @@
         },
         {
           "disabled": false,
-          "document": "预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额",
+          "document": "<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "RiCost",
@@ -2855,7 +2855,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率",
+          "document": "<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>",
           "example": "0.00037530",
           "member": "string",
           "name": "RealTotalCost",
@@ -2985,7 +2985,7 @@
         },
         {
           "disabled": false,
-          "document": "节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率",
+          "document": "<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "SPCost",
@@ -3135,8 +3135,8 @@
         },
         {
           "disabled": false,
-          "document": "价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息",
-          "example": "[\"操作系统\"：\"linux\"，\"连续使用时长T\"：\"第三阶梯\"，\"平台\"：\"云平\"]",
+          "document": "<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>",
+          "example": "[\"操作系统: linux\",\"连续使用时长T: 第三阶梯\",\"平台: 云平\"]",
           "member": "string",
           "name": "PriceInfo",
           "output_required": false,
@@ -3175,7 +3175,7 @@
         },
         {
           "disabled": false,
-          "document": "SPDeduction",
+          "document": "<p>节省计划抵扣金额</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "SPDeduction",
@@ -3195,8 +3195,8 @@
         },
         {
           "disabled": false,
-          "document": "AssociatedOrder",
-          "example": "  {original: \"20241322299073878429341\", originalType: \"包年包月新购\", reverseOrder: \"20241122299073910165122\"}",
+          "document": "<p>关联单据ID</p>",
+          "example": "{original: \"20241322299073878429341\", originalType: \"包年包月新购\", reverseOrder: \"20241122299073910165122\"}",
           "member": "string",
           "name": "AssociatedOrder",
           "output_required": false,
@@ -3511,7 +3511,7 @@
         },
         {
           "disabled": false,
-          "document": "组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式",
+          "document": "<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>",
           "example": "\"0.00001537\"",
           "member": "string",
           "name": "TotalCost",
@@ -3531,7 +3531,7 @@
         },
         {
           "disabled": false,
-          "document": "预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额",
+          "document": "<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>",
           "example": "\"0.00000000\"",
           "member": "string",
           "name": "RiCost",
@@ -3541,7 +3541,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率",
+          "document": "<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>",
           "example": "\"0.00001027\"",
           "member": "string",
           "name": "RealTotalCost",
@@ -3631,7 +3631,7 @@
         },
         {
           "disabled": false,
-          "document": "节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率",
+          "document": "<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>",
           "example": "\"0.00000000\"",
           "member": "string",
           "name": "SPCost",
@@ -3671,7 +3671,7 @@
         },
         {
           "disabled": false,
-          "document": "SPDeduction",
+          "document": "<p>节省计划抵扣金额</p>",
           "example": "\"0.00000000\"",
           "member": "string",
           "name": "SPDeduction",
@@ -3743,8 +3743,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "分账单元唯一标识",
-          "example": "bbb",
+          "document": "<p>分账单元唯一标识</p>",
+          "example": "909619400-65b9a02cd832f",
           "member": "string",
           "name": "TreeNodeUniqKey",
           "output_required": true,
@@ -3996,7 +3996,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>可用区ID：资源所属可用区ID</p>",
+          "document": "<p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>",
           "example": "10001",
           "member": "string",
           "name": "ZoneIds",
@@ -4007,7 +4007,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>地域ID:资源所属地域ID</p>",
+          "document": "<p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>",
           "example": "47",
           "member": "string",
           "name": "RegionIds",
@@ -4257,7 +4257,7 @@
         },
         {
           "disabled": false,
-          "document": "默认项目",
+          "document": "<p>项目名称</p>",
           "example": "默认项目",
           "member": "string",
           "name": "ProjectName",
@@ -4840,7 +4840,7 @@
         {
           "disabled": false,
           "document": "<p>国内国际：资源所属区域类型（国内、国际）</p>",
-          "example": "International",
+          "example": "国内",
           "member": "string",
           "name": "RegionTypeName",
           "output_required": false,
@@ -6681,8 +6681,8 @@
         },
         {
           "disabled": false,
-          "document": "预算额度",
-          "example": "预算计划类型固定值时传定值, 预算计划类型不同值时传json",
+          "document": "<p>预算额度，单位：元</p>",
+          "example": "1000",
           "member": "string",
           "name": "BudgetQuota",
           "output_required": false,
@@ -6725,8 +6725,8 @@
         },
         {
           "disabled": false,
-          "document": "有效期起始时间 2025-01-01",
-          "example": "2025-01",
+          "document": "<p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>",
+          "example": "2025-01-01",
           "member": "string",
           "name": "PeriodBegin",
           "output_required": false,
@@ -6736,8 +6736,8 @@
         },
         {
           "disabled": false,
-          "document": "有效期结束时间  2025-12-01",
-          "example": "2025-12",
+          "document": "<p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>",
+          "example": "2025-12-01",
           "member": "string",
           "name": "PeriodEnd",
           "output_required": false,
@@ -6912,7 +6912,7 @@
         },
         {
           "disabled": false,
-          "document": "预测费用\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>预测费用，单位：元</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1000",
           "member": "string",
           "name": "ForecastCost",
@@ -6934,7 +6934,7 @@
         },
         {
           "disabled": false,
-          "document": "实际费用",
+          "document": "<p>实际费用，单位：元</p>",
           "example": "30",
           "member": "string",
           "name": "RealCost",
@@ -7212,7 +7212,7 @@
         {
           "disabled": false,
           "document": "前端页面日期显示\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "2026-11",
           "member": "string",
           "name": "DateDesc",
           "output_required": false,
@@ -7223,7 +7223,7 @@
         {
           "disabled": false,
           "document": "预算额度\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "10000",
           "member": "string",
           "name": "Quota",
           "output_required": false,
@@ -7269,8 +7269,8 @@
         },
         {
           "disabled": false,
-          "document": "xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "selectPageById",
           "member": "string",
           "name": "CountId",
           "output_required": false,
@@ -7290,7 +7290,7 @@
         {
           "disabled": false,
           "document": "总量\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "28",
           "member": "uint64",
           "name": "Total",
           "output_required": false,
@@ -7300,7 +7300,7 @@
         {
           "disabled": false,
           "document": "单页分页条数限制\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "20",
           "member": "string",
           "name": "MaxLimit",
           "output_required": false,
@@ -7320,7 +7320,7 @@
         {
           "disabled": false,
           "document": "当前页\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1",
           "member": "uint64",
           "name": "Current",
           "output_required": false,
@@ -7330,7 +7330,7 @@
         {
           "disabled": false,
           "document": "是否进行 count 查询，如果只想查询到列表不要查询总记录数，设置该参数为 false\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "true",
           "member": "bool",
           "name": "SearchCount",
           "output_required": false,
@@ -7346,7 +7346,7 @@
         {
           "disabled": false,
           "document": "预算周期",
-          "example": "无",
+          "example": "2026-11",
           "member": "string",
           "name": "DateDesc",
           "output_required": false,
@@ -7356,7 +7356,7 @@
         {
           "disabled": false,
           "document": "实际费用",
-          "example": "无",
+          "example": "40266.56",
           "member": "string",
           "name": "RealCost",
           "output_required": false,
@@ -7366,7 +7366,7 @@
         {
           "disabled": false,
           "document": "预算值额度",
-          "example": "无",
+          "example": "10000.0",
           "member": "string",
           "name": "BudgetQuota",
           "output_required": false,
@@ -7386,7 +7386,7 @@
         {
           "disabled": false,
           "document": "消息内容\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "{\"msg\":\"预算名称:测试预算，预算周期:月度，预算类型:费用预算\",\"desc\":\"2026-11的实际费用超过预算阈值\"}",
           "member": "string",
           "name": "MessageContent",
           "output_required": false,
@@ -7396,7 +7396,7 @@
         {
           "disabled": false,
           "document": "发送时间\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1792380640000",
           "member": "int64",
           "name": "SendTime",
           "output_required": false,
@@ -7406,7 +7406,7 @@
         {
           "disabled": false,
           "document": "创建时间\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "example": "1796077813000",
           "member": "int64",
           "name": "CreateTime",
           "output_required": false,
@@ -7421,7 +7421,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "通知周期,逗号隔开。\n枚举值:\n周一:1,\n周二:2,\n周天:7\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "[1,2,3,4,5,6,7]",
           "member": "uint64",
           "name": "WeekDays",
@@ -7433,7 +7433,7 @@
         {
           "disabled": false,
           "document": "接收类型。\n枚举值:\nUIN 默认模式,\nUSER 用户,\nGROUP 用户组。\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": " 无",
+          "example": "USER",
           "member": "string",
           "name": "ReceiverType",
           "output_required": false,
@@ -7444,7 +7444,7 @@
         {
           "disabled": false,
           "document": "发送接收窗口HH:mm:ss\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "“23:59:59\"",
+          "example": "23:59:59",
           "member": "string",
           "name": "EndTime",
           "output_required": false,
@@ -7477,7 +7477,7 @@
         {
           "disabled": false,
           "document": "发送开始窗口HH:mm:ss\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "\"10:00:00\"",
+          "example": "10:00:00",
           "member": "string",
           "name": "StartTime",
           "output_required": false,
@@ -7487,8 +7487,8 @@
         },
         {
           "disabled": false,
-          "document": "id\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "\"ADoNrCzyuP\"",
+          "document": "<p>预算提醒配置记录 ID（唯一标识）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ADoNrCzyuP",
           "member": "string",
           "name": "Id",
           "output_required": false,
@@ -7537,7 +7537,7 @@
         },
         {
           "disabled": false,
-          "document": "阈值（大于等于0）",
+          "document": "<p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>",
           "example": "100",
           "member": "string",
           "name": "ThresholdValue",
@@ -8325,7 +8325,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>折后总价</p>",
+          "document": "<p>折后总价，单位：元</p>",
           "example": "77916.41",
           "member": "string",
           "name": "RealTotalCost",
@@ -8355,7 +8355,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>现金</p>",
+          "document": "<p>现金，单位：元</p>",
           "example": "77916.41339286",
           "member": "string",
           "name": "CashPayAmount",
@@ -8365,7 +8365,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>代金券</p>",
+          "document": "<p>代金券，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -8375,7 +8375,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>赠送金</p>",
+          "document": "<p>赠送金，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -8385,7 +8385,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>分成金</p>",
+          "document": "<p>分成金，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "TransferPayAmount",
@@ -8395,7 +8395,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>待分摊金额</p><p>剩余待分摊的折后总金额</p>",
+          "document": "<p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>",
           "example": "100",
           "member": "string",
           "name": "LeftRealTotalCost",
@@ -8477,7 +8477,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>折后总价</p>",
+          "document": "<p>折后总价，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "RealTotalCost",
@@ -8487,7 +8487,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>现金花费</p>",
+          "document": "<p>现金花费，单位：元</p>",
           "example": "0.00",
           "member": "string",
           "name": "CashPayAmount",
@@ -8587,7 +8587,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>折前价</p>",
+          "document": "<p>折前价，单位：元</p>",
           "example": "205.59",
           "member": "string",
           "name": "RealCost",
@@ -8627,7 +8627,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>每日消耗</p>",
+          "document": "<p>每日消耗，单位：元</p>",
           "example": "5.13972603",
           "member": "string",
           "name": "DailyTotalCost",
@@ -8647,7 +8647,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>代金券</p>",
+          "document": "<p>代金券，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -8657,7 +8657,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>赠送金</p>",
+          "document": "<p>赠送金，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -8667,7 +8667,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>分成金</p>",
+          "document": "<p>分成金，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "TransferPayAmount",
@@ -8857,7 +8857,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>待分摊金额</p><p>剩余待分摊的折后总金额</p>",
+          "document": "<p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>",
           "example": "100",
           "member": "string",
           "name": "LeftRealTotalCost",
@@ -8873,7 +8873,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "折后总价",
+          "document": "<p>折后总价，单位：元</p>",
           "example": "0.00000285",
           "member": "string",
           "name": "RealTotalCost",
@@ -8899,7 +8899,7 @@
         },
         {
           "disabled": false,
-          "document": "趋势值，Type为none是该字段值为null",
+          "document": "<p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>",
           "example": "1.72",
           "member": "string",
           "name": "Value",
@@ -9051,7 +9051,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>原价</p>",
+          "document": "<p>原价，单位：元</p>",
           "example": "0.00000079",
           "member": "string",
           "name": "Cost",
@@ -9071,7 +9071,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>折后价</p>",
+          "document": "<p>折后价，单位：元</p>",
           "example": "0.00000051",
           "member": "string",
           "name": "RealCost",
@@ -9081,7 +9081,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>代金券支付金额</p>",
+          "document": "<p>代金券支付金额，单位：元</p>",
           "example": "0.00000051",
           "member": "string",
           "name": "VoucherPayAmount",
@@ -9091,7 +9091,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>现金支付金额</p>",
+          "document": "<p>现金支付金额，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "CashPayAmount",
@@ -9101,7 +9101,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>赠送金支付金额</p>",
+          "document": "<p>赠送金支付金额，单位：元</p>",
           "example": "0.00000000",
           "member": "string",
           "name": "IncentivePayAmount",
@@ -9615,8 +9615,8 @@
         },
         {
           "disabled": false,
-          "document": "create success",
-          "example": "信息提示",
+          "document": "<p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>",
+          "example": "create success",
           "member": "string",
           "name": "Message",
           "output_required": false,
@@ -10631,7 +10631,7 @@
         {
           "disabled": false,
           "document": "是否开启余额告警 1 开启 0 关闭\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "”1“",
+          "example": "\"1\"",
           "member": "string",
           "name": "Open",
           "output_required": true,
@@ -11166,7 +11166,7 @@
         {
           "disabled": false,
           "document": "<p>排序字段，枚举值如下：<br>RiTimeSpan - 预留实例抵扣时长<br>ExtendPayAmount1 - 预留实例抵扣组件原价<br>RealCost - 折后总价<br>CashPayAmount - 现金金额<br>VoucherPayAmount - 代金券金额<br>IncentivePayAmount - 赠送金金额<br>TransferPayAmount -分成金金额<br>Cost - 组件原价</p>",
-          "example": "realCost",
+          "example": "RealCost",
           "member": "string",
           "name": "Sort",
           "required": false,
@@ -11450,7 +11450,7 @@
         {
           "disabled": false,
           "document": "<p>排序字段，枚举值如下：<br>GatherCashPayAmount - 归集费用(现金)<br>GatherVoucherPayAmount- 归集费用(优惠券)<br>GatherIncentivePayAmount -  归集费用(赠送金)<br>GatherTransferPayAmount - 归集费用(分成金)<br>AllocateCashPayAmount - 分摊费用(现金)<br>AllocateVoucherPayAmount - 分摊费用(优惠券)<br>AllocateIncentivePayAmount - 分摊费用(赠送金)<br>AllocateTransferPayAmount - 分摊费用(分成金)<br>TotalCashPayAmount - 合计费用(现金)<br>TotalVoucherPayAmount - 合计费用(优惠券)<br>TotalIncentivePayAmount - 合计费用(赠送金)<br>TotalTransferPayAmount - 合计费用(分成金)<br>GatherRealCost - 归集费用(折后总额)<br>AllocateRealCost - 分摊费用(折后总额)<br>RealTotalCost - 合计费用(折后总额)<br>Ratio  - 占比(折后总额)</p>",
-          "example": "realCost",
+          "example": "RealTotalCost",
           "member": "string",
           "name": "Sort",
           "required": false,
@@ -11534,7 +11534,7 @@
         {
           "disabled": false,
           "document": "<p>月份，不传默认当前月</p>",
-          "example": "2022-10-01 00:00:00",
+          "example": "2022-10",
           "member": "string",
           "name": "Month",
           "required": false,
@@ -11758,7 +11758,7 @@
         {
           "disabled": false,
           "document": "<p>排序字段，枚举值如下：<br>GatherCashPayAmount - 归集费用(现金)<br>GatherVoucherPayAmount- 归集费用(优惠券)<br>GatherIncentivePayAmount - 归集费用(赠送金)<br>GatherTransferPayAmount - 归集费用(分成金)<br>AllocateCashPayAmount - 分摊费用(现金)<br>AllocateVoucherPayAmount - 分摊费用(优惠券)<br>AllocateIncentivePayAmount - 分摊费用(赠送金)<br>AllocateTransferPayAmount - 分摊费用(分成金)<br>TotalCashPayAmount - 合计费用(现金)<br>TotalVoucherPayAmount - 合计费用(优惠券)<br>TotalIncentivePayAmount - 合计费用(赠送金)<br>TotalTransferPayAmount - 合计费用(分成金)<br>GatherRealCost - 归集费用(折后总额)<br>AllocateRealCost - 分摊费用(折后总额)<br>RealTotalCost - 合计费用(折后总额)<br>BusinessCode - 产品代码<br>Ratio - 占比(折后总额)<br>Trend - 环比(折后总额)</p>",
-          "example": "realCost",
+          "example": "RealTotalCost",
           "member": "string",
           "name": "Sort",
           "required": false,
@@ -11887,7 +11887,7 @@
         {
           "disabled": false,
           "document": "<p>排序字段，枚举值如下：<br>RiTimeSpan - 预留实例抵扣时长<br>ExtendPayAmount1 - 预留实例抵扣组件原价<br>RealCost - 折后总价<br>CashPayAmount - 现金金额<br>VoucherPayAmount - 代金券金额<br>IncentivePayAmount - 赠送金金额<br>TransferPayAmount -分成金金额<br>Cost - 组件原价</p>",
-          "example": "realCost",
+          "example": "RealCost",
           "member": "string",
           "name": "Sort",
           "required": false,
@@ -11967,7 +11967,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>地域ID，用作筛选</p>",
+          "document": "<p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/104185\">DescribeAllocationBillConditions</a></p>",
           "example": "[\"1\",\"4\"]",
           "member": "string",
           "name": "RegionIds",
@@ -11976,7 +11976,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>可用区ID，用作筛选</p>",
+          "document": "<p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/104185\">DescribeAllocationBillConditions</a></p>",
           "example": "[\"200001\", \"100003\"]",
           "member": "string",
           "name": "ZoneIds",
@@ -12142,7 +12142,7 @@
         {
           "disabled": false,
           "document": "<p>排序字段，枚举值如下：<br>RiTimeSpan - 预留实例抵扣时长<br>ExtendPayAmount1 - 预留实例抵扣组件原价<br>RealCost - 折后总价<br>CashPayAmount - 现金金额<br>VoucherPayAmount - 代金券金额<br>IncentivePayAmount - 赠送金金额<br>TransferPayAmount -分成金金额<br>Cost - 组件原价</p>",
-          "example": "realCost",
+          "example": "RealCost",
           "member": "string",
           "name": "Sort",
           "required": false,
@@ -12178,7 +12178,7 @@
         {
           "disabled": false,
           "document": "<p>使用者UIN，用作筛选</p>",
-          "example": "[\"sp_cos_std\"]",
+          "example": "[\"909619400\"]",
           "member": "string",
           "name": "OwnerUins",
           "required": false,
@@ -12222,7 +12222,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>地域ID，用作筛选</p>",
+          "document": "<p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/104185\">DescribeAllocationBillConditions</a></p>",
           "example": "[\"0\",\"1\"]",
           "member": "string",
           "name": "RegionIds",
@@ -12231,7 +12231,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>可用区ID，用作筛选</p>",
+          "document": "<p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/104185\">DescribeAllocationBillConditions</a></p>",
           "example": "[\"10001\",\"10002\"]",
           "member": "string",
           "name": "ZoneIds",
@@ -13067,7 +13067,7 @@
         {
           "disabled": false,
           "document": "<p>账单文件下载链接，有效时长为一天</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "https://resourcebillv2-maz-1258344699.cos.ap-guangzhou.myqcloud.com/L3-%E6%98%8E%E7%BB%86%E8%B4%A6%E5%8D%95-909619400-202409-%E6%8C%89%E8%AE%A1%E8%B4%B9%E5%91%A8%E6%9C%9F-67442308143401732518664402346837.zip",
+          "example": "https://resourcebillv2-maz-1258344699.cos.ap-guangzhou.myqcloud.com/L3-****.zip",
           "member": "string",
           "name": "DownloadUrl",
           "output_required": true,
@@ -13308,7 +13308,7 @@
         {
           "disabled": false,
           "document": "<p>月份，格式为yyyy-mm。不能早于开通账单2.0的月份</p>",
-          "example": "2018-08",
+          "example": "2023-08",
           "member": "string",
           "name": "Month",
           "required": true,
@@ -13445,7 +13445,7 @@
         {
           "disabled": false,
           "document": "<p>月份，格式为yyyy-mm，不能早于2021-01  示例值：2026-11</p>",
-          "example": "2018-08",
+          "example": "2026-11",
           "member": "string",
           "name": "Month",
           "required": true,
@@ -14416,7 +14416,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>查询指定资源信息</p>",
+          "document": "<p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/41006\">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>",
           "example": "1400532488",
           "member": "string",
           "name": "ResourceId",
@@ -14443,7 +14443,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>地域ID</p>",
+          "document": "<p>地域ID</p><p>取值参考：<a href=\"https://cloud.tencent.com/document/api/555/41007\">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>",
           "example": "1",
           "member": "string",
           "name": "RegionId",
@@ -15151,7 +15151,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。",
+          "document": "<p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>",
           "example": "2025-03-01 00:00:00",
           "member": "string",
           "name": "BeginTime",
@@ -15160,7 +15160,7 @@
         },
         {
           "disabled": false,
-          "document": "目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。",
+          "document": "<p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>",
           "example": "2025-03-31 23:59:59",
           "member": "string",
           "name": "EndTime",
@@ -15570,7 +15570,7 @@
         },
         {
           "disabled": false,
-          "document": "sdkAppId",
+          "document": "<p>应用/资源实例 ID</p>",
           "example": "1400706048",
           "member": "string",
           "name": "SdkAppId",
@@ -16029,7 +16029,7 @@
         {
           "disabled": false,
           "document": "<p>月份，不传默认当前月</p>",
-          "example": "2022-10-01 00:00:00",
+          "example": "2022-10",
           "member": "string",
           "name": "Month",
           "required": false,
@@ -16542,7 +16542,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>",
+          "document": "<p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>",
           "example": "unUsed",
           "member": "string",
           "name": "Status",
@@ -16642,7 +16642,7 @@
         {
           "disabled": false,
           "document": "<p>付费场景PayMode=postPay时：spotpay-竞价实例,&quot;settle account&quot;-普通后付费PayMode=prePay时：purchase-包年包月新购，renew-包年包月续费（自动续费），modify-包年包月配置变更(变配）PayMode=riPay时：oneOffFee-预留实例预付，hourlyFee-预留实例每小时扣费，*-支持全部付费场景</p>",
-          "example": "postPay",
+          "example": "purchase",
           "member": "string",
           "name": "PayScene",
           "required": false,
@@ -16732,7 +16732,7 @@
         {
           "disabled": false,
           "document": "<p>语言参数</p><p>默认值：zh</p><p>期望返回产品名称中文或其他语言，目前仅支持中文、英文；填&quot;zh&quot;或不填时返回中文，其他情况返回英文</p>",
-          "example": "zh, en, ja, ko",
+          "example": "zh",
           "member": "string",
           "name": "Lang",
           "required": false,
@@ -16918,8 +16918,8 @@
         },
         {
           "disabled": false,
-          "document": "使用数据明细",
-          "example": "[{ \t\t\t\"Domain\": \"lb-1zvuxyml\", \t\t\t\"InstanceID\":  \"lb-1zvuxyml\", \t\t\t\"DetailPoints\": [{ \t\t\t\t\"Time\": \"2019-01-01 00:00:00\", \t\t\t\t\"Value\": \"18731317843\" \t\t\t}]",
+          "document": "<p>使用数据明细</p>",
+          "example": "无",
           "member": "DetailPoint",
           "name": "DetailPoints",
           "output_required": true,
@@ -17114,8 +17114,8 @@
         },
         {
           "disabled": false,
-          "document": "标签信息",
-          "example": "[           {             \"TagKey\": \"jemmahuang\",             \"T",
+          "document": "<p>标签信息</p>",
+          "example": "无",
           "member": "BillTagInfo",
           "name": "Tags",
           "output_required": true,
@@ -17174,8 +17174,8 @@
         },
         {
           "disabled": false,
-          "document": "价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息",
-          "example": "[\"操作系统\"：\"linux\"，\"连续使用时长T\"：\"第三阶梯\"，\"平台\"：\"云平\"]",
+          "document": "<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>",
+          "example": "[\"操作系统：linux\"]",
           "member": "string",
           "name": "PriceInfo",
           "output_required": true,
@@ -17733,17 +17733,17 @@
           "example": "\"957656954\"",
           "member": "string",
           "name": "Threshold",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
         {
           "disabled": false,
           "document": "是否开启余额告警 1 开启 0 关闭\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "”1“",
+          "example": "\"1\"",
           "member": "string",
           "name": "Open",
-          "required": true,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
@@ -17959,7 +17959,7 @@
         },
         {
           "disabled": false,
-          "document": "预算值额度 \n预算计划类型固定预算时设为定值；\n预算计划类型为CYCLE(计划预算)时传[{\"dateDesc\":\"2025-07\",\"quota\":\"1000\"},{\"dateDesc\":\"2025-08\",\"quota\":\"2000\"}]；",
+          "document": "<p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>",
           "example": "1200",
           "member": "string",
           "name": "BudgetQuota",
@@ -18038,8 +18038,8 @@
         },
         {
           "disabled": false,
-          "document": "update success\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "信息提示",
+          "document": "<p>更新预算结果信息提示</p><p>成功时返回 update success</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "update success",
           "member": "string",
           "name": "Message",
           "output_required": false,
@@ -19255,8 +19255,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "key\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>分账标签键</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "部门分类",
           "member": "string",
           "name": "TagKey",
           "output_required": false,
@@ -19266,8 +19266,8 @@
         },
         {
           "disabled": false,
-          "document": "value\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "无",
+          "document": "<p>分账标签值列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"法务部\"]",
           "member": "string",
           "name": "TagValue",
           "output_required": false,
@@ -19283,7 +19283,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用户uin",
+          "document": "<p>用户uin</p>",
           "example": "600000561284",
           "member": "string",
           "name": "Uin",
@@ -19293,7 +19293,7 @@
         },
         {
           "disabled": false,
-          "document": "临时额度",
+          "document": "<p>临时额度</p><p>单位：分</p>",
           "example": "2000.00",
           "member": "float",
           "name": "TempAmount",
@@ -19303,7 +19303,7 @@
         },
         {
           "disabled": false,
-          "document": "开始时间",
+          "document": "<p>开始时间</p>",
           "example": "2025-11-01 00:00:00",
           "member": "string",
           "name": "StartTime",
@@ -19313,7 +19313,7 @@
         },
         {
           "disabled": false,
-          "document": "结束时间",
+          "document": "<p>结束时间</p>",
           "example": "2026-11-16 00:00:00",
           "member": "string",
           "name": "EndTime",
@@ -19572,7 +19572,7 @@
         {
           "disabled": false,
           "document": "付费场景PayMode=postPay时：spotpay-竞价实例,\"settle account\"-普通后付费PayMode=prePay时：purchase-包年包月新购，renew-包年包月续费（自动续费），modify-包年包月配置变更(变配）PayMode=riPay时：oneOffFee-预留实例预付，hourlyFee-预留实例每小时扣费，*-支持全部付费场景",
-          "example": "common",
+          "example": "purchase",
           "member": "string",
           "name": "PayScene",
           "output_required": true,

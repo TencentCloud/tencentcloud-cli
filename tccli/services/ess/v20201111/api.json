@@ -112,6 +112,13 @@
       "output": "CreateBatchQuickSignUrlResponse",
       "status": "online"
     },
+    "CreateBatchSignPinsUrl": {
+      "document": "通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。\n\n注意事项：\n- 使用此接口生成链接，需要贵企业先开通 <font color=\"red\">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。\n- 一次最多可以对**50**个企业设置pin码。",
+      "input": "CreateBatchSignPinsUrlRequest",
+      "name": "获取跳转至腾讯电子签小程序的批量设置员工授权pin码链接",
+      "output": "CreateBatchSignPinsUrlResponse",
+      "status": "online"
+    },
     "CreateBatchSignUrl": {
       "document": "通过此接口，可以创建小程序批量签署链接，个人/企业员工可通过此链接跳转至小程序进行批量签署。请确保生成链接时的身份信息与签署合同参与方的信息保持一致。\n\n注意事项：\n- 使用此接口生成链接，需要贵企业先开通 <font color=\"red\">个人签署方仅校验手机号 </font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。\n- 生成批量签署链接时，<font color=\"red\">合同目标参与方的状态必须为<b>待签署</b>状态</font>。签署人点击链接后需要输入短信验证码才能查看合同内容。\n- 企业员工批量签署链接：需要传入签署方所在企业名称，用户名字和手机号（或者身份证件信息）参数来生成签署链接。\n- 个人批量签署链接：需要传入签署方用户名字和手机号（或者身份证件信息）参数来生成签署链接。\n- 不支持签署方含有签批控件，或设置了签署方在签署时自行添加签署控件功能的合同进行批量签署。\n- 进行小程序批量签署必须指定待签署的流程id，<font color=\"red\">接口中FlowIds参数必传。</font>",
       "input": "CreateBatchSignUrlRequest",
@@ -1119,7 +1126,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "超管名",
+          "document": "<p>超管名</p>",
           "example": "张三",
           "member": "string",
           "name": "Name",
@@ -1129,11 +1136,21 @@
         },
         {
           "disabled": false,
-          "document": "超管手机号，打码显示\n示例值：138****1569\n",
+          "document": "<p>超管手机号，打码显示<br>示例值：138****1569</p>",
           "example": "1888****888",
           "member": "string",
           "name": "Mobile",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>超管UserId</p>",
+          "example": "yDI1**Uy*2*xx*************XJVWd2",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -4743,6 +4760,81 @@
           "name": "FlowApproverUrlInfo",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBatchSignPinsUrlRequest": {
+      "document": "CreateBatchSignPinsUrl请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>",
+          "example": "无",
+          "member": "UserInfo",
+          "name": "Operator",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>员工信息。</p>",
+          "example": "无",
+          "member": "StaffInfo",
+          "name": "UserInfo",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>企业ID列表。</p><p>入参限制：企业ID数量范围: 1-50</p>",
+          "example": "[\"yDw**************************ixm\"]",
+          "member": "string",
+          "name": "OrganizationIds",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBatchSignPinsUrlResponse": {
+      "document": "CreateBatchSignPinsUrl返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yD***************************h1H",
+          "member": "string",
+          "name": "OperateLongUrl",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://test.essurl.cn/ES******x0",
+          "member": "string",
+          "name": "OperateShortUrl",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳</p>",
+          "example": "1798683183",
+          "member": "int64",
+          "name": "ExpireTime",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -23991,6 +24083,39 @@
         }
       ],
       "usage": "both"
+    },
+    "StaffInfo": {
+      "document": "员工基本信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>指定员工姓名。</p>",
+          "example": "叶**",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工手机号。</p>",
+          "example": "15*******90",
+          "member": "string",
+          "name": "Mobile",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工证件号。证件号码，应符合以下规则中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>",
+          "example": "4****************X",
+          "member": "string",
+          "name": "IdCardNumber",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
     },
     "StaffRole": {
       "document": "集成版企业角色信息。",
