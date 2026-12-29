@@ -522,6 +522,54 @@ class TestLoginSessionCacheAndLogout(unittest.TestCase):
         self.assertEqual(captured["args"]["rolename"], "role-a")
 
 
+def _run_login_token_reuse(cached, args=None, roles=None, accounts_side_effect=None):
+    cred_data = {"type": "sso", "sso": {"authUrl": "https://example.com"}}
+    patchers = [
+        ("open", mock.patch(
+            _BUILTINS_MODULE + ".open", mock.mock_open(read_data=json.dumps(cred_data)))),
+        ("exists", mock.patch.object(login_module.os.path, "exists", return_value=True)),
+        ("cred_path", mock.patch.object(
+            login_module.sso, "cred_path_of_profile", return_value="/tmp/default.credential")),
+        ("cached", mock.patch.object(
+            login_module.sso, "load_login_token", return_value=cached)),
+        ("clear_inline", mock.patch.object(
+            login_module.sso, "clear_inline_login_token")),
+        ("del_cache", mock.patch.object(
+            login_module.sso, "delete_session_cache")),
+        ("browser_open", mock.patch.object(login_module.webbrowser, "open")),
+        ("sleep", mock.patch.object(login_module.time, "sleep")),
+        ("check_state", mock.patch.object(
+            login_module.sso, "check_login_state",
+            side_effect=lambda state: {
+                "Status": "Finished",
+                "Token": {"State": state, "Token": "fresh-token", "Site": "ap"},
+            })),
+        ("accounts", mock.patch.object(
+            login_module.sso, "list_accounts_for_access_assignment",
+            side_effect=accounts_side_effect, return_value=None if accounts_side_effect else _ACCOUNTS)),
+        ("roles", mock.patch.object(
+            login_module.sso, "list_role_configurations_for_account", return_value=roles or _ROLES)),
+        ("gen_saml", mock.patch.object(
+            login_module.sso, "gen_saml_response", return_value={"SAMLResponse": "saml"})),
+        ("verify", mock.patch.object(
+            login_module.sso, "verify_login_skey", return_value={"ZoneId": "zone"})),
+        ("assume", mock.patch.object(
+            login_module.sso, "assume_role_with_saml", return_value=_make_cred_resp())),
+        ("save", mock.patch.object(login_module.sso, "save_credential")),
+        ("print", mock.patch.object(login_module, "print_message")),
+    ]
+    mocks = {}
+    try:
+        with mock.patch.dict(os.environ, {"TCCLI_SSO_SESSION_CACHE": "0"}):
+            for name, patcher in patchers:
+                mocks[name] = patcher.start()
+            login_module.login(args or {"uin": "123", "rolename": "role-a"}, "default", "zh-CN")
+    finally:
+        for _, patcher in reversed(patchers):
+            patcher.stop()
+    return mocks
+
+
 # ---------------------------------------------------------------------------
 # TestLoginTokenReuse
 # ---------------------------------------------------------------------------
@@ -530,51 +578,7 @@ class TestLoginTokenReuse(unittest.TestCase):
     """Reuse a cached SSO login token without opening the browser; fall back to browser when absent."""
 
     def _run(self, cached, args=None, roles=None, accounts_side_effect=None):
-        cred_data = {"type": "sso", "sso": {"authUrl": "https://example.com"}}
-        patchers = [
-            ("open", mock.patch(
-                _BUILTINS_MODULE + ".open", mock.mock_open(read_data=json.dumps(cred_data)))),
-            ("exists", mock.patch.object(login_module.os.path, "exists", return_value=True)),
-            ("cred_path", mock.patch.object(
-                login_module.sso, "cred_path_of_profile", return_value="/tmp/default.credential")),
-            ("cached", mock.patch.object(
-                login_module.sso, "load_login_token", return_value=cached)),
-            ("clear_inline", mock.patch.object(
-                login_module.sso, "clear_inline_login_token")),
-            ("del_cache", mock.patch.object(
-                login_module.sso, "delete_session_cache")),
-            ("browser_open", mock.patch.object(login_module.webbrowser, "open")),
-            ("sleep", mock.patch.object(login_module.time, "sleep")),
-            ("check_state", mock.patch.object(
-                login_module.sso, "check_login_state",
-                side_effect=lambda state: {
-                    "Status": "Finished",
-                    "Token": {"State": state, "Token": "fresh-token", "Site": "ap"},
-                })),
-            ("accounts", mock.patch.object(
-                login_module.sso, "list_accounts_for_access_assignment",
-                side_effect=accounts_side_effect, return_value=None if accounts_side_effect else _ACCOUNTS)),
-            ("roles", mock.patch.object(
-                login_module.sso, "list_role_configurations_for_account", return_value=roles or _ROLES)),
-            ("gen_saml", mock.patch.object(
-                login_module.sso, "gen_saml_response", return_value={"SAMLResponse": "saml"})),
-            ("verify", mock.patch.object(
-                login_module.sso, "verify_login_skey", return_value={"ZoneId": "zone"})),
-            ("assume", mock.patch.object(
-                login_module.sso, "assume_role_with_saml", return_value=_make_cred_resp())),
-            ("save", mock.patch.object(login_module.sso, "save_credential")),
-            ("print", mock.patch.object(login_module, "print_message")),
-        ]
-        mocks = {}
-        try:
-            with mock.patch.dict(os.environ, {"TCCLI_SSO_SESSION_CACHE": "0"}):
-                for name, patcher in patchers:
-                    mocks[name] = patcher.start()
-                login_module.login(args or {"uin": "123", "rolename": "role-a"}, "default", "zh-CN")
-        finally:
-            for _, patcher in reversed(patchers):
-                patcher.stop()
-        return mocks
+        return _run_login_token_reuse(cached, args=args, roles=roles, accounts_side_effect=accounts_side_effect)
 
     def test_cached_token_skips_browser_login(self):
         cached = {"token": "cached-token", "site": "cn", "expiresAt": time.time() + 3600}
@@ -636,7 +640,7 @@ class TestLoginSpecifyRoleId(unittest.TestCase):
     """--roleid takes precedence over --rolename to disambiguate roles across accounts."""
 
     def _run(self, args):
-        return TestLoginTokenReuse()._run(None, args=args)
+        return _run_login_token_reuse(None, args=args)
 
     def test_role_id_selects_role_without_selector(self):
         mocks = self._run({"uin": "456", "roleid": "rid-b"})
