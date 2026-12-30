@@ -256,6 +256,14 @@
         "title": "DeleteBaseline"
       }
     ],
+    "DeleteBillingResourceGroup": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBillingResourceGroup\n<公共请求参数>\n\n{\n    \"ResourceGroupId\": \"ersg-8jpj27jc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"ResourceGroupId\": \"ersg-8jpj27jc\",\n        \"RequestId\": \"77fc1e9c-e0b9-43f9-a2a9-e2f74bc6470c\"\n    }\n}",
+        "title": "删除资源组"
+      }
+    ],
     "DeleteDataSource": [
       {
         "document": "",
@@ -1300,6 +1308,14 @@
         "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeWorkspaces\n<公共请求参数>\n\n{\n    \"TiProjectId\": \"1889353273052233728\",\n    \"Limit\": 2\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"6328c505-e6b7-40e1-9185-aaebd6f8310f\",\n        \"TotalCount\": 21,\n        \"Workspaces\": [\n            {\n                \"ActionType\": [],\n                \"CreateTime\": \"\",\n                \"Description\": \"\",\n                \"Name\": \"默认空间\",\n                \"TiProjectId\": \"0\"\n            },\n            {\n                \"ActionType\": [\n                    \"ModifyWorkspace\",\n                    \"DeleteWorkspace\"\n                ],\n                \"CreateTime\": \"2025-11-24T18:32:39+08\",\n                \"Description\": \"\",\n                \"Name\": \"测试空间\",\n                \"TiProjectId\": \"1889353273052233728\"\n            }\n        ]\n    }\n}",
         "title": "查询工作空间列表"
+      }
+    ],
+    "DestroyBillingResource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tione.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DestroyBillingResource\n<公共请求参数>\n\n{\n    \"ResourceIds\": [\n        \"eins-12345678\"\n    ],\n    \"ResourceGroupId\": \"sm-fewf23\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"49f94c76-15c5-45da-8e54-49ebb11ce556\",\n        \"FailResources\": [\n            {\n                \"FailMsg\": \"100\",\n                \"ResourceId\": \"sm-f23e2re42\"\n            }\n        ]\n    }\n}",
+        "title": "释放资源组节点"
       }
     ],
     "EnableTrainingTaskClsConfig": [

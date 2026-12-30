@@ -70,6 +70,13 @@
       "output": "CreateFileBackupPlanResponse",
       "status": "online"
     },
+    "CreateFileBackupSource": {
+      "document": "本接口用于创建备份数据源实例",
+      "input": "CreateFileBackupSourceRequest",
+      "name": "创建数据源",
+      "output": "CreateFileBackupSourceResponse",
+      "status": "online"
+    },
     "CreateFileRestoreTask": {
       "document": "创建恢复任务。",
       "input": "CreateFileRestoreTaskRequest",
@@ -159,6 +166,13 @@
       "input": "DeleteFileBackupPlansRequest",
       "name": "删除备份计划",
       "output": "DeleteFileBackupPlansResponse",
+      "status": "online"
+    },
+    "DeleteFileBackupSources": {
+      "document": "删除已注册的数据源",
+      "input": "DeleteFileBackupSourcesRequest",
+      "name": "批量删除数据源",
+      "output": "DeleteFileBackupSourcesResponse",
       "status": "online"
     },
     "DeleteFileBackups": {
@@ -336,6 +350,20 @@
       "output": "DescribeFileBackupPlansResponse",
       "status": "online"
     },
+    "DescribeFileBackupSources": {
+      "document": "查询数据源列表",
+      "input": "DescribeFileBackupSourcesRequest",
+      "name": "查询数据源列表",
+      "output": "DescribeFileBackupSourcesResponse",
+      "status": "online"
+    },
+    "DescribeFileBackupSourcesDeniedActions": {
+      "document": "本接口用来查询数据源操作掩码",
+      "input": "DescribeFileBackupSourcesDeniedActionsRequest",
+      "name": "查询数据源操作限制列表接口",
+      "output": "DescribeFileBackupSourcesDeniedActionsResponse",
+      "status": "online"
+    },
     "DescribeFileBackups": {
       "document": "本接口用来浏览已有备份点详情",
       "input": "DescribeFileBackupsRequest",
@@ -460,6 +488,13 @@
       "input": "ModifyFileBackupPlanRequest",
       "name": "修改备份计划",
       "output": "ModifyFileBackupPlanResponse",
+      "status": "online"
+    },
+    "ModifyFileBackupSource": {
+      "document": "本接口用于修改已注册的数据源配置",
+      "input": "ModifyFileBackupSourceRequest",
+      "name": "修改数据源",
+      "output": "ModifyFileBackupSourceResponse",
       "status": "online"
     },
     "ModifyProtectGroupAttribute": {
@@ -2009,6 +2044,32 @@
       ],
       "usage": "out"
     },
+    "BackupSourceDeniedAction": {
+      "document": "数据源操作掩码",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据源ID</p>",
+          "example": "bs-qs1rkuuc",
+          "member": "string",
+          "name": "BackupSourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作掩码列表</p>",
+          "example": "无",
+          "member": "DeniedAction",
+          "name": "DeniedActions",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "BackupVault": {
       "document": "备份库信息",
       "members": [
@@ -3492,6 +3553,88 @@
       ],
       "type": "object"
     },
+    "CreateFileBackupSourceRequest": {
+      "document": "CreateFileBackupSource请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>",
+          "example": "CFS_AGENT",
+          "member": "string",
+          "name": "ResourceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>",
+          "example": "cfs-nm3i5d2t",
+          "member": "string",
+          "name": "ResourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份源名称，最长128个字符</p>",
+          "example": "brc_delif_src",
+          "member": "string",
+          "name": "BackupSourceName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>",
+          "example": "vpc-py8qvqlj",
+          "member": "string",
+          "name": "VpcId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>",
+          "example": "subnet-k937pvb2",
+          "member": "string",
+          "name": "SubnetId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>",
+          "example": "无",
+          "member": "FileStorageConfig",
+          "name": "FileStorageConfig",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateFileBackupSourceResponse": {
+      "document": "CreateFileBackupSource返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>备份源 ID（bs-xxx）</p>",
+          "example": "bs-elkrz9jg",
+          "member": "string",
+          "name": "BackupSourceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateFileRestoreTaskRequest": {
       "document": "CreateFileRestoreTask请求参数结构体",
       "members": [
@@ -4429,6 +4572,33 @@
     },
     "DeleteFileBackupPlansResponse": {
       "document": "DeleteFileBackupPlans返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteFileBackupSourcesRequest": {
+      "document": "DeleteFileBackupSources请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>",
+          "example": "[\"bs-kvozznvu\"]",
+          "member": "string",
+          "name": "BackupSourceIds",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteFileBackupSourcesResponse": {
+      "document": "DeleteFileBackupSources返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -6296,6 +6466,126 @@
       ],
       "type": "object"
     },
+    "DescribeFileBackupSourcesDeniedActionsRequest": {
+      "document": "DescribeFileBackupSourcesDeniedActions请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据源ID</p>",
+          "example": "[\"bs-qs1rkuuc\"]",
+          "member": "string",
+          "name": "BackupSourceIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeFileBackupSourcesDeniedActionsResponse": {
+      "document": "DescribeFileBackupSourcesDeniedActions返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据源操作掩码</p>",
+          "example": "无",
+          "member": "BackupSourceDeniedAction",
+          "name": "BackupSourceDeniedActionSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeFileBackupSourcesRequest": {
+      "document": "DescribeFileBackupSources请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>",
+          "example": "无",
+          "member": "FilterModel",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>偏移量，默认0</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回数量，默认20，最大100</p>",
+          "example": "2",
+          "member": "uint64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>",
+          "example": "DESC",
+          "member": "string",
+          "name": "Order",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>",
+          "example": "CREATE_TIME",
+          "member": "string",
+          "name": "OrderField",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeFileBackupSourcesResponse": {
+      "document": "DescribeFileBackupSources返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>符合条件的总数量。</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源详情</p>",
+          "example": "无",
+          "member": "FileBackupSource",
+          "name": "BackupSourceSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeFileBackupsDeniedActionsRequest": {
       "document": "DescribeFileBackupsDeniedActions请求参数结构体",
       "members": [
@@ -7904,6 +8194,112 @@
       ],
       "usage": "out"
     },
+    "FileBackupSource": {
+      "document": "备份源/恢复目标详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>数据源ID</p>",
+          "example": "bs-7kf1nvgk",
+          "member": "string",
+          "name": "BackupSourceId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源名称</p>",
+          "example": "1",
+          "member": "string",
+          "name": "BackupSourceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源类型</p><p>枚举值：</p><ul><li>CFS_AGENT： 腾讯云文件存储</li><li>LOCAL_CVM_AGENT： 本地服务器文件（云下虚拟机/物理机）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（云下本地 NAS）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储</li></ul>",
+          "example": "LOCAL_CVM_AGENT",
+          "member": "string",
+          "name": "ResourceType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份客户端状态。仅本地服务器文件（LOCAL_CVM_AGENT）场景有值，其余资源类型为空串。</p><p>枚举值：</p><ul><li>online： 已安装在线</li><li>offline： 已安装离线</li><li>uninstalled： 未安装</li><li>installing： 安装中</li><li>unknown： 未知（agent_status 缺失时兜底）</li></ul>",
+          "example": "uninstalled",
+          "member": "string",
+          "name": "AgentStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份点数量</p>",
+          "example": "19",
+          "member": "int64",
+          "name": "BackupCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近备份时间</p>",
+          "example": "2026-10-29T17:27:02",
+          "member": "string",
+          "name": "LatestBackupTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源注册信息</p>",
+          "example": "无",
+          "member": "MediaConfig",
+          "name": "MediaConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源对应的腾讯云资源ID</p>",
+          "example": "cfs-f5q0y5ap",
+          "member": "string",
+          "name": "CloudResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>",
+          "example": "2026-10-15T18:10:04",
+          "member": "string",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源对应的产品类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识（resourceType）。</p><p>枚举值：</p><ul><li>SD： CFS标准型</li><li>HP： CFS性能型</li><li>TB： CFS Turbo标准型</li><li>TP： CFS Turbo性能型</li><li>THP： CFS Turbo吞吐型</li><li>CFS_AGENT： 腾讯云文件存储（非 CFS 存储类型时返回）</li><li>LOCAL_CVM_AGENT： 本地服务器（非 CFS 时返回）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（非 CFS 时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储（非 CFS 时返回）</li></ul>",
+          "example": "LOCAL_CVM_AGENT",
+          "member": "string",
+          "name": "ProductType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "FileInfo": {
       "document": "文件信息",
       "members": [
@@ -7959,6 +8355,21 @@
         }
       ],
       "usage": "out"
+    },
+    "FileStorageConfig": {
+      "document": "云下NAS存储备份连接配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>挂载云下 NAS 的自定义命令（敏感信息，加密存储；LOCAL_CFS_AGENT 的资源定位键）</p>",
+          "example": "sudo mount -t nfs -o vers=3,nolock,proto=tcp,noresvport 172.16.16.12:/fz7i3cje/ /localfolder",
+          "member": "string",
+          "name": "MountCommand",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
     },
     "FilterModel": {
       "document": "过滤条件",
@@ -8239,6 +8650,92 @@
         }
       ],
       "usage": "in"
+    },
+    "MediaConfig": {
+      "document": "数据源配置信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>所属 VPC ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>",
+          "example": "vpc-2m65kufd",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属子网 ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>",
+          "example": "subnet-30vlokqe",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>挂载命令。仅云下 NAS（LOCAL_CFS_AGENT）类型回显完整挂载命令，其余类型为空串。</p><p>默认值：&quot;&quot;</p>",
+          "example": "\"mount -t nfs 1.2.3.4:/export /mnt/nas\"",
+          "member": "string",
+          "name": "MountCommand",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可用区。</p>",
+          "example": "ap-guangzhou-2",
+          "member": "string",
+          "name": "Zone",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该子网已被占用的 IP 列表（由 VpcId、SubnetId 反查得到的跨租户 ENI 占用 IP）。</p>",
+          "example": "[\"172.16.0.3\"]",
+          "member": "string",
+          "name": "OccupiedSubnetIps",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CFS 文件系统场景；AgentSandbox 标识 AgentCFS，其余值或空串表示普通 TurboFS。</p><p>参数格式：AgentSandbox</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "AgentSandbox",
+          "member": "string",
+          "name": "Scenario",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>挂载点网络形态；CCN 标识挂载点位于 CFS 大账号网络，VPC 或空串表示租户网络。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CCN",
+          "member": "string",
+          "name": "NetworkInterface",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>CCN 挂载点关联的云联网 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ccn-pufijlyh",
+          "member": "string",
+          "name": "CcnId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
     },
     "ModifyAutoBackupPolicyAttributeRequest": {
       "document": "ModifyAutoBackupPolicyAttribute请求参数结构体",
@@ -8788,6 +9285,51 @@
     },
     "ModifyFileBackupPlanResponse": {
       "document": "ModifyFileBackupPlan返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyFileBackupSourceRequest": {
+      "document": "ModifyFileBackupSource请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>",
+          "example": "bs-rv8feix0",
+          "member": "string",
+          "name": "BackupSourceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>",
+          "example": "brc_own_final",
+          "member": "string",
+          "name": "BackupSourceName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>",
+          "example": "无",
+          "member": "FileStorageConfig",
+          "name": "FileStorageConfig",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyFileBackupSourceResponse": {
+      "document": "ModifyFileBackupSource返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

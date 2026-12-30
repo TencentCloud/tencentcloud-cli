@@ -420,6 +420,13 @@
       "output": "ModifySyncCompareTaskNameResponse",
       "status": "online"
     },
+    "ModifySyncEndpointInfos": {
+      "document": "在任务运行启动后，如果需要修改源库或者目标库的地址，可通过该接口进行修改，修改后任务会重启。",
+      "input": "ModifySyncEndpointInfosRequest",
+      "name": "修改同步任务源库或者目标库的连接信息",
+      "output": "ModifySyncEndpointInfosResponse",
+      "status": "online"
+    },
     "ModifySyncJobConfig": {
       "document": "该接口支持在同步任务启动后修改任务的配置\n修改同步配置的完整流程：修改同步任务配置->创建修改同步任务配置的校验任务->查询修改配置的校验任务的结果->启动修改配置任务",
       "input": "ModifySyncJobConfigRequest",
@@ -10081,6 +10088,42 @@
     },
     "ModifySyncCompareTaskResponse": {
       "document": "ModifySyncCompareTask返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySyncEndpointInfosRequest": {
+      "document": "ModifySyncEndpointInfos请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "任务id",
+          "example": "sync-4hd52kel",
+          "member": "string",
+          "name": "JobId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "修改后的源库分片信息。只有SetId、Ip、Port支持修改，其余字段保持不变",
+          "example": "无",
+          "member": "SyncDBEndpointInfos",
+          "name": "EndpointInfo",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifySyncEndpointInfosResponse": {
+      "document": "ModifySyncEndpointInfos返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",

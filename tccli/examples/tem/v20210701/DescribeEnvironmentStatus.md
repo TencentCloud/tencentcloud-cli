@@ -14,6 +14,7 @@ Output:
 ```
 {
     "Response": {
+        "RequestId": "81f74023-563c-437d-abf7-8139449ef178",
         "Result": [
             {
                 "EnvironmentId": "en-xxxxxx",
@@ -31,8 +32,7 @@ Output:
                     "StopFailedApplicationNum": 0
                 }
             }
-        ],
-        "RequestId": "1se3sd-xxx-xxx-xxx"
+        ]
     }
 }
 ```

@@ -16,6 +16,20 @@
         "title": "创建账户组"
       }
     ],
+    "CreateAclTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAclTemplate\n<公共请求参数>\n\n{\n    \"Scope\": 1,\n    \"TemplateType\": 1,\n    \"TemplateName\": \"two\",\n    \"TemplateDesc\": \"two\",\n    \"TemplateContent\": \"1.1.1.1,2.2.2.2,10.0.0.0/24\",\n    \"IpVersion\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"TemplateId\": \"fwmipt-6punvxnm0y\",\n        \"RequestId\": \"7e92638e-dd16-43d3-908d-b877e9456e1e\"\n    }\n}",
+        "title": "创建IP地址模板"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAclTemplate\n<公共请求参数>\n\n{\n    \"Scope\": 1,\n    \"TemplateType\": 6,\n    \"TemplateName\": \"four\",\n    \"TemplateDesc\": \"four\",\n    \"TemplateContent\": \"TCP:80\",\n    \"ProtocolType\": \"4\",\n    \"IpVersion\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"TemplateId\": \"fwmpt-r8omyxx843\",\n        \"RequestId\": \"a5364a5f-f238-4f6a-b4bb-858a8a15eaee\"\n    }\n}",
+        "title": "创建端口模板"
+      }
+    ],
     "CreateAnalyzePolicyTask": [
       {
         "document": "",
@@ -118,6 +132,14 @@
         "title": "删除账户组"
       }
     ],
+    "DeleteAclTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteAclTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": \"fwmpt-r8omyxx843\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"c3628f7c-4335-4a9b-8cda-3da2ed4027ab\"\n    }\n}",
+        "title": "删除模板"
+      }
+    ],
     "DeleteEdgeAclRule": [
       {
         "document": "",
@@ -172,6 +194,22 @@
         "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAccountGroups\n<公共请求参数>\n\n{}",
         "output": "{\n    \"Response\": {\n        \"AccountGroups\": [\n            {\n                \"CreateTime\": \"2026-03-18 22:39:17\",\n                \"Description\": \"生产账号组\",\n                \"GroupId\": \"acg-rwqqudnm\",\n                \"GroupName\": \"生产账号组1组\",\n                \"MemberCount\": 1\n            }\n        ],\n        \"RequestId\": \"01e1ef16-2d81-4555-879a-24774b388dda\",\n        \"TotalCount\": 1\n    }\n}",
         "title": "获取账户组列表"
+      }
+    ],
+    "DescribeAclPriorityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAclPriorityConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3b3a1d2e-4f5c-6789-abcd-ef0123456789\",\n        \"Mode\": \"auto\",\n        \"IsDefault\": true\n    }\n}",
+        "title": "查询规则优先级配置"
+      }
+    ],
+    "DescribeAclTemplates": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeAclTemplates\n<公共请求参数>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"Scope\",\n            \"Values\": [\n                \"2\"\n            ],\n            \"OperatorType\": 1\n        }\n    ],\n    \"Order\": \"asc\",\n    \"By\": \"UpdateTime\"\n}",
+        "output": "{\n    \"Response\": {\n        \"AclTemplates\": [\n            {\n                \"CreateTime\": \"2026-07-24 15:42:07\",\n                \"IpVersion\": 0,\n                \"ItemCount\": 1,\n                \"ProtocolType\": \"\",\n                \"RelatedRuleGroups\": [],\n                \"RelatedRules\": [],\n                \"Replicas\": [\n                    {\n                        \"CfwTmplId\": \"\",\n                        \"CfwUuid\": \"ipm-mpmm95ve\",\n                        \"Member\": {\n                            \"AppId\": \"1300448058\",\n                            \"MemberId\": \"mem-tencent-e4f32cfd87465a17\",\n                            \"Nickname\": \"天空之蓝\",\n                            \"NodeName\": \"\",\n                            \"Uin\": \"100011616646\"\n                        }\n                    }\n                ],\n                \"Scope\": 2,\n                \"TemplateContent\": \"10.0.0.1\",\n                \"TemplateDesc\": \"vpc-one\",\n                \"TemplateId\": \"fwmipt-zg9phedegs\",\n                \"TemplateName\": \"vpc-one\",\n                \"TemplateType\": 1,\n                \"UpdateTime\": \"2026-07-24 15:42:07\"\n            }\n        ],\n        \"DomainTemplateCount\": 0,\n        \"IpTemplateCount\": 2,\n        \"NameList\": [\n            \"vpc-one\"\n        ],\n        \"PortTemplateCount\": 0,\n        \"TotalCount\": 2,\n        \"RequestId\": \"0027d0c3-bb8f-4e10-81d5-07ae22781996\"\n    }\n}",
+        "title": "查询模板列表"
       }
     ],
     "DescribeEdgeAclRules": [
@@ -368,6 +406,22 @@
         "title": "修改账户组名称"
       }
     ],
+    "ModifyAclPriorityConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAclPriorityConfig\n<公共请求参数>\n\n{\n    \"Mode\": \"manual\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"3b3a1d2e-4f5c-6789-abcd-ef0123456789\",\n        \"Mode\": \"manual\",\n        \"RenumberError\": \"\"\n    }\n}",
+        "title": "修改规则优先级配置"
+      }
+    ],
+    "ModifyAclTemplate": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAclTemplate\n<公共请求参数>\n\n{\n    \"TemplateId\": \"fwmpt-r8omyxx843\",\n    \"TemplateName\": \"four\",\n    \"TemplateDesc\": \"five\",\n    \"TemplateContent\": \"TCP:443\",\n    \"ProtocolType\": \"4\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"d29f5ef1-6bff-453e-a33b-f550ae00811e\"\n    }\n}",
+        "title": "编辑模板"
+      }
+    ],
     "ModifyCfwManaged": [
       {
         "document": "",
@@ -450,6 +504,14 @@
         "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySecurityGroupRule\n<公共请求参数>\n\n{\n    \"GroupId\": \"fwmrg-jvw5ulal\",\n    \"Rule\": {\n        \"IpVersion\": \"ipv4\",\n        \"SourceContent\": \"ins-3nav5p56\",\n        \"SourceType\": \"instance\",\n        \"DestContent\": \"0.0.0.0/0\",\n        \"DestType\": \"net\",\n        \"Protocol\": \"ANY\",\n        \"Port\": \"-1/-1\",\n        \"ServiceTemplateId\": \"\",\n        \"RuleAction\": \"accept\",\n        \"Description\": \"33333333\",\n        \"OrderIndex\": 1,\n        \"RuleId\": \"7394c937-85f9-4b0f-a30f-494d8369e4bd\",\n        \"Scope\": \"SG\",\n        \"ProtocolPortType\": 0,\n        \"BelongMemberId\": \"1302477603\"\n    }\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"dc7591e4-8fc8-417d-b355-07e7df3e8a19\"\n    }\n}",
         "title": "修改规则组内规则"
+      }
+    ],
+    "ModifySecurityGroupRuleSequence": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: fwm.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySecurityGroupRuleSequence\n<公共请求参数>\n\n{\n    \"Sequences\": [\n        {\n            \"OrderIndex\": 2,\n            \"NewOrderIndex\": 1\n        },\n        {\n            \"OrderIndex\": 4,\n            \"NewOrderIndex\": 2\n        },\n        {\n            \"OrderIndex\": 1,\n            \"NewOrderIndex\": 4\n        }\n    ],\n    \"GroupId\": \"fwmrg-5gxybcnr\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"19ef787f-7db9-4d25-8025-de3177dc3d72\"\n    }\n}",
+        "title": "规则组内规则快速排序"
       }
     ],
     "ModifyStrategy": [

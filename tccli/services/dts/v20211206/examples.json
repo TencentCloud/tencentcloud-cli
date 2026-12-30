@@ -504,6 +504,14 @@
         "title": "修改一致性校验任务名称"
       }
     ],
+    "ModifySyncEndpointInfos": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: dts.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifySyncEndpointInfos\n<公共请求参数>\n\n{\n    \"JobId\": \"sync-4hd52kel\",\n    \"EndpointInfo\": {\n        \"Region\": \"ap-guangzhou\",\n        \"AccessType\": \"cvm\",\n        \"DatabaseType\": \"tdsqlmysql\",\n        \"Info\": [\n            {\n                \"Role\": \"proxy\",\n                \"SetId\": \"set_1693279393_1(s1)\",\n                \"Ip\": \"11.36.55.18\",\n                \"Port\": 1444\n            },\n            {\n                \"Role\": \"set\",\n                \"SetId\": \"set_1693279393_1(s1)\",\n                \"Ip\": \"11.36.55.18\",\n                \"Port\": 1445\n            }\n        ]\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"49b9f2f0-36e1-11f0-8173-bd70e4a82e72\"\n    }\n}",
+        "title": "修改任务源库地址"
+      }
+    ],
     "ModifySyncJobConfig": [
       {
         "document": "在需要修改对象时、通过该接口开始配置修改对象的任务",

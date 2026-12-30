@@ -287,6 +287,20 @@
       "output": "DescribePlatformMiddlewareResponse",
       "status": "online"
     },
+    "DescribePlatformMiddlewareEnvs": {
+      "document": "查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。",
+      "input": "DescribePlatformMiddlewareEnvsRequest",
+      "name": "查询平台中间件环境变量",
+      "output": "DescribePlatformMiddlewareEnvsResponse",
+      "status": "online"
+    },
+    "DescribePlatformMiddlewareKvBinds": {
+      "document": "查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。",
+      "input": "DescribePlatformMiddlewareKvBindsRequest",
+      "name": "查询平台中间件 KV 绑定",
+      "output": "DescribePlatformMiddlewareKvBindsResponse",
+      "status": "online"
+    },
     "DescribePlatformMiddlewareToken": {
       "document": "查询平台中间件上传Token。",
       "input": "DescribePlatformMiddlewareTokenRequest",
@@ -390,6 +404,20 @@
       "input": "ModifyPlatformMiddlewareRequest",
       "name": "修改平台请求中间件",
       "output": "ModifyPlatformMiddlewareResponse",
+      "status": "online"
+    },
+    "ModifyPlatformMiddlewareEnvs": {
+      "document": "按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。",
+      "input": "ModifyPlatformMiddlewareEnvsRequest",
+      "name": "保存平台中间件环境变量",
+      "output": "ModifyPlatformMiddlewareEnvsResponse",
+      "status": "online"
+    },
+    "ModifyPlatformMiddlewareKvBinds": {
+      "document": "按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。",
+      "input": "ModifyPlatformMiddlewareKvBindsRequest",
+      "name": "保存平台中间件 KV 绑定",
+      "output": "ModifyPlatformMiddlewareKvBindsResponse",
       "status": "online"
     },
     "ModifyProject": {
@@ -5167,6 +5195,60 @@
       ],
       "type": "object"
     },
+    "DescribePlatformMiddlewareEnvsRequest": {
+      "document": "DescribePlatformMiddlewareEnvs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "站点 ID，须显式指定，至少包含一个非空白字符。",
+          "example": "zone-example",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareEnvsResponse": {
+      "document": "DescribePlatformMiddlewareEnvs返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareKvBindsRequest": {
+      "document": "DescribePlatformMiddlewareKvBinds请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "站点 ID，须显式指定，至少包含一个非空白字符。",
+          "example": "zone-example",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePlatformMiddlewareKvBindsResponse": {
+      "document": "DescribePlatformMiddlewareKvBinds返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribePlatformMiddlewareRequest": {
       "document": "DescribePlatformMiddleware请求参数结构体",
       "members": [
@@ -7212,6 +7294,88 @@
       ],
       "type": "object"
     },
+    "ModifyPlatformMiddlewareEnvsRequest": {
+      "document": "ModifyPlatformMiddlewareEnvs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "站点 ID，须显式指定，至少包含一个非空白字符。",
+          "example": "zone-example",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "完整目标环境变量列表，最多 64 项；传空数组清空全部变量。",
+          "example": "无",
+          "member": "PlatformMiddlewareEnvItem",
+          "name": "Envs",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPlatformMiddlewareEnvsResponse": {
+      "document": "ModifyPlatformMiddlewareEnvs返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPlatformMiddlewareKvBindsRequest": {
+      "document": "ModifyPlatformMiddlewareKvBinds请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID，须显式指定，至少包含一个非空白字符。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>完整目标绑定列表；传空数组清空全部绑定。</p>",
+          "example": "无",
+          "member": "PlatformMiddlewareKvBindItem",
+          "name": "Binds",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPlatformMiddlewareKvBindsResponse": {
+      "document": "ModifyPlatformMiddlewareKvBinds返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>完整绑定列表。</p>",
+          "example": "无",
+          "member": "PlatformMiddlewareKvBind",
+          "name": "Binds",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyPlatformMiddlewareRequest": {
       "document": "ModifyPlatformMiddleware请求参数结构体",
       "members": [
@@ -7594,6 +7758,148 @@
         }
       ],
       "usage": "out"
+    },
+    "PlatformMiddlewareEnvItem": {
+      "document": "平台请求中间件环境变量的保存项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>",
+          "example": "qqwe",
+          "member": "string",
+          "name": "Key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>",
+          "example": "asdasd",
+          "member": "string",
+          "name": "Value",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsSecret",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>加密变量改名时填原来的变量名，用于沿用原密文。</p>",
+          "example": "secret",
+          "member": "string",
+          "name": "SourceKey",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "PlatformMiddlewareKvBind": {
+      "document": "平台请求中间件的 KV 命名空间绑定",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>绑定记录 ID。</p>",
+          "example": "12",
+          "member": "string",
+          "name": "Id",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属站点 ID。</p>",
+          "example": "zone-3v58cyex8op0",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>",
+          "example": "pns-qdnbk2ejf3gf",
+          "member": "string",
+          "name": "NamespaceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>脚本里使用的全局变量名。</p>",
+          "example": "q1",
+          "member": "string",
+          "name": "VarName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命名空间名称。</p>",
+          "example": "dfgdfg",
+          "member": "string",
+          "name": "Namespace",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p>",
+          "example": "2026-12-30T06:27:25.196Z",
+          "member": "datetime_iso",
+          "name": "CreatedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近修改时间。</p>",
+          "example": "2026-12-30T06:27:25.196Z",
+          "member": "datetime_iso",
+          "name": "ModifiedOn",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "PlatformMiddlewareKvBindItem": {
+      "document": "平台请求中间件 KV 绑定的保存项",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>",
+          "example": "pns-a63s65xcp0vt",
+          "member": "string",
+          "name": "NamespaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>",
+          "example": "q4",
+          "member": "string",
+          "name": "VarName",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
     },
     "Project": {
       "document": "项目。字段与 DescribeProjects 的实际返回一致",

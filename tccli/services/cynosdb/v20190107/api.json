@@ -1784,11 +1784,22 @@
       "document": "AI 优化器任务数据",
       "members": [
         {
-          "disabled": false,
-          "document": "<p>模板ID</p>",
+          "disabled": true,
+          "document": "<p>模板id</p>",
           "example": "tpch1g:45afb52668a29314bbc68ec8803ef917416c271ce57521402d8da6af761d8497",
           "member": "string",
           "name": "TemplateID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板id</p>",
+          "example": "tpch1g:45afb52668a29314bbc68ec8803ef917416c271ce57521402d8da6af761d8497",
+          "member": "string",
+          "name": "TemplateId",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -2996,7 +3007,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。",
+          "document": "<p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>",
           "example": "InstanceId",
           "member": "string",
           "name": "Name",
@@ -3006,7 +3017,7 @@
         },
         {
           "disabled": false,
-          "document": "true表示精确查找，false表示模糊匹配。",
+          "document": "<p>true表示精确查找，false表示模糊匹配。</p>",
           "example": "true",
           "member": "bool",
           "name": "ExactMatch",
@@ -3016,8 +3027,8 @@
         },
         {
           "disabled": false,
-          "document": "筛选值",
-          "example": "cynosdbmysql-ins-3nskq234",
+          "document": "<p>筛选值</p>",
+          "example": "[\"cynosdbmysql-ins-3nskq234\"]",
           "member": "string",
           "name": "Values",
           "required": true,
@@ -3510,7 +3521,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "规则模板ID。",
+          "document": "<p>规则模板ID。</p>",
           "example": "cynosdb-art-dnpg9p3r",
           "member": "string",
           "name": "RuleTemplateId",
@@ -3520,7 +3531,7 @@
         },
         {
           "disabled": false,
-          "document": "规则模板名称。",
+          "document": "<p>规则模板名称。</p>",
           "example": "规则模板名称",
           "member": "string",
           "name": "RuleTemplateName",
@@ -3530,8 +3541,8 @@
         },
         {
           "disabled": false,
-          "document": "规则模板的过滤条件",
-          "example": "[{\"RuleFilters\": [{\"Type\": \"host\",\"Compare\": \"INC\",\"Value\": [\"172.1.1.1\"]}]}]",
+          "document": "<p>规则模板的过滤条件</p>",
+          "example": "无",
           "member": "RuleFilters",
           "name": "RuleFilters",
           "output_required": true,
@@ -3540,7 +3551,7 @@
         },
         {
           "disabled": false,
-          "document": "规则模板描述。",
+          "document": "<p>规则模板描述。</p>",
           "example": "规则模板描述",
           "member": "string",
           "name": "Description",
@@ -3550,7 +3561,7 @@
         },
         {
           "disabled": false,
-          "document": "规则模板创建时间。",
+          "document": "<p>规则模板创建时间。</p>",
           "example": "2022-11-15 11:11:11",
           "member": "string",
           "name": "CreateAt",
@@ -3560,7 +3571,7 @@
         },
         {
           "disabled": false,
-          "document": "规则模板修改时间。",
+          "document": "<p>规则模板修改时间。</p>",
           "example": "2022-11-15 12:00:00",
           "member": "string",
           "name": "UpdateAt",
@@ -3570,7 +3581,7 @@
         },
         {
           "disabled": false,
-          "document": "告警等级。1-低风险，2-中风险，3-高风险。",
+          "document": "<p>告警等级。1-低风险，2-中风险，3-高风险。</p>",
           "example": "1",
           "member": "uint64",
           "name": "AlarmLevel",
@@ -3580,7 +3591,7 @@
         },
         {
           "disabled": false,
-          "document": "告警策略。0-不告警，1-告警。",
+          "document": "<p>告警策略。0-不告警，1-告警。</p>",
           "example": "0",
           "member": "uint64",
           "name": "AlarmPolicy",
@@ -3590,7 +3601,7 @@
         },
         {
           "disabled": false,
-          "document": "模板状态。0-无任务 ，1-修改中。",
+          "document": "<p>模板状态。0-无任务 ，1-修改中。</p>",
           "example": "0",
           "member": "uint64",
           "name": "Status",
@@ -3600,7 +3611,7 @@
         },
         {
           "disabled": false,
-          "document": "规则模板应用在哪些在实例。",
+          "document": "<p>规则模板应用在哪些实例。</p>",
           "example": "[\"cynosdbmysql-ins-6dgls111\",\"cynosdbmysql-ins-6dgls222\"]",
           "member": "string",
           "name": "AffectedInstances",
@@ -3761,7 +3772,7 @@
         {
           "disabled": false,
           "document": "<p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[\"full\"]",
+          "example": "[\"full\",\"full\",\"full\"]",
           "member": "string",
           "name": "BackupWeekDays",
           "output_required": false,
@@ -3793,7 +3804,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>跨地域备份开启<br>yes-开启<br>no-关闭</p>",
+          "document": "<p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>",
           "example": "OFF",
           "member": "string",
           "name": "CrossRegionsEnable",
@@ -4068,7 +4079,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "限制类型",
+          "document": "<p>限制类型</p>",
           "example": "NoLimit",
           "member": "string",
           "name": "LimitType",
@@ -4079,7 +4090,7 @@
         },
         {
           "disabled": false,
-          "document": "该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In",
+          "document": "<p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>",
           "example": "In",
           "member": "string",
           "name": "VpcComparisonSymbol",
@@ -4090,7 +4101,7 @@
         },
         {
           "disabled": false,
-          "document": "In: 指定的ip可以下载； NotIn: 指定的ip不可以下载",
+          "document": "<p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>",
           "example": "NotIn",
           "member": "string",
           "name": "IpComparisonSymbol",
@@ -4101,8 +4112,8 @@
         },
         {
           "disabled": false,
-          "document": "限制下载的vpc设置",
-          "example": "[{\"Region\": \"ap-guangzhou\", \"VpcList\": [\"vpc-kas1\"] } ]",
+          "document": "<p>限制下载的vpc设置</p>",
+          "example": "无",
           "member": "BackupLimitVpcItem",
           "name": "LimitVpcs",
           "output_required": false,
@@ -4112,8 +4123,8 @@
         },
         {
           "disabled": false,
-          "document": "限制下载的ip设置",
-          "example": "[127.0.0.1,127.0.0.2]",
+          "document": "<p>限制下载的ip设置</p>",
+          "example": "[\"127.0.0.1\"]",
           "member": "string",
           "name": "LimitIps",
           "output_required": false,
@@ -6944,7 +6955,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "旧主可用区",
+          "document": "<p>旧主可用区</p>",
           "example": "ap-guangzhou-3",
           "member": "string",
           "name": "OldMasterZone",
@@ -6954,8 +6965,8 @@
         },
         {
           "disabled": false,
-          "document": "旧从可用区\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[ap-guangzhou-5]",
+          "document": "<p>旧从可用区</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"ap-guangzhou-5\"]",
           "member": "string",
           "name": "OldSlaveZone",
           "output_required": true,
@@ -6964,7 +6975,7 @@
         },
         {
           "disabled": false,
-          "document": "新主可用区",
+          "document": "<p>新主可用区</p>",
           "example": "ap-guangzhou-3",
           "member": "string",
           "name": "NewMasterZone",
@@ -6974,8 +6985,8 @@
         },
         {
           "disabled": false,
-          "document": "新从可用区\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[ap-guangzhou-5]",
+          "document": "<p>新从可用区</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"ap-guangzhou-5\"]",
           "member": "string",
           "name": "NewSlaveZone",
           "output_required": true,
@@ -6984,8 +6995,8 @@
         },
         {
           "disabled": false,
-          "document": "新从可用区属性",
-          "example": "[{\"Zone\":\"ap-guangzhou-5\",\"BinlogSyncWay\":\"async\"}]",
+          "document": "<p>新从可用区属性</p>",
+          "example": "无",
           "member": "SlaveZoneAttrItem",
           "name": "NewSlaveZoneAttr",
           "output_required": false,
@@ -6994,8 +7005,8 @@
         },
         {
           "disabled": false,
-          "document": "旧可用区属性",
-          "example": "[{\"Zone\":\"ap-guangzhou-5\",\"BinlogSyncWay\":\"async\"}]",
+          "document": "<p>旧可用区属性</p>",
+          "example": "无",
           "member": "SlaveZoneAttrItem",
           "name": "OldSlaveZoneAttr",
           "output_required": false,
@@ -11463,6 +11474,16 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>横弹组ID</p>",
+          "example": "cynosdbmysql-slsg-4ba25bag",
+          "member": "string",
+          "name": "ServerlessGroupId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -11868,6 +11889,16 @@
           "name": "ServerlessQuotaInfo",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>横弹组ID</p>",
+          "example": "cynosdbmysql-slsg-kba8abc1",
+          "member": "string",
+          "name": "ServerlessGroupId",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -23070,8 +23101,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据库模式",
-          "example": "无",
+          "document": "<p>数据库模式</p>",
+          "example": "NORMAL",
           "member": "string",
           "name": "DbMode",
           "output_required": false,
@@ -23081,7 +23112,7 @@
         },
         {
           "disabled": false,
-          "document": "cpu核数",
+          "document": "<p>cpu核数</p>",
           "example": "4",
           "member": "int64",
           "name": "InstanceCpu",
@@ -23092,7 +23123,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "libradbRo",
           "member": "string",
           "name": "InstanceDeviceType",
@@ -23103,7 +23134,7 @@
         },
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "libradb-ins-xxx",
           "member": "string",
           "name": "InstanceId",
@@ -23114,7 +23145,7 @@
         },
         {
           "disabled": false,
-          "document": "内存",
+          "document": "<p>内存</p>",
           "example": "16",
           "member": "int64",
           "name": "InstanceMemory",
@@ -23125,8 +23156,8 @@
         },
         {
           "disabled": false,
-          "document": "实例名称",
-          "example": "test",
+          "document": "<p>实例名称</p>",
+          "example": "andy-libradb",
           "member": "string",
           "name": "InstanceName",
           "output_required": false,
@@ -23136,7 +23167,7 @@
         },
         {
           "disabled": false,
-          "document": "实例角色",
+          "document": "<p>实例角色</p>",
           "example": "libradbRo",
           "member": "string",
           "name": "InstanceRole",
@@ -23147,7 +23178,7 @@
         },
         {
           "disabled": false,
-          "document": "实例状态",
+          "document": "<p>实例状态</p>",
           "example": "running",
           "member": "string",
           "name": "InstanceStatus",
@@ -23158,7 +23189,7 @@
         },
         {
           "disabled": false,
-          "document": "状态描述",
+          "document": "<p>状态描述</p>",
           "example": "运行中",
           "member": "string",
           "name": "InstanceStatusDesc",
@@ -23169,7 +23200,7 @@
         },
         {
           "disabled": false,
-          "document": "硬盘",
+          "document": "<p>硬盘</p>",
           "example": "100",
           "member": "int64",
           "name": "InstanceStorage",
@@ -23180,7 +23211,7 @@
         },
         {
           "disabled": false,
-          "document": "硬盘类型",
+          "document": "<p>硬盘类型</p>",
           "example": "CLOUD_TCS",
           "member": "string",
           "name": "InstanceStorageType",
@@ -23191,7 +23222,7 @@
         },
         {
           "disabled": false,
-          "document": "引擎类型",
+          "document": "<p>引擎类型</p>",
           "example": "LibraDB",
           "member": "string",
           "name": "InstanceType",
@@ -23202,7 +23233,7 @@
         },
         {
           "disabled": false,
-          "document": "持续的时间",
+          "document": "<p>持续的时间</p>",
           "example": "3600",
           "member": "int64",
           "name": "MaintainDuration",
@@ -23213,7 +23244,7 @@
         },
         {
           "disabled": false,
-          "document": "执行开始时间(距离0点的秒数)",
+          "document": "<p>执行开始时间(距离0点的秒数)</p>",
           "example": "10920",
           "member": "int64",
           "name": "MaintainStartTime",
@@ -23224,7 +23255,7 @@
         },
         {
           "disabled": false,
-          "document": "可以执行的时间，枚举值：[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\", \"Sat\", \"Sun\"]",
+          "document": "<p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>",
           "example": "[\"Mon\"]",
           "member": "string",
           "name": "MaintainWeekDays",
@@ -23235,7 +23266,7 @@
         },
         {
           "disabled": false,
-          "document": "节点列表",
+          "document": "<p>节点列表</p>",
           "example": "[\"libradb-node-0\"]",
           "member": "string",
           "name": "NodeList",
@@ -23246,7 +23277,7 @@
         },
         {
           "disabled": false,
-          "document": "实例任务",
+          "document": "<p>实例任务</p>",
           "example": "无",
           "member": "ObjectTask",
           "name": "InstanceTasks",
@@ -23431,7 +23462,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "实例cpu",
+          "document": "<p>实例cpu</p>",
           "example": "1",
           "member": "int64",
           "name": "Cpu",
@@ -23440,7 +23471,7 @@
         },
         {
           "disabled": false,
-          "document": "实例内存",
+          "document": "<p>实例内存</p>",
           "example": "1",
           "member": "int64",
           "name": "Memory",
@@ -23449,7 +23480,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型 rw/ro",
+          "document": "<p>实例类型 rw/ro</p>",
           "example": "rw",
           "member": "string",
           "name": "InstanceType",
@@ -23458,7 +23489,7 @@
         },
         {
           "disabled": false,
-          "document": "实例个数,范围[1,15]",
+          "document": "<p>实例个数,范围[1,15]</p>",
           "example": "1",
           "member": "int64",
           "name": "InstanceCount",
@@ -23467,7 +23498,7 @@
         },
         {
           "disabled": false,
-          "document": "实例机器类型 common-公通用型,exclusive-独享型",
+          "document": "<p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>",
           "example": "common",
           "member": "string",
           "name": "DeviceType",
@@ -24636,7 +24667,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "源端类型",
+          "document": "<p>源端类型</p>",
           "example": "cynos",
           "member": "string",
           "name": "SrcInstanceType",
@@ -24647,7 +24678,7 @@
         },
         {
           "disabled": false,
-          "document": "网络类型",
+          "document": "<p>网络类型</p>",
           "example": "local",
           "member": "string",
           "name": "AccessType",
@@ -24658,7 +24689,7 @@
         },
         {
           "disabled": false,
-          "document": "源端实例ID",
+          "document": "<p>源端实例ID</p>",
           "example": "cynosmysql-ins-1",
           "member": "string",
           "name": "SrcInstanceId",
@@ -24669,7 +24700,7 @@
         },
         {
           "disabled": false,
-          "document": "源端集群ID",
+          "document": "<p>源端集群ID</p>",
           "example": "cynosmysql-xxx",
           "member": "string",
           "name": "SrcClusterId",
@@ -24680,7 +24711,7 @@
         },
         {
           "disabled": false,
-          "document": "地址",
+          "document": "<p>地址</p>",
           "example": "127.0.0.1",
           "member": "string",
           "name": "IP",
@@ -24691,7 +24722,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "3306",
           "member": "string",
           "name": "Port",
@@ -24702,7 +24733,7 @@
         },
         {
           "disabled": false,
-          "document": "用户名",
+          "document": "<p>用户名</p>",
           "example": "root",
           "member": "string",
           "name": "User",
@@ -24713,8 +24744,8 @@
         },
         {
           "disabled": false,
-          "document": "密码",
-          "example": "rootroot",
+          "document": "<p>密码</p>",
+          "example": "r*******",
           "member": "string",
           "name": "Password",
           "output_required": false,
@@ -24724,7 +24755,7 @@
         },
         {
           "disabled": false,
-          "document": "源端sql_mode",
+          "document": "<p>源端sql_mode</p>",
           "example": "no_rows",
           "member": "string",
           "name": "SqlMode",
@@ -24735,7 +24766,7 @@
         },
         {
           "disabled": false,
-          "document": "源端应用id",
+          "document": "<p>源端应用id</p>",
           "example": "10008",
           "member": "int64",
           "name": "SrcAppId",
@@ -24746,7 +24777,7 @@
         },
         {
           "disabled": false,
-          "document": "源端账号",
+          "document": "<p>源端账号</p>",
           "example": "10007",
           "member": "string",
           "name": "SrcUin",
@@ -24757,7 +24788,7 @@
         },
         {
           "disabled": false,
-          "document": "源端子账号",
+          "document": "<p>源端子账号</p>",
           "example": "10006",
           "member": "string",
           "name": "SrcSubAccountUin",
@@ -24768,7 +24799,7 @@
         },
         {
           "disabled": false,
-          "document": "账号",
+          "document": "<p>账号</p>",
           "example": "other",
           "member": "string",
           "name": "AccountMode",
@@ -24779,7 +24810,7 @@
         },
         {
           "disabled": false,
-          "document": "源端实例地域",
+          "document": "<p>源端实例地域</p>",
           "example": "ap-guangzhou",
           "member": "string",
           "name": "Region",
@@ -24790,7 +24821,7 @@
         },
         {
           "disabled": false,
-          "document": "对源端实例的操作",
+          "document": "<p>对源端实例的操作</p>",
           "example": "add",
           "member": "string",
           "name": "Operation",
@@ -24807,7 +24838,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "cpu",
+          "document": "<p>cpu</p>",
           "example": "4",
           "member": "int64",
           "name": "Cpu",
@@ -24818,7 +24849,7 @@
         },
         {
           "disabled": false,
-          "document": "内存",
+          "document": "<p>内存</p>",
           "example": "16",
           "member": "int64",
           "name": "Memory",
@@ -24829,7 +24860,7 @@
         },
         {
           "disabled": false,
-          "document": "硬盘",
+          "document": "<p>硬盘</p>",
           "example": "100",
           "member": "int64",
           "name": "StorageSize",
@@ -24840,7 +24871,7 @@
         },
         {
           "disabled": false,
-          "document": "存储类型",
+          "document": "<p>存储类型</p>",
           "example": "CLOUD_TCS",
           "member": "string",
           "name": "StorageType",
@@ -24851,7 +24882,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "common",
           "member": "string",
           "name": "InstanceType",
@@ -24862,7 +24893,7 @@
         },
         {
           "disabled": false,
-          "document": "实例版本",
+          "document": "<p>实例版本</p>",
           "example": "2410",
           "member": "string",
           "name": "LibraDBVersion",
@@ -24873,7 +24904,7 @@
         },
         {
           "disabled": false,
-          "document": "实例数量",
+          "document": "<p>实例数量</p>",
           "example": "2",
           "member": "int64",
           "name": "InstanceCount",
@@ -24884,8 +24915,8 @@
         },
         {
           "disabled": false,
-          "document": "vpc id",
-          "example": "vpc-xxx",
+          "document": "<p>vpc id</p>",
+          "example": "vpc-ia***777",
           "member": "string",
           "name": "VpcId",
           "output_required": false,
@@ -24895,8 +24926,8 @@
         },
         {
           "disabled": false,
-          "document": "subnet id",
-          "example": "subnet-xxx",
+          "document": "<p>subnet id</p>",
+          "example": "subnet-1i***w7n",
           "member": "string",
           "name": "SubnetId",
           "output_required": false,
@@ -24906,7 +24937,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "4000",
           "member": "int64",
           "name": "Port",
@@ -24917,7 +24948,7 @@
         },
         {
           "disabled": false,
-          "document": "购买实例副本数",
+          "document": "<p>购买实例副本数</p>",
           "example": "1",
           "member": "int64",
           "name": "ReplicasNum",
@@ -25053,8 +25084,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "数据库模式",
-          "example": "无",
+          "document": "<p>数据库模式</p>",
+          "example": "NORMAL",
           "member": "string",
           "name": "DbMode",
           "output_required": false,
@@ -25064,7 +25095,7 @@
         },
         {
           "disabled": false,
-          "document": "cpu核数",
+          "document": "<p>cpu核数</p>",
           "example": "4",
           "member": "int64",
           "name": "InstanceCpu",
@@ -25075,7 +25106,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型",
+          "document": "<p>实例类型</p>",
           "example": "LibraRo",
           "member": "string",
           "name": "InstanceDeviceType",
@@ -25086,8 +25117,8 @@
         },
         {
           "disabled": false,
-          "document": "组id",
-          "example": "123",
+          "document": "<p>组id</p>",
+          "example": "cynosdbpg-grp-s****whs",
           "member": "string",
           "name": "InstanceGroupId",
           "output_required": false,
@@ -25097,7 +25128,7 @@
         },
         {
           "disabled": false,
-          "document": "实例id",
+          "document": "<p>实例id</p>",
           "example": "libradb-ins-xxx",
           "member": "string",
           "name": "InstanceId",
@@ -25108,7 +25139,7 @@
         },
         {
           "disabled": false,
-          "document": "内存",
+          "document": "<p>内存</p>",
           "example": "16",
           "member": "int64",
           "name": "InstanceMemory",
@@ -25119,8 +25150,8 @@
         },
         {
           "disabled": false,
-          "document": "实例名称",
-          "example": "test",
+          "document": "<p>实例名称</p>",
+          "example": "andy-libra",
           "member": "string",
           "name": "InstanceName",
           "output_required": false,
@@ -25130,7 +25161,7 @@
         },
         {
           "disabled": false,
-          "document": "付费模式",
+          "document": "<p>付费模式</p>",
           "example": "1",
           "member": "int64",
           "name": "InstancePayMode",
@@ -25141,7 +25172,7 @@
         },
         {
           "disabled": false,
-          "document": "付费结束时间",
+          "document": "<p>付费结束时间</p>",
           "example": "\"2021-05-25 19:23:31\"",
           "member": "string",
           "name": "InstancePeriodEndTime",
@@ -25152,7 +25183,7 @@
         },
         {
           "disabled": false,
-          "document": "实例角色",
+          "document": "<p>实例角色</p>",
           "example": "libradbRo",
           "member": "string",
           "name": "InstanceRole",
@@ -25163,7 +25194,7 @@
         },
         {
           "disabled": false,
-          "document": "实例状态",
+          "document": "<p>实例状态</p>",
           "example": "normal",
           "member": "string",
           "name": "InstanceStatus",
@@ -25174,7 +25205,7 @@
         },
         {
           "disabled": false,
-          "document": "实例状态描述",
+          "document": "<p>实例状态描述</p>",
           "example": "运行中",
           "member": "string",
           "name": "InstanceStatusDesc",
@@ -25185,7 +25216,7 @@
         },
         {
           "disabled": false,
-          "document": "网络类型",
+          "document": "<p>网络类型</p>",
           "example": "tcp",
           "member": "string",
           "name": "NetType",
@@ -25196,8 +25227,8 @@
         },
         {
           "disabled": false,
-          "document": "子网id",
-          "example": "sunet-xxx",
+          "document": "<p>子网id</p>",
+          "example": "subnet-1ic****u",
           "member": "string",
           "name": "UniqSubnetId",
           "output_required": false,
@@ -25207,8 +25238,8 @@
         },
         {
           "disabled": false,
-          "document": "vpcid",
-          "example": "vpc-xxx",
+          "document": "<p>vpcid</p>",
+          "example": "vpc-7g8c***n",
           "member": "string",
           "name": "UniqVpcId",
           "output_required": false,
@@ -25218,8 +25249,8 @@
         },
         {
           "disabled": false,
-          "document": "虚拟ip",
-          "example": "127.0.0.1",
+          "document": "<p>虚拟ip</p>",
+          "example": "127.*.*.*",
           "member": "string",
           "name": "Vip",
           "output_required": false,
@@ -25229,7 +25260,7 @@
         },
         {
           "disabled": false,
-          "document": "虚拟端口",
+          "document": "<p>虚拟端口</p>",
           "example": "4000",
           "member": "int64",
           "name": "Vport",
@@ -25240,8 +25271,8 @@
         },
         {
           "disabled": false,
-          "document": "外网区域",
-          "example": "无",
+          "document": "<p>外网区域</p>",
+          "example": "cynosdbpg-bz****mt.wan.domain.com",
           "member": "string",
           "name": "WanDomain",
           "output_required": false,
@@ -25251,8 +25282,8 @@
         },
         {
           "disabled": false,
-          "document": "外网ip",
-          "example": "127.0.0.1",
+          "document": "<p>外网ip</p>",
+          "example": "127.*.*.*",
           "member": "string",
           "name": "WanIP",
           "output_required": false,
@@ -25262,7 +25293,7 @@
         },
         {
           "disabled": false,
-          "document": "外网port",
+          "document": "<p>外网port</p>",
           "example": "4000",
           "member": "int64",
           "name": "WanPort",
@@ -25273,8 +25304,8 @@
         },
         {
           "disabled": false,
-          "document": "外网状态",
-          "example": "无",
+          "document": "<p>外网状态</p>",
+          "example": "running",
           "member": "string",
           "name": "WanStatus",
           "output_required": false,
@@ -25284,7 +25315,7 @@
         },
         {
           "disabled": false,
-          "document": "硬盘",
+          "document": "<p>硬盘</p>",
           "example": "16",
           "member": "int64",
           "name": "InstanceStorage",
@@ -25295,7 +25326,7 @@
         },
         {
           "disabled": false,
-          "document": "硬盘类型",
+          "document": "<p>硬盘类型</p>",
           "example": "CLOUD_TCS",
           "member": "string",
           "name": "InstanceStorageType",
@@ -30471,7 +30502,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "当前值",
+          "document": "<p>当前值</p>",
           "example": "1",
           "member": "string",
           "name": "CurrentValue",
@@ -30481,7 +30512,7 @@
         },
         {
           "disabled": false,
-          "document": "默认值",
+          "document": "<p>默认值</p>",
           "example": "1",
           "member": "string",
           "name": "Default",
@@ -30491,7 +30522,7 @@
         },
         {
           "disabled": false,
-          "document": "参数为enum/string/bool时，可选值列表",
+          "document": "<p>参数为enum/string/bool时，可选值列表</p>",
           "example": "[\"ON\",\"OFF\"]",
           "member": "string",
           "name": "EnumValue",
@@ -30501,7 +30532,7 @@
         },
         {
           "disabled": false,
-          "document": "参数类型为float/integer时的最大值",
+          "document": "<p>参数类型为float/integer时的最大值</p>",
           "example": "65535",
           "member": "string",
           "name": "Max",
@@ -30511,7 +30542,7 @@
         },
         {
           "disabled": false,
-          "document": "参数类型为float/integer时的最小值",
+          "document": "<p>参数类型为float/integer时的最小值</p>",
           "example": "1",
           "member": "string",
           "name": "Min",
@@ -30521,7 +30552,7 @@
         },
         {
           "disabled": false,
-          "document": "参数名称",
+          "document": "<p>参数名称</p>",
           "example": "auto_increment_increment",
           "member": "string",
           "name": "ParamName",
@@ -30531,8 +30562,8 @@
         },
         {
           "disabled": false,
-          "document": "是否需要重启生效",
-          "example": "false",
+          "document": "<p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>",
+          "example": "0",
           "member": "int64",
           "name": "NeedReboot",
           "output_required": true,
@@ -30541,7 +30572,7 @@
         },
         {
           "disabled": false,
-          "document": "参数类型：integer/float/string/enum/bool",
+          "document": "<p>参数类型：integer/float/string/enum/bool</p>",
           "example": "integer",
           "member": "string",
           "name": "ParamType",
@@ -30551,7 +30582,7 @@
         },
         {
           "disabled": false,
-          "document": "匹配类型，multiVal, regex在参数类型是string时使用",
+          "document": "<p>匹配类型，multiVal, regex在参数类型是string时使用</p>",
           "example": "regex",
           "member": "string",
           "name": "MatchType",
@@ -30561,7 +30592,7 @@
         },
         {
           "disabled": false,
-          "document": "匹配目标值，当multiVal时，各个key用;分割",
+          "document": "<p>匹配目标值，当multiVal时，各个key用;分割</p>",
           "example": "sql",
           "member": "string",
           "name": "MatchValue",
@@ -30571,7 +30602,7 @@
         },
         {
           "disabled": false,
-          "document": "参数描述",
+          "document": "<p>参数描述</p>",
           "example": "Controls the interval between successive column values.",
           "member": "string",
           "name": "Description",
@@ -30581,7 +30612,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为全局参数",
+          "document": "<p>是否为全局参数</p>",
           "example": "1",
           "member": "int64",
           "name": "IsGlobal",
@@ -30591,7 +30622,7 @@
         },
         {
           "disabled": false,
-          "document": "参数是否可修改",
+          "document": "<p>参数是否可修改</p>",
           "example": "无",
           "member": "ModifiableInfo",
           "name": "ModifiableInfo",
@@ -30601,7 +30632,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为函数",
+          "document": "<p>是否为函数</p>",
           "example": "false",
           "member": "bool",
           "name": "IsFunc",
@@ -30611,7 +30642,7 @@
         },
         {
           "disabled": false,
-          "document": "函数",
+          "document": "<p>函数</p>",
           "example": "{MIN(DBInitMemory/%d*%d,%d)},4000,32768,2097152",
           "member": "string",
           "name": "Func",
@@ -30621,7 +30652,7 @@
         },
         {
           "disabled": false,
-          "document": "支持公式的参数的默认公式样式",
+          "document": "<p>支持公式的参数的默认公式样式</p>",
           "example": "{MIN(DBInitMemory/%d*%d,%d)},4000,32768,2097152",
           "member": "string",
           "name": "FuncPattern",
@@ -30974,7 +31005,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "策略，ACCEPT或者DROP",
+          "document": "<p>策略，ACCEPT或者DROP</p>",
           "example": "ACCEPT",
           "member": "string",
           "name": "Action",
@@ -30984,7 +31015,7 @@
         },
         {
           "disabled": false,
-          "document": "来源Ip或Ip段，例如192.168.0.0/16",
+          "document": "<p>来源Ip或Ip段，例如192.168.0.0/16</p>",
           "example": "0.0.0.0/0",
           "member": "string",
           "name": "CidrIp",
@@ -30994,7 +31025,7 @@
         },
         {
           "disabled": false,
-          "document": "端口",
+          "document": "<p>端口</p>",
           "example": "ALL",
           "member": "string",
           "name": "PortRange",
@@ -31004,7 +31035,7 @@
         },
         {
           "disabled": false,
-          "document": "网络协议，支持udp、tcp等",
+          "document": "<p>网络协议，支持udp、tcp等</p>",
           "example": "ALL",
           "member": "string",
           "name": "IpProtocol",
@@ -31014,7 +31045,7 @@
         },
         {
           "disabled": false,
-          "document": "协议端口ID或者协议端口组ID。",
+          "document": "<p>协议端口ID或者协议端口组ID。</p>",
           "example": "1",
           "member": "string",
           "name": "ServiceModule",
@@ -31024,7 +31055,7 @@
         },
         {
           "disabled": false,
-          "document": "IP地址ID或者ID地址组ID。",
+          "document": "<p>IP地址ID或者IP地址组ID。</p>",
           "example": "2",
           "member": "string",
           "name": "AddressModule",
@@ -31034,8 +31065,8 @@
         },
         {
           "disabled": false,
-          "document": "id",
-          "example": "000",
+          "document": "<p>id</p>",
+          "example": "sg-6gy****1",
           "member": "string",
           "name": "Id",
           "output_required": true,
@@ -31044,7 +31075,7 @@
         },
         {
           "disabled": false,
-          "document": "描述",
+          "document": "<p>描述</p>",
           "example": "放通全部",
           "member": "string",
           "name": "Desc",
@@ -31471,7 +31502,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>",
+          "document": "<p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>",
           "example": "SessionConnectionPool",
           "member": "string",
           "name": "ConnectionPoolType",
@@ -31482,7 +31513,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>连接池阀值</p>",
+          "document": "<p>连接池阈值</p>",
           "example": "15",
           "member": "int64",
           "name": "ConnectionPoolTimeOut",
@@ -31584,6 +31615,16 @@
           "member": "string",
           "name": "OpenRw",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>横弹组ID</p>",
+          "example": "cynosdbmysql-slsg-1xghaha2",
+          "member": "string",
+          "name": "ServerlessGroupId",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         },
@@ -31747,7 +31788,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否开通读写节点，yse-是，no-否</p>",
+          "document": "<p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>",
           "example": "yes",
           "member": "string",
           "name": "OpenRw",
@@ -34322,7 +34363,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。",
+          "document": "<p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>",
           "example": "sqlType",
           "member": "string",
           "name": "Type",
@@ -34333,7 +34374,7 @@
         },
         {
           "disabled": false,
-          "document": "审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。",
+          "document": "<p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>",
           "example": "INC",
           "member": "string",
           "name": "Compare",
@@ -34344,8 +34385,8 @@
         },
         {
           "disabled": false,
-          "document": "审计规则过滤条件的匹配值。",
-          "example": "UPDATE",
+          "document": "<p>审计规则过滤条件的匹配值。</p>",
+          "example": "[\"UPDATE\"]",
           "member": "string",
           "name": "Value",
           "output_required": true,
@@ -35517,7 +35558,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "系统自动时间",
+          "document": "<p>系统自动时间</p>",
           "example": "false",
           "member": "bool",
           "name": "BackupCustomAutoTime",
@@ -35528,7 +35569,7 @@
         },
         {
           "disabled": false,
-          "document": "表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200",
+          "document": "<p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>",
           "example": "7200",
           "member": "uint64",
           "name": "BackupTimeBeg",
@@ -35539,7 +35580,7 @@
         },
         {
           "disabled": false,
-          "document": "表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200",
+          "document": "<p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>",
           "example": "21600",
           "member": "uint64",
           "name": "BackupTimeEnd",
@@ -35550,8 +35591,8 @@
         },
         {
           "disabled": false,
-          "document": "该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份",
-          "example": "[\"none\",\"full\",\"none\",\"full\",\"none\",\"full\",\"none\"]",
+          "document": "<p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>",
+          "example": "[\"full\",\"full\",\"full\"]",
           "member": "string",
           "name": "BackupWeekDays",
           "output_required": false,
@@ -35561,7 +35602,7 @@
         },
         {
           "disabled": false,
-          "document": "间隔时间",
+          "document": "<p>间隔时间</p>",
           "example": "4",
           "member": "int64",
           "name": "BackupIntervalTime",
@@ -35572,7 +35613,7 @@
         },
         {
           "disabled": false,
-          "document": "表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000",
+          "document": "<p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>",
           "example": "604800",
           "member": "uint64",
           "name": "ReserveDuration",
@@ -35583,7 +35624,7 @@
         },
         {
           "disabled": false,
-          "document": "自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份",
+          "document": "<p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>",
           "example": "periodically",
           "member": "string",
           "name": "BackupTriggerStrategy",
@@ -35594,7 +35635,7 @@
         },
         {
           "disabled": false,
-          "document": "保险箱信息",
+          "document": "<p>保险箱信息</p>",
           "example": "无",
           "member": "CreateBackupVaultItem",
           "name": "AutoCopyVaults",
@@ -36478,7 +36519,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "预付费模式下资源总价，不包含优惠，单位:分",
+          "document": "<p>预付费模式下资源总价，不包含优惠，单位:分</p>",
           "example": "6000",
           "member": "int64",
           "name": "TotalPrice",
@@ -36488,7 +36529,7 @@
         },
         {
           "disabled": false,
-          "document": "总的折扣，100表示100%不打折",
+          "document": "<p>总的折扣，100表示100%不打折</p>",
           "example": "100.0",
           "member": "float",
           "name": "Discount",
@@ -36498,7 +36539,7 @@
         },
         {
           "disabled": false,
-          "document": "预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount",
+          "document": "<p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>",
           "example": "6000",
           "member": "int64",
           "name": "TotalPriceDiscount",
@@ -36508,7 +36549,7 @@
         },
         {
           "disabled": false,
-          "document": "后付费模式下的单位资源价格，不包含优惠，单位:分",
+          "document": "<p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>",
           "example": "350",
           "member": "int64",
           "name": "UnitPrice",
@@ -36518,7 +36559,7 @@
         },
         {
           "disabled": false,
-          "document": "优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount",
+          "document": "<p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>",
           "example": "350",
           "member": "int64",
           "name": "UnitPriceDiscount",
@@ -36528,7 +36569,7 @@
         },
         {
           "disabled": false,
-          "document": "计费价格单位",
+          "document": "<p>计费价格单位</p>",
           "example": "GB*h",
           "member": "string",
           "name": "ChargeUnit",
@@ -36538,7 +36579,7 @@
         },
         {
           "disabled": false,
-          "document": "高精度下不包含优惠价格",
+          "document": "<p>高精度下不包含优惠价格</p>",
           "example": "100",
           "member": "string",
           "name": "UnitPriceHighPrecision",
@@ -36548,7 +36589,7 @@
         },
         {
           "disabled": false,
-          "document": "高精度下优惠后价格",
+          "document": "<p>高精度下优惠后价格</p>",
           "example": "50",
           "member": "string",
           "name": "UnitPriceDiscountHighPrecision",
@@ -36558,7 +36599,7 @@
         },
         {
           "disabled": false,
-          "document": "货币单位",
+          "document": "<p>货币单位</p>",
           "example": "pent",
           "member": "string",
           "name": "AmountUnit",

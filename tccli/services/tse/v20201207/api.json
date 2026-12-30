@@ -18382,6 +18382,15 @@
           "name": "TagFilters",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>按路由名称或路由 ID 模糊查询。</p>",
+          "example": "huidu",
+          "member": "string",
+          "name": "RouteNameOrID",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -18391,7 +18400,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>无</p>",
+          "document": "<p>云原生网关路由列表。</p>",
           "example": "无",
           "member": "KongServiceRouteList",
           "name": "Result",
@@ -25515,7 +25524,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "无",
+          "document": "路由列表。",
           "example": "无",
           "member": "KongRoutePreview",
           "name": "RouteList",

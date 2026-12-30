@@ -124263,6 +124263,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>",
+          "example": "1",
+          "member": "uint64",
+          "name": "DNSCheckStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -135695,6 +135705,36 @@
           "name": "IsTrialOrder",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否到期30天内</p>",
+          "example": "0",
+          "member": "uint64",
+          "name": "IsExpireWithinOneMonth",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>多账号场景下管理者是否购买</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ManagerHasOrder",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自购订单是否过期</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsSelfBoughtExpired",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],

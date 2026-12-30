@@ -6,10 +6,10 @@ Input:
 
 ```
 tccli tem CreateEnvironment --cli-unfold-argument  \
-    --EnvironmentName name-xxx \
-    --Description 这是一个描述 \
-    --K8sVersion 1.69.1 \
-    --SubnetIds subnet-xxx \
+    --EnvironmentName demo-env \
+    --Description demo environment \
+    --K8sVersion 1.16.9 \
+    --SubnetIds subnet-xxxxxx \
     --EnableTswTraceService True \
     --SourceChannel 0 \
     --Vpc vpc-1n5javez

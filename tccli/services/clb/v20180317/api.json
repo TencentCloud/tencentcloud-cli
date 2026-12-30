@@ -21343,7 +21343,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作类型。\n- ADD：创建\n- DELETE：删除\n- UPDATE：修改\n- BIND：绑定\n- UNBIND：解绑",
+          "document": "<p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>",
           "example": "ADD",
           "member": "string",
           "name": "OperationType",
@@ -21352,7 +21352,7 @@
         },
         {
           "disabled": false,
-          "document": "个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd",
+          "document": "<p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>",
           "example": "pz-n651fsue",
           "member": "string",
           "name": "UconfigId",
@@ -21361,7 +21361,7 @@
         },
         {
           "disabled": false,
-          "document": "个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。\n具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)",
+          "document": "<p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href=\"https://cloud.tencent.com/document/product/214/15171\">七层个性化配置</a></p>",
           "example": "client_max_body_size 222M;",
           "member": "string",
           "name": "ConfigContent",
@@ -21370,7 +21370,7 @@
         },
         {
           "disabled": false,
-          "document": "个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。",
+          "document": "<p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>",
           "example": "config_test",
           "member": "string",
           "name": "ConfigName",
@@ -21379,8 +21379,8 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡实例ID。绑定解绑时，必传此字段。\n可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。",
-          "example": "[lb-55rh44i6]",
+          "document": "<p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href=\"https://cloud.tencent.com/document/product/1108/48459\">DescribeLoadBalancers</a> 接口查询。</p>",
+          "example": "[\"lb-55rh44i6\"]",
           "member": "string",
           "name": "LoadBalancerIds",
           "required": false,
@@ -21388,7 +21388,7 @@
         },
         {
           "disabled": false,
-          "document": "标签",
+          "document": "<p>标签</p>",
           "example": "无",
           "member": "TagInfo",
           "name": "Tags",
@@ -21403,7 +21403,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "个性化配置ID，如：pz-1234abcd",
+          "document": "<p>个性化配置ID，如：pz-1234abcd</p>",
           "example": "pz-1234abcd",
           "member": "string",
           "name": "ConfigId",

@@ -14,7 +14,7 @@ Output:
 ```
 {
     "Response": {
-        "RequestId": "dda3b8c7-b536-4842-92a2-6756688a337e",
+        "RequestId": "81f74023-563c-437d-abf7-8139449ef178",
         "Result": [
             {
                 "VersionName": "bj",
@@ -40,7 +40,7 @@ Output:
                         "Zone": "ap-beijing-3",
                         "SubnetId": "subnet-1ebj4rp9",
                         "AvailableIpCount": "232",
-                        "Cidr": "10.0.0.0-24"
+                        "Cidr": "10.0.0.x/24"
                     }
                 ],
                 "PodList": {
@@ -55,14 +55,14 @@ Output:
                                 "Zone": "ap-beijing-3",
                                 "SubnetId": "subnet-1ebj4rp9",
                                 "AvailableIpCount": "232",
-                                "Cidr": "10.0.0.0-24"
+                                "Cidr": "10.0.0.x/24"
                             },
                             "DeployVersion": "",
                             "RestartCount": 0,
                             "Ready": true,
                             "StartTime": "2024-09-25T03:39:59Z",
                             "ContainerState": "running",
-                            "Unhealthy": null,
+                            "Unhealthy": false,
                             "UnhealthyWarningMsg": "",
                             "VersionId": "revision-jbzmeq7j",
                             "ApplicationName": "app0925",
@@ -70,7 +70,7 @@ Output:
                             "CreateTime": "2024-09-25T03:39:08Z",
                             "Webshell": "https://tkecache.cloud.tencent.com/xxx",
                             "PodId": "app0925-p728w",
-                            "PodIp": "10.0.0.7"
+                            "PodIp": "10.0.0.x"
                         }
                     ],
                     "RequestId": ""
@@ -86,7 +86,7 @@ Output:
                     "UpdateRevision": "app0925-868b68987",
                     "CurrentRevision": "app0925-868b68987"
                 },
-                "CreateDate": null,
+                "CreateDate": "2024-11-22T09:20:54Z",
                 "UnderDeploying": false,
                 "RegionId": "8"
             },
@@ -114,7 +114,7 @@ Output:
                         "Zone": "ap-beijing-3",
                         "SubnetId": "subnet-1ebj4rp9",
                         "AvailableIpCount": "232",
-                        "Cidr": "10.0.0.0-24"
+                        "Cidr": "10.0.0.x/24"
                     }
                 ],
                 "PodList": {
@@ -129,14 +129,14 @@ Output:
                                 "Zone": "ap-beijing-3",
                                 "SubnetId": "subnet-1ebj4rp9",
                                 "AvailableIpCount": "232",
-                                "Cidr": "10.0.0.0-24"
+                                "Cidr": "10.0.0.x/24"
                             },
                             "DeployVersion": "",
                             "RestartCount": 0,
                             "Ready": true,
                             "StartTime": "2024-08-05T08:15:26Z",
                             "ContainerState": "running",
-                            "Unhealthy": null,
+                            "Unhealthy": false,
                             "UnhealthyWarningMsg": "",
                             "VersionId": "revision-jordnl7j",
                             "ApplicationName": "bugfix-test",
@@ -144,7 +144,7 @@ Output:
                             "CreateTime": "2024-08-05T08:14:28Z",
                             "Webshell": "https://tkecache.cloud.tencent.com/xxx",
                             "PodId": "bugfix-test-lvn56",
-                            "PodIp": "10.0.0.16"
+                            "PodIp": "10.0.0.x"
                         }
                     ],
                     "RequestId": ""
@@ -160,7 +160,7 @@ Output:
                     "UpdateRevision": "bugfix-test-648f6b456d",
                     "CurrentRevision": "bugfix-test-648f6b456d"
                 },
-                "CreateDate": null,
+                "CreateDate": "2024-11-22T09:20:54Z",
                 "UnderDeploying": false,
                 "RegionId": "8"
             }

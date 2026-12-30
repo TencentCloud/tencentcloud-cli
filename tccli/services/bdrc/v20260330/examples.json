@@ -80,6 +80,14 @@
         "title": "创建备份计划"
       }
     ],
+    "CreateFileBackupSource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateFileBackupSource\n<公共请求参数>\n\n{\n    \"ResourceType\": \"CFS_AGENT\",\n    \"ResourceId\": \"cfs-nm3i5d2t\",\n    \"BackupSourceName\": \"brc_delif_src\"\n}",
+        "output": "{\n    \"Response\": {\n        \"BackupSourceId\": \"bs-elkrz9jg\",\n        \"RequestId\": \"ebd35f72-09df-4721-aceb-896c4708b1d7\"\n    }\n}",
+        "title": "把腾讯云CFS注册为备份数据源"
+      }
+    ],
     "CreateFileRestoreTask": [
       {
         "document": "",
@@ -182,6 +190,14 @@
         "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBackupPlans\n<公共请求参数>\n\n{\n    \"PlanIds\": [\n        \"fbp-5e88050t\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"dc2636dc-428a-4b96-b81c-bbca02478765\"\n    }\n}",
         "title": "删除已有的备份计划"
+      }
+    ],
+    "DeleteFileBackupSources": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteFileBackupSources\n<公共请求参数>\n\n{\n    \"BackupSourceIds\": [\n        \"bs-kvozznvu\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"ffd43b88-9b71-41c2-9c6f-045a24be0818\"\n    }\n}",
+        "title": "删除数据源"
       }
     ],
     "DeleteFileBackups": [
@@ -384,6 +400,22 @@
         "title": "查询备份计划列表"
       }
     ],
+    "DescribeFileBackupSources": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeFileBackupSources\n<公共请求参数>\n\n{\n    \"Filters\": [\n        {\n            \"Name\": \"cloud-resource-id\",\n            \"Values\": [\n                \"cfs-mevhkvw5\"\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"BackupSourceSet\": [\n            {\n                \"AgentStatus\": \"\",\n                \"BackupCount\": 0,\n                \"BackupSourceId\": \"bs-3qtelk0c\",\n                \"BackupSourceName\": \"test-describe\",\n                \"CloudResourceId\": \"cfs-mevhkvw5\",\n                \"CreatedTime\": \"2026-09-28T14:28:00\",\n                \"LatestBackupTime\": \"\",\n                \"MediaConfig\": {\n                    \"MountCommand\": \"\",\n                    \"OccupiedSubnetIps\": [],\n                    \"SubnetId\": \"subnet-acz7jgvw\",\n                    \"VpcId\": \"vpc-5ccfnmj1\",\n                    \"Zone\": \"\"\n                },\n                \"ResourceType\": \"CFS_AGENT\"\n            }\n        ],\n        \"TotalCount\": 1,\n        \"RequestId\": \"d86b850b-29a3-4c0a-95f4-0e1d9a0db3b4\"\n    }\n}",
+        "title": "查询数据源列表"
+      }
+    ],
+    "DescribeFileBackupSourcesDeniedActions": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeFileBackupSourcesDeniedActions\n<公共请求参数>\n\n{\n    \"BackupSourceIds\": [\n        \"bs-qs1rkuuc\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"BackupSourceDeniedActionSet\": [\n            {\n                \"BackupSourceId\": \"bs-qs1rkuuc\",\n                \"DeniedActions\": [\n                    {\n                        \"Action\": \"CreateFileBackup\",\n                        \"Code\": \"ResourceNotFound.AgentNotInstalled\",\n                        \"Message\": \"Agent is not online on the backup source, please install or start the agent first\"\n                    }\n                ]\n            }\n        ],\n        \"RequestId\": \"5792634c-edfc-49a0-b56c-0d67728e5df7\"\n    }\n}",
+        "title": "查询数据源操作掩码"
+      }
+    ],
     "DescribeFileBackups": [
       {
         "document": "",
@@ -526,6 +558,14 @@
         "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFileBackupPlan\n<公共请求参数>\n\n{\n    \"PlanId\": \"fbp-08kq3o8z\",\n    \"PlanName\": \"test-modi\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0c0cce30-0f69-4a52-aaf4-7c88d511a984\"\n    }\n}",
         "title": "修改备份计划信息"
+      }
+    ],
+    "ModifyFileBackupSource": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: bdrc.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFileBackupSource\n<公共请求参数>\n\n{\n    \"BackupSourceId\": \"bs-rv8feix0\",\n    \"BackupSourceName\": \"brc_own_final\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"15ca2dc0-82c4-49d1-b8f6-7ec48d49afcb\"\n    }\n}",
+        "title": "修改数据源名称"
       }
     ],
     "ModifyProtectGroupAttribute": [
