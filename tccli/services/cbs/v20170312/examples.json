@@ -207,8 +207,8 @@
     "DescribeDiskSecurityConfigurations": [
       {
         "document": "查询云硬盘安全配置项",
-        "input": "https://cbs.tencentcloudapi.com/?Action=DescribeDiskSecurityConfigurations\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"BindAutoSnapshotPolicy\": [\n            \"ap-guangzhou-1\",\n            \"ap-shanghai-1\"\n        ],\n        \"BackupDeleteDisk\": [],\n        \"RequestId\": \"9c112e22-96c6-4300-831e-5d52c8d361fc\"\n    }\n}",
+        "input": "https://cbs.tencentcloudapi.com/?Action=DescribeDiskSecurityConfigurations\n&ConfigurationTypes.0=DEFAULT_ENCRYPTION\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"BindAutoSnapshotPolicy\": [\n            \"ap-guangzhou-1\",\n            \"ap-shanghai-1\"\n        ],\n        \"BackupDeleteDisk\": [],\n        \"DefaultEncryption\": {\n            \"State\": \"ENABLED\",\n            \"KmsKeyId\": \"c5a0fa52-5ff1-4888-9fcb-612909a47db8\"\n        },\n        \"RequestId\": \"9c112e22-96c6-4300-831e-5d52c8d361fc\"\n    }\n}",
         "title": "查询云硬盘安全配置项"
       }
     ],
