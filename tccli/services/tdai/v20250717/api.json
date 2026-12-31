@@ -791,6 +791,15 @@
           "name": "MimeType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>原始文件名</p>",
+          "example": "test/test.txt",
+          "member": "string",
+          "name": "FileName",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"

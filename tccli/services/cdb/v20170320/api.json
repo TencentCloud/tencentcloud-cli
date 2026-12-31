@@ -805,6 +805,13 @@
       "output": "IsolateDBInstanceResponse",
       "status": "online"
     },
+    "LockAccount": {
+      "document": "本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。",
+      "input": "LockAccountRequest",
+      "name": "锁定云数据库账号",
+      "output": "LockAccountResponse",
+      "status": "online"
+    },
     "ModifyAccountDescription": {
       "document": "本接口(ModifyAccountDescription)用于修改云数据库账户的备注信息。",
       "input": "ModifyAccountDescriptionRequest",
@@ -1225,6 +1232,13 @@
       "output": "SwitchForUpgradeResponse",
       "status": "online"
     },
+    "UnlockAccount": {
+      "document": "本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持",
+      "input": "UnlockAccountRequest",
+      "name": "解锁云数据库账号",
+      "output": "UnlockAccountResponse",
+      "status": "online"
+    },
     "UpgradeCDBProxyVersion": {
       "document": "本接口（UpgradeCDBProxyVersion）用于升级数据库代理版本。",
       "input": "UpgradeCDBProxyVersionRequest",
@@ -1378,6 +1392,16 @@
           "output_required": true,
           "type": "bool",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>",
+          "example": "normal",
+          "member": "string",
+          "name": "AccountLockStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -1486,7 +1510,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "地址的资源id标识。",
+          "document": "<p>地址的资源id标识。</p>",
           "example": "cdb-rqd2jddd",
           "member": "string",
           "name": "ResourceId",
@@ -1496,7 +1520,7 @@
         },
         {
           "disabled": false,
-          "document": "地址所在的vpc。",
+          "document": "<p>地址所在的vpc。</p>",
           "example": "vpc-1qm52ddd",
           "member": "string",
           "name": "UniqVpcId",
@@ -1506,7 +1530,7 @@
         },
         {
           "disabled": false,
-          "document": "地址所在的子网。",
+          "document": "<p>地址所在的子网。</p>",
           "example": "subnet-i1nhbddd",
           "member": "string",
           "name": "UniqSubnetId",
@@ -1516,7 +1540,7 @@
         },
         {
           "disabled": false,
-          "document": "地址的vip。",
+          "document": "<p>地址的vip。</p>",
           "example": "172.1.1.1",
           "member": "string",
           "name": "Vip",
@@ -1526,7 +1550,7 @@
         },
         {
           "disabled": false,
-          "document": "地址的端口。",
+          "document": "<p>地址的端口。</p>",
           "example": "3306",
           "member": "int64",
           "name": "VPort",
@@ -1536,7 +1560,7 @@
         },
         {
           "disabled": false,
-          "document": "外网地址域名。",
+          "document": "<p>外网地址域名。</p>",
           "example": "gz-cdb-*******.sql.tencentcdb.com",
           "member": "string",
           "name": "WanDomain",
@@ -1546,7 +1570,7 @@
         },
         {
           "disabled": false,
-          "document": "外网地址端口。",
+          "document": "<p>外网地址端口。</p>",
           "example": "25640",
           "member": "int64",
           "name": "WanPort",
@@ -16167,6 +16191,42 @@
       ],
       "usage": "out"
     },
+    "LockAccountRequest": {
+      "document": "LockAccount请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID，格式如：cdb-c1nl9rpv</p>",
+          "example": "cdb-a9wg1kdn",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待锁定的账号列表，支持批量操作</p>",
+          "example": "无",
+          "member": "Account",
+          "name": "Accounts",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "LockAccountResponse": {
+      "document": "LockAccount返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "LogRuleTemplateInfo": {
       "document": "审计日志命中规则模板的基本信息",
       "members": [
@@ -20788,7 +20848,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "RO组对应的主实例的ID",
+          "document": "<p>RO组对应的主实例的ID</p>",
           "example": "cdb-***",
           "member": "string",
           "name": "MasterInstanceId",
@@ -20799,7 +20859,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例在RO组内的状态，可能的值：online-在线，offline-下线",
+          "document": "<p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>",
           "example": "online",
           "member": "string",
           "name": "RoStatus",
@@ -20810,7 +20870,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例在RO组内上一次下线的时间",
+          "document": "<p>RO实例在RO组内上一次下线的时间</p>",
           "example": "2024-09-09 16:40:30",
           "member": "string",
           "name": "OfflineTime",
@@ -20821,7 +20881,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例在RO组内的权重",
+          "document": "<p>RO实例在RO组内的权重</p>",
           "example": "1",
           "member": "int64",
           "name": "Weight",
@@ -20832,7 +20892,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例所在区域名称，如ap-shanghai",
+          "document": "<p>RO实例所在区域名称，如ap-shanghai</p>",
           "example": "ap-shanghai",
           "member": "string",
           "name": "Region",
@@ -20843,7 +20903,7 @@
         },
         {
           "disabled": false,
-          "document": "RO可用区的正式名称，如 ap-shanghai-2",
+          "document": "<p>RO可用区的正式名称，如 ap-shanghai-2</p>",
           "example": "ap-shanghai-2",
           "member": "string",
           "name": "Zone",
@@ -20854,7 +20914,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例ID，格式如：cdbro-c1nl9rpv",
+          "document": "<p>RO实例ID，格式如：cdbro-c1nl9rpv</p>",
           "example": "cdbro-***",
           "member": "string",
           "name": "InstanceId",
@@ -20865,7 +20925,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中",
+          "document": "<p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>",
           "example": "1",
           "member": "int64",
           "name": "Status",
@@ -20876,7 +20936,7 @@
         },
         {
           "disabled": false,
-          "document": "实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例",
+          "document": "<p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>",
           "example": "3",
           "member": "int64",
           "name": "InstanceType",
@@ -20887,7 +20947,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例名称",
+          "document": "<p>RO实例名称</p>",
           "example": "cdbro-khe2c111",
           "member": "string",
           "name": "InstanceName",
@@ -20898,7 +20958,7 @@
         },
         {
           "disabled": false,
-          "document": "按量计费状态，可能的取值：1-正常，2-欠费",
+          "document": "<p>按量计费状态，可能的取值：1-正常，2-欠费</p>",
           "example": "1",
           "member": "int64",
           "name": "HourFeeStatus",
@@ -20909,7 +20969,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中",
+          "document": "<p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>",
           "example": "0",
           "member": "int64",
           "name": "TaskStatus",
@@ -20920,7 +20980,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例内存大小，单位：MB",
+          "document": "<p>RO实例内存大小，单位：MB</p>",
           "example": "1000",
           "member": "int64",
           "name": "Memory",
@@ -20931,7 +20991,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例硬盘大小，单位：GB",
+          "document": "<p>RO实例硬盘大小，单位：GB</p>",
           "example": "1",
           "member": "int64",
           "name": "Volume",
@@ -20942,7 +21002,7 @@
         },
         {
           "disabled": false,
-          "document": "每次查询数量",
+          "document": "<p>每次查询数量</p>",
           "example": "0",
           "member": "int64",
           "name": "Qps",
@@ -20953,7 +21013,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例的内网IP地址",
+          "document": "<p>RO实例的内网IP地址</p>",
           "example": "1.2.3.4",
           "member": "string",
           "name": "Vip",
@@ -20964,7 +21024,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例访问端口",
+          "document": "<p>RO实例访问端口</p>",
           "example": "3306",
           "member": "int64",
           "name": "Vport",
@@ -20975,7 +21035,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例所在私有网络ID",
+          "document": "<p>RO实例所在私有网络ID</p>",
           "example": "246100",
           "member": "int64",
           "name": "VpcId",
@@ -20986,7 +21046,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例所在私有网络子网ID",
+          "document": "<p>RO实例所在私有网络子网ID</p>",
           "example": "995192",
           "member": "int64",
           "name": "SubnetId",
@@ -20997,7 +21057,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例规格描述，目前可取值 CUSTOM",
+          "document": "<p>RO实例规格描述，目前可取值 CUSTOM</p>",
           "example": "CUSTOM",
           "member": "string",
           "name": "DeviceType",
@@ -21008,7 +21068,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0",
+          "document": "<p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>",
           "example": "5.7",
           "member": "string",
           "name": "EngineVersion",
@@ -21019,7 +21079,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00",
+          "document": "<p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>",
           "example": "2024-09-09 16:40:30",
           "member": "string",
           "name": "DeadlineTime",
@@ -21030,7 +21090,7 @@
         },
         {
           "disabled": false,
-          "document": "RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结",
+          "document": "<p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>",
           "example": "0",
           "member": "int64",
           "name": "PayType",
@@ -21041,7 +21101,7 @@
         },
         {
           "disabled": false,
-          "document": "RO延迟复制状态。",
+          "document": "<p>RO延迟复制状态。</p>",
           "example": "RUNNING",
           "member": "string",
           "name": "ReplicationStatus",
@@ -21058,7 +21118,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "只读vip状态",
+          "document": "<p>只读vip状态</p>",
           "example": "2",
           "member": "int64",
           "name": "RoVipStatus",
@@ -21068,7 +21128,7 @@
         },
         {
           "disabled": false,
-          "document": "只读vip的子网",
+          "document": "<p>只读vip的子网</p>",
           "example": "2132421",
           "member": "int64",
           "name": "RoSubnetId",
@@ -21078,7 +21138,7 @@
         },
         {
           "disabled": false,
-          "document": "只读vip的私有网络",
+          "document": "<p>只读vip的私有网络</p>",
           "example": "13421234",
           "member": "int64",
           "name": "RoVpcId",
@@ -21088,7 +21148,7 @@
         },
         {
           "disabled": false,
-          "document": "只读vip的端口号",
+          "document": "<p>只读vip的端口号</p>",
           "example": "3306",
           "member": "int64",
           "name": "RoVport",
@@ -21098,7 +21158,7 @@
         },
         {
           "disabled": false,
-          "document": "只读vip",
+          "document": "<p>只读vip</p>",
           "example": "10.1.1.1",
           "member": "string",
           "name": "RoVip",
@@ -23103,6 +23163,42 @@
         }
       ],
       "usage": "both"
+    },
+    "UnlockAccountRequest": {
+      "document": "UnlockAccount请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例ID，格式如：cdb-c1nl9rpv</p>",
+          "example": "cdb-a9wg1kdn",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待解锁的账号列表，支持批量操作</p>",
+          "example": "无",
+          "member": "Account",
+          "name": "Accounts",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "UnlockAccountResponse": {
+      "document": "UnlockAccount返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "UpgradeAnalysisInstanceVersionInfo": {
       "document": "分析引擎实例版本升级信息",

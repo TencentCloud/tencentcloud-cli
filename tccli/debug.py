@@ -496,7 +496,7 @@ def log_action_context(service_name, version, action_name, parsed_globals, actio
             profile = parsed_dict.get(options_define.Profile)
             profile_src = "--profile"
         elif os.environ.get("TCCLI_PROFILE"):
-            profile = os.environ.get("TCCLI_PROFILE")
+            profile = os.environ.get(options_define.ENV_PROFILE)
             profile_src = "env:TCCLI_PROFILE"
         else:
             profile = "default"

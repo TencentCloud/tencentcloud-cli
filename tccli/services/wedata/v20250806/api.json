@@ -5664,7 +5664,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>",
+          "document": "<p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>",
           "example": "TIME_TRIGGER",
           "member": "string",
           "name": "TriggerMode",
@@ -5688,6 +5688,15 @@
           "name": "WorkflowLabels",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流级统一重试模式</p>",
+          "example": "无",
+          "member": "WorkflowRetryConfig",
+          "name": "RetryConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -5735,7 +5744,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "项目ID",
+          "document": "<p>项目ID</p>",
           "example": "3126203***945134080",
           "member": "string",
           "name": "ProjectId",
@@ -5744,7 +5753,7 @@
         },
         {
           "disabled": false,
-          "document": "工作流ID",
+          "document": "<p>工作流ID</p>",
           "example": "9f551833-215***772-8ec1-78019779617c",
           "member": "string",
           "name": "WorkflowId",
@@ -5753,7 +5762,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义运行参数，如果为空或者null则使用工作流最新配置",
+          "document": "<p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>",
           "example": "无",
           "member": "SchedulingParameter",
           "name": "AdvancedParams",
@@ -5762,7 +5771,7 @@
         },
         {
           "disabled": false,
-          "document": "本次需要运行指定的任务ID集合，如果为null或为空则运行全部",
+          "document": "<p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>",
           "example": "[\"202601***53102448\"]",
           "member": "string",
           "name": "TaskIds",
@@ -5771,7 +5780,7 @@
         },
         {
           "disabled": false,
-          "document": "指定的调度资源组id，为空默认原资源组",
+          "document": "<p>指定的调度资源组id，为空默认原资源组</p>",
           "example": "2026010***5230846836",
           "member": "string",
           "name": "SchedulingResourceGroupId",
@@ -5780,12 +5789,21 @@
         },
         {
           "disabled": false,
-          "document": "指定的集成资源组id，为空默认原资源组",
+          "document": "<p>指定的集成资源组id，为空默认原资源组</p>",
           "example": "2025062***2930469737",
           "member": "string",
           "name": "IntegrationResourceGroupId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "ExecuteType",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -5795,7 +5813,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作结果信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>操作结果信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "CreateTriggerWorkflowRunResult",
           "name": "Data",
@@ -17647,6 +17665,24 @@
           "example": "[\"2024-08-20 14:15:31\",\"2025-08-20 14:15:31\"]",
           "member": "string",
           "name": "CreateTime",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>",
+          "example": "[1,2]",
+          "member": "int64",
+          "name": "LabelKeyIds",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>",
+          "example": "[11,21]",
+          "member": "int64",
+          "name": "LabelValueIds",
           "required": false,
           "type": "list"
         }
@@ -30414,7 +30450,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>等待时长，单位秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>等待时长，单位毫秒</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "826",
           "member": "string",
           "name": "WaitTime",
@@ -30914,7 +30950,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "CAN_MANAGe",
           "member": "string",
           "name": "Privilege",
@@ -30930,6 +30966,36 @@
           "name": "TriggerTableUpdateRecords",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 资源规格（CU）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0.5",
+          "member": "string",
+          "name": "ServerlessResourceSpec",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 镜像 ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "img-official-311",
+          "member": "string",
+          "name": "ServerlessImageId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "WeData 官方镜像（Python 3.11）",
+          "member": "string",
+          "name": "ServerlessImageName",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": true
         }
       ],
@@ -31517,7 +31583,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "TIME_TRIGGER",
           "member": "string",
           "name": "TriggerMode",
@@ -31543,6 +31609,16 @@
           "name": "WorkflowLabels",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流级统一重试模式</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "WorkflowRetryConfig",
+          "name": "RetryConfig",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": true
         }
       ],
@@ -31640,6 +31716,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流标签列表</p>",
+          "example": "无",
+          "member": "WorkflowLabel",
+          "name": "WorkflowLabels",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -33813,7 +33899,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>",
+          "document": "<p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>",
           "example": "TIME_TRIGGER",
           "member": "string",
           "name": "TriggerMode",
@@ -33837,6 +33923,15 @@
           "name": "WorkflowLabels",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流级统一重试模式</p>",
+          "example": "无",
+          "member": "WorkflowRetryConfig",
+          "name": "RetryConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "usage": "in"
@@ -34018,7 +34113,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>",
+          "document": "<p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>",
           "example": "TIME_TRIGGER",
           "member": "string",
           "name": "TriggerMode",
@@ -34042,6 +34137,15 @@
           "name": "WorkflowLabels",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>",
+          "example": "无",
+          "member": "WorkflowRetryConfig",
+          "name": "RetryConfig",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -34823,6 +34927,23 @@
       ],
       "usage": "out"
     },
+    "WorkflowRetryConfig": {
+      "document": "工作流级统一重试模式",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务重试模式</p><p>枚举值：</p><ul><li>FAILURE： 失败自动重试</li><li>NONE： 从不重试</li></ul><p>默认值：FAILURE</p><p>大小写不敏感</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FAILURE",
+          "member": "string",
+          "name": "Mode",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "WorkflowRunConfig": {
       "document": "工作流运行配置",
       "members": [
@@ -35142,7 +35263,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL</li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN（暂不支持）</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL </li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN </li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "CONTINUE_RUN",
           "member": "string",
           "name": "TriggerMode",

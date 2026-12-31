@@ -1,6 +1,6 @@
 **Example 1: 创建参数模板示例**
 
-数据库版本为14，引擎为postgresql，参数模板名称和描述自定义。
+为 PostgreSQL 13 新建名为 test_template 的参数模板。
 
 Input: 
 

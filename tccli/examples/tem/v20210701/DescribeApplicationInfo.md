@@ -42,7 +42,7 @@ Output:
             "EnvConf": [
                 {
                     "Key": "TEM_APM_TOKEN",
-                    "Value": "DBaxEudGGxxOFmAYNBuq",
+                    "Value": "DBaxEudGGxxOFmAxxxxx",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
@@ -84,35 +84,35 @@ Output:
                 },
                 {
                     "Key": "PROMETHEUS_TOKEN",
-                    "Value": ";F1Lh7zVs-LFhT&+3dRqUA5bhdl",
+                    "Value": ";F1Lh7zVs-LFhT&+3dRqUAxxxxx",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
                 },
                 {
                     "Key": "PROMETHEUS_REMOTE_WRITE_URL",
-                    "Value": "http://10.0.30.147:9090/api/v1/prom/write",
+                    "Value": "http://10.0.0.x:9090/api/v1/prom/write",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
                 },
                 {
                     "Key": "PROMETHEUS_REMOTE_READ_URL",
-                    "Value": "http://10.0.30.147:9090/api/v1/read",
+                    "Value": "http://10.0.0.x:9090/api/v1/read",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
                 },
                 {
                     "Key": "PROMETHEUS_PUSH_GATEWAY_ADDR",
-                    "Value": "10.0.30.147:9090",
+                    "Value": "10.0.0.x:9090",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
                 },
                 {
                     "Key": "PROMETHEUS_HTTP_API",
-                    "Value": "http://10.0.30.147:9090/api/v1",
+                    "Value": "http://10.0.0.x:9090/api/v1",
                     "Type": "reserved",
                     "Config": "",
                     "Secret": ""
@@ -168,7 +168,7 @@ Output:
                     {
                         "Type": "CLUSTER",
                         "ServiceName": "k8s-svc-test",
-                        "ClusterIp": "172.16.56.122",
+                        "ClusterIp": "10.0.0.x",
                         "ExternalIp": "",
                         "ExternalDomain": "",
                         "SubnetId": "",
@@ -189,7 +189,7 @@ Output:
                     {
                         "Type": "CLUSTER",
                         "ServiceName": "pk-svc",
-                        "ClusterIp": "172.16.52.35",
+                        "ClusterIp": "10.0.0.x",
                         "ExternalIp": "",
                         "ExternalDomain": "",
                         "SubnetId": "",
@@ -357,21 +357,21 @@ Output:
                     "Zone": "ap-shanghai-2",
                     "SubnetId": "subnet-kctzw7nj",
                     "AvailableIpCount": "243",
-                    "Cidr": "10.0.10.0-24"
+                    "Cidr": "10.0.0.x/24"
                 },
                 {
                     "Name": "eklet-subnet-8indzsuv-457482",
                     "Zone": "ap-shanghai-2",
                     "SubnetId": "subnet-8indzsuv",
                     "AvailableIpCount": "226",
-                    "Cidr": "10.0.30.0-24"
+                    "Cidr": "10.0.0.x/24"
                 },
                 {
                     "Name": "eklet-subnet-qau65gm1-638453",
                     "Zone": "ap-shanghai-2",
                     "SubnetId": "subnet-qau65gm1",
                     "AvailableIpCount": "246",
-                    "Cidr": "10.0.20.0-24"
+                    "Cidr": "10.0.0.x/24"
                 }
             ],
             "WorkloadInfo": {
@@ -397,7 +397,7 @@ Output:
                             "Zone": "ap-shanghai-2",
                             "SubnetId": "subnet-kctzw7nj",
                             "AvailableIpCount": "243",
-                            "Cidr": "10.0.10.0-24"
+                            "Cidr": "10.0.0.x/24"
                         },
                         "DeployVersion": "",
                         "RestartCount": 0,
@@ -410,7 +410,7 @@ Output:
                         "ApplicationName": "app0925",
                         "Status": "CrashLoopBackOff",
                         "CreateTime": "2024-12-20T09:00:23Z",
-                        "PodIp": "10.0.10.220",
+                        "PodIp": "10.0.0.x",
                         "Webshell": "https://tkecache.cloud.tencent.com/xxxx",
                         "PodId": "app0925-4sbct"
                     },
@@ -421,7 +421,7 @@ Output:
                             "Zone": "ap-shanghai-2",
                             "SubnetId": "subnet-qau65gm1",
                             "AvailableIpCount": "246",
-                            "Cidr": "10.0.20.0-24"
+                            "Cidr": "10.0.0.x/24"
                         },
                         "DeployVersion": "",
                         "RestartCount": 0,
@@ -434,7 +434,7 @@ Output:
                         "ApplicationName": "app0925",
                         "Status": "CrashLoopBackOff",
                         "CreateTime": "2024-12-20T09:00:23Z",
-                        "PodIp": "10.0.20.37",
+                        "PodIp": "10.0.0.x",
                         "Webshell": "https://tkecache.cloud.tencent.com/xxxx",
                         "PodId": "app0925-s4vpj"
                     },
@@ -445,7 +445,7 @@ Output:
                             "Zone": "ap-shanghai-2",
                             "SubnetId": "subnet-8indzsuv",
                             "AvailableIpCount": "226",
-                            "Cidr": "10.0.30.0-24"
+                            "Cidr": "10.0.0.x/24"
                         },
                         "DeployVersion": "",
                         "RestartCount": 0,
@@ -458,7 +458,7 @@ Output:
                         "ApplicationName": "app0925",
                         "Status": "Running",
                         "CreateTime": "2024-12-19T03:11:32Z",
-                        "PodIp": "10.0.30.158",
+                        "PodIp": "10.0.0.x",
                         "Webshell": "https://tkecache.cloud.tencent.com/qcloud/xxxx",
                         "PodId": "app0925-jt5bn"
                     }

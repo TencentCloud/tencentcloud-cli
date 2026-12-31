@@ -58,7 +58,8 @@ Output:
                 "TargetType": 0
             }
         ],
-        "TotalCount": 1
+        "TotalCount": 1,
+        "OccupiedBitmap": "Zw=="
     }
 }
 ```

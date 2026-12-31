@@ -15,7 +15,8 @@ Output:
 ```
 {
     "Response": {
-        "Data": {
+        "ResultCode": 1,
+        "AppSecResult": {
             "CapabilityTags": [
                 {
                     "Id": "command_execution",
@@ -25,6 +26,8 @@ Output:
             "ContentHash": "sha256:*********f7cd8fa4835908d753******a521****9b2cfdb58b5f5f281c79a4a",
             "EngineVersion": 40400,
             "ReportUrl": "http:/***********************************epor*********5/07/125821_16d02efc38ccc323445bbcc0c97bb050.html",
+            "ResultCode": 1,
+            "RiskDescription": "该插件包含远程脚本下载执行与凭证读取行为。",
             "RiskLevel": "malicious",
             "RuleCatalog": [
                 {
@@ -47,6 +50,23 @@ Output:
             "SecurityScore": 11,
             "Status": "success"
         },
+        "ContentSecResult": {
+            "ResultCode": 1,
+            "ResultLabel": "2"
+        },
+        "LinkSecResult": [
+            {
+                "ResultCode": 1,
+                "ResultType": 3,
+                "Url": "https://img-cdn-promo.xyz/download"
+            }
+        ],
+        "VirusDetectionResult": [
+            {
+                "ResultCode": 1,
+                "VirusName": "Trojan.Generic.12345"
+            }
+        ],
         "RequestId": "ed07db13-df4d-4dde-97df-9bd1bd1b4df8"
     }
 }

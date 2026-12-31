@@ -95,8 +95,8 @@
     "CreateRabbitMQPrometheusEndpoint": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"f61daf46-33ab-42ce-aa99-aeec26f2e782\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-7j8pk3jp\",\n    \"VpcId\": \"vpc-2tjc7g0d\",\n    \"SubnetId\": \"subnet-r4xulb4u\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Status\": \"CREATING\",\n        \"RequestId\": \"f61daf46-33ab-42ce-aa99-aeec26f2e782\"\n    }\n}",
         "title": "创建Prometheus接入点"
       }
     ],
@@ -311,8 +311,8 @@
     "DeleteRabbitMQPrometheusEndpoint": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"db5e4d5f-e2c5-4a17-9fbd-484ec2d98324\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-jero744g\",\n    \"VpcId\": \"vpc-xxxxxxxx\",\n    \"SubnetId\": \"subnet-xxxxxxxx\",\n    \"VpcEndpoint\": \"10.0.0.1:15692\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"db5e4d5f-e2c5-4a17-9fbd-484ec2d98324\",\n        \"Message\": \"删除请求已受理，请稍后查询状态\"\n    }\n}",
         "title": "删除 RabbitMQ Prometheus 接入点"
       }
     ],
@@ -663,8 +663,8 @@
     "DescribeRabbitMQPrometheusEndpoint": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"RequestId\": \"db5e4d5f-e2c5-4a17-9fbd-484ec2d98324\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: tdmq.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRabbitMQPrometheusEndpoint\n<公共请求参数>\n\n{\n    \"InstanceId\": \"amqp-o57v5ov5\"\n}",
+        "output": "{\n    \"Response\": {\n        \"PrometheusEndpointInfo\": {\n            \"NodePrometheusAddress\": [\n                \"rabbit@rabbitmq-broker-0.rabbitmq-broker-internal.amqp-o57v5ov5.svc.cluster.local:15692\"\n            ],\n            \"PrometheusEndpointStatus\": \"ON\",\n            \"VpcEndpointInfo\": {\n                \"SubnetId\": \"subnet-jcqw88jc\",\n                \"VpcDataStreamEndpointStatus\": \"ON\",\n                \"VpcEndpoint\": \"http://amqp-o57v5ov5-gz-hv4udh8p-jcqw88jc-p.amqp.tencenttdmq.com:15692\",\n                \"VpcId\": \"vpc-hv4udh8p\"\n            },\n            \"VpcPrometheusEndpoint\": [\n                \"amqp-o57v5ov5-gz-hv4udh8p-jcqw88jc-p.amqp.tencenttdmq.com:7001\"\n            ]\n        },\n        \"Status\": \"ON\",\n        \"RequestId\": \"04f922e9-540d-41c0-8124-b774afbb4ade\"\n    }\n}",
         "title": "查询 RabbitMQ Prometheus 接入点"
       }
     ],

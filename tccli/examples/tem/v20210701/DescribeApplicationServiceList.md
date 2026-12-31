@@ -34,7 +34,7 @@ Output:
                 {
                     "Type": "CLUSTER",
                     "ServiceName": "k8s-svc-test",
-                    "ClusterIp": "172.16.56.122",
+                    "ClusterIp": "10.0.0.x",
                     "ExternalIp": "",
                     "ExternalDomain": "",
                     "SubnetId": "",
@@ -55,7 +55,7 @@ Output:
                 {
                     "Type": "CLUSTER",
                     "ServiceName": "pk-svc",
-                    "ClusterIp": "172.16.52.35",
+                    "ClusterIp": "10.0.0.x",
                     "ExternalIp": "",
                     "ExternalDomain": "",
                     "SubnetId": "",

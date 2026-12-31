@@ -371,6 +371,13 @@
       "output": "CreateBatchOrganizationRegistrationTasksResponse",
       "status": "online"
     },
+    "CreateBatchSignPinsUrl": {
+      "document": "通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。\n\n注意事项：\n- 使用此接口生成链接，需要贵企业先开通 <font color=\"red\">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。\n- OrganizationOpenIds中的企业需要在**同一个应用**下。\n- 一次最多可以对**50**个企业设置pin码。",
+      "input": "CreateBatchSignPinsUrlRequest",
+      "name": "获取跳转至腾讯电子签小程序的批量设置员工授权pin码链接",
+      "output": "CreateBatchSignPinsUrlResponse",
+      "status": "online"
+    },
     "CreateChannelFlowEvidenceReport": {
       "document": "提交申请出证报告任务并返回报告ID。\n\n出证报告的示例样式可以参考 [出证报告.PDF](https://qcloudimg.tencent-cloud.cn/raw/a55214fcddaebbd1582cc9c57cc6cf1b.pdf)\n\n注意：\n- 使用此功能**需搭配出证套餐**  ，使用前请联系对接的客户经理沟通。\n- 操作人必须是**发起方或者签署方企业的(非走授权书认证)法人或者超管**。\n- 合同流程必须**所有参与方已经签署完成**。\n- 出证过程需一定时间，建议在**提交出证任务后的24小时之后**，通过<a href=\"https://qian.tencent.com/developers/partnerApis/certificate/DescribeChannelFlowEvidenceReport\" target=\"_blank\">获取出证报告任务执行结果</a>接口进行查询执行结果和出证报告的下载URL。\n\n\n![image](https://qcloudimg.tencent-cloud.cn/raw/1b4307ed143a992940c41d61192d3a0f/channel_CreateChannelFlowEvidenceReport.png)",
       "input": "CreateChannelFlowEvidenceReportRequest",
@@ -628,6 +635,13 @@
       "input": "ModifyExtendedServiceRequest",
       "name": "管理企业扩展服务",
       "output": "ModifyExtendedServiceResponse",
+      "status": "online"
+    },
+    "ModifyFlowApproverPinCodes": {
+      "document": "在已发起的合同中，可对 PIN 码授权签类型签署方（本方企业 PIN 码授权、他方企业 PIN 码授权、个人 PIN 码授权）的 PinCode 进行更新操作，主要分为以下两个层面：\n\n  1. <b> 批量层面</b>：单次最多可更新 100 个合同，各合同独立校验、独立返回结果，单个合同处理失败不影响其余合同。\n  2. <b> 签署方层面</b>：同一合同下各签署方独立校验、独立成败，<b>支持部分成功</b>；新 PIN 码与已记录一致的签署方幂等跳过，仍计为更新成功。\n\n典型的使用场景\n\n签署方进行 PIN码授权签署时 PIN 码校验失败（如签署人在合同发起后重置了 PIN 码），此时会通过 PIN码验证签署失败回调（PinCodeSignVerifyFailed）通知发起方；发起方在签署人设置好新 PIN 码后，可通过此接口更新合同中的 PIN 码凭据，更新成功后，若当前已轮到此签署方签署，则会重新触发签署；若尚未轮到，则会在轮到该签署方时使用更新后的 PIN码进行验证。注意签署是异步进行的，具体是否签署成功，可通过监听合同状态变更回调获取。\n\n  此接口存在以下限制：\n  1. 执行操作的员工须为<font  color=\"red\">发起方企业的超级管理员、法定代表人或合同发起人</font>。\n  2. 仅可操作<font  color=\"red\">本企业发起</font>的合同。\n  3. 合同不能处于<font  color=\"red\">已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等终态</font>。\n  4. 仅 PIN 码签类型的签署方支持更新，其他类型签署方该条更新失败。\n  5. 签署方不能处于<font  color=\"red\">已签署、已拒签、已过期、已取消、已终止、拒绝填写等终态</font>。\n  6. <font  color=\"red\">支持合同组，但须传子合同 ID</font>；由于各子合同的 FlowName 不同，PIN 码须按各子合同名称分别计算 HMAC 值。",
+      "input": "ModifyFlowApproverPinCodesRequest",
+      "name": "更新签署方PinCode",
+      "output": "ModifyFlowApproverPinCodesResponse",
       "status": "online"
     },
     "ModifyFlowDeadline": {
@@ -967,6 +981,66 @@
         }
       ],
       "usage": "in"
+    },
+    "ApproverPinCode": {
+      "document": "签署方PinCode",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>签署方的参与角色 ID，为 32 位字符串</p>",
+          "example": "yDIETUUckp652af3UxBXwKPlV4GxQG3n",
+          "member": "string",
+          "name": "RecipientId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id=\"计算公式\">计算公式</h3>  <pre><code class=\"language-text\">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256(\"v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2\")，\"给张三的入职合同\")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color=\"#FF0000\">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>",
+          "example": "c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb",
+          "member": "string",
+          "name": "PinCode",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "ApproverPinUpdateResult": {
+      "document": "签署方PinCode更新结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>签署方的参与角色 ID，为 32 位字符串</p>",
+          "example": "yDIETUUckp652af3UxBXwKPlV4GxQG3n",
+          "member": "string",
+          "name": "RecipientId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否成功</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Success",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因，仅在更新失败时返回</p>",
+          "example": "合同已处于终态(已签署、已拒签、已撤回、已过期等)，无法更新PIN码",
+          "member": "string",
+          "name": "FailReason",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "ApproverRestriction": {
       "document": "指定签署人限制项",
@@ -1688,7 +1762,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "合同流程ID，为32位字符串。",
+          "document": "<p>合同流程ID，为32位字符串。</p>",
           "example": "yDwFdUUckps******uzcbXwoXbRF6ja3",
           "member": "string",
           "name": "FlowId",
@@ -1698,7 +1772,7 @@
         },
         {
           "disabled": false,
-          "document": "合同经办人名称\n如果有多个经办人用分号隔开。",
+          "document": "<p>合同经办人名称<br>如果有多个经办人用分号隔开。</p>",
           "example": "典子谦;张三",
           "member": "string",
           "name": "OperatorName",
@@ -1708,7 +1782,7 @@
         },
         {
           "disabled": false,
-          "document": "发起方组织机构名称",
+          "document": "<p>发起方组织机构名称</p>",
           "example": "典子谦示例企业",
           "member": "string",
           "name": "CreateOrganizationName",
@@ -1718,7 +1792,7 @@
         },
         {
           "disabled": false,
-          "document": "合同流程的名称。",
+          "document": "<p>合同流程的名称。</p>",
           "example": "典子谦示例合同",
           "member": "string",
           "name": "FlowName",
@@ -1728,7 +1802,7 @@
         },
         {
           "disabled": false,
-          "document": "合同流程当前的签署状态, 会存在下列的状态值\n<ul>\n<li>**INIT**: 合同创建</li>\n<li>**PART**: 合同签署中(至少有一个签署方已经签署)</li>\n<li>**REJECT**: 合同拒签</li>\n<li>**ALL**: 合同签署完成</li>\n<li>**DEADLINE**: 合同流签(合同过期)</li>\n<li>**CANCEL**: 合同撤回</li>\n<li>**RELIEVED**: 解除协议（已解除）</li>\n<li>**WILLEXPIRE**: 合同即将过期</li>\n<li>**EXCEPTION**: 合同异常</li>\n</ul>",
+          "document": "<p>合同流程当前的签署状态, 会存在下列的状态值</p><ul><li>**INIT**: 合同创建</li><li>**PART**: 合同签署中(至少有一个签署方已经签署)</li><li>**REJECT**: 合同拒签</li><li>**ALL**: 合同签署完成</li><li>**DEADLINE**: 合同流签(合同过期)</li><li>**CANCEL**: 合同撤回</li><li>**RELIEVED**: 解除协议（已解除）</li><li>**WILLEXPIRE**: 合同即将过期</li><li>**EXCEPTION**: 合同异常</li></ul>",
           "example": "ALL",
           "member": "string",
           "name": "FlowStatus",
@@ -1738,7 +1812,7 @@
         },
         {
           "disabled": false,
-          "document": "查询的套餐类型\n对应关系如下:\n<ul>\n<li>**CloudEnterprise**: 企业版合同</li>\n<li>**SingleSignature**: 单方签章</li>\n<li>**CloudProve**: 签署报告</li>\n<li>**CloudOnlineSign**: 腾讯会议在线签约</li>\n<li>**ChannelWeCard**: 微工卡</li>\n<li>**SignFlow**: 合同套餐</li>\n<li>**SignFace**: 签署意愿（人脸识别）</li>\n<li>**SignPassword**: 签署意愿（密码）</li>\n<li>**SignSMS**: 签署意愿（短信）</li>\n<li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>\n<li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>\n<li>**OrgEssAuth**: 签署企业实名</li>\n<li>**FlowNotify**: 短信通知</li>\n<li>**AuthService**: 企业工商信息查询</li>\n</ul>",
+          "document": "<p>查询的套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>",
           "example": "CloudEnterprise",
           "member": "string",
           "name": "QuotaType",
@@ -1748,7 +1822,7 @@
         },
         {
           "disabled": false,
-          "document": "合同使用量\n注: `如果消耗类型是撤销返还，此值为负值代表返还的合同数量`",
+          "document": "<p>合同使用量<br>注: <code>如果消耗类型是撤销返还，此值为负值代表返还的合同数量</code></p>",
           "example": "1",
           "member": "int64",
           "name": "UseCount",
@@ -1758,7 +1832,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗的时间戳，格式为Unix标准时间戳（秒）。",
+          "document": "<p>消耗的时间戳，格式为Unix标准时间戳（秒）。</p>",
           "example": "1680162193",
           "member": "int64",
           "name": "CostTime",
@@ -1768,7 +1842,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗的套餐名称",
+          "document": "<p>消耗的套餐名称</p>",
           "example": "企业版运营礼包",
           "member": "string",
           "name": "QuotaName",
@@ -1778,7 +1852,7 @@
         },
         {
           "disabled": false,
-          "document": "消耗类型\n**1**.扣费 \n**2**.撤销返还",
+          "document": "<p>消耗类型<br><strong>1</strong>.扣费<br><strong>2</strong>.撤销返还</p>",
           "example": "1",
           "member": "int64",
           "name": "CostType",
@@ -1788,7 +1862,7 @@
         },
         {
           "disabled": false,
-          "document": "备注",
+          "document": "<p>备注</p>",
           "example": "用户计费使用情况详情备注",
           "member": "string",
           "name": "Remark",
@@ -2195,7 +2269,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>",
+          "document": "<p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>",
           "example": "false",
           "member": "bool",
           "name": "JumpToDetail",
@@ -2602,7 +2676,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>嵌入的web链接，5分钟有效</p>",
+          "document": "<p>嵌入的web链接，24小时有效</p>",
           "example": "https://test.ess.com/seal-create?embed=1&code=testcode&channel=PROXYCHANNEL",
           "member": "string",
           "name": "WebUrl",
@@ -2979,7 +3053,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。",
+          "document": "<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color=\"red\">20</font>个合同。</p>",
           "example": "无",
           "member": "FlowFileInfo",
           "name": "FlowFileInfos",
@@ -2988,7 +3062,7 @@
         },
         {
           "disabled": false,
-          "document": "合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。",
+          "document": "<p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>",
           "example": "\"2023年采购合同们\"",
           "member": "string",
           "name": "FlowGroupName",
@@ -2997,7 +3071,7 @@
         },
         {
           "disabled": false,
-          "document": "合同的发起企业和发起人信息，<a href=\"https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png\" target=\"_blank\">点击查看合同发起企业和人展示的位置</a>\n\n此接口下面信息必填。\n<ul>\n<li>渠道应用标识: <a href=\"https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png\" target=\"_blank\">Agent.AppId</a></li>\n<li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li>\n<li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li>\n</ul>\n\n合同的发起企业和发起人必需已经完成实名，并加入企业",
+          "document": "<p>合同的发起企业和发起人信息，<a href=\"https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png\" target=\"_blank\">点击查看合同发起企业和人展示的位置</a></p><p>此接口下面信息必填。</p><ul><li>渠道应用标识: <a href=\"https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png\" target=\"_blank\">Agent.AppId</a></li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li></ul><p>合同的发起企业和发起人必需已经完成实名，并加入企业</p>",
           "example": "无",
           "member": "Agent",
           "name": "Agent",
@@ -3006,7 +3080,7 @@
         },
         {
           "disabled": false,
-          "document": "合同组中签署人校验和认证的方式：\n<ul><li>**VerifyCheck**：人脸识别（默认）</li>\n<li>**MobileCheck**：手机号验证</li></ul>\n注意：\n`1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。`\n`2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。`",
+          "document": "<p>合同组中签署人校验和认证的方式：</p><ul><li>**VerifyCheck**：人脸识别（默认）</li><li>**MobileCheck**：手机号验证</li></ul>注意：<code>1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。</code><code>2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。</code>",
           "example": "VerifyCheck",
           "member": "string",
           "name": "ApproverVerifyType",
@@ -3015,7 +3089,7 @@
         },
         {
           "disabled": false,
-          "document": "合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。",
+          "document": "<p>合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。</p>",
           "example": "无",
           "member": "FlowGroupOptions",
           "name": "FlowGroupOptions",
@@ -3024,7 +3098,7 @@
         },
         {
           "disabled": true,
-          "document": "操作者的信息，此参数不用传",
+          "document": "<p>操作者的信息，此参数不用传</p>",
           "example": "无",
           "member": "UserInfo",
           "name": "Operator",
@@ -3039,7 +3113,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "合同组ID，为32位字符串。\n建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。",
+          "document": "<p>合同组ID，为32位字符串。<br>建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。</p>",
           "example": "yDwFmUUckpstqfvzUE1h3jo1f3cqjkGm",
           "member": "string",
           "name": "FlowGroupId",
@@ -3049,7 +3123,7 @@
         },
         {
           "disabled": false,
-          "document": "合同组中每个合同流程ID，每个ID均为32位字符串。\n\n注:\n`此数组的顺序和入参中的FlowGroupInfos顺序一致`",
+          "document": "<p>合同组中每个合同流程ID，每个ID均为32位字符串。</p><p>注:<br><code>此数组的顺序和入参中的FlowGroupInfos顺序一致</code></p>",
           "example": "[\"yDRSRUUgygj6rqi6UuO4zjEBDACwAjgT\",\"yDRS4UUgygqdcjjdUuO4zjEC0osCOsHS\"]",
           "member": "string",
           "name": "FlowIds",
@@ -3059,7 +3133,7 @@
         },
         {
           "disabled": false,
-          "document": "合同组签署方信息。",
+          "document": "<p>合同组签署方信息。</p>",
           "example": "无",
           "member": "FlowGroupApprovers",
           "name": "Approvers",
@@ -3090,7 +3164,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>",
+          "document": "<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color=\"red\">20</font>个合同。</p>",
           "example": "无",
           "member": "FlowInfo",
           "name": "FlowInfos",
@@ -3741,7 +3815,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>",
+          "document": "<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color=\"red\">20</font>个合同。</p>",
           "example": "无",
           "member": "BaseFlowInfo",
           "name": "BaseFlowInfos",
@@ -5112,7 +5186,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li></ul>",
+          "document": "<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>",
           "example": "CloudEnterprise",
           "member": "string",
           "name": "QuotaType",
@@ -5121,7 +5195,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>指定分页返回第几页的数据，如果不传默认返回第一页，页码从 0 开始，即首页为 0</p>",
+          "document": "<p>OFFSET 用于指定查询结果的偏移量，如果不传默认偏移为0。<br>分页参数, 需要limit, offset 配合使用<br>例如:<br>您希望得到第三页的数据, 且每页限制最多10条<br>你可以使用 LIMIT 10 OFFSET 20</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -6670,7 +6744,7 @@
         },
         {
           "disabled": false,
-          "document": "<p><strong>在所有的定位方式下</strong>，控件的扩展参数，为<font color=\"red\">JSON格式</font>，不同类型的控件会有部分非通用参数。</p><p><font color=\"red\">ComponentType为TEXT、MULTI_LINE_TEXT时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li><li> <b>FontAlign</b>： Left/Right/Center，左对齐/居中/右对齐</li><li> <b>FontColor</b>：字符串类型，格式为RGB颜色数字</li><li> <b>Bold</b>是否加粗：true/false</li></ul><b>参数样例</b>：<code>{&quot;FontColor&quot;:&quot;255,0,0&quot;,&quot;FontSize&quot;:12,&quot;Bold&quot;:false}</code><p><font color=\"red\">ComponentType为DATE时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li></ul><b>参数样例</b>：<code>{&quot;FontColor&quot;:&quot;255,0,0&quot;,&quot;FontSize&quot;:12}</code><p><font color=\"red\">ComponentType为WATERMARK时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li><li> <b>Opacity</b>： 透明度，范围0 :1</li><li> <b>Rotate</b>： 水印旋转角度，范围0 :359</li><li> <b>Density</b>： 水印样式，1-宽松，2-标准（默认值），3-密集，</li><li> <b>Position</b>： 水印位置，None-平铺（默认值），LeftTop-左上，LeftBottom-左下，RightTop-右上，RightBottom-右下，Center-居中</li><li> <b>SubType</b>： 水印类型：CUSTOM_WATERMARK-自定义内容，PERSON_INFO_WATERMARK-访问者信息</li></ul><b>参数样例</b>：<code>&quot;{\\&quot;Font\\&quot;:\\&quot;黑体\\&quot;,\\&quot;FontSize\\&quot;:20,\\&quot;Opacity\\&quot;:0.1,\\&quot;Density\\&quot;:2,\\&quot;SubType\\&quot;:\\&quot;PERSON_INFO_WATERMARK\\&quot;}&quot;</code><p><font color=\"red\">ComponentType为FILL_IMAGE时</font>，支持以下参数：</p><ul><li> <b>NotMakeImageCenter</b>：bool。是否设置图片居中。false：居中（默认）。 true : 不居中</li><li> <b>FillMethod</b> : int. 填充方式。0-铺满（默认）；1-等比例缩放</li></ul><p><font color=\"red\">ComponentType为SELECTOR时</font>，支持以下参数：</p><ul><li> <b>WordWrap</b>：bool。是否支持选择控件内容自动折行合成。false：不支持（默认）。 true : 支持自动折行合成</li></ul><p><font color=\"red\">ComponentType为SIGN_SIGNATURE、SIGN_PAGING_SIGNATURE类型时</font>，可以<strong>ComponentTypeLimit</strong>参数控制签署方式</p><ul><li> <b>HANDWRITE</b> : 需要实时手写的手写签名</li><li> <b>HANDWRITTEN_ESIGN</b> : 长效手写签名， 是使用保存到个人中心的印章列表的手写签名(并且包含HANDWRITE)</li><li> <b>OCR_ESIGN</b> : AI智能识别手写签名</li><li> <b>ESIGN</b> : 个人印章类型</li><li> <b>SYSTEM_ESIGN</b> : 系统签名（该类型可以在用户签署时根据用户姓名一键生成一个签名来进行签署）</li><li> <b>IMG_ESIGN</b> : 图片印章(该类型支持用户在签署将上传的PNG格式的图片作为签名)</li></ul><b>参考样例</b>：<code>{&quot;ComponentTypeLimit&quot;: [&quot;SYSTEM_ESIGN&quot;]}</code>印章的对应关系参考下图![image](https://qcloudimg.tencent-cloud.cn/raw/ee0498856c060c065628a0c5ba780d6b.jpg)<br><br><font color=\"red\">ComponentType为SIGN_SEAL 或者 SIGN_PAGING_SEAL类型时</font>，可以通过**ComponentTypeLimit**参数控制签署方签署时要使用的印章类型，支持指定以下印章类型<ul><li> <b>OFFICIAL</b> :  企业公章</li><li> <b>CONTRACT</b> : 合同专用章</li><li> <b>FINANCE</b> : 财务专用章</li><li> <b>PERSONNEL</b> : 人事专用章</li><li> <b>OTHER</b> : 其他</li></ul><b>参考样例</b>：<code>{\\&quot;ComponentTypeLimit\\&quot;:[\\&quot;PERSONNEL\\&quot;,\\&quot;FINANCE\\&quot;]}</code> 表示改印章签署区,客户需使用人事专用章或财务专用章盖章签署。<br><br><p><font color=\"red\">ComponentType为SIGN_DATE时</font>，支持以下参数：</p><ul><li> <b>Font</b> :字符串类型目前只支持\"黑体\"、\"宋体\"、仿宋，如果不填默认为\"黑体\"</li><li> <b>FontSize</b> : 数字类型，范围6-72，默认值为12</li><li> <b>FontAlign</b> : 字符串类型，可取Left/Right/Center，对应左对齐/居中/右对齐</li><li> <b>Format</b> : 字符串类型，日期格式，必须是以下五种之一 “yyyy m d”，”yyyy年m月d日”，”yyyy/m/d”，”yyyy-m-d”，”yyyy.m.d”，”yyyy m d HH:MM:SS”，”yyyy/m/d HH:MM:SS”，”yyyy-m-d HH:MM:SS”，”yyyy.m.d HH:MM:SS”。</li><li> <b>Gaps</b> : 字符串类型，仅在Format为“yyyy m d”时起作用，格式为用逗号分开的两个整数，例如”2,2”，两个数字分别是日期格式的前后两个空隙中的空格个数</li></ul>如果extra参数为空，默认为”yyyy年m月d日”格式的居中日期特别地，如果extra中Format字段为空或无法被识别，则extra参数会被当作默认值处理（Font，FontSize，Gaps和FontAlign都不会起效）<b>参数样例</b>： <code>&quot;{&quot;Format&quot;:&quot;yyyy m d&quot;,&quot;FontSize&quot;:12,&quot;Gaps&quot;:&quot;2,2&quot;, &quot;FontAlign&quot;:&quot;Right&quot;}&quot;</code><p><font color=\"red\">ComponentType为SIGN_SEAL、SIGN_SIGNATURE类型时</font>，支持以下参数：</p><ul><li> <b>PageRanges</b> :PageRange的数组，通过PageRanges属性设置该印章在PDF所有页面上盖章（适用于标书在所有页面盖章的情况）</li></ul><b>参数样例</b>：<code>&quot;{&quot;PageRanges&quot;:[{&quot;BeginPage&quot;:1,&quot;EndPage&quot;:-1}]}&quot;</code><p><font color=\"red\">签署印章旋转功能，当ComponentType为SIGN_SIGNATURE、SIGN_DATE、SIGN_SEAL时</font>，可以通过以下参数设置签署图片的旋转角度：</p><ul><li> <b>Rotate</b>：旋转角度，支持范围：-360：360，为正整数时，为顺时针旋转；为负整数时，为逆时针旋转。</li><li> <b>RotateRelation</b>：旋转关联控件，用于指定关联旋转的控件。例如：让印章控件和签署日期控件按照印章控件为中心旋转（此时，设置印章控件的RotateRelation为日期控件的ComponentId，设置日期签署控件的RotateRelation为印章控件的ComponentId）。</li></ul><b>参数样例</b>：<code>{&quot;Rotate&quot;:-30,&quot;RotateRelation&quot;:&quot;Component_Id1&quot;}</code><p><font color=\"red\">签署印章透明度功能设置，</font>当ComponentType为SIGN_SIGNATURE、SIGN_SEAL、SIGN_PAGING_SEAL、SIGN_LEGAL_PERSON_SEAL时，可以通过以下参数设置签署印章的透明度：</p><ul><li> <b>Opacity</b>：印章透明度，支持范围：0.6-1，0.7表示70%的透明度，1表示无透明度</li></ul><b>参数样例</b>：<code>{&quot;Opacity&quot;:0.7}</code><p><font color=\"red\">签署印章大小功能设置，</font>当ComponentType为SIGN_SEAL、SIGN_PAGING_SEAL、SIGN_LEGAL_PERSON_SEAL时，可以通过以下参数设置签署时按照实际印章的大小进行签署，如果印章没有设置大小，那么默认会是4.2cm的印章大小：</p><ul><li> <b>UseSealSize</b>：使用印章设置的大小盖章，true表示使用印章设置的大小盖章，false表示使用签署控件的大小进行盖章；不传则为false</li></ul><b>参数样例</b>：<code>{&quot;UseSealSize&quot;:true}</code><p><font color=\"red\">签署意见功能设置，</font>当ComponentType为SIGN_OPINION时，可以通过以下参数设置签署意见的相关内容：</p><ul><li> <b>Values</b>：签署意见预设的需要用户填写的文本</li><li> <b>ValuesArray</b>：签署意见需要用户按顺序点击的分词（组合后应和Values内容一致）</li><li> <b>ValuesArray</b>：签署意见需要用户按顺序点击的分词（组合后应和Values内容一致）</li><li> <b>SignMethod</b>：签署方式，目前支持1-词组拼接方式</li></ul><b>参数样例</b>：<code>{&quot;Values&quot;:&quot;我已知晓内容并同意签署&quot;,&quot;ValuesArray&quot;:[&quot;我&quot;,&quot;已知晓&quot;,&quot;内容&quot;,&quot;并&quot;,&quot;同意&quot;,&quot;签署&quot;],&quot;SignMethod&quot;:1}</code><p><font color=\"red\">关键字模式下支持关键字找不到的情况下不进行报错的设置</font></p><ul><li> <b>IgnoreKeywordError</b> :1-关键字查找不到时不进行报错</li></ul>场景说明：如果使用关键字进行定位，但是指定的PDF文件中又没有设置的关键字时，发起合同会进行关键字是否存在的校验，如果关键字不存在，会进行报错返回。如果不希望进行报错，可以设置\"IgnoreKeywordError\"来忽略错误。请注意，如果关键字签署控件对应的签署方在整个PDF文件中一个签署控件都没有，还是会触发报错逻辑。<b>参数样例</b>：<code>&quot;{&quot;IgnoreKeywordError&quot;:1}&quot;</code><p><font color=\"red\">ComponentType为SIGN_VIRTUAL_COMBINATION或者VIRTUAL_COMBINATION时</font>，支持以下参数：</p><ul><li><b>Children:</b> 绝对定位模式下，用来指定此签批控件的组合子控件 </li><b>参数样例</b>：<br><code>{&quot;Children&quot;:[&quot;ComponentId_29&quot;,&quot;ComponentId_27&quot;,&quot;ComponentId_28&quot;,&quot;ComponentId_30&quot;]}</code><li><b>ChildrenComponents:</b> 关键字定位模式下，用来指定此签批控件的组合子控件 </li>ChildrenComponent结构体定义:<table border=\"1\">     <thead>         <tr>             <th>字段名称</th>             <th>类型</th>             <th>描述</th>         </tr>     </thead>     <tbody>         <tr>             <td>ComponentType</td>             <td>string</td>             <td>子控件类型-可选值:SIGN_SIGNATURE,SIGN_DATE,SIGN_SELECTOR,SIGN_MULTI_LINE_TEXT</td>         </tr>         <tr>             <td>ComponentName</td>             <td>string</td>             <td>子控件名称</td>         </tr>         <tr>             <td>Placeholder</td>             <td>string</td>             <td>子控件提示语</td></tr><tr>             <td>ComponentValue</td>             <td>string</td>             <td>子控件值（签署方不可设置）</td>          </tr>         <tr>             <td>ComponentOffsetX</td>             <td>float</td>             <td>控件偏移位置X（相对于父控件（签批控件的ComponentX））</td>         </tr>         <tr>             <td>ComponentOffsetY</td>             <td>float</td>             <td>控件偏移位置Y 相对于父控件（签批控件的ComponentY））</td>         </tr>         <tr>             <td>ComponentWidth</td>             <td>float</td>             <td>控件宽</td>         </tr>         <tr>             <td>ComponentHeight</td>             <td>float</td>             <td>控件高</td>         </tr>         <tr>             <td>ComponentExtra</td>             <td>string</td>             <td>控件的附属信息，根据ComponentType设置</td>         </tr>     </tbody> </table><b>参数样例</b>：<pre>{    \"ChildrenComponents\": [        {            \"ComponentType\": \"SIGN_SIGNATURE\",            \"ComponentName\": \"个人签名\",            \"Placeholder\": \"请签名\",            \"ComponentOffsetX\": 10,            \"ComponentOffsetY\": 30,            \"ComponentWidth\": 119,            \"ComponentHeight\": 43,            \"ComponentExtra\": \"{\\\"ComponentTypeLimit\\\":[\\\"SYSTEM_ESIGN\\\"]}\"        },        {            \"ComponentType\": \"SIGN_SELECTOR\",            \"ComponentName\": \"是否同意此协议\",            \"Placeholder\": \"\",            \"ComponentOffsetX\": 50,            \"ComponentOffsetY\": 130,            \"ComponentWidth\": 120,            \"ComponentHeight\": 43,            \"ComponentExtra\": \"{\\\"Values\\\":[\\\"同意\\\",\\\"不同意\\\",\\\"再想想\\\"],\\\"FontSize\\\":12,\\\"FontAlign\\\":\\\"Left\\\",\\\"Font\\\":\\\"黑体\\\",\\\"MultiSelect\\\":false}\"        },        {            \"ComponentType\": \"SIGN_MULTI_LINE_TEXT\",            \"ComponentName\": \"批注附言\",            \"Placeholder\": \"\",            \"ComponentOffsetX\": 150,            \"ComponentOffsetY\": 300,            \"ComponentWidth\": 200,            \"ComponentHeight\": 86,            \"ComponentExtra\": \"\"        }    ]}</pre></ul>",
+          "document": "<p><strong>在所有的定位方式下</strong>，控件的扩展参数，为<font color=\"red\">JSON格式</font>，不同类型的控件会有部分非通用参数。</p><p><font color=\"red\">ComponentType为TEXT、MULTI_LINE_TEXT时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li><li> <b>FontAlign</b>： Left/Right/Center，左对齐/居中/右对齐</li><li> <b>FontColor</b>：字符串类型，格式为RGB颜色数字</li><li> <b>Bold</b>是否加粗：true/false</li></ul><b>参数样例</b>：<code>{&quot;FontColor&quot;:&quot;255,0,0&quot;,&quot;FontSize&quot;:12,&quot;Bold&quot;:false}</code><p><font color=\"red\">ComponentType为DATE时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li></ul><b>参数样例</b>：<code>{&quot;FontColor&quot;:&quot;255,0,0&quot;,&quot;FontSize&quot;:12}</code><p><font color=\"red\">ComponentType为WATERMARK时</font>，支持以下参数：</p><ul><li> <b>Font</b>：目前只支持黑体、宋体、仿宋</li><li> <b>FontSize</b>： 范围6 :72</li><li> <b>Opacity</b>： 透明度，范围0 :1</li><li> <b>Rotate</b>： 水印旋转角度，范围0 :359</li><li> <b>Density</b>： 水印样式，1-宽松，2-标准（默认值），3-密集，</li><li> <b>Position</b>： 水印位置，None-平铺（默认值），LeftTop-左上，LeftBottom-左下，RightTop-右上，RightBottom-右下，Center-居中</li><li> <b>SubType</b>： 水印类型：CUSTOM_WATERMARK-自定义内容，PERSON_INFO_WATERMARK-访问者信息</li></ul><b>参数样例</b>：<code>&quot;{\\&quot;Font\\&quot;:\\&quot;黑体\\&quot;,\\&quot;FontSize\\&quot;:20,\\&quot;Opacity\\&quot;:0.1,\\&quot;Density\\&quot;:2,\\&quot;SubType\\&quot;:\\&quot;PERSON_INFO_WATERMARK\\&quot;}&quot;</code><p><font color=\"red\">ComponentType为FILL_IMAGE时</font>，支持以下参数：</p><ul><li> <b>NotMakeImageCenter</b>：bool。是否设置图片居中。false：居中（默认）。 true : 不居中</li><li> <b>FillMethod</b> : int. 填充方式。0-铺满（默认）；1-等比例缩放</li></ul><p><font color=\"red\">ComponentType为SELECTOR时</font>，支持以下参数：</p><ul><li> <b>WordWrap</b>：bool。是否支持选择控件内容自动折行合成。false：不支持（默认）。 true : 支持自动折行合成</li></ul><p><font color=\"red\">ComponentType为SIGN_SIGNATURE、SIGN_PAGING_SIGNATURE类型时</font>，可以<strong>ComponentTypeLimit</strong>参数控制签署方式</p><ul><li> <b>HANDWRITE</b> : 需要实时手写的手写签名</li><li> <b>HANDWRITTEN_ESIGN</b> : 长效手写签名， 是使用保存到个人中心的印章列表的手写签名(并且包含HANDWRITE)</li><li> <b>OCR_ESIGN</b> : AI智能识别手写签名</li><li> <b>ESIGN</b> : 个人印章类型</li><li> <b>SYSTEM_ESIGN</b> : 系统签名（该类型可以在用户签署时根据用户姓名一键生成一个签名来进行签署）</li><li> <b>IMG_ESIGN</b> : 图片印章(该类型支持用户在签署将上传的PNG格式的图片作为签名)</li></ul><b>参考样例</b>：<code>{&quot;ComponentTypeLimit&quot;: [&quot;SYSTEM_ESIGN&quot;]}</code>印章的对应关系参考下图![image](https://qcloudimg.tencent-cloud.cn/raw/ee0498856c060c065628a0c5ba780d6b.jpg)<br><br><font color=\"red\">ComponentType为SIGN_SEAL 或者 SIGN_PAGING_SEAL类型时</font>，可以通过**ComponentTypeLimit**参数控制签署方签署时要使用的印章类型，支持指定以下印章类型<ul><li> <b>OFFICIAL</b> :  企业公章</li><li> <b>CONTRACT</b> : 合同专用章</li><li> <b>FINANCE</b> : 财务专用章</li><li> <b>PERSONNEL</b> : 人事专用章</li><li> <b>OTHER</b> : 其他</li></ul><b>参考样例</b>：<code>{\\&quot;ComponentTypeLimit\\&quot;:[\\&quot;PERSONNEL\\&quot;,\\&quot;FINANCE\\&quot;]}</code> 表示改印章签署区,客户需使用人事专用章或财务专用章盖章签署。<br><br><p><font color=\"red\">ComponentType为SIGN_DATE时</font>，支持以下参数：</p><ul><li> <b>Font</b> :字符串类型目前只支持\"黑体\"、\"宋体\"、仿宋，如果不填默认为\"黑体\"</li><li> <b>FontSize</b> : 数字类型，范围6-72，默认值为12</li><li> <b>FontAlign</b> : 字符串类型，可取Left/Right/Center，对应左对齐/居中/右对齐</li><li> <b>Format</b> : 字符串类型，日期格式，必须是以下五种之一 “yyyy m d”，”yyyy年m月d日”，”yyyy/m/d”，”yyyy-m-d”，”yyyy.m.d”，”yyyy m d HH:MM:SS”，”yyyy/m/d HH:MM:SS”，”yyyy-m-d HH:MM:SS”，”yyyy.m.d HH:MM:SS”。</li><li> <b>Gaps</b> : 字符串类型，仅在Format为“yyyy m d”时起作用，格式为用逗号分开的两个整数，例如”2,2”，两个数字分别是日期格式的前后两个空隙中的空格个数</li></ul>如果extra参数为空，默认为”yyyy年m月d日”格式的居中日期特别地，如果extra中Format字段为空或无法被识别，则extra参数会被当作默认值处理（Font，FontSize，Gaps和FontAlign都不会起效）<b>参数样例</b>： <code>&quot;{&quot;Format&quot;:&quot;yyyy m d&quot;,&quot;FontSize&quot;:12,&quot;Gaps&quot;:&quot;2,2&quot;, &quot;FontAlign&quot;:&quot;Right&quot;}&quot;</code><p><font color=\"red\">ComponentType为SIGN_SEAL、SIGN_SIGNATURE类型时</font>，支持以下参数：</p><ul><li> <b>PageRanges</b> :PageRange的数组，通过PageRanges属性设置该印章在PDF所有页面上盖章（适用于在所有页面盖章，或指定特定页面盖章的情况，此类型签章为一个完整印章签署在指定的页面）</li></ul><b>参数样例</b>：<ul><li>所有页面盖章<code>&quot;{&quot;PageRanges&quot;:[{&quot;BeginPage&quot;:1,&quot;EndPage&quot;:-1}]}&quot;</code></li><li>指定1-3页盖章<code>&quot;{&quot;PageRanges&quot;:[{&quot;BeginPage&quot;:1,&quot;EndPage&quot;:3}]}&quot;</code></li></ul><p><font color=\"red\">ComponentType为SIGN_PAGING_SEAL、SIGN_PAGING_SIGNATURE类型时</font>，支持以下参数：</p><ul><li> <b>PageRanges</b> :PageRange的数组，通过PageRanges属性设置该骑缝章在PDF指定页面上盖骑缝章（适用于在指定页面进行骑缝盖章，此类型签章会进行骑缝盖章）</li></ul><b>参数样例</b>：<ul><li>指定1-3页，5-10页盖章骑缝章<code>&quot;{&quot;PageRanges&quot;:[{&quot;BeginPage&quot;:1,&quot;EndPage&quot;:3}，{&quot;BeginPage&quot;:5,&quot;EndPage&quot;:10}]}&quot;</code></li></ul><p><font color=\"red\">签署印章透明度功能设置，</font>当ComponentType为SIGN_SIGNATURE、SIGN_SEAL、SIGN_PAGING_SEAL、SIGN_LEGAL_PERSON_SEAL时，可以通过以下参数设置签署印章的透明度：</p><ul><li> <b>Opacity</b>：印章透明度，支持范围：0.6-1，0.7表示70%的透明度，1表示无透明度</li></ul><b>参数样例</b>：<code>{&quot;Opacity&quot;:0.7}</code><p><font color=\"red\">签署印章大小功能设置，</font>当ComponentType为SIGN_SEAL、SIGN_PAGING_SEAL、SIGN_LEGAL_PERSON_SEAL时，可以通过以下参数设置签署时按照实际印章的大小进行签署，如果印章没有设置大小，那么默认会是4.2cm的印章大小：</p><ul><li> <b>UseSealSize</b>：使用印章设置的大小盖章，true表示使用印章设置的大小盖章，false表示使用签署控件的大小进行盖章；不传则为false</li></ul><b>参数样例</b>：<code>{&quot;UseSealSize&quot;:true}</code><p><font color=\"red\">签署意见功能设置，</font>当ComponentType为SIGN_OPINION时，可以通过以下参数设置签署意见的相关内容：</p><ul><li> <b>Values</b>：签署意见预设的需要用户填写的文本</li><li> <b>ValuesArray</b>：签署意见需要用户按顺序点击的分词（组合后应和Values内容一致）</li><li> <b>SignMethod</b>：签署方式，目前支持1-词组拼接方式</li></ul><b>参数样例</b>：<code>{&quot;Values&quot;:&quot;我已知晓内容并同意签署&quot;,&quot;ValuesArray&quot;:[&quot;我&quot;,&quot;已知晓&quot;,&quot;内容&quot;,&quot;并&quot;,&quot;同意&quot;,&quot;签署&quot;],&quot;SignMethod&quot;:1}</code><p><font color=\"red\">关键字模式下支持关键字找不到的情况下不进行报错的设置</font></p><ul><li> <b>IgnoreKeywordError</b> :1-关键字查找不到时不进行报错</li></ul>场景说明：如果使用关键字进行定位，但是指定的PDF文件中又没有设置的关键字时，发起合同会进行关键字是否存在的校验，如果关键字不存在，会进行报错返回。如果不希望进行报错，可以设置\"IgnoreKeywordError\"来忽略错误。请注意，如果关键字签署控件对应的签署方在整个PDF文件中一个签署控件都没有，还是会触发报错逻辑。<b>参数样例</b>：<code>&quot;{&quot;IgnoreKeywordError&quot;:1}&quot;</code><p><font color=\"red\">ComponentType为SIGN_VIRTUAL_COMBINATION或者VIRTUAL_COMBINATION时</font>，支持以下参数：</p><ul><li><b>Children:</b> 绝对定位模式下，用来指定此签批控件的组合子控件 </li><b>参数样例</b>：<br><code>{&quot;Children&quot;:[&quot;ComponentId_29&quot;,&quot;ComponentId_27&quot;,&quot;ComponentId_28&quot;,&quot;ComponentId_30&quot;]}</code><li><b>ChildrenComponents:</b> 关键字定位模式下，用来指定此签批控件的组合子控件 </li>ChildrenComponent结构体定义: [请点击查看](https://qian.tencent.com/developers/company/sign_virtual_component#ChildrenComponent%E7%BB%93%E6%9E%84%E4%BD%93%E5%AE%9A%E4%B9%89)<br><b>关键字模式参数样例</b>：[请点击查看](https://qian.tencent.com/developers/company/sign_virtual_component#%E5%85%B3%E9%94%AE%E5%AD%97%E6%A8%A1%E5%BC%8F%E4%BC%A0%E5%85%A5%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)</ul>",
           "example": "ComponentExtra",
           "member": "string",
           "name": "ComponentExtra",
@@ -7286,6 +7360,90 @@
       ],
       "type": "object"
     },
+    "CreateBatchSignPinsUrlRequest": {
+      "document": "CreateBatchSignPinsUrl请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>关于渠道应用的相关信息，包括渠道应用标识、第三方平台子客企业标识及第三方平台子客企业中的员工标识等内容，您可以参阅开发者中心所提供的 Agent 结构体以获取详细定义。</p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  Agent.AppId</li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId</li></ul>第三方平台子客企业和员工必须已经过实名认证",
+          "example": "无",
+          "member": "Agent",
+          "name": "Agent",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>",
+          "example": "无",
+          "member": "UserInfo",
+          "name": "Operator",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>员工信息。</p>",
+          "example": "无",
+          "member": "StaffInfo",
+          "name": "UserInfo",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>企业OpenId列表。</p><p>入参限制：企业OpenId数量范围: 1-50</p>",
+          "example": "[\"ess_*****************_1\"]",
+          "member": "string",
+          "name": "OrganizationOpenIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateBatchSignPinsUrlResponse": {
+      "document": "CreateBatchSignPinsUrl返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳。</p>",
+          "example": "1798686684",
+          "member": "int64",
+          "name": "ExpireTime",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yDI**************************XVn",
+          "member": "string",
+          "name": "OperateLongUrl",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color=\"red\">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>",
+          "example": "https://test.essurl.cn/V********H",
+          "member": "string",
+          "name": "OperateShortUrl",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateChannelFlowEvidenceReportRequest": {
       "document": "CreateChannelFlowEvidenceReport请求参数结构体",
       "members": [
@@ -7803,6 +7961,15 @@
           "name": "BusinessLicenseId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定企业认证时超管（经办人）的实名认证方式，支持多选: 注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式  <img src=\"https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png\" alt=\"image\"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>",
+          "example": "[1,11,3]",
+          "member": "uint64",
+          "name": "AdminVerifyTypes",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -11583,7 +11750,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>在指定签署方时，可选择企业B端或个人C端等不同的参与者类型，可选类型如下:</p><ul>    <li> **PERSON** :个人/自然人</li>    <li> **PERSON_AUTO_SIGN** :个人/自然人“授权签”，适用于个人“授权签”场景</li>    <li> **ORGANIZATION** :企业/企业员工（企业签署方或模板发起时的企业“授权签”）</li>    <li> **ENTERPRISESERVER** :企业/企业员工“授权签”（他方企业“授权签”或文件发起时的本方企业“授权签”）</li>    <li> **ORGANIZATION_PIN_CODE_SIGN** :本方企业 PIN 码授权，注：<code>使用前需先完成员工PIN码授权</code></li>    <li> **OTHER_ORGANIZATION_PIN_CODE_SIGN** :他方企业 PIN 码授权，注：<code>使用前需先完成合作方企业PIN码授权</code></li>    <li> **PERSON_PIN_CODE_SIGN** :个人 PIN 码授权，适用于个人“授权签”场景。注: <code>个人“授权签”场景为白名单功能，使用前请联系对接的客户经理沟通。</code></li></ul>注:  <code>1. 个人“授权签”场景(PERSON_AUTO_SIGN)为白名单功能, 使用前请联系对接的客户经理沟通。</code>`2. 若要实现他方企业（同一应用下）“授权签”，需要满足3个条件：`    <ul><li>条件1：ApproverType 设置为ENTERPRISESERVER    </li><li>条件2：子客之间完成授权    </li><li>条件3：联系对接的客户经理沟通如何使用</li></ul>",
+          "document": "<p>在指定签署方时，可根据签署主体及签署方式选择对应的参与者类型，支持个人（C 端）和企业（B 端），具体类型如下：</p><ul><li><strong>PERSON</strong>：个人/自然人，由个人手动完成签署。</li><li><strong>ORGANIZATION</strong>：企业/企业员工，适用于本方企业和他方企业的手动签署场景。</li><li><strong>ORGANIZATION_PIN_CODE_SIGN</strong>：本方企业 PIN 码授权签署，使用前需先完成员工 PIN 码授权。</li><li><strong>OTHER_ORGANIZATION_PIN_CODE_SIGN</strong>：他方企业 PIN 码授权签署，使用前需先完成合作方企业 PIN 码授权。</li><li><strong>PERSON_PIN_CODE_SIGN</strong>：个人 PIN 码授权签署，适用于个人「授权签」场景。该功能目前仅对白名单客户开放，使用前请联系对接的客户经理沟通。</li></ul><p><strong>参考文档：</strong><a href=\"https://qian.tencent.com/developers/partner/autosign_guide\">授权签（PIN 码）使用说明</a></p><p><img src=\"https://qcloudimg.tencent-cloud.cn/raw/6abbc6f0a3966b675e710f7656ed4e17.png\" alt=\"image\"></p>",
           "example": "PERSON",
           "member": "string",
           "name": "ApproverType",
@@ -11807,6 +11974,30 @@
         }
       ],
       "usage": "out"
+    },
+    "FlowApproverPinCodeInfo": {
+      "document": "合同中多个签署方PinCode信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>合同ID</p>",
+          "example": "yDIETUUckp652aftU1UxBXwKPv7Gp204",
+          "member": "string",
+          "name": "FlowId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>签署方PinCode信息</p>",
+          "example": "无",
+          "member": "ApproverPinCode",
+          "name": "ApproverPinCodes",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
     },
     "FlowApproverUrlInfo": {
       "document": "签署人签署链接信息。",
@@ -12366,7 +12557,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效",
+          "document": "<p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效",
           "example": "[2,4]",
           "member": "uint64",
           "name": "HideOperationSteps",
@@ -12555,6 +12746,42 @@
         }
       ],
       "usage": "in"
+    },
+    "FlowPinUpdateResult": {
+      "document": "合同签署方PInCode更新结果\n同一合同下各签署方独立成败，允许部分成功",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>合同ID</p>",
+          "example": "yDIETUUckp652aftU1UxBXwKPv7Gp204",
+          "member": "string",
+          "name": "FlowId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功 </li><li>2： 全部失败</li></ul>",
+          "example": "2",
+          "member": "int64",
+          "name": "ResultStatus",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>此合同下所有签署人PinCode更新的具体结果</p>",
+          "example": "无",
+          "member": "ApproverPinUpdateResult",
+          "name": "ApproverResults",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "FlowResourceUrlInfo": {
       "document": "流程对应资源链接信息",
@@ -13024,6 +13251,52 @@
       ],
       "type": "object"
     },
+    "ModifyFlowApproverPinCodesRequest": {
+      "document": "ModifyFlowApproverPinCodes请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>应用相关信息。 此接口Agent.ProxyOrganizationOpenId、Agent. ProxyOperator.OpenId、Agent.AppId 必填。</p>",
+          "example": "无",
+          "member": "Agent",
+          "name": "Agent",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>",
+          "example": "无",
+          "member": "FlowApproverPinCodeInfo",
+          "name": "FlowPinCodes",
+          "required": true,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyFlowApproverPinCodesResponse": {
+      "document": "ModifyFlowApproverPinCodes返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>",
+          "example": "无",
+          "member": "FlowPinUpdateResult",
+          "name": "FlowResults",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ModifyFlowDeadlineRequest": {
       "document": "ModifyFlowDeadline请求参数结构体",
       "members": [
@@ -13096,7 +13369,7 @@
           "example": "yDCNIUUckpv809ikUuxOPaXRjLuPnGvS",
           "member": "string",
           "name": "BizLicenseResourceId",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -15267,8 +15540,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。\t",
-          "example": "pages/guide?from=default&where=mini&autoJumpBack=true&to=CHANNEL_CONTRACT_COVER&xxx\t",
+          "document": "<p>跳转至电子签名小程序签署的链接地址。 适用于客户端APP及小程序直接唤起电子签名小程序。</p>",
+          "example": "pages/guide?from=default&where=mini&autoJumpBack=true&to=CHANNEL_CONTRACT_COVER&xxx",
           "member": "string",
           "name": "AppSignUrl",
           "output_required": true,
@@ -15277,7 +15550,7 @@
         },
         {
           "disabled": false,
-          "document": "签署链接有效时间，格式类似\"2022-08-05 15:55:01\"\t",
+          "document": "<p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>",
           "example": "2022-08-05 15:55:01",
           "member": "string",
           "name": "EffectiveTime",
@@ -15287,8 +15560,8 @@
         },
         {
           "disabled": false,
-          "document": "跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。\t",
-          "example": "https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=MSG&to=CHANNEL_CONTRACT_COVER&xxx\t",
+          "document": "<p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/cdn/xxxx。 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>",
+          "example": "https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=MSG&to=CHANNEL_CONTRACT_COVER&xxx",
           "member": "string",
           "name": "HttpSignUrl",
           "output_required": true,
@@ -15559,6 +15832,39 @@
         }
       ],
       "usage": "out"
+    },
+    "StaffInfo": {
+      "document": "员工基本信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>指定员工姓名。</p>",
+          "example": "叶**",
+          "member": "string",
+          "name": "Name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工手机号。</p>",
+          "example": "15*******90",
+          "member": "string",
+          "name": "Mobile",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定员工证件号。</p><p>证件号码，应符合以下规则</p><p>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>",
+          "example": "4****************X",
+          "member": "string",
+          "name": "IdCardNumber",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
     },
     "StaffRole": {
       "document": "第三方应用集成员工角色信息",

@@ -8,14 +8,14 @@ Input:
 tccli tem DescribeDeployApplicationDetail --cli-unfold-argument  \
     --ApplicationId app-xxxxxx \
     --EnvironmentId en-xxxxxx \
-    --VersionId version-xxx
+    --VersionId version-xxxxxx
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "RequestId": "7559e31e-4e32-476d-93f2-db6bcbab530a",
+        "RequestId": "81f74023-563c-437d-abf7-8139449ef178",
         "Result": {
             "DeployStrategyConf": {
                 "TotalBatchCount": 1,
@@ -85,7 +85,7 @@ Output:
                         "Ready": true,
                         "StartTime": "2024-12-19T03:12:44Z",
                         "ContainerState": "running",
-                        "Unhealthy": null,
+                        "Unhealthy": false,
                         "UnhealthyWarningMsg": "",
                         "VersionId": "revision-57moqvm5",
                         "ApplicationName": "app0925",
@@ -102,7 +102,7 @@ Output:
             "NewVersionPackageInfo": "K8sEventDemo-1.0.jar",
             "NewDeployVersion": "20241202165113",
             "OldDeployVersion": "20241202165113",
-            "NextBatchStartTime": null
+            "NextBatchStartTime": 1798536774
         }
     }
 }

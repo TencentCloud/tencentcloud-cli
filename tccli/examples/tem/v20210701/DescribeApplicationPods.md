@@ -32,7 +32,7 @@ Output:
                         "Zone": "ap-shanghai-2",
                         "SubnetId": "subnet-kctzw7nj",
                         "AvailableIpCount": "243",
-                        "Cidr": "10.0.10.0-24"
+                        "Cidr": "10.0.0.x/24"
                     },
                     "DeployVersion": "20241202165113",
                     "RestartCount": 0,
@@ -47,7 +47,7 @@ Output:
                     "CreateTime": "2024-12-20 17:00:23",
                     "Webshell": "https://tkecache.cloud.tencent.com/xxx",
                     "PodId": "app0925-4sbct",
-                    "PodIp": "10.0.10.220"
+                    "PodIp": "10.0.0.x"
                 },
                 {
                     "Zone": "ap-shanghai-2",
@@ -56,7 +56,7 @@ Output:
                         "Zone": "ap-shanghai-2",
                         "SubnetId": "subnet-qau65gm1",
                         "AvailableIpCount": "246",
-                        "Cidr": "10.0.20.0-24"
+                        "Cidr": "10.0.0.x/24"
                     },
                     "DeployVersion": "20241202165113",
                     "RestartCount": 0,
@@ -71,7 +71,7 @@ Output:
                     "CreateTime": "2024-12-20 17:00:23",
                     "Webshell": "https://tkecache.cloud.tencent.com/xxx",
                     "PodId": "app0925-s4vpj",
-                    "PodIp": "10.0.20.37"
+                    "PodIp": "10.0.0.x"
                 },
                 {
                     "Zone": "ap-shanghai-2",
@@ -80,7 +80,7 @@ Output:
                         "Zone": "ap-shanghai-2",
                         "SubnetId": "subnet-8indzsuv",
                         "AvailableIpCount": "226",
-                        "Cidr": "10.0.30.0-24"
+                        "Cidr": "10.0.0.x/24"
                     },
                     "DeployVersion": "20241202165113",
                     "RestartCount": 0,
@@ -95,7 +95,7 @@ Output:
                     "CreateTime": "2024-12-19 11:11:32",
                     "Webshell": "https://tkecache.cloud.tencent.com/xxx",
                     "PodId": "app0925-jt5bn",
-                    "PodIp": "10.0.30.158"
+                    "PodIp": "10.0.0.x"
                 }
             ],
             "RequestId": "0f09d0d3-xxx-xxx-xxx"

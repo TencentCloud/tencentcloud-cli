@@ -1,6 +1,6 @@
 **Example 1: 事件投递**
 
-
+事件投递
 
 Input: 
 
@@ -21,7 +21,12 @@ Output:
 ```
 {
     "Response": {
-        "RequestId": "ae684d86-33ec-449e-bc38-9d9552199267"
+        "RequestId": "156e570a-77bf-4e86-88d1-af64ab1dafba",
+        "EventList": [
+            {
+                "Id": "a449f37d-fa92-4dc8-8f69-d94be3bfadb3"
+            }
+        ]
     }
 }
 ```

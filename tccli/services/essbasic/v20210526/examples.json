@@ -922,6 +922,14 @@
         "title": "批量注册三家企业,企业名称重复,无法创建,返回错误提示"
       }
     ],
+    "CreateBatchSignPinsUrl": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateBatchSignPinsUrl\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_*****************_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"z********e\"\n        }\n    },\n    \"UserInfo\": {\n        \"Name\": \"叶**\",\n        \"Mobile\": \"15*******90\",\n        \"IdCardNumber\": \"44**************1X\"\n    },\n    \"OrganizationOpenIds\": [\n        \"ess_*****************_1\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"ExpireTime\": 1798686684,\n        \"OperateLongUrl\": \"https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=EMPLOYEE_BATCH_PIN_SETUP&dataToken=yDI**************************XVn\",\n        \"OperateShortUrl\": \"https://test.essurl.cn/V********H\",\n        \"RequestId\": \"0e873996-468d-4117-a744-ac61e93c83ab\"\n    }\n}",
+        "title": "创建批量设置员工pin码链接"
+      }
+    ],
     "CreateChannelFlowEvidenceReport": [
       {
         "document": "通过已完成签署的流程FlowId，发起出证请求，获取出证报告的ID。",
@@ -1450,6 +1458,20 @@
         "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyExtendedService\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"ProxyOperator\": {\n            \"OpenId\": \"admin-open-id\"\n        },\n        \"ProxyOrganizationOpenId\": \"org-open-id\",\n        \"AppId\": \"APPID122344555\"\n    },\n    \"ServiceType\": \"AUTO_SIGN\",\n    \"Operate\": \"OPEN\"\n}",
         "output": "{\n    \"Response\": {\n        \"OperateUrl\": \"https://res.ess.tencent.cn/cdn/h5-activity-dev/jump-mp.html?to=OPEN_SERVER_SIGN&request_token=xxxxx&organizationId=xxxxx&channelType=xxxxx&expired_time=1673428532&login=1&verify=1\",\n        \"RequestId\": \"s1673342132009427709\"\n    }\n}",
         "title": "开通企业授权签署"
+      }
+    ],
+    "ModifyFlowApproverPinCodes": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFlowApproverPinCodes\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_open_organization_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"kevinlcheng\"\n        }\n    },\n    \"FlowPinCodes\": [\n        {\n            \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n            \"ApproverPinCodes\": [\n                {\n                    \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                    \"PinCode\": \"c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb\"\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowResults\": [\n            {\n                \"ApproverResults\": [\n                    {\n                        \"FailReason\": \"\",\n                        \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                        \"Success\": true\n                    }\n                ],\n                \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n                \"ResultStatus\": 0\n            }\n        ],\n        \"RequestId\": \"b233b250-c74e-4e97-9991-93e563514dc8\"\n    }\n}",
+        "title": "更新签署人PinCode成功"
+      },
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: essbasic.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyFlowApproverPinCodes\n<公共请求参数>\n\n{\n    \"Agent\": {\n        \"AppId\": \"yDwFoUUckpsomwx1UyhWGhIR2RkhOjw2\",\n        \"ProxyOrganizationOpenId\": \"ess_open_organization_1\",\n        \"ProxyOperator\": {\n            \"OpenId\": \"kevinlcheng\"\n        }\n    },\n    \"FlowPinCodes\": [\n        {\n            \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n            \"ApproverPinCodes\": [\n                {\n                    \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                    \"PinCode\": \"c0a482d27863f4ea5427702795592908cc1af5c2512d5c4e54ae55a883b300eb\"\n                }\n            ]\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowResults\": [\n            {\n                \"ApproverResults\": [\n                    {\n                        \"FailReason\": \"合同已处于终态(已签署、已拒签、已撤回、已过期等)，无法更新PIN码\",\n                        \"RecipientId\": \"yDIETUUckp652af3UxBXwKPlV4GxQG3n\",\n                        \"Success\": false\n                    }\n                ],\n                \"FlowId\": \"yDIETUUckp652aftU1UxBXwKPv7Gp204\",\n                \"ResultStatus\": 2\n            }\n        ],\n        \"RequestId\": \"8f26f863-e27a-4f6e-b61e-b19b86509ca4\"\n    }\n}",
+        "title": "更新签署人PinCode 失败"
       }
     ],
     "ModifyFlowDeadline": [

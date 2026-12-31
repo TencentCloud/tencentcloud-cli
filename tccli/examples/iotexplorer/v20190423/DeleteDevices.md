@@ -6,17 +6,17 @@ Input:
 
 ```
 tccli iotexplorer DeleteDevices --cli-unfold-argument  \
-    --DevicesItems.0.DeviceName d1 \
-    --DevicesItems.0.ProductId Uj9JF5R4
+    --DevicesItems.0.ProductId 4AHM***89Y \
+    --DevicesItems.0.DeviceName dev01
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "ResultCode": "fail",
-        "ResultMessage": "device has binded family",
-        "RequestId": "3edc-6yh0-8tghs"
+        "ResultCode": "",
+        "ResultMessage": "",
+        "RequestId": "6a9b4b98-2eb5-4508-be6a-d505d79b592d"
     }
 }
 ```

@@ -1,6 +1,6 @@
 **Example 1: 示例1 批量解隔离实例**
 
-<p>只有处于 isolated 状态的实例会被恢复为 running</p>
+<p>只有处于 isolated 状态的实例会被恢复为 running；不存在或状态不符的实例进入 FailedInstanceIds</p>
 
 Input: 
 

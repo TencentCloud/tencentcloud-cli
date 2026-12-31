@@ -308,7 +308,7 @@
       {
         "document": "查询用户SAML配置",
         "input": "POST / HTTP/1.1\nHost: cam.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUserSAMLConfig\n<公共请求参数>\n\n{}",
-        "output": "{\n    \"Response\": {\n        \"SAMLMetadata\": \"metadataDocument\",\n        \"Status\": 0,\n        \"AuxiliaryDomain\": \"xx.com\",\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"AuxiliaryDomain\": \"\",\n        \"Certificates\": [\n            {\n                \"Fingerprint\": \"13ECCA4***************************************************82CBB5\",\n                \"NotAfter\": \"2035-07-24 00:19:36\",\n                \"NotBefore\": \"2025-07-24 00:18:36\"\n            }\n        ],\n        \"SAMLMetadata\": \"PD94bWwgdmVyc2lvbj0iMS4wIiB**************************DpFbnRpdHlEZXNjcmlwdG9yPg==\",\n        \"Status\": 11,\n        \"RequestId\": \"657d9834-cc55-4088-a8a0-e2e702ba6b05\"\n    }\n}",
         "title": "查询用户SAML配置"
       }
     ],
@@ -417,8 +417,8 @@
     "GetSAMLProvider": [
       {
         "document": "查询身份提供商详情",
-        "input": "https://cam.tencentcloudapi.com/?Action=GetSAMLProvider\n&Name=okta\n&<公共请求参数>",
-        "output": "{\n    \"Response\": {\n        \"Name\": \"okta\",\n        \"Description\": \"okta\",\n        \"CreateTime\": \"2018-09-17 17:18:03\",\n        \"ModifyTime\": \"2018-09-17 17:18:03\",\n        \"SAMLMetadata\": \"U0FNTE1ldGFkYXRh\",\n        \"RequestId\": \"fea0ebe5-3062-4b5a-b95e-8cce5a3b0512\"\n    }\n}",
+        "input": "POST / HTTP/1.1\nHost: cam.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: GetSAMLProvider\n<公共请求参数>\n\n{\n    \"Name\": \"role_saml\"\n}",
+        "output": "{\n    \"Response\": {\n        \"Certificates\": [\n            {\n                \"Fingerprint\": \"13ECCA4******************100982CBB5\",\n                \"NotAfter\": \"2035-07-24 00:19:36\",\n                \"NotBefore\": \"2025-07-24 00:18:36\"\n            }\n        ],\n        \"CreateTime\": \"2022-11-30 15:44:02\",\n        \"Description\": \"\",\n        \"ModifyTime\": \"2022-11-30 15:44:02\",\n        \"Name\": \"role_saml\",\n        \"SAMLMetadata\": \"PD94bWwgdmVyc2lvbj0c***********************tZDpFbnRpdHlEZXNjcmlwdG9yPg==\",\n        \"RequestId\": \"cdf922ff-006f-4420-9ef3-d0f553c1feb1\"\n    }\n}",
         "title": "查询身份提供商详情"
       }
     ],

@@ -722,7 +722,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href=\"?:[a-z0-9-]{0,61}[a-z0-9]\">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>",
+          "document": "<p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href=\"?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]\">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>",
           "example": "www.bbc.com",
           "member": "string",
           "name": "Host",
@@ -823,7 +823,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>",
+          "document": "<p>是否开启回源sni。</p><p>默认值：True</p>",
           "example": "true",
           "member": "bool",
           "name": "EnableOriginSni",
@@ -832,7 +832,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>",
+          "document": "<p>回源sni。长度不能超过80。</p><p>默认值：$host</p>",
           "example": "/sfsed",
           "member": "string",
           "name": "OriginSni",
@@ -1136,7 +1136,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>",
+          "document": "<p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>",
           "example": "POSTPAID",
           "member": "string",
           "name": "InstanceChargeType",
@@ -1310,7 +1310,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>",
+          "document": "<p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>",
           "example": "Standard",
           "member": "string",
           "name": "ListenerType",
@@ -1319,7 +1319,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>",
+          "document": "<p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>",
           "example": "TCP",
           "member": "string",
           "name": "Protocol",
@@ -1346,7 +1346,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>",
+          "document": "<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>",
           "example": "Open",
           "member": "string",
           "name": "ClientAffinity",
@@ -2172,7 +2172,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2181,7 +2181,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回数量，默认为10，最大值为10。</p>",
+          "document": "<p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -2255,7 +2255,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2264,7 +2264,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回数量，默认为20，最大值为200。</p>",
+          "document": "<p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -2347,7 +2347,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2356,7 +2356,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回数量，默认为20，最大值为200。</p>",
+          "document": "<p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -2495,7 +2495,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量。默认值为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2504,7 +2504,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回数量，默认值为20，最大值为200。</p>",
+          "document": "<p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>",
           "example": "10",
           "member": "string",
           "name": "Limit",
@@ -2560,7 +2560,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2569,7 +2569,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>",
+          "document": "<p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>",
           "example": "10",
           "member": "uint64",
           "name": "Limit",
@@ -2625,7 +2625,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量。</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2699,7 +2699,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量，默认为0。</p>",
+          "document": "<p>偏移量</p><p>默认值：0</p>",
           "example": "0",
           "member": "uint64",
           "name": "Offset",
@@ -2796,12 +2796,72 @@
       ],
       "type": "object"
     },
+    "EndpointConfigurationInfo": {
+      "document": "终端节点配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>",
+          "example": "CVM",
+          "member": "string",
+          "name": "EndpointType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>域名。</p>",
+          "example": "ins-8hmh0t9o",
+          "member": "string",
+          "name": "EndpointService",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>权重。</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Weight",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网IP地址/域名</p>",
+          "example": "10.0.0.16",
+          "member": "string",
+          "name": "EndpointPrivateAddress",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC实例ID</p>",
+          "example": "vpc-n0ojyru5",
+          "member": "string",
+          "name": "VpcId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC子网ID</p>",
+          "example": "subnet-re2d15lc",
+          "member": "string",
+          "name": "SubnetId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
     "EndpointConfigurations": {
       "document": "终端节点配置",
       "members": [
         {
           "disabled": false,
-          "document": "<p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>",
+          "document": "<p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>",
           "example": "Domain",
           "member": "string",
           "name": "EndpointType",
@@ -2871,7 +2931,7 @@
           "disabled": false,
           "document": "<p>终端节点配置。</p>",
           "example": "无",
-          "member": "EndpointConfigurations",
+          "member": "EndpointConfigurationInfo",
           "name": "EndpointConfigurations",
           "required": true,
           "type": "list"
@@ -3500,7 +3560,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>回源Herder信息。</p>",
+          "document": "<p>回源Header信息。</p>",
           "example": "无",
           "member": "OriginHeader",
           "name": "OriginHeaders",
@@ -3560,7 +3620,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>源站响应头</p>",
+          "document": "<p>删除源站响应头</p>",
           "example": "无",
           "member": "HideResponseHeaders",
           "name": "HideResponseHeaders",
@@ -3570,7 +3630,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>删除源站响应头</p>",
+          "document": "<p>源站响应头</p>",
           "example": "无",
           "member": "ResponseHeaders",
           "name": "ResponseHeaders",
@@ -3918,7 +3978,7 @@
           "example": "HighQuality",
           "member": "string",
           "name": "CrossBorderType",
-          "output_required": false,
+          "output_required": true,
           "type": "string",
           "value_allowed_null": true
         },
@@ -3928,7 +3988,17 @@
           "example": "无",
           "member": "Tag",
           "name": "TagSet",
-          "output_required": false,
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>",
+          "example": "[1]",
+          "member": "uint64",
+          "name": "WafProtectRegionType",
+          "output_required": true,
           "type": "list",
           "value_allowed_null": false
         }
@@ -4627,7 +4697,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href=\"?:[a-z0-9-]{0,61}[a-z0-9]\">a-z0-9</a>?.)+[a-z]{2,}$</p>",
+          "document": "<p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href=\"?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]\">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>",
           "example": "www.bbc.com",
           "member": "string",
           "name": "Host",
@@ -5145,7 +5215,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>",
+          "document": "<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>",
           "example": "Open",
           "member": "string",
           "name": "ClientAffinity",
@@ -5467,25 +5537,36 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>",
           "example": "Path",
           "member": "string",
           "name": "RuleConditionType",
           "output_required": true,
           "required": true,
           "type": "string",
-          "value_allowed_null": true
+          "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "<p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>",
           "example": "[\"/a\"]",
           "member": "string",
           "name": "RuleConditionValue",
           "output_required": true,
           "required": true,
           "type": "list",
-          "value_allowed_null": true
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>",
+          "example": "REGEX",
+          "member": "string",
+          "name": "PathMatchType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"

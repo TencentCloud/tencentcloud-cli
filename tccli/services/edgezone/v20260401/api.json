@@ -196,6 +196,32 @@
       ],
       "type": "object"
     },
+    "BgpNeighborAddress": {
+      "document": "BgpNeighborAddress 是一个固定含 Ipv4/Ipv6 两个字段的对象，表示该实例BGP邻居地址（仅BGP模式有值，否则为null）。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>公网IPv4</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "175.43.207.129",
+          "member": "string",
+          "name": "Ipv4",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网IPv6</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2001:db8:99:1::1",
+          "member": "string",
+          "name": "Ipv6",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
     "CreateEdgeNodeServiceRequest": {
       "document": "CreateEdgeNodeService请求参数结构体",
       "members": [
@@ -496,6 +522,33 @@
           "example": "standard",
           "member": "string",
           "name": "InstanceType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>",
+          "example": "101",
+          "member": "uint64",
+          "name": "OspfAreaId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OspfHelloInterval",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>",
+          "example": "OspfMd52026",
+          "member": "string",
+          "name": "OspfMd5Password",
           "required": false,
           "type": "string"
         }
@@ -969,7 +1022,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "公网实例ID",
+          "document": "<p>公网实例ID</p>",
           "example": "epn-dfghjkl",
           "member": "string",
           "name": "NetworkInstanceId",
@@ -978,7 +1031,7 @@
         },
         {
           "disabled": false,
-          "document": "公网实例名称",
+          "document": "<p>公网实例名称</p>",
           "example": "北京测试公网实例",
           "member": "string",
           "name": "NetworkInstanceName",
@@ -987,8 +1040,8 @@
         },
         {
           "disabled": false,
-          "document": "可用区Id",
-          "example": "ap-beijing",
+          "document": "<p>可用区ID</p>",
+          "example": "ap-guangzhou-7",
           "member": "string",
           "name": "ZoneId",
           "required": false,
@@ -996,7 +1049,7 @@
         },
         {
           "disabled": false,
-          "document": "分页偏移量，默认 0",
+          "document": "<p>分页偏移量，默认 0</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -1005,7 +1058,7 @@
         },
         {
           "disabled": false,
-          "document": "每页数量，默认 20，最大 100",
+          "document": "<p>每页数量，默认 20，最大 100</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -1020,7 +1073,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "公网实例总数",
+          "document": "<p>公网实例总数</p>",
           "example": "10",
           "member": "int64",
           "name": "TotalCount",
@@ -1030,7 +1083,7 @@
         },
         {
           "disabled": false,
-          "document": "公网实例集合",
+          "document": "<p>公网实例集合</p>",
           "example": "无",
           "member": "PublicNetworkInstanceInfo",
           "name": "PublicNetworkInstanceSet",
@@ -1794,7 +1847,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "公网实例 ID",
+          "document": "<p>公网实例 ID</p>",
           "example": "epn-dfghjkl",
           "member": "string",
           "name": "NetworkInstanceId",
@@ -1803,12 +1856,57 @@
         },
         {
           "disabled": false,
-          "document": "新实例名称",
+          "document": "<p>新实例名称</p>",
           "example": "测试实例",
           "member": "string",
           "name": "NetworkInstanceName",
-          "required": true,
+          "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>新带宽</p>",
+          "example": "12",
+          "member": "uint64",
+          "name": "Bandwidth",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>",
+          "example": "1231",
+          "member": "uint64",
+          "name": "BgpAsNumber",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>",
+          "example": "#123",
+          "member": "string",
+          "name": "BgpPassword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>",
+          "example": "101",
+          "member": "uint64",
+          "name": "OspfAreaId",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "OspfHelloInterval",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -1926,7 +2024,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "公网实例ID",
+          "document": "<p>公网实例ID</p>",
           "example": "epn-dfghjkl",
           "member": "string",
           "name": "NetworkInstanceId",
@@ -1936,7 +2034,7 @@
         },
         {
           "disabled": false,
-          "document": "可用区ID",
+          "document": "<p>可用区ID</p>",
           "example": "ap-beijing",
           "member": "string",
           "name": "ZoneId",
@@ -1946,7 +2044,7 @@
         },
         {
           "disabled": false,
-          "document": "公网实例名称\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>公网实例名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "北京测试公网实例",
           "member": "string",
           "name": "NetworkInstanceName",
@@ -1956,7 +2054,7 @@
         },
         {
           "disabled": false,
-          "document": "带宽，单位Mbps\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>带宽，单位Mbps</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "100",
           "member": "int64",
           "name": "Bandwidth",
@@ -1966,7 +2064,7 @@
         },
         {
           "disabled": false,
-          "document": "线路信息",
+          "document": "<p>线路信息</p>",
           "example": "BGP",
           "member": "string",
           "name": "Line",
@@ -1976,7 +2074,7 @@
         },
         {
           "disabled": false,
-          "document": "路由模式，枚举值：STATIC、BGP、OSPF",
+          "document": "<p>路由模式，枚举值：STATIC、BGP、OSPF</p>",
           "example": "BGP",
           "member": "string",
           "name": "RouteMode",
@@ -1986,7 +2084,27 @@
         },
         {
           "disabled": false,
-          "document": "关联的物理服务器数量",
+          "document": "<p>BGP AS号</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1231",
+          "member": "uint64",
+          "name": "BgpAsNumber",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>BGP密码</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "##123",
+          "member": "string",
+          "name": "BgpPassword",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>关联的物理服务器数量</p>",
           "example": "10",
           "member": "int64",
           "name": "ServerCount",
@@ -1996,7 +2114,7 @@
         },
         {
           "disabled": false,
-          "document": "已申请的Ipv4数量",
+          "document": "<p>已申请的Ipv4数量</p>",
           "example": "10",
           "member": "int64",
           "name": "Ipv4Count",
@@ -2006,7 +2124,7 @@
         },
         {
           "disabled": false,
-          "document": "已申请的Ipv6数量",
+          "document": "<p>已申请的Ipv6数量</p>",
           "example": "100",
           "member": "int64",
           "name": "Ipv6Count",
@@ -2016,7 +2134,7 @@
         },
         {
           "disabled": false,
-          "document": "关联的Ipv4网段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>关联的Ipv4网段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PublicNetworkSegment",
           "name": "Ipv4CidrSet",
@@ -2026,7 +2144,7 @@
         },
         {
           "disabled": false,
-          "document": "关联的Ipv6网段\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>关联的Ipv6网段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PublicNetworkSegment",
           "name": "Ipv6CidrSet",
@@ -2036,7 +2154,7 @@
         },
         {
           "disabled": false,
-          "document": "公网实例创建时间",
+          "document": "<p>公网实例创建时间</p>",
           "example": "2026-04-07T00:00:00",
           "member": "string",
           "name": "CreatedAt",
@@ -2046,13 +2164,123 @@
         },
         {
           "disabled": false,
-          "document": "公网实例修改时间",
+          "document": "<p>公网实例修改时间</p>",
           "example": "2026-04-07T00:00:00",
           "member": "string",
           "name": "UpdatedAt",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>",
+          "example": "STANDARD/CUSTOM",
+          "member": "string",
+          "name": "InstanceType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯侧AS号，仅BGP模式有值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1231",
+          "member": "uint64",
+          "name": "TencentSideAs",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户侧AS号</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1231",
+          "member": "uint64",
+          "name": "TenantSideAs",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>BGP邻居remote-as，仅BGP模式有值</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1231",
+          "member": "uint64",
+          "name": "NeighborRemoteAs",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>BGP模式邻居地址</p>",
+          "example": "无",
+          "member": "BgpNeighborAddress",
+          "name": "BgpNeighborAddress",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户 ID</p>",
+          "example": "1231",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF Area ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "202",
+          "member": "uint64",
+          "name": "OspfAreaId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF hello 间隔（秒）</p><p>默认值：1</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "uint64",
+          "name": "OspfHelloInterval",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF dead 间隔（秒）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10",
+          "member": "uint64",
+          "name": "OspfDeadInterval",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Ab",
+          "member": "string",
+          "name": "OspfMd5Password",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯侧 OSPF router-id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "175.43.207.129",
+          "member": "string",
+          "name": "OspfRouterId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"
@@ -2062,7 +2290,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "网段Cidr",
+          "document": "<p>网段Cidr</p>",
           "example": "224.16.14.0/24",
           "member": "string",
           "name": "Cidr",
@@ -2072,13 +2300,23 @@
         },
         {
           "disabled": false,
-          "document": "网关Ip",
+          "document": "<p>网关Ip</p>",
           "example": "224.16.14.1",
           "member": "string",
           "name": "Gateway",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>VlanId</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "204",
+          "member": "int64",
+          "name": "VlanId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": true
         }
       ],
       "usage": "out"

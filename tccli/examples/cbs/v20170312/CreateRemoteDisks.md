@@ -19,6 +19,9 @@ Output:
 ```
 {
     "Response": {
+        "RemoteDiskIdSet": [
+            "rdisk-h8jieuke"
+        ],
         "RequestId": "a285b92a-3328-42d0-90df-3aa663c6cb76"
     }
 }

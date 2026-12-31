@@ -127,9 +127,9 @@
       "status": "online"
     },
     "CreateAvatarEditingLive": {
-      "document": "调用该接口，用于创建数字人直播间。",
+      "document": "调用该接口，用于创建实时编辑。",
       "input": "CreateAvatarEditingLiveRequest",
-      "name": "创建实时编辑数字人",
+      "name": "创建实时编辑",
       "output": "CreateAvatarEditingLiveResponse",
       "status": "online"
     },
@@ -341,6 +341,20 @@
       "input": "CreateLiveWatermarkRuleRequest",
       "name": "创建水印规则",
       "output": "CreateLiveWatermarkRuleResponse",
+      "status": "online"
+    },
+    "CreateManagedEditingLive": {
+      "document": "调用该接口，用于创建托管实时编辑。",
+      "input": "CreateManagedEditingLiveRequest",
+      "name": "创建托管实时编辑",
+      "output": "CreateManagedEditingLiveResponse",
+      "status": "online"
+    },
+    "CreateManagedRealtimeSession": {
+      "document": "调用该接口，用于创建托管实时会话。",
+      "input": "CreateManagedRealtimeSessionRequest",
+      "name": "创建托管实时会话",
+      "output": "CreateManagedRealtimeSessionResponse",
       "status": "online"
     },
     "CreatePullStreamConfig": {
@@ -729,10 +743,17 @@
       "status": "online"
     },
     "DescribeAvatarEditingLive": {
-      "document": "调用该接口，查询数字人直播间信息列表。",
+      "document": "调用该接口，查询实时编辑视频流状态。",
       "input": "DescribeAvatarEditingLiveRequest",
-      "name": "查询数字人实时编辑直播间状态",
+      "name": "查询实时编辑视频流状态",
       "output": "DescribeAvatarEditingLiveResponse",
+      "status": "online"
+    },
+    "DescribeAvatarEditingSwitchResult": {
+      "document": "调用该接口，查询切换实时编辑场景后结果。",
+      "input": "DescribeAvatarEditingSwitchResultRequest",
+      "name": "查询切换实时编辑场景后结果",
+      "output": "DescribeAvatarEditingSwitchResultResponse",
       "status": "online"
     },
     "DescribeAvatarRealtimeSession": {
@@ -880,6 +901,13 @@
       "input": "DescribeDeliverLogDownListRequest",
       "name": "批量获取转推日志的URL",
       "output": "DescribeDeliverLogDownListResponse",
+      "status": "online"
+    },
+    "DescribeDomainBlackWhiteIpList": {
+      "document": "获取播放域名，ip 访问控制，黑白名单信息。",
+      "input": "DescribeDomainBlackWhiteIpListRequest",
+      "name": "获取域名黑白名单信息。",
+      "output": "DescribeDomainBlackWhiteIpListResponse",
       "status": "online"
     },
     "DescribeGroupProIspPlayInfoList": {
@@ -1547,6 +1575,13 @@
       "output": "EnableOptimalSwitchingResponse",
       "status": "online"
     },
+    "EnhanceAvatarEditingPrompt": {
+      "document": "调用该接口，用于增强实时编辑提示词。",
+      "input": "EnhanceAvatarEditingPromptRequest",
+      "name": "增强实时编辑提示词",
+      "output": "EnhanceAvatarEditingPromptResponse",
+      "status": "online"
+    },
     "ForbidLiveDomain": {
       "document": "停止使用某个直播域名。",
       "input": "ForbidLiveDomainRequest",
@@ -1813,6 +1848,13 @@
       "output": "ResumeLiveStreamResponse",
       "status": "online"
     },
+    "SendAvatarRealtimeCommand": {
+      "document": "调用该接口，用于临时驱动数字人播报。",
+      "input": "SendAvatarRealtimeCommandRequest",
+      "name": "发送实时会话时操作命令",
+      "output": "SendAvatarRealtimeCommandResponse",
+      "status": "online"
+    },
     "SendAvatarRealtimeText": {
       "document": "调用该接口，用于临时驱动数字人播报。",
       "input": "SendAvatarRealtimeTextRequest",
@@ -1863,9 +1905,9 @@
       "status": "online"
     },
     "StopAvatarEditingLive": {
-      "document": "调用该接口，用于停止数字人直播间。",
+      "document": "调用该接口，用于停止实时编辑。",
       "input": "StopAvatarEditingLiveRequest",
-      "name": "停止实时编辑数字人",
+      "name": "停止实时编辑",
       "output": "StopAvatarEditingLiveResponse",
       "status": "online"
     },
@@ -1940,9 +1982,9 @@
       "status": "online"
     },
     "SwitchAvatarEditingScene": {
-      "document": "调用该接口，用于临时驱动数字人播报。",
+      "document": "调用该接口，用于切换实时编辑场景。",
       "input": "SwitchAvatarEditingSceneRequest",
-      "name": "切换数字人实时编辑场景",
+      "name": "切换实时编辑场景",
       "output": "SwitchAvatarEditingSceneResponse",
       "status": "online"
     },
@@ -6613,7 +6655,7 @@
           "example": "https://************************************.myqcloud.com/change/2%E6%B1%89%E6%9C%8D.png",
           "member": "string",
           "name": "ImageUrl",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -6633,6 +6675,42 @@
           "name": "PublishCdnUrl",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑场景的原素材</p>",
+          "example": "[\"https://************************************.myqcloud.com/change/2.png\"]",
+          "member": "string",
+          "name": "Images",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>想编辑的内容提示词</p>",
+          "example": "把源视频中的人物，衣服换成本次传入的图片",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enhance",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -6704,7 +6782,7 @@
         {
           "disabled": false,
           "document": "<p>各种编辑场景的参考图</p>",
-          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
+          "example": "https://************************************.myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
           "member": "string",
           "name": "ImageUrl",
           "required": true,
@@ -6712,7 +6790,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>",
+          "document": "<p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>",
           "example": "true",
           "member": "bool",
           "name": "ActionEnabled",
@@ -6721,7 +6808,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>",
+          "document": "<p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>",
           "example": "0",
           "member": "string",
           "name": "ActionLibraryId",
@@ -6730,7 +6817,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>",
+          "document": "<p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>",
           "example": "disabled",
           "member": "string",
           "name": "Moderation",
@@ -6749,9 +6836,18 @@
         {
           "disabled": false,
           "document": "<p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>",
-          "example": "rtmp://5000.livepush.myqcloud.com/live/vidu_s2_avatar_test?txSecret=3f935d243a3ee2f49cf5784d68b9b43f&txTime=6c05602e",
+          "example": "rtmp://**************myqcloud.com/live/*******_avatar_test?txSecret=********************************&txTime=********",
           "member": "string",
           "name": "PublishCdnUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>",
+          "example": "你是一个暖心的邻家小妹妹",
+          "member": "string",
+          "name": "Persona",
           "required": false,
           "type": "string"
         }
@@ -8665,15 +8761,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>",
-          "example": "3",
-          "member": "int64",
-          "name": "DisplayMode",
-          "required": false,
-          "type": "int"
-        },
-        {
-          "disabled": false,
           "document": "<p>字幕延迟展示时间,单位毫秒。默认10000。</p>",
           "example": "5000",
           "member": "int64",
@@ -9664,6 +9751,277 @@
     "CreateLiveWatermarkRuleResponse": {
       "document": "CreateLiveWatermarkRule返回参数结构体",
       "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateManagedEditingLiveRequest": {
+      "document": "CreateManagedEditingLive请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "vidu_managed_artc_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>各种编辑场景的参考图</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/4.png",
+          "member": "string",
+          "name": "ImageUrl",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>",
+          "example": "virtual_tryon",
+          "member": "string",
+          "name": "EditingType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑后的结果转推的目的地址</p><p>可以为空，最多支持五个</p>",
+          "example": "[\"rtmp://**************myqcloud.com/live/*******_editing_test?txSecr**=********************************&txTime=********\"]",
+          "member": "string",
+          "name": "RtmpUrls",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待编辑的内容提示词</p><p>仅V-avatar-s3支持</p>",
+          "example": "替换视频中人物身上的衣服",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑所需要的源图片</p><p>仅V-avatar-s3使用</p>",
+          "example": "[\"https://*********1303**3********a***********.myqcloud.com/change/4.png\"]",
+          "member": "string",
+          "name": "Images",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enhance",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>生成编辑视频的分辨率</p><p>枚举值：</p><ul><li>540p： 仅V-avatar-s2支持</li><li>720p： V-avatar-s2/s3均支持</li><li>1080p： V-avatar-s2/s3均支持</li></ul>",
+          "example": "1080p",
+          "member": "string",
+          "name": "Resolution",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateManagedEditingLiveResponse": {
+      "document": "CreateManagedEditingLive返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1029894253708328960",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>",
+          "example": "waiting",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "vidu_managed_artc_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前使用的模型</p>",
+          "example": "vidu-s2",
+          "member": "string",
+          "name": "Model",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回的托管rtc房间信息</p>",
+          "example": "无",
+          "member": "LiveAvatarRtcInfo",
+          "name": "Rtc",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>渲染端进入RTC 房间时用的用户 ID</p><p>编辑好的视频就是用这个身份发布出来的。要看编辑结果，订阅这个用户的流就行。</p>",
+          "example": "live-video-push-893323338682748928-1029894253708328960",
+          "member": "string",
+          "name": "RenderUid",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateManagedRealtimeSessionRequest": {
+      "document": "CreateManagedRealtimeSession请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "live_avatar_s3_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>各种编辑场景的参考图</p>",
+          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/ai_room/avatar_female.png",
+          "member": "string",
+          "name": "ImageUrl",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数字人的人设</p><p>只指导数字人表现，最多 5 万字</p>",
+          "example": "你是一个带货的甜美主播",
+          "member": "string",
+          "name": "Persona",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待机动作：不传则沿用平台默认</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul><p>默认值：true</p>",
+          "example": "ture",
+          "member": "string",
+          "name": "IdleMotionEnabled",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>输出的分辨率</p><p>枚举值：</p><ul><li>720p： 默认</li><li>1080p： 1080p</li></ul>",
+          "example": "1080p",
+          "member": "string",
+          "name": "Resolution",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话视频转推的目的地址</p><p>可以为空，最多支持五个</p>",
+          "example": "[\"rtmp://*************.myqcloud.com/live/live_editing_s3_test?txSecret=********************************&txTime=********\"]",
+          "member": "string",
+          "name": "RtmpUrls",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateManagedRealtimeSessionResponse": {
+      "document": "CreateManagedRealtimeSession返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时会话ID</p>",
+          "example": "1033529483719614464",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>",
+          "example": "waiting",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>频道ID，这里是实时会话的频道ID</p>",
+          "example": "live_avatar_s3_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>返回的托管rtc房间信息</p>",
+          "example": "无",
+          "member": "LiveAvatarRtcInfo",
+          "name": "Rtc",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -12437,6 +12795,142 @@
       ],
       "type": "object"
     },
+    "DescribeAvatarEditingSwitchResultRequest": {
+      "document": "DescribeAvatarEditingSwitchResult请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "live_editing_s3_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑ID</p><p>调用SwitchAvatarEditingScene接口返回的ID</p>",
+          "example": "06a30c4e-f505-49c5-a609-ce1bc05f28f5",
+          "member": "string",
+          "name": "SwitchId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAvatarEditingSwitchResultResponse": {
+      "document": "DescribeAvatarEditingSwitchResult返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "live_editing_s3_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1031835427209744384",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话流的状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>",
+          "example": "success",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务失败码</p><p>为空，表示成功</p>",
+          "example": "EDITING_RESULT_TIMEOUT",
+          "member": "string",
+          "name": "Code",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败原因</p><p>成功时为空</p>",
+          "example": "push editing command failed",
+          "member": "string",
+          "name": "Message",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该连接上发出的信令ID</p>",
+          "example": "7",
+          "member": "string",
+          "name": "SeqId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>该连接版本号</p>",
+          "example": "1",
+          "member": "string",
+          "name": "ConnId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>提交时间</p>",
+          "example": "1797680609785",
+          "member": "string",
+          "name": "SubmitTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务完成的时间</p>",
+          "example": "1797680609785",
+          "member": "string",
+          "name": "FinishTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>生成的编辑 ID</p>",
+          "example": "06a30c4e-f505-49c5-a609-ce1bc05f28f5",
+          "member": "string",
+          "name": "SwitchId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeAvatarRealtimeSessionRequest": {
       "document": "DescribeAvatarRealtimeSession请求参数结构体",
       "members": [
@@ -13589,6 +14083,73 @@
           "name": "TotalNum",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDomainBlackWhiteIpListRequest": {
+      "document": "DescribeDomainBlackWhiteIpList请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "域名",
+          "example": "a.b.com",
+          "member": "string",
+          "name": "Domain",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDomainBlackWhiteIpListResponse": {
+      "document": "DescribeDomainBlackWhiteIpList返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "黑白名单标识。\n1: 白名单。\n2: 黑名单。",
+          "example": "1",
+          "member": "int64",
+          "name": "Type",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "ip、ip段，逗号分隔。为空标识未配置。",
+          "example": "1.2.3.4,5.6.12.1/23",
+          "member": "string",
+          "name": "Ips",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "调度状态：\nopen 表示打开。\nstop 表示关闭。",
+          "example": "opening",
+          "member": "string",
+          "name": "Action",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "配置状态：\non 表示开启状态。\nopening 表示正在开启。\nstopping 表示正在关闭。\noff 表示关闭状态。",
+          "example": "on",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -20562,6 +21123,61 @@
       ],
       "type": "object"
     },
+    "EnhanceAvatarEditingPromptRequest": {
+      "document": "EnhanceAvatarEditingPrompt请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，这里是待编辑的直播流的源ID</p>",
+          "example": "live_editing_s3_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户写的原始、口语化的编辑要求（自然语言），不是增强后的结果</p>",
+          "example": "图中的衣服替换到视频中的模特身上",
+          "member": "string",
+          "name": "Prompt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>需要提示词增强的图片</p><p>最大只能支持两张</p>",
+          "example": "[\"https://************************************.myqcloud.com/change/4.png\"]",
+          "member": "string",
+          "name": "ImageUrls",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "EnhanceAvatarEditingPromptResponse": {
+      "document": "EnhanceAvatarEditingPrompt返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>平台做一次同步「改写/扩写」，产出一段可直接用于实时编辑的完整指令。</p><p>使用该提示词，创建以及切换都不再需要提示词增强，Enhance可以置为false</p>",
+          "example": "ultimodal Input Description\\n<Video1>: The reference source video for local clothing editing",
+          "member": "string",
+          "name": "Prompt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "FlvSpecialParam": {
       "document": "flv格式特殊配置",
       "members": [
@@ -21472,6 +22088,78 @@
           "example": "给模特换上衣服",
           "member": "string",
           "name": "UserText",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LiveAvatarRtcInfo": {
+      "document": "实时数字人RTC信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>RTC供应商</p><p>trtc / artc / agora / volcengine</p>",
+          "example": "artc",
+          "member": "string",
+          "name": "Provider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RTC 应用 ID</p>",
+          "example": "4f495dcd-d225-49d5-8b54-31d7ed6c3321",
+          "member": "string",
+          "name": "AppId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>RTC 频道 ID（房间号）</p>",
+          "example": "live-user-1029897054425452544",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>结果流用户 ID</p>",
+          "example": "live-user-893323338682748928-1029897054425452544",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>与 user_id 匹配的鉴权凭证</p>",
+          "example": "eyJhcHBpZCI",
+          "member": "string",
+          "name": "Token",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>秒级 Unix 过期时间</p>",
+          "example": "1797226507",
+          "member": "string",
+          "name": "TokenExpireAt",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -23909,15 +24597,6 @@
           "name": "AudioTextBizType",
           "required": false,
           "type": "string"
-        },
-        {
-          "disabled": false,
-          "document": "<p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>",
-          "example": "1",
-          "member": "int64",
-          "name": "DisplayMode",
-          "required": false,
-          "type": "int"
         },
         {
           "disabled": false,
@@ -27923,6 +28602,119 @@
       ],
       "usage": "out"
     },
+    "SendAvatarRealtimeCommandRequest": {
+      "document": "SendAvatarRealtimeCommand请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是实时会话直播流ID</p>",
+          "example": "*******_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换形象时的形象图</p>",
+          "example": "https://*s******-**************.a*-**a*******myqcloud.com/%E7%A7%80%E5%9C%BA%E5%B1%95%E7%A4%BA/live_avatar_show.png",
+          "member": "string",
+          "name": "ImageUrl",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时会话切换形象命令</p><p>枚举值：</p><ul><li>switch_avatar： 切换形象</li><li>baseline_reset： 复位</li></ul>",
+          "example": "switch_avatar",
+          "member": "string",
+          "name": "Command",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否形象准备好就切</p><p>枚举值：</p><ul><li>false： 转场视频播完再切</li><li>true： 形象准备就绪就切</li></ul><p>默认值：false</p>",
+          "example": "true",
+          "member": "string",
+          "name": "SwitchOnReady",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>转场视频</p><p>最大支持十个转场视频</p>",
+          "example": "[\"https://************************************.myqcloud.com/%E6%95%B0%E5%AD%97%E4%BA%BA%E6%B5%8B%E8%AF%95/Temporary_script_3s_reference_video.mp4\"]",
+          "member": "string",
+          "name": "SwitchVideos",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "SendAvatarRealtimeCommandResponse": {
+      "document": "SendAvatarRealtimeCommand返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
+          "example": "*******_avatar_test",
+          "member": "string",
+          "name": "ChannelId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实时编辑会话ID</p>",
+          "example": "1031850097501016064",
+          "member": "string",
+          "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>操作ID</p>",
+          "example": "7f9fd837a4d84ae58b74220f75034620",
+          "member": "string",
+          "name": "OperationId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>命令类型</p>",
+          "example": "SwitchAvatar",
+          "member": "string",
+          "name": "Command",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>切换状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>preparing： 准备中</li><li>running： 运行中</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 没找到频道</li></ul>",
+          "example": "pending",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "SendAvatarRealtimeTextRequest": {
       "document": "SendAvatarRealtimeText请求参数结构体",
       "members": [
@@ -29844,7 +30636,7 @@
         {
           "disabled": false,
           "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
-          "example": "vidu_s2_editing_test_2",
+          "example": "live_editing_s3_test",
           "member": "string",
           "name": "ChannelId",
           "required": true,
@@ -29862,11 +30654,47 @@
         {
           "disabled": false,
           "document": "<p>各种编辑场景的参考图</p>",
-          "example": "https://wsh-test-1303333058.cos.ap-guangzhou.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png",
+          "example": "https://************************************.myqcloud.com/change/1%E5%8F%A4%E9%A3%8E.png",
           "member": "string",
           "name": "ImageUrl",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>",
+          "example": "V-avatar-s3",
+          "member": "string",
+          "name": "Model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>想编辑的内容提示词</p>",
+          "example": "把源视频中的人物，衣服换成本次传入的图片,背景和动作不变",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑场景时的素材</p>",
+          "example": "[\"https://***-t*****30333*********************.myqcloud.com/change/1.png\"]",
+          "member": "string",
+          "name": "Images",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enhance",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -29877,7 +30705,7 @@
         {
           "disabled": false,
           "document": "<p>通道ID，通常是待编辑的直播流的源ID</p>",
-          "example": "vidu_s2_editing_test_2",
+          "example": "live_editing_s3_test",
           "member": "string",
           "name": "ChannelId",
           "output_required": false,
@@ -29887,9 +30715,29 @@
         {
           "disabled": false,
           "document": "<p>实时编辑会话ID</p>",
-          "example": "1008224608114978816",
+          "example": "1035090032148365312",
           "member": "string",
           "name": "LiveId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>",
+          "example": "50026b62-4af5-4b66-a410-3bdcbae32af5",
+          "member": "string",
+          "name": "SwitchId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>",
+          "example": "pending",
+          "member": "string",
+          "name": "Status",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false

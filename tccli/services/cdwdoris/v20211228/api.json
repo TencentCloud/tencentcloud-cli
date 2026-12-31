@@ -6792,6 +6792,56 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SSL指纹</p>",
+          "example": "eb:2b:68:*d:af:ae:f5:64:5a:49:08:c4:c3:*c:*e:b*:ac:c*:b7:dd:44:*0:1d:c**82**6:d6:69:9c:f1:50:8c",
+          "member": "string",
+          "name": "SslFingerprint",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SSL过期时间</p>",
+          "example": "2029-10-23T08:19:32Z",
+          "member": "string",
+          "name": "SslExpireTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SSL证书来源</p>",
+          "example": "*****",
+          "member": "string",
+          "name": "SslCertSource",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内核升级信息</p>",
+          "example": "无",
+          "member": "KernelUpgradeInfo",
+          "name": "KernelUpgradeInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群是否开启内表 Ranger 鉴权</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "RangerDorisEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -7071,6 +7121,72 @@
           "example": "tchd-1234-4321",
           "member": "string",
           "name": "ComputerGroupId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "KernelUpgradeInfo": {
+      "document": "实例可升级的内核版本信息及预约升级信息。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>目标内核版本号</p>",
+          "example": "4.1.5",
+          "member": "string",
+          "name": "TargetVersion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标内核完整构建版本号</p>",
+          "example": "4.1.5",
+          "member": "string",
+          "name": "TargetBuildVersion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内核版本升级内容说明</p>",
+          "example": "无说明",
+          "member": "string",
+          "name": "UpgradeContent",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>升级风险提示</p>",
+          "example": "无风险",
+          "member": "string",
+          "name": "RiskNotice",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>待执行的预约升级任务 ID</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>",
+          "example": "2026-12-28 10:00:00",
+          "member": "string",
+          "name": "ExecuteTime",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -9002,7 +9118,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID，例如cdwch-xxxx",
+          "document": "<p>集群ID，例如cdwch-xxxx</p>",
           "example": "cdwch-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -9011,7 +9127,7 @@
         },
         {
           "disabled": false,
-          "document": "配置文件名称",
+          "document": "<p>配置文件名称</p>",
           "example": "fe.config",
           "member": "string",
           "name": "ConfigName",
@@ -9020,12 +9136,21 @@
         },
         {
           "disabled": false,
-          "document": "grace_restart为优雅滚动重启 不填默认立刻重启",
+          "document": "<p>grace_restart为优雅滚动重启 不填默认立刻重启</p>",
           "example": "grace_restart",
           "member": "string",
           "name": "OperationType",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "GracefulWaitingTime",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -9035,8 +9160,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "流程相关信息",
-          "example": "flow1234",
+          "document": "<p>流程相关信息</p>",
+          "example": "4124",
           "member": "int64",
           "name": "FlowId",
           "output_required": true,
@@ -9045,7 +9170,7 @@
         },
         {
           "disabled": false,
-          "document": "错误信息",
+          "document": "<p>错误信息</p>",
           "example": "err msg",
           "member": "string",
           "name": "ErrorMsg",
@@ -9067,7 +9192,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID，例如cdwch-xxxx",
+          "document": "<p>集群ID，例如cdwch-xxxx</p>",
           "example": "cdwch-xxxx",
           "member": "string",
           "name": "InstanceId",
@@ -9076,7 +9201,7 @@
         },
         {
           "disabled": false,
-          "document": "配置文件名称",
+          "document": "<p>配置文件名称</p>",
           "example": "FE/BE/BROKER",
           "member": "string",
           "name": "ConfigName",
@@ -9085,7 +9210,7 @@
         },
         {
           "disabled": false,
-          "document": "每次重启的批次",
+          "document": "<p>每次重启的批次</p>",
           "example": "1",
           "member": "int64",
           "name": "BatchSize",
@@ -9094,8 +9219,8 @@
         },
         {
           "disabled": false,
-          "document": "重启节点",
-          "example": "[ip1,ip2]",
+          "document": "<p>重启节点</p>",
+          "example": "[\"ip1\",\"ip2\"]",
           "member": "string",
           "name": "NodeList",
           "required": false,
@@ -9103,12 +9228,21 @@
         },
         {
           "disabled": false,
-          "document": "false表示非滚动重启，true表示滚动重启",
+          "document": "<p>false表示非滚动重启，true表示滚动重启</p>",
           "example": "true",
           "member": "bool",
           "name": "RollingRestart",
           "required": false,
           "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "GracefulWaitingTime",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -9118,7 +9252,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "流程相关信息",
+          "document": "<p>流程相关信息</p>",
           "example": "6331",
           "member": "int64",
           "name": "FlowId",
@@ -9128,7 +9262,7 @@
         },
         {
           "disabled": false,
-          "document": "错误信息",
+          "document": "<p>错误信息</p>",
           "example": "err msg",
           "member": "string",
           "name": "ErrorMsg",

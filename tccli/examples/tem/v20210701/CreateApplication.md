@@ -7,17 +7,17 @@ Input:
 ```
 tccli tem CreateApplication --cli-unfold-argument  \
     --ApplicationName tem-app \
-    --Description 这是一个描述 \
+    --Description demo application \
     --CodingLanguage JAVA \
-    --RepoType 3
+    --RepoType 0
 ```
 
 Output: 
 ```
 {
     "Response": {
-        "Result": "57d58b44-ee28-4db6-acba-c1cb0cxxx",
-        "RequestId": "app-xxxxxx"
+        "RequestId": "81f74023-563c-437d-abf7-8139449ef178",
+        "Result": "app-xxxxxx"
     }
 }
 ```

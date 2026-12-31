@@ -6,7 +6,7 @@ Input:
 
 ```
 tccli cfw ModifyBlockTop --cli-unfold-argument  \
-    --OpeType 2 \
+    --OpeType 0 \
     --UniqueId dsahjd********
 ```
 

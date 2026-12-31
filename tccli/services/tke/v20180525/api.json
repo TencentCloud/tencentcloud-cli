@@ -1799,6 +1799,13 @@
       "output": "SwitchClusterEndpointResponse",
       "status": "online"
     },
+    "SyncClusterSecurityGroupVpcCIDRs": {
+      "document": "修改独占CLB绑定的自定义安全组",
+      "input": "SyncClusterSecurityGroupVpcCIDRsRequest",
+      "name": "集群核心安全组规则允许VPC辅助网段同步",
+      "output": "SyncClusterSecurityGroupVpcCIDRsResponse",
+      "status": "online"
+    },
     "SyncPrometheusTemp": {
       "document": "同步模板到实例或者集群，针对V2版本实例",
       "input": "SyncPrometheusTempRequest",
@@ -3402,6 +3409,26 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群核心安全组</p>",
+          "example": "sg-pghsaz9h",
+          "member": "string",
+          "name": "MasterUSG",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>负载均衡Id</p>",
+          "example": "lb-b8cjk3qa",
+          "member": "string",
+          "name": "ClbId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -4259,7 +4286,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否开启内网访问LB",
+          "document": "<p>是否开启内网访问LB</p>",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -4270,7 +4297,7 @@
         },
         {
           "disabled": false,
-          "document": "内网访问LB关联的子网Id\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>内网访问LB关联的子网Id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "subnet-l6gtb5p0",
           "member": "string",
           "name": "SubnetId",
@@ -4672,7 +4699,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "是否开启公网访问LB",
+          "document": "<p>是否开启公网访问LB</p>",
           "example": "true",
           "member": "bool",
           "name": "Enabled",
@@ -4683,8 +4710,8 @@
         },
         {
           "disabled": false,
-          "document": "允许访问的来源CIDR列表",
-          "example": "172.168.1.0/24",
+          "document": "<p>允许访问的来源CIDR列表</p>",
+          "example": "[\"172.168.1.0/24\",\"172.168.2.0/24\"]",
           "member": "string",
           "name": "AllowFromCidrs",
           "output_required": false,
@@ -4694,18 +4721,7 @@
         },
         {
           "disabled": false,
-          "document": "安全策略放通单个IP或CIDR(例如: \"192.168.1.0/24\",默认为拒绝所有)",
-          "example": "[\"172.168.1.0/24\"]",
-          "member": "string",
-          "name": "SecurityPolicies",
-          "output_required": false,
-          "required": false,
-          "type": "list",
-          "value_allowed_null": false
-        },
-        {
-          "disabled": false,
-          "document": "外网访问相关的扩展参数，格式为json",
+          "document": "<p>外网访问相关的扩展参数，格式为json</p>",
           "example": "{\"key1\":\"value1\"}}",
           "member": "string",
           "name": "ExtraParam",
@@ -4716,13 +4732,24 @@
         },
         {
           "disabled": false,
-          "document": "新内外网功能，需要传递安全组",
+          "document": "<p>新内外网功能，需要传递安全组</p>",
           "example": "sg-1cghhuuu",
           "member": "string",
           "name": "SecurityGroup",
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>",
+          "example": "[\"172.168.1.0/24\",\"172.168.2.0/24\"]",
+          "member": "string",
+          "name": "SecurityPolicies",
+          "output_required": false,
+          "required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -7241,7 +7268,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "用于制作镜像缓存的容器镜像列表",
+          "document": "<p>用于制作镜像缓存的容器镜像列表</p>",
           "example": "[\"nginx:latest\"]",
           "member": "string",
           "name": "Images",
@@ -7250,7 +7277,7 @@
         },
         {
           "disabled": false,
-          "document": "实例所属子网 ID",
+          "document": "<p>实例所属子网 ID</p>",
           "example": "subnet-1cghhuuu",
           "member": "string",
           "name": "SubnetId",
@@ -7259,7 +7286,7 @@
         },
         {
           "disabled": false,
-          "document": "实例所属 VPC ID",
+          "document": "<p>实例所属 VPC ID</p>",
           "example": "vpc-1cghhuuu",
           "member": "string",
           "name": "VpcId",
@@ -7268,7 +7295,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存名称",
+          "document": "<p>镜像缓存名称</p>",
           "example": "eks",
           "member": "string",
           "name": "ImageCacheName",
@@ -7277,8 +7304,8 @@
         },
         {
           "disabled": false,
-          "document": "安全组 ID",
-          "example": "sg-1cghhuuu",
+          "document": "<p>安全组 ID</p>",
+          "example": "[\"sg-1cghhuuu\"]",
           "member": "string",
           "name": "SecurityGroupIds",
           "required": false,
@@ -7286,7 +7313,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像仓库凭证数组",
+          "document": "<p>镜像仓库凭证数组</p>",
           "example": "无",
           "member": "ImageRegistryCredential",
           "name": "ImageRegistryCredentials",
@@ -7295,7 +7322,7 @@
         },
         {
           "disabled": false,
-          "document": "用来绑定容器实例的已有EIP",
+          "document": "<p>用来绑定容器实例的已有EIP</p>",
           "example": "eni-1cghhuuu",
           "member": "string",
           "name": "ExistedEipId",
@@ -7304,7 +7331,7 @@
         },
         {
           "disabled": false,
-          "document": "是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥",
+          "document": "<p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>",
           "example": "false",
           "member": "bool",
           "name": "AutoCreateEip",
@@ -7313,7 +7340,7 @@
         },
         {
           "disabled": false,
-          "document": "自动创建EIP的可选参数。若传此参数，则会自动创建EIP。\n另外此参数和ExistedEipIds互斥",
+          "document": "<p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>",
           "example": "无",
           "member": "EipAttribute",
           "name": "AutoCreateEipAttribute",
@@ -7322,7 +7349,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。",
+          "document": "<p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href=\"https://cloud.tencent.com/document/product/362/2353\">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>",
           "example": "50",
           "member": "uint64",
           "name": "ImageCacheSize",
@@ -7331,7 +7358,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。",
+          "document": "<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>",
           "example": "7",
           "member": "uint64",
           "name": "RetentionDays",
@@ -7340,7 +7367,7 @@
         },
         {
           "disabled": false,
-          "document": "指定拉取镜像仓库的镜像时不校验证书。如[\"harbor.example.com\"]。",
+          "document": "<p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>",
           "example": "[\"harbor.example.com\"]",
           "member": "string",
           "name": "RegistrySkipVerifyList",
@@ -7349,7 +7376,7 @@
         },
         {
           "disabled": false,
-          "document": "指定拉取镜像仓库的镜像时使用 HTTP 协议。如[\"harbor.example.com\"]。",
+          "document": "<p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>",
           "example": "[\"harbor.example.com\"]",
           "member": "string",
           "name": "RegistryHttpEndPointList",
@@ -7358,7 +7385,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：\n\"nameserver 4.4.4.4\\nnameserver 8.8.8.8\"",
+          "document": "<p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\\nnameserver 8.8.8.8&quot;</p>",
           "example": "\"nameserver 8.8.8.8\"",
           "member": "string",
           "name": "ResolveConfig",
@@ -7367,12 +7394,21 @@
         },
         {
           "disabled": false,
-          "document": "腾讯云标签",
-          "example": "[{\"Key\": \"project\", \"Value\": \"tke-serverless\"}]",
+          "document": "<p>腾讯云标签</p>",
+          "example": "无",
           "member": "Tag",
           "name": "Tags",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像缓存盘的动态容量区间</p>",
+          "example": "无",
+          "member": "ImageCacheSizeRange",
+          "name": "ImageCacheSizeRange",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -7382,7 +7418,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "镜像缓存Id",
+          "document": "<p>镜像缓存Id</p>",
           "example": "[\"imc-1cghhuuu\"]",
           "member": "string",
           "name": "ImageCacheId",
@@ -10736,7 +10772,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "集群ID",
+          "document": "<p>集群ID</p>",
           "example": "cls-65r1c5nu",
           "member": "string",
           "name": "ClusterId",
@@ -10745,7 +10781,7 @@
         },
         {
           "disabled": false,
-          "document": "默认false 获取内网，是否获取外网访问的kubeconfig",
+          "document": "<p>默认false 获取内网，是否获取外网访问的kubeconfig</p>",
           "example": "true",
           "member": "bool",
           "name": "IsExtranet",
@@ -10760,7 +10796,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）",
+          "document": "<p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>",
           "example": "参见https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig",
           "member": "string",
           "name": "Kubeconfig",
@@ -19575,7 +19611,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CUDA版本信息",
+          "document": "<p>CUDA版本信息</p>",
           "example": "无",
           "member": "DriverVersion",
           "name": "CUDA",
@@ -19586,7 +19622,7 @@
         },
         {
           "disabled": false,
-          "document": "cuDNN版本信息",
+          "document": "<p>cuDNN版本信息</p>",
           "example": "无",
           "member": "CUDNN",
           "name": "CUDNN",
@@ -19597,7 +19633,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义GPU驱动信息",
+          "document": "<p>自定义GPU驱动信息</p>",
           "example": "无",
           "member": "CustomDriver",
           "name": "CustomDriver",
@@ -19608,7 +19644,7 @@
         },
         {
           "disabled": false,
-          "document": "GPU驱动版本信息",
+          "document": "<p>GPU驱动版本信息</p>",
           "example": "无",
           "member": "DriverVersion",
           "name": "Driver",
@@ -19619,7 +19655,7 @@
         },
         {
           "disabled": false,
-          "document": "是否启用MIG特性",
+          "document": "<p>是否启用MIG特性</p>",
           "example": "false",
           "member": "bool",
           "name": "MIGEnable",
@@ -20085,7 +20121,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "镜像缓存Id",
+          "document": "<p>镜像缓存Id</p>",
           "example": "imc-1cghhuuu",
           "member": "string",
           "name": "ImageCacheId",
@@ -20095,7 +20131,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存名称",
+          "document": "<p>镜像缓存名称</p>",
           "example": "tke",
           "member": "string",
           "name": "ImageCacheName",
@@ -20105,7 +20141,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存大小。单位：GiB",
+          "document": "<p>镜像缓存大小。单位：GiB</p>",
           "example": "50",
           "member": "uint64",
           "name": "ImageCacheSize",
@@ -20115,7 +20151,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存包含的镜像列表",
+          "document": "<p>镜像缓存包含的镜像列表</p>",
           "example": "[\"nginx:latest\"]",
           "member": "string",
           "name": "Images",
@@ -20125,7 +20161,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "2024-01-01T00:00:00Z",
           "member": "string",
           "name": "CreationTime",
@@ -20135,7 +20171,7 @@
         },
         {
           "disabled": false,
-          "document": "到期时间",
+          "document": "<p>到期时间</p>",
           "example": "2024-01-01T00:00:00Z",
           "member": "string",
           "name": "ExpireDateTime",
@@ -20145,7 +20181,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存事件信息",
+          "document": "<p>镜像缓存事件信息</p>",
           "example": "无",
           "member": "ImageCacheEvent",
           "name": "Events",
@@ -20155,7 +20191,7 @@
         },
         {
           "disabled": false,
-          "document": "最新一次匹配到镜像缓存的时间",
+          "document": "<p>最新一次匹配到镜像缓存的时间</p>",
           "example": "2024-01-01T00:00:00Z",
           "member": "string",
           "name": "LastMatchedTime",
@@ -20165,7 +20201,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存对应的快照Id",
+          "document": "<p>镜像缓存对应的快照Id</p>",
           "example": "snapshot-1cghhuuu",
           "member": "string",
           "name": "SnapshotId",
@@ -20175,7 +20211,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存状态，可能取值：\nPending：创建中\nReady：创建完成\nFailed：创建失败\nUpdating：更新中\nUpdateFailed：更新失败\n只有状态为Ready时，才能正常使用镜像缓存",
+          "document": "<p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>",
           "example": "Ready",
           "member": "string",
           "name": "Status",
@@ -20185,7 +20221,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。",
+          "document": "<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>",
           "example": "7",
           "member": "uint64",
           "name": "RetentionDays",
@@ -20195,7 +20231,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像拉取凭证",
+          "document": "<p>镜像拉取凭证</p>",
           "example": "无",
           "member": "ImageRegistryCredential",
           "name": "ImageRegistryCredentials",
@@ -20205,7 +20241,7 @@
         },
         {
           "disabled": false,
-          "document": "腾讯云标签",
+          "document": "<p>腾讯云标签</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -20215,7 +20251,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存类型",
+          "document": "<p>镜像缓存类型</p>",
           "example": "auto",
           "member": "string",
           "name": "ImageCacheType",
@@ -20225,12 +20261,42 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存所属snapshotter类型",
+          "document": "<p>镜像缓存所属snapshotter类型</p>",
           "example": "overlay",
           "member": "string",
           "name": "Snapshotter",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像缓存盘的动态容量区间</p>",
+          "example": "无",
+          "member": "ImageCacheSizeRange",
+          "name": "ImageCacheSizeRange",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "SnapshotDiskSize",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "SnapshotUsedSizeMiB",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -20301,6 +20367,45 @@
         }
       ],
       "usage": "out"
+    },
+    "ImageCacheSizeRange": {
+      "document": "手动镜像缓存盘的动态容量区间，单位为 GiB。满足 `10 ≤ Min ≤ Max ≤ 32000`。`Step` 为每次扩容的增量，取值 `1–32000`，省略时默认 `20`。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>动态扩容镜像缓存盘下限</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Min",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>动态扩容镜像缓存盘最大值</p>",
+          "example": "30",
+          "member": "uint64",
+          "name": "Max",
+          "output_required": true,
+          "required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>动态扩容镜像缓存盘每次扩容大小</p>",
+          "example": "10",
+          "member": "uint64",
+          "name": "Step",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "ImageInstance": {
       "document": "镜像信息",
@@ -29700,6 +29805,33 @@
       ],
       "usage": "out"
     },
+    "SyncClusterSecurityGroupVpcCIDRsRequest": {
+      "document": "SyncClusterSecurityGroupVpcCIDRs请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群ID</p>",
+          "example": "cls-8o3em1qo",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "SyncClusterSecurityGroupVpcCIDRsResponse": {
+      "document": "SyncClusterSecurityGroupVpcCIDRs返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "SyncPrometheusTempRequest": {
       "document": "SyncPrometheusTemp请求参数结构体",
       "members": [
@@ -30679,7 +30811,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "镜像缓存ID",
+          "document": "<p>镜像缓存ID</p>",
           "example": "imc-1cghhuuu",
           "member": "string",
           "name": "ImageCacheId",
@@ -30688,7 +30820,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存名称",
+          "document": "<p>镜像缓存名称</p>",
           "example": "tke",
           "member": "string",
           "name": "ImageCacheName",
@@ -30697,8 +30829,8 @@
         },
         {
           "disabled": false,
-          "document": "镜像仓库凭证数组",
-          "example": "[REDACTED]",
+          "document": "<p>镜像仓库凭证数组</p>",
+          "example": "无",
           "member": "ImageRegistryCredential",
           "name": "ImageRegistryCredentials",
           "required": false,
@@ -30706,8 +30838,8 @@
         },
         {
           "disabled": false,
-          "document": "用于制作镜像缓存的容器镜像列表",
-          "example": "img-1cghhuuu",
+          "document": "<p>用于制作镜像缓存的容器镜像列表</p>",
+          "example": "[\"nginx:latest\"]",
           "member": "string",
           "name": "Images",
           "required": false,
@@ -30715,7 +30847,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。",
+          "document": "<p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href=\"https://cloud.tencent.com/document/product/362/2353\">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>",
           "example": "20",
           "member": "uint64",
           "name": "ImageCacheSize",
@@ -30724,7 +30856,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。",
+          "document": "<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>",
           "example": "7",
           "member": "uint64",
           "name": "RetentionDays",
@@ -30733,7 +30865,7 @@
         },
         {
           "disabled": false,
-          "document": "安全组Id",
+          "document": "<p>安全组Id</p>",
           "example": "[\"sg-1cghduvc\"]",
           "member": "string",
           "name": "SecurityGroupIds",
@@ -30742,12 +30874,21 @@
         },
         {
           "disabled": false,
-          "document": "腾讯云标签",
-          "example": "[{\"Key\": \"project\", \"Value\": \"tke-serverless\"}]",
+          "document": "<p>腾讯云标签</p>",
+          "example": "无",
           "member": "Tag",
           "name": "Tags",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像缓存盘的动态容量区间</p>",
+          "example": "无",
+          "member": "ImageCacheSizeRange",
+          "name": "ImageCacheSizeRange",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"

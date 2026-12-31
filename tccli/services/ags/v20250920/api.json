@@ -57,7 +57,7 @@
       "status": "online"
     },
     "CreatePreCacheImageTask": {
-      "document": "创建镜像预热任务",
+      "document": "创建普通镜像或镜像卷预热任务。默认预热普通镜像，预热镜像卷请将 PreCacheType 设为 image_volume。请求成功表示任务已受理，可使用返回的 PreCacheImageId 查询预热进度。",
       "input": "CreatePreCacheImageTaskRequest",
       "name": "创建预热镜像任务",
       "output": "CreatePreCacheImageTaskResponse",
@@ -141,7 +141,7 @@
       "status": "online"
     },
     "DeletePreCacheImage": {
-      "document": "删除预热镜像",
+      "document": "删除当前账号的普通镜像预热记录或卸载镜像卷。卸载镜像卷时，请将 PreCacheType 设为 image_volume，并指定卷 ID 或完整的镜像地址、摘要和仓库类型。被工具、实例或模板引用的卷不能卸载。卸载仅移除预热记录，保留底层镜像卷。",
       "input": "DeletePreCacheImageRequest",
       "name": "删除镜像预热",
       "output": "DeletePreCacheImageResponse",
@@ -217,6 +217,13 @@
       "output": "DescribeAPIKeyListResponse",
       "status": "online"
     },
+    "DescribeAsyncTask": {
+      "document": "通用异步任务查询接口，用于查询指定异步任务的相关信息",
+      "input": "DescribeAsyncTaskRequest",
+      "name": "查询异步任务",
+      "output": "DescribeAsyncTaskResponse",
+      "status": "online"
+    },
     "DescribeDeployment": {
       "document": "查询 Deployment 信息",
       "input": "DescribeDeploymentRequest",
@@ -274,14 +281,14 @@
       "status": "online"
     },
     "DescribePreCacheImageList": {
-      "document": "查询镜像预热列表",
+      "document": "查询当前账号的普通镜像或镜像卷预热列表。默认查询普通镜像，查询镜像卷请将 PreCacheType 设为 image_volume。列表包含主动预热和按需挂载后自动登记的资源。游标分页与偏移量分页不能混用。",
       "input": "DescribePreCacheImageListRequest",
       "name": "查询镜像预热列表",
       "output": "DescribePreCacheImageListResponse",
       "status": "online"
     },
     "DescribePreCacheImageTask": {
-      "document": "查询镜像预热任务信息",
+      "document": "查询普通镜像或镜像卷的预热状态。查询镜像卷请将 PreCacheType 设为 image_volume。可按预热资源 ID 或镜像参数查询，两种方式互斥。",
       "input": "DescribePreCacheImageTaskRequest",
       "name": "查询镜像预热任务信息",
       "output": "DescribePreCacheImageTaskResponse",
@@ -467,6 +474,13 @@
       "input": "RejectRegistryRecordRequest",
       "name": "驳回 Record 版本",
       "output": "RejectRegistryRecordResponse",
+      "status": "online"
+    },
+    "ResizeSandboxInstance": {
+      "document": "沙箱实例资源升降配",
+      "input": "ResizeSandboxInstanceRequest",
+      "name": "调整沙箱实例资源配置",
+      "output": "ResizeSandboxInstanceResponse",
       "status": "online"
     },
     "ResumeSandboxInstance": {
@@ -995,6 +1009,160 @@
         }
       ],
       "type": "object"
+    },
+    "AsyncTask": {
+      "document": "异步任务",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>",
+          "example": "resize-e392af8f-2d61-8ae8-bb74-71e584ba98e2",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>",
+          "example": "SANDBOX_INSTANCE_RESIZE",
+          "member": "string",
+          "name": "TaskType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>",
+          "example": "uckdbcg535dqrbvehifpmp4a5sft63y7wapxlb7t",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>",
+          "example": "2026-12-23T08:25:47Z",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>",
+          "example": "2026-12-23T08:25:52Z",
+          "member": "string",
+          "name": "FinishTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务失败时返回的错误码和错误描述。</p>",
+          "example": "无",
+          "member": "AsyncTaskError",
+          "name": "Error",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>",
+          "example": "无",
+          "member": "AsyncTaskDetails",
+          "name": "Details",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AsyncTaskDetails": {
+      "document": "异步任务详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>",
+          "example": "无",
+          "member": "AsyncTaskResizeDetails",
+          "name": "Resize",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AsyncTaskError": {
+      "document": "异步任务错误信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>",
+          "example": "FailedOperation.ResizeRolledBack",
+          "member": "string",
+          "name": "Code",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>",
+          "example": "Sandbox instance resize failed and was rolled back to the original specification",
+          "member": "string",
+          "name": "Message",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "AsyncTaskResizeDetails": {
+      "document": "变配异步任务详情",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PreserveMemory",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次变配前的主容器规格。</p>",
+          "example": "无",
+          "member": "ResizeResources",
+          "name": "SourceResources",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次变配请求指定的主容器目标规格。</p>",
+          "example": "无",
+          "member": "ResizeResources",
+          "name": "TargetResources",
+          "output_required": true,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "CLSConfig": {
       "document": "沙箱工具日志推送CLS相关配置",
@@ -2604,6 +2772,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>镜像仓库配置</p>",
+          "example": "无",
+          "member": "ImageRegistryConfig",
+          "name": "ImageRegistryConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>",
           "example": "image",
           "member": "string",
@@ -2613,7 +2790,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p>",
+          "document": "<p>镜像或镜像卷的闲置清理设置。</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p><p>新建资源时，未传此参数则继承账号策略。重复预热并复用已有资源时，未传此参数则保留原设置。</p>",
           "example": "30m",
           "member": "string",
           "name": "IdleTTL",
@@ -2658,7 +2835,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像预热ID</p>",
+          "document": "<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>",
           "example": "pcimg-00001",
           "member": "string",
           "name": "PreCacheImageId",
@@ -3600,6 +3777,39 @@
           "required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>",
+          "example": "无",
+          "member": "LivenessProbeConfiguration",
+          "name": "LivenessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>",
+          "example": "Always",
+          "member": "string",
+          "name": "RestartPolicy",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>",
+          "example": "无",
+          "member": "RestartConfiguration",
+          "name": "RestartConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -3723,6 +3933,39 @@
           "example": "无",
           "member": "SecurityContext",
           "name": "SecurityContext",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>",
+          "example": "无",
+          "member": "LivenessProbeConfiguration",
+          "name": "LivenessProbe",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>",
+          "example": "Always",
+          "member": "string",
+          "name": "RestartPolicy",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>",
+          "example": "无",
+          "member": "RestartConfiguration",
+          "name": "RestartConfig",
           "output_required": false,
           "required": false,
           "type": "object",
@@ -3892,7 +4135,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像仓库配置</p>",
+          "document": "<p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>",
           "example": "sha256:5d5c0a0cd43277b487a0b750ec8a8029b93c3d77eb01ebc5364b1a8cd9e7728a",
           "member": "string",
           "name": "ImageDigest",
@@ -3910,10 +4153,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像预热ID</p>",
+          "document": "<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>",
           "example": "pcimg-7k3h2dw2",
           "member": "string",
           "name": "PreCacheImageId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>",
+          "example": "image_volume",
+          "member": "string",
+          "name": "PreCacheType",
           "required": false,
           "type": "string"
         }
@@ -4373,6 +4625,71 @@
           "name": "TotalCount",
           "output_required": true,
           "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAsyncTaskRequest": {
+      "document": "DescribeAsyncTask请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>",
+          "example": "a0f3e761d59a4321bf7e819c033d51caa0f3e761d59a4321bf7e819c033d51ca",
+          "member": "string",
+          "name": "TaskId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>",
+          "example": "SANDBOX_INSTANCE_RESIZE",
+          "member": "string",
+          "name": "TaskType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>",
+          "example": "sdi-abcdefgh",
+          "member": "string",
+          "name": "ResourceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeAsyncTaskResponse": {
+      "document": "DescribeAsyncTask返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>",
+          "example": "NOT_FOUND",
+          "member": "string",
+          "name": "TaskStatus",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>",
+          "example": "无",
+          "member": "AsyncTask",
+          "name": "AsyncTask",
+          "output_required": false,
+          "type": "object",
           "value_allowed_null": false
         },
         {
@@ -5055,7 +5372,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>查询过滤条件。支持 Image, ImageDigest, ImageRegistryType, Status, SourceType；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR。</p>",
+          "document": "<p>查询过滤条件。支持 pre-cache-image-id、image、image-digest、image-registry-type、status 和 source-type。</p><p>入参限制：最多传入 10 项。仅普通镜像支持 pre-cache-image-repository-id，镜像卷不支持该条件。</p><p>不同条件之间为“且”，同一条件的多个取值之间为“或”。image 按前缀匹配，不传 status 时返回所有状态。</p>",
           "example": "无",
           "member": "Filter",
           "name": "Filters",
@@ -5100,12 +5417,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>偏移量</p><p>默认值：0</p>",
+          "document": "<p>普通分页的起始偏移量</p><p>默认值：0</p><p>取值为非负整数，查询镜像卷时最大为 20000。与 Limit 配合使用，不能与 MaxResults 或 NextToken 同时使用。</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>查询镜像卷时请指定 image_volume。一次仅查询一种资源。</p>",
+          "example": "image_volume",
+          "member": "string",
+          "name": "PreCacheType",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -5184,7 +5510,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像预热ID，只能ID或三元组（Image、ImageDigest、ImageRegistrytype）二选一查询</p>",
+          "document": "<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>查询镜像卷时须指定 PreCacheType 为 image_volume。按 ID 查询时不可同时传入 Image、ImageDigest、ImageRegistryType、Scopes 或 ImageRegistryConfig。</p>",
           "example": "pcimg-00001",
           "member": "string",
           "name": "PreCacheImageId",
@@ -5238,7 +5564,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像预热状态</p>",
+          "document": "<p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>",
           "example": "Success",
           "member": "string",
           "name": "Status",
@@ -5268,7 +5594,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>镜像预热ID</p>",
+          "document": "<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>",
           "example": "pcimg-00001",
           "member": "string",
           "name": "PreCacheImageId",
@@ -7722,6 +8048,73 @@
       ],
       "usage": "both"
     },
+    "ImageRegistryConfig": {
+      "document": "镜像仓库配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>registry 凭证资源 ID，作为唯一 credential 字段</p>",
+          "example": "agc-9t1j2ty8",
+          "member": "string",
+          "name": "CredentialId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>registry 只能通过用户 VPC 访问时传入</p>",
+          "example": "无",
+          "member": "ImageRegistryNetworkConfig",
+          "name": "NetworkConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ImageRegistryNetworkConfig": {
+      "document": "镜像仓库网络配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "vpc-kh2m2qz5",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "subnet-nmevukkm",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>",
+          "example": "sg-qfgdw5as",
+          "member": "string",
+          "name": "SecurityGroupId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ImageStorageSource": {
       "document": "镜像卷挂载源配置",
       "members": [
@@ -7862,6 +8255,78 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LivenessProbeConfiguration": {
+      "document": "业务主容器存活探针。仅支持 HTTP GET，配置时必须指定 HttpGet 的路径和端口。配置 LivenessProbe、RestartPolicy 或 RestartConfig 中任一项时，若工具与实例配置合并后的重启策略为 Always（含默认值），必须提供有效的 LivenessProbe。Never 时仅保存探针配置，不执行存活探测。初始延迟、超时、周期以秒计，默认分别为 30、3、10。成功阈值固定为 1，失败阈值默认 3。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>HTTP GET 探测配置</p>",
+          "example": "无",
+          "member": "HttpGetAction",
+          "name": "HttpGet",
+          "output_required": true,
+          "required": true,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>业务容器开始运行后，首次存活探测前的等待时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：30</p>",
+          "example": "30",
+          "member": "int64",
+          "name": "InitialDelaySeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单次 HTTP 存活探测的超时时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：3</p><p>填写超过 5 秒的值时，实际按 5 秒执行。</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "TimeoutSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>相邻两次存活探测的时间间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：10</p><p>填写小于 10 秒的值时，实际按 10 秒执行。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PeriodSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>判定存活探测成功所需的连续成功次数，仅支持 1</p><p>默认值：1</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SuccessThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>判定业务容器存活探测失败所需的连续失败次数</p><p>取值范围：[1, 2147483647]</p><p>默认值：3</p><p>填写 1 或 2 时按 3 次生效。达到阈值后，系统根据重启策略和重启次数上限决定是否重启业务容器。</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "FailureThreshold",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -8960,6 +9425,98 @@
       ],
       "type": "object"
     },
+    "ResizeResources": {
+      "document": "自定义沙箱实例需要调整的 CPU 和内存规格配置。\n- CPU 配置。例如 2 表示 2 核，2000m 表示 2000 毫核\n- 内存配置。例如 4Gi 或 4096Mi",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>",
+          "example": "2000m",
+          "member": "string",
+          "name": "CPU",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>",
+          "example": "4096Mi",
+          "member": "string",
+          "name": "Memory",
+          "output_required": true,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ResizeSandboxInstanceRequest": {
+      "document": "ResizeSandboxInstance请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>待变配的自定义沙箱实例 ID。</p>",
+          "example": "uckdbcg535dqrbvehifpmp4a5sft63y7wapxlb7t",
+          "member": "string",
+          "name": "InstanceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>主容器的目标规格。需同时指定 CPU 和内存。</p>",
+          "example": "无",
+          "member": "ResizeResources",
+          "name": "Resources",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PreserveMemory",
+          "required": true,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>",
+          "example": "resize-example-001",
+          "member": "string",
+          "name": "ClientToken",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ResizeSandboxInstanceResponse": {
+      "document": "ResizeSandboxInstance返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>",
+          "example": "resize-e392af8f-2d61-8ae8-bb74-71e584ba98e2",
+          "member": "string",
+          "name": "ResizeTaskId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "Resolution": {
       "document": "分辨率配置",
       "members": [
@@ -9033,6 +9590,45 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "RestartConfiguration": {
+      "document": "沙箱自动重启配置，用于设置最大重启次数、重启计数重置间隔和最大基础退避间隔。各字段均为可选，启动实例时按字段覆盖工具配置；未指定的字段继承工具配置或使用服务默认策略。仅在重启策略允许自动重启时生效。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>业务容器连续异常时允许的最大自动重启次数</p><p>取值范围：[0, 2147483647]</p><p>默认值：5</p><p>0 表示不限次数。启动实例时优先继承工具配置。显式启用自动重启且实例和工具均未设置此项时，默认最多重启 5 次。每次判断是否重启前，若距上次记录的重启时间已达到 StableDurationSeconds，则先将重启计数清零。</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "MaxRestarts",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动重启计数的重置间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>判断是否重启时，若距上次记录的重启时间已达到该间隔，则先将重启计数清零。此间隔按经过的时间计算，不要求期间每次探测都成功。实例和工具均未设置时，使用运行节点的配置。</p>",
+          "example": "300",
+          "member": "int64",
+          "name": "StableDurationSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>连续自动重启时基础退避间隔的上限</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>该上限在加入随机抖动前生效，实际等待时间可能超过该值。初始退避间隔由运行节点配置决定，不受该上限限制。首次重启前若没有历史重启记录，无需等待退避间隔。实例和工具均未设置时，使用运行节点的配置。</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "MaxIntervalSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -9950,6 +10546,15 @@
           "name": "ComputerConfiguration",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定配额组</p>",
+          "example": "spg-********",
+          "member": "string",
+          "name": "QuotaGroupId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"

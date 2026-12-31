@@ -100,7 +100,7 @@ class TestSaveCredential(unittest.TestCase):
         self.assertNotIn("defaultDuration", data["sso"])
 
     def test_success_replaces_cvm_role_with_sso_credential(self):
-        """SSO 登录成功后清除 CVM Role 并切换为完整 SSO credential。"""
+        """SSO 登录成功后清除 CVM Role 并切换为完整 SSO credential（含内联 token 时完整保留）。"""
         self._write_old_credential({"type": "cvm-role", "secretId": "OLD_ID"})
         data = self._call_save()
         self.assertEqual(data["type"], "sso")
@@ -108,6 +108,19 @@ class TestSaveCredential(unittest.TestCase):
         self.assertEqual(data["secretKey"], "skey")
         self.assertEqual(data["token"], "tok")
         self.assertNotIn("defaultDuration", data["sso"])
+        self.assertEqual(data["sso"]["token"], "t")
+        self.assertIn("expiresAt", data["sso"])
+        self.assertEqual(data["sso"]["authUrl"], "https://example.com")
+
+    def test_cache_mode_save_omits_inline_token_and_expires_at(self):
+        """共享缓存模式保存凭证时不写入内联 sso.token 和 sso.expiresAt。"""
+        sso_info = _make_sso_info()
+        sso_info.pop("token")
+        sso_info.pop("expiresAt")
+        data = self._call_save(sso_info)
+        self.assertNotIn("token", data["sso"])
+        self.assertNotIn("expiresAt", data["sso"])
+        self.assertEqual(data["sso"]["authUrl"], "https://example.com")
 
     def test_atomic_replace_failure_preserves_old_credential(self):
         """原子替换失败时旧 CVM Role credential 保持不变。"""
@@ -180,6 +193,211 @@ class TestAutoRefresh(unittest.TestCase):
         mocks = self._run_refresh(400, time_values=[now, now + 101])
         mocks["gen_saml"].assert_not_called()
         mocks["assume"].assert_not_called()
+
+
+# ---------------------------------------------------------------------------
+# TestSessionCache
+# ---------------------------------------------------------------------------
+
+class TestSessionCache(unittest.TestCase):
+    """按 authUrl 归一化后的共享 SSO 会话缓存读写与权限。"""
+
+    def setUp(self):
+        self.temp_dir = tempfile.mkdtemp(prefix="tccli_sso_cache_test_")
+        self.cache_dir = os.path.join(self.temp_dir, ".tccli", "sso", "cache")
+        self.cache_dir_patcher = mock.patch.object(
+            sso_module, "sso_cache_dir", return_value=self.cache_dir)
+        self.cache_dir_patcher.start()
+
+    def tearDown(self):
+        self.cache_dir_patcher.stop()
+        shutil.rmtree(self.temp_dir, ignore_errors=True)
+
+    def test_normalize_auth_url_and_same_cache_path(self):
+        """大小写与末尾斜杠不同的等价 URL 应命中同一缓存文件。"""
+        url1 = "https://SSO.Example.com/login/"
+        url2 = "https://sso.example.com/login"
+        url3 = "https://other.example.com/login"
+        self.assertEqual(sso_module.normalize_auth_url(url1), "https://sso.example.com/login")
+        self.assertEqual(sso_module.session_cache_path(url1), sso_module.session_cache_path(url2))
+        self.assertNotEqual(sso_module.session_cache_path(url1), sso_module.session_cache_path(url3))
+
+    def test_save_load_delete_session_cache_and_permissions(self):
+        """保存、读取、删除缓存文件，并在 Unix 下确保 0700 目录权限。"""
+        url = "https://sso.example.com/"
+        expires = int(time.time()) + 3600
+        cache_path = sso_module.save_session_cache(url, "shared-tok", "intl", "z-123", expires)
+        self.assertTrue(os.path.exists(cache_path))
+        if os.name != "nt":
+            self.assertEqual(os.stat(self.cache_dir).st_mode & 0o777, 0o700)
+
+        loaded = sso_module.load_session_cache("https://SSO.EXAMPLE.COM")
+        self.assertIsNotNone(loaded)
+        self.assertEqual(loaded["token"], "shared-tok")
+        self.assertEqual(loaded["site"], "intl")
+        self.assertEqual(loaded["zoneId"], "z-123")
+        self.assertEqual(loaded["expiresAt"], expires)
+
+        self.assertTrue(sso_module.delete_session_cache(url))
+        self.assertIsNone(sso_module.load_session_cache(url))
+        self.assertFalse(sso_module.delete_session_cache(url))
+
+    def test_load_corrupted_or_incomplete_cache_returns_none(self):
+        """损坏或缺少关键字段的缓存文件应返回 None。"""
+        url = "https://sso.example.com"
+        path = sso_module.session_cache_path(url)
+        os.makedirs(self.cache_dir)
+        with open(path, "w") as f:
+            f.write("{invalid json")
+        self.assertIsNone(sso_module.load_session_cache(url))
+
+        with open(path, "w") as f:
+            json.dump({"token": "only-token"}, f)
+        self.assertIsNone(sso_module.load_session_cache(url))
+
+    def test_is_session_cache_enabled_env_switch(self):
+        """TCCLI_SSO_SESSION_CACHE 默认关闭，支持 1/true/yes/on 开启。"""
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(sso_module.is_session_cache_enabled())
+        for val in ("1", "true", "TRUE", "yes", "on", " True "):
+            with mock.patch.dict(os.environ, {"TCCLI_SSO_SESSION_CACHE": val}):
+                self.assertTrue(sso_module.is_session_cache_enabled())
+        for val in ("", "0", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {"TCCLI_SSO_SESSION_CACHE": val}):
+                self.assertFalse(sso_module.is_session_cache_enabled())
+
+    def test_is_token_expired_error(self):
+        """识别 str 和 bytes 形式的 TokenExpired 错误。"""
+        self.assertTrue(sso_module.is_token_expired_error(
+            ValueError(b'{"Error":"FailedOperation.TokenExpired"}')))
+        self.assertTrue(sso_module.is_token_expired_error(
+            ValueError('{"Error":"FailedOperation.TokenExpired"}')))
+        self.assertFalse(sso_module.is_token_expired_error(
+            ValueError('{"Error":"AuthFailure"}')))
+
+
+# ---------------------------------------------------------------------------
+# TestAutoRefreshWithSharedCache
+# ---------------------------------------------------------------------------
+
+class TestAutoRefreshWithSharedCache(unittest.TestCase):
+    """使用共享缓存的自动刷新、logout 失效后停止刷新及 TokenExpired 清理。"""
+
+    def setUp(self):
+        self.temp_dir = tempfile.mkdtemp(prefix="tccli_sso_refresh_cache_")
+        self.tccli_dir = os.path.join(self.temp_dir, ".tccli")
+        self.cache_dir = os.path.join(self.tccli_dir, "sso", "cache")
+        os.makedirs(self.tccli_dir)
+        self.cred_patcher = mock.patch.object(
+            sso_module, "cred_path_of_profile",
+            side_effect=lambda p: os.path.join(self.tccli_dir, p + ".credential"))
+        self.cache_patcher = mock.patch.object(
+            sso_module, "sso_cache_dir", return_value=self.cache_dir)
+        self.cred_patcher.start()
+        self.cache_patcher.start()
+
+    def tearDown(self):
+        self.cache_patcher.stop()
+        self.cred_patcher.stop()
+        shutil.rmtree(self.temp_dir, ignore_errors=True)
+
+    def _write_new_style_cred(self, profile, expires_at, auth_url="https://sso.example.com"):
+        data = {
+            "type": "sso",
+            "secretId": "old-sid",
+            "secretKey": "old-skey",
+            "token": "old-tok",
+            "expiresAt": expires_at,
+            "sso": {
+                "uin": 100001,
+                "roleConfigurationId": "rc-1",
+                "roleConfigurationName": "DevRole",
+                "zoneId": "z-old",
+                "site": "intl",
+                "authUrl": auth_url,
+            },
+        }
+        with open(os.path.join(self.tccli_dir, profile + ".credential"), "w") as f:
+            json.dump(data, f)
+
+    def test_refresh_uses_shared_cache(self):
+        """新版无内联 token 的凭证通过共享缓存正常刷新。"""
+        now = int(time.time())
+        self._write_new_style_cred("p2", now + 10)
+        sso_module.save_session_cache("https://sso.example.com", "fresh-tok", "intl", "z-old", now + 10000)
+
+        with mock.patch.object(sso_module, "gen_saml_response", return_value={"SAMLResponse": "saml"}) as gen_saml:
+            with mock.patch.object(sso_module, "assume_role_with_saml", return_value=_make_cred_resp()) as assume:
+                sso_module.maybe_refresh_credential("p2")
+
+        gen_saml.assert_called_once_with("fresh-tok", "RoleSAML", 100001, "", "rc-1", "intl")
+        self.assertIn("TencentReservedSSO-z-old", assume.call_args[0][1])
+        with open(os.path.join(self.tccli_dir, "p2.credential"), "r") as f:
+            refreshed = json.load(f)
+        self.assertEqual(refreshed["secretId"], "sid")
+        self.assertNotIn("token", refreshed["sso"])
+
+    def test_refresh_stops_when_shared_cache_missing(self):
+        """共享缓存被清除（如策略 B logout）后，其他 Profile 不再自动刷新。"""
+        now = int(time.time())
+        self._write_new_style_cred("p2", now + 10)
+
+        with mock.patch.object(sso_module, "gen_saml_response") as gen_saml:
+            with mock.patch.object(sso_module, "assume_role_with_saml") as assume:
+                sso_module.maybe_refresh_credential("p2")
+
+        gen_saml.assert_not_called()
+        assume.assert_not_called()
+
+    def test_refresh_clears_cache_on_server_token_expired(self):
+        """刷新时服务端返回 TokenExpired 应自动删除失效的共享缓存文件。"""
+        now = int(time.time())
+        url = "https://sso.example.com"
+        self._write_new_style_cred("p2", now + 10, auth_url=url)
+        sso_module.save_session_cache(url, "dead-tok", "intl", "z-1", now + 10000)
+
+        with mock.patch.object(
+            sso_module, "gen_saml_response",
+            side_effect=ValueError(b'{"Error":"FailedOperation.TokenExpired"}'),
+        ):
+            sso_module.maybe_refresh_credential("p2")
+
+        self.assertIsNone(sso_module.load_session_cache(url))
+
+    def test_legacy_inline_cred_keeps_inline_token_on_refresh(self):
+        """存量/关闭开关模式的内联凭证刷新后仍保留内联 token 和 expiresAt。"""
+        now = int(time.time())
+        url = "https://sso.example.com"
+        legacy_cred = {
+            "type": "sso",
+            "secretId": "old-sid",
+            "secretKey": "old-skey",
+            "token": "old-tok",
+            "expiresAt": now + 10,
+            "sso": {
+                "token": "inline-tok",
+                "expiresAt": now + 10000,
+                "uin": 100001,
+                "roleConfigurationId": "rc-1",
+                "roleConfigurationName": "DevRole",
+                "zoneId": "z-old",
+                "site": "cn",
+                "authUrl": url,
+            },
+        }
+        cred_path = os.path.join(self.tccli_dir, "legacy.credential")
+        with open(cred_path, "w") as f:
+            json.dump(legacy_cred, f)
+
+        with mock.patch.object(sso_module, "gen_saml_response", return_value={"SAMLResponse": "saml"}) as gen_saml:
+            with mock.patch.object(sso_module, "assume_role_with_saml", return_value=_make_cred_resp()):
+                sso_module.maybe_refresh_credential("legacy")
+
+        gen_saml.assert_called_once_with("inline-tok", "RoleSAML", 100001, "", "rc-1", "cn")
+        with open(cred_path, "r") as f:
+            refreshed = json.load(f)
+        self.assertEqual(refreshed["sso"]["token"], "inline-tok")
+        self.assertEqual(refreshed["sso"]["expiresAt"], now + 10000)
 
 
 if __name__ == "__main__":

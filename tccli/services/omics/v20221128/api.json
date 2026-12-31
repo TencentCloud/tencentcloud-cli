@@ -228,7 +228,7 @@
   "metadata": {
     "apiVersion": "2022-11-28",
     "api_brief": "# API简介",
-    "serviceNameCN": "腾讯健康组学平台",
+    "serviceNameCN": "腾讯健康生科智算平台",
     "serviceShortName": "omics"
   },
   "objects": {
@@ -2885,6 +2885,16 @@
           "name": "Message",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启删除保护</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "DeleteProtected",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],

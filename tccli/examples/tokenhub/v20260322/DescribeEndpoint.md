@@ -22,7 +22,8 @@ Output:
             "ModelName": "deepseek-v3.2",
             "PaymentEnabled": false,
             "ServiceType": "TEXT_GENERATION",
-            "Status": "ACTIVE"
+            "Status": "ACTIVE",
+            "WorkspaceId": "ws-a1b2c3d4"
         },
         "RequestId": "6903b78b-a277-46c7-9bb6-805da0ec6a57"
     }

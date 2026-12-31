@@ -465,6 +465,42 @@
           "name": "ArchVersion",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>",
+          "example": "e5b6a2e4-3b9b-4d41",
+          "member": "string",
+          "name": "ClientRequestId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>",
+          "example": "submit",
+          "member": "string",
+          "name": "Operation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>目标排队消息 ID，run_now 必填</p>",
+          "example": "e5b6a2e4-3b9b-4d41",
+          "member": "string",
+          "name": "QueueId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>立即执行幂等键，重试保持不变，run_now 必填</p>",
+          "example": "e5b6a2e4-3b9b-4d41",
+          "member": "string",
+          "name": "CommandId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -2643,7 +2679,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "会话ID",
+          "document": "<p>会话ID</p>",
           "example": "e5b6a2e4-3b9b-4d41-8f6a-5b6d5a8d3c1d",
           "member": "string",
           "name": "SessionId",
@@ -2652,10 +2688,28 @@
         },
         {
           "disabled": false,
-          "document": "实例ID",
+          "document": "<p>实例ID</p>",
           "example": "dataagent-hLhMpd0H",
           "member": "string",
           "name": "InstanceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>项目id</p>",
+          "example": "es-fgfdgfd",
+          "member": "string",
+          "name": "ProjectId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>指定停止某个 Run；省略时停止当前活动 Run</p>",
+          "example": "e5b6a2e4-3b9b-4d41-8f6a-5b6d5a8d3c1d",
+          "member": "string",
+          "name": "RunId",
           "required": false,
           "type": "string"
         }
@@ -2667,7 +2721,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "会话",
+          "document": "<p>会话</p>",
           "example": "e5b6a2e4-3b9b-4d41-8f6a-5b6d5a8d3c1d",
           "member": "string",
           "name": "SessionId",

@@ -503,7 +503,7 @@
     "DeleteBlockIgnoreRuleList": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBlockIgnoreRuleList\n<公共请求参数>\n\n{\n    \"Rules\": [\n        {\n            \"IP\": \"1.1.1.1\",\n            \"Direction\": 0,\n            \"Domain\": \"www.doamin.com\"\n        }\n    ],\n    \"RuleType\": 0\n}",
+        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteBlockIgnoreRuleList\n<公共请求参数>\n\n{\n    \"Rules\": [\n        {\n            \"IP\": \"1.1.1.1\",\n            \"Direction\": 0,\n            \"Domain\": \"www.doamin.com\"\n        }\n    ],\n    \"RuleType\": 2\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"29f9896a-bb5e-49d1-840c-cf3a0177bd2d\"\n    }\n}",
         "title": "批量删除入侵防御封禁列表、放通列表规则"
       }
@@ -564,7 +564,7 @@
     ],
     "DeleteVpcFwGroup": [
       {
-        "document": "创建防火墙(组)",
+        "document": "删除防火墙(组)",
         "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DeleteVpcFwGroup\n<公共请求参数>\n\n{\n    \"FwGroupId\": \"cfwg-0752de63\",\n    \"DeleteFwGroup\": 0,\n    \"VpcFwInsList\": [\n        \"cfwew-0752de63\"\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"0752de63-570c-4c2e-bbd2-78574e22a1ae\"\n    }\n}",
         "title": "删除防火墙(组)"
@@ -1140,7 +1140,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeResourceGroup\n<公共请求参数>\n\n{\n    \"GroupId\": \"0\",\n    \"QueryType\": \"vpc\",\n    \"ShowType\": \"ALL\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": \"[{\\\"GroupId\\\":\\\"1300448058_masternode\\\",\\\"ParentId\\\":\\\"masternodeall\\\",\\\"GroupName\\\":\\\"全部资产\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"masternode\\\",\\\"InsNum\\\":52,\\\"TreeChild\\\":[{\\\"GroupId\\\":\\\"测试A\\\",\\\"ParentId\\\":\\\"1300448058_masternode\\\",\\\"GroupName\\\":\\\"测试A\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"master\\\",\\\"InsNum\\\":3,\\\"TreeChild\\\":[{\\\"GroupId\\\":\\\"测试A%cfw%测试B\\\",\\\"ParentId\\\":\\\"1300448058_masternode\\\",\\\"GroupName\\\":\\\"测试B\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"测试B\\\",\\\"InsNum\\\":3,\\\"TreeChild\\\":[]}]}]}]\",\n        \"RequestId\": \"3bd058eb-d48b-4f41-b1ba-bc5b0bf67eb7\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": \"[{\\\"GroupId\\\":\\\"1300448058_masternode\\\",\\\"ParentId\\\":\\\"masternodeall\\\",\\\"GroupName\\\":\\\"全部资产\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"masternode\\\",\\\"InsNum\\\":52,\\\"TreeChild\\\":[{\\\"GroupId\\\":\\\"分组A\\\",\\\"ParentId\\\":\\\"1300448058_masternode\\\",\\\"GroupName\\\":\\\"分组A\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"master\\\",\\\"InsNum\\\":3,\\\"TreeChild\\\":[{\\\"GroupId\\\":\\\"分组A%cfw%分组B\\\",\\\"ParentId\\\":\\\"1300448058_masternode\\\",\\\"GroupName\\\":\\\"分组B\\\",\\\"Cidr\\\":\\\"cidrmaster\\\",\\\"Path\\\":\\\"分组B\\\",\\\"InsNum\\\":3,\\\"TreeChild\\\":[]}]}]}]\",\n        \"RequestId\": \"3bd058eb-d48b-4f41-b1ba-bc5b0bf67eb7\"\n    }\n}",
         "title": "资产中心资产树信息"
       }
     ],
@@ -1236,7 +1236,7 @@
       {
         "document": "",
         "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeUnHandleEventTabList \n<公共请求参数>\n\n{\n    \"EndTime\": \"2021-05-206 23:59:59\",\n    \"StartTime\": \"2021-05-20 00:00:00\",\n    \"AssetID\": \"ins-0752de63\"\n}",
-        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"EventTableListStruct\": [\n                {\n                    \"EventName\": \"主机失陷\",\n                    \"Total\": 3\n                },\n                {\n                    \"EventName\": \"安全基线（出）\",\n                    \"Total\": 2635\n                }\n            ],\n            \"BaseLineUser\": 1,\n            \"BaseLineInSwitch\": 1,\n            \"BaseLineOutSwitch\": 1\n        },\n        \"RequestId\": \"0752de63-570c-4c2e-bbd2-78574e22a1ae\",\n        \"ReturnCode\": 0,\n        \"ReturnMsg\": \"sccuess\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"Data\": {\n            \"EventTableListStruct\": [\n                {\n                    \"EventName\": \"主机失陷\",\n                    \"Total\": 3\n                },\n                {\n                    \"EventName\": \"安全基线（出）\",\n                    \"Total\": 2635\n                }\n            ],\n            \"BaseLineUser\": 1,\n            \"BaseLineInSwitch\": 1,\n            \"BaseLineOutSwitch\": 1,\n            \"VpcFwCount\": 1\n        },\n        \"RequestId\": \"0752de63-570c-4c2e-bbd2-78574e22a1ae\",\n        \"ReturnCode\": 0,\n        \"ReturnMsg\": \"success\"\n    }\n}",
         "title": "DescribeUnHandleEventTabList"
       }
     ],
@@ -1372,7 +1372,7 @@
     ],
     "ModifyBlockIgnoreList": [
       {
-        "document": "支持对封禁列表、放通列表如下操作： 批量增加封禁IP、放通IP/域名 批量删除封禁IP、放通IP/域名 批量修改封禁IP、放通IP/域名生效事件",
+        "document": "支持对封禁列表、放通列表如下操作： 批量增加封禁IP、放通IP/域名 批量删除封禁IP、放通IP/域名 批量修改封禁IP、放通IP/域名生效时间",
         "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBlockIgnoreList\n<公共请求参数>\n\n{\n    \"IOC\": [\n        {\n            \"IP\": \"192.168.1.1\",\n            \"Direction\": 1,\n            \"Domain\": \"www.domain.com\"\n        }\n    ],\n    \"RuleType\": 1,\n    \"IocAction\": \"add\",\n    \"StartTime\": \"2021-04-16 18:01:09\",\n    \"EndTime\": \"3000-01-01 00:00:00\"\n}",
         "output": "{\n    \"Response\": {\n        \"ReturnCode\": 0,\n        \"ReturnMsg\": \"success\",\n        \"RequestId\": \"cd0e1fdf-157d-438c-9bc8-75925e5d4e20\"\n    }\n}",
         "title": "入侵防御-封禁列表/放通列表-增删改接口"
@@ -1381,7 +1381,7 @@
     "ModifyBlockIgnoreRule": [
       {
         "document": "空值返回",
-        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBlockIgnoreRule\n<公共请求参数>\n\n{\n    \"Rule\": {\n        \"IP\": \"1.1.1.1\",\n        \"Domain\": \"www.domain.com\",\n        \"Direction\": 0,\n        \"EndTime\": \"2025-01-01 00:00:00\",\n        \"Comment\": \"阻断访问\",\n        \"StartTime\": \"2024-01-01 00:00:00\"\n    },\n    \"RuleType\": 0\n}",
+        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBlockIgnoreRule\n<公共请求参数>\n\n{\n    \"Rule\": {\n        \"IP\": \"1.1.1.1\",\n        \"Domain\": \"www.domain.com\",\n        \"Direction\": 0,\n        \"EndTime\": \"2025-01-01 00:00:00\",\n        \"Comment\": \"阻断访问\",\n        \"StartTime\": \"2024-01-01 00:00:00\"\n    },\n    \"RuleType\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3c442984-c832-43d0-b687-664845ee31b0\"\n    }\n}",
         "title": "空值返回"
       }
@@ -1397,7 +1397,7 @@
     "ModifyBlockTop": [
       {
         "document": "ModifyBlockTop取消置顶接口",
-        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBlockTop\n<公共请求参数>\n\n{\n    \"OpeType\": \"2\",\n    \"UniqueId\": \"dsahjd********\"\n}",
+        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyBlockTop\n<公共请求参数>\n\n{\n    \"OpeType\": \"0\",\n    \"UniqueId\": \"dsahjd********\"\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"3a822d02-e5f0-4a87-9b77-f3da6912fea1\"\n    }\n}",
         "title": "ModifyBlockTop取消置顶接口"
       }
@@ -1795,7 +1795,7 @@
     "StopSecurityGroupRuleDispatch": [
       {
         "document": "",
-        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopSecurityGroupRuleDispatch\n<公共请求参数>\n\n{\n    \"StopType\": 0\n}",
+        "input": "POST / HTTP/1.1\nHost: cfw.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StopSecurityGroupRuleDispatch\n<公共请求参数>\n\n{\n    \"StopType\": 1\n}",
         "output": "{\n    \"Response\": {\n        \"Status\": true,\n        \"RequestId\": \"3c140219-cfe9-470e-b241-907877d6fb03\"\n    }\n}",
         "title": "修改防火墙开关"
       }

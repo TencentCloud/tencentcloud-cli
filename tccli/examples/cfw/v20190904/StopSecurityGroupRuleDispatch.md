@@ -6,7 +6,7 @@ Input:
 
 ```
 tccli cfw StopSecurityGroupRuleDispatch --cli-unfold-argument  \
-    --StopType 0
+    --StopType 1
 ```
 
 Output: 

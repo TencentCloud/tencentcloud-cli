@@ -730,7 +730,7 @@
         },
         {
           "disabled": false,
-          "document": "如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版",
+          "document": "如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY",
           "example": "0",
           "member": "int64",
           "name": "RepoType",
@@ -739,7 +739,7 @@
         },
         {
           "disabled": false,
-          "document": "企业版镜像服务的实例id",
+          "document": "企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取",
           "example": "tr-123",
           "member": "string",
           "name": "InstanceId",
@@ -784,7 +784,7 @@
         },
         {
           "disabled": false,
-          "document": "编程语言 \n- JAVA\n- OTHER",
+          "document": "编程语言 \n- JAVA\n- OTHER\n- GO\n- PYTHON\n- NODE\n- C/C++",
           "example": "JAVA",
           "member": "string",
           "name": "CodingLanguage",
@@ -1086,7 +1086,7 @@
         {
           "disabled": false,
           "document": "子网列表",
-          "example": "subnet-xxxx",
+          "example": "[\"subnet-xxxxxx\"]",
           "member": "string",
           "name": "SubnetIds",
           "required": false,
@@ -1094,7 +1094,7 @@
         },
         {
           "disabled": false,
-          "document": "K8s version",
+          "document": "Kubernetes 版本号，如 1.16.9",
           "example": "1.16.9",
           "member": "string",
           "name": "K8sVersion",
@@ -1122,7 +1122,7 @@
         {
           "disabled": false,
           "document": "标签",
-          "example": "1",
+          "example": "无",
           "member": "Tag",
           "name": "Tags",
           "required": false,
@@ -1166,7 +1166,7 @@
         },
         {
           "disabled": false,
-          "document": "prometheus 实例 id",
+          "document": "Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取",
           "example": "prom-xxx",
           "member": "string",
           "name": "PrometheusId",
@@ -1175,7 +1175,7 @@
         },
         {
           "disabled": false,
-          "document": "apm id",
+          "document": "APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取",
           "example": "apm-xxx",
           "member": "string",
           "name": "ApmId",
@@ -1248,7 +1248,7 @@
         },
         {
           "disabled": false,
-          "document": "日志集 ID",
+          "document": "日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取",
           "example": "abc-xxxxxx",
           "member": "string",
           "name": "LogsetId",
@@ -1257,7 +1257,7 @@
         },
         {
           "disabled": false,
-          "document": "日志主题 ID",
+          "document": "日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取",
           "example": "abc-xxxxxx",
           "member": "string",
           "name": "TopicId",
@@ -1302,8 +1302,8 @@
         },
         {
           "disabled": false,
-          "document": "导出规则",
-          "example": "{\"FilterKeys\":[],\"FilterRegex\":[],\"UnMatchUpload\":\"true\",\"UnMatchedKey\":\"LogParseFailure\"}",
+          "document": "日志提取规则",
+          "example": "无",
           "member": "LogConfigExtractRule",
           "name": "ExtractRule",
           "required": false,
@@ -1348,7 +1348,7 @@
         },
         {
           "disabled": false,
-          "document": "资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE",
+          "document": "资源类型，目前支持文件系统：CFS；注册中心：nacos",
           "example": "CFS",
           "member": "string",
           "name": "ResourceType",
@@ -1357,7 +1357,7 @@
         },
         {
           "disabled": false,
-          "document": "资源 Id",
+          "document": "资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看",
           "example": "cls-xxx",
           "member": "string",
           "name": "ResourceId",
@@ -1425,6 +1425,7 @@
           "example": "1",
           "member": "string",
           "name": "Name",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -1435,6 +1436,7 @@
           "example": "* * *",
           "member": "string",
           "name": "Period",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -1442,9 +1444,10 @@
         {
           "disabled": false,
           "document": "定时伸缩策略明细",
-          "example": "1",
+          "example": "无",
           "member": "CronHorizontalAutoscalerSchedule",
           "name": "Schedules",
+          "output_required": true,
           "required": false,
           "type": "list",
           "value_allowed_null": false
@@ -1452,9 +1455,10 @@
         {
           "disabled": false,
           "document": "是否启用",
-          "example": "1",
+          "example": "true",
           "member": "bool",
           "name": "Enabled",
+          "output_required": true,
           "required": false,
           "type": "bool",
           "value_allowed_null": false
@@ -1465,6 +1469,7 @@
           "example": "1",
           "member": "int64",
           "name": "Priority",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -1477,7 +1482,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "触发事件，小时分钟，用:分割\n例如\n00:00（零点零分触发）",
+          "document": "触发时间，小时分钟，用:分割\n例如\n00:00（零点零分触发）",
           "example": "00:00",
           "member": "string",
           "name": "StartAt",
@@ -1843,7 +1848,7 @@
         {
           "disabled": false,
           "document": "弹性伸缩配置（已废弃，请使用HorizontalAutoscaler设置弹性策略）",
-          "example": "1",
+          "example": "无",
           "member": "EsInfo",
           "name": "EsInfo",
           "required": false,
@@ -1852,7 +1857,7 @@
         {
           "disabled": false,
           "document": "环境变量配置",
-          "example": "1",
+          "example": "无",
           "member": "Pair",
           "name": "EnvConf",
           "required": false,
@@ -1861,7 +1866,7 @@
         {
           "disabled": false,
           "document": "日志配置",
-          "example": "1",
+          "example": "[\"/path\"]",
           "member": "string",
           "name": "LogConfs",
           "required": false,
@@ -1870,7 +1875,7 @@
         {
           "disabled": false,
           "document": "数据卷配置",
-          "example": "1",
+          "example": "无",
           "member": "StorageConf",
           "name": "StorageConfs",
           "required": false,
@@ -1879,7 +1884,7 @@
         {
           "disabled": false,
           "document": "数据卷挂载配置",
-          "example": "1",
+          "example": "无",
           "member": "StorageMountConf",
           "name": "StorageMountConfs",
           "required": false,
@@ -1914,8 +1919,8 @@
         },
         {
           "disabled": false,
-          "document": "安全组ID s",
-          "example": "1",
+          "document": "安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取",
+          "example": "[\"sg-xxxxxx\"]",
           "member": "string",
           "name": "SecurityGroupIds",
           "required": false,
@@ -1924,7 +1929,7 @@
         {
           "disabled": false,
           "document": "日志输出配置",
-          "example": "1",
+          "example": "无",
           "member": "LogOutputConf",
           "name": "LogOutputConf",
           "required": false,
@@ -1960,7 +1965,7 @@
         {
           "disabled": false,
           "document": "镜像命令参数",
-          "example": "/home",
+          "example": "[\"-c\",\"100\"]",
           "member": "string",
           "name": "ImageArgs",
           "required": false,
@@ -1978,7 +1983,7 @@
         {
           "disabled": false,
           "document": "挂载配置信息",
-          "example": "[{\"ConfigDataName\":\"cfg-test-1\",\"MountedPath\":\"/data\",\"SecretDataName\":\"\"}]",
+          "example": "无",
           "member": "MountedSettingConf",
           "name": "SettingConfs",
           "required": false,
@@ -1987,7 +1992,7 @@
         {
           "disabled": false,
           "document": "应用访问设置",
-          "example": "1",
+          "example": "无",
           "member": "EksService",
           "name": "Service",
           "required": false,
@@ -2023,7 +2028,7 @@
         {
           "disabled": false,
           "document": "存活探针配置",
-          "example": "1",
+          "example": "无",
           "member": "HealthCheckConfig",
           "name": "Liveness",
           "required": false,
@@ -2032,7 +2037,7 @@
         {
           "disabled": false,
           "document": "就绪探针配置",
-          "example": "1",
+          "example": "无",
           "member": "HealthCheckConfig",
           "name": "Readiness",
           "required": false,
@@ -2041,7 +2046,7 @@
         {
           "disabled": false,
           "document": "分批发布策略配置",
-          "example": "1",
+          "example": "无",
           "member": "DeployStrategyConf",
           "name": "DeployStrategyConf",
           "required": false,
@@ -2050,7 +2055,7 @@
         {
           "disabled": false,
           "document": "弹性策略（已弃用，请使用弹性伸缩策略组合相关接口）",
-          "example": "1",
+          "example": "无",
           "member": "HorizontalAutoscaler",
           "name": "HorizontalAutoscaler",
           "required": false,
@@ -2059,7 +2064,7 @@
         {
           "disabled": false,
           "document": "定时弹性策略（已弃用，请使用弹性伸缩策略组合相关接口）",
-          "example": "1",
+          "example": "无",
           "member": "CronHorizontalAutoscaler",
           "name": "CronHorizontalAutoscaler",
           "required": false,
@@ -2095,7 +2100,7 @@
         {
           "disabled": false,
           "document": "启动探针配置",
-          "example": "1",
+          "example": "无",
           "member": "HealthCheckConfig",
           "name": "StartupProbe",
           "required": false,
@@ -2104,7 +2109,7 @@
         {
           "disabled": false,
           "document": "操作系统版本；\n当选择openjdk时，可选参数：\n- ALPINE\n- CENTOS\n当选择konajdk时，可选参数：\n- ALPINE\n- TENCENTOS",
-          "example": "1",
+          "example": "ALPINE",
           "member": "string",
           "name": "OsFlavour",
           "required": false,
@@ -2113,7 +2118,7 @@
         {
           "disabled": false,
           "document": "metrics业务指标监控配置",
-          "example": "{\"Port\":9090,\"Path:\"/data\"}",
+          "example": "无",
           "member": "EnablePrometheusConf",
           "name": "EnablePrometheusConf",
           "required": false,
@@ -2139,7 +2144,7 @@
         },
         {
           "disabled": false,
-          "document": "镜像部署时，选择的tcr实例id",
+          "document": "镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取",
           "example": "tcr-123",
           "member": "string",
           "name": "TcrInstanceId",
@@ -2149,7 +2154,7 @@
         {
           "disabled": false,
           "document": "镜像部署时，选择的镜像服务器地址",
-          "example": "ccr.ccs.tencentcryun.com",
+          "example": "ccr.ccs.tencentyun.com",
           "member": "string",
           "name": "RepoServer",
           "required": false,
@@ -2213,7 +2218,7 @@
         {
           "disabled": false,
           "document": "旧实例列表\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[1]",
+          "example": "无",
           "member": "DeployServicePodDetail",
           "name": "OldPodList",
           "output_required": true,
@@ -2224,7 +2229,7 @@
         {
           "disabled": false,
           "document": "新实例列表\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "[1]",
+          "example": "无",
           "member": "DeployServicePodDetail",
           "name": "NewPodList",
           "output_required": true,
@@ -2268,7 +2273,7 @@
         {
           "disabled": false,
           "document": "旧实例列表",
-          "example": "[1]",
+          "example": "无",
           "member": "DeployServicePodDetail",
           "name": "OldPods",
           "output_required": true,
@@ -2279,7 +2284,7 @@
         {
           "disabled": false,
           "document": "新实例列表",
-          "example": "[1]",
+          "example": "无",
           "member": "DeployServicePodDetail",
           "name": "NewPods",
           "output_required": true,
@@ -2306,7 +2311,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "pod Id",
+          "document": "Pod ID",
           "example": "pod-123",
           "member": "string",
           "name": "PodId",
@@ -2318,7 +2323,7 @@
         {
           "disabled": false,
           "document": "pod状态",
-          "example": "Pending",
+          "example": "[\"Pending\"]",
           "member": "string",
           "name": "PodStatus",
           "output_required": true,
@@ -2340,7 +2345,7 @@
         {
           "disabled": false,
           "document": "pod创建时间",
-          "example": "2020-01-01 11：11：11",
+          "example": "2020-01-01 11:11:11",
           "member": "string",
           "name": "CreateTime",
           "output_required": true,
@@ -2393,6 +2398,7 @@
           "example": "10",
           "member": "int64",
           "name": "TotalBatchCount",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -2403,6 +2409,7 @@
           "example": "5",
           "member": "int64",
           "name": "BetaBatchNum",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -2413,16 +2420,18 @@
           "example": "1",
           "member": "int64",
           "name": "DeployStrategyType",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "每批暂停间隔",
+          "document": "每批暂停间隔，单位：秒",
           "example": "200",
           "member": "int64",
           "name": "BatchInterval",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -2433,6 +2442,7 @@
           "example": "1",
           "member": "int64",
           "name": "MinAvailable",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -2443,6 +2453,7 @@
           "example": "false",
           "member": "bool",
           "name": "Force",
+          "output_required": true,
           "required": false,
           "type": "bool",
           "value_allowed_null": false
@@ -2544,7 +2555,7 @@
         {
           "disabled": false,
           "document": "返回结果",
-          "example": "1",
+          "example": "无",
           "member": "TemServiceVersionInfo",
           "name": "Result",
           "output_required": true,
@@ -2635,7 +2646,7 @@
         {
           "disabled": false,
           "document": "返回结果",
-          "example": "page",
+          "example": "无",
           "member": "DescribeRunPodPage",
           "name": "Result",
           "output_required": true,
@@ -2656,7 +2667,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "namespace id",
+          "document": "环境 ID",
           "example": "en-xxxxxx",
           "member": "string",
           "name": "EnvironmentId",
@@ -2690,7 +2701,7 @@
         {
           "disabled": false,
           "document": "应用 EKS Service 列表",
-          "example": "ss",
+          "example": "无",
           "member": "EksService",
           "name": "Result",
           "output_required": true,
@@ -2836,7 +2847,7 @@
         {
           "disabled": false,
           "document": "返回结果",
-          "example": "1",
+          "example": "无",
           "member": "ServiceVersionBrief",
           "name": "Result",
           "output_required": true,
@@ -3046,7 +3057,7 @@
         {
           "disabled": false,
           "document": "分批发布结果详情",
-          "example": "{\"DeployStrategyConf\":{\"TotalBatchCount\":1,\"BetaBatchNum\":0,\"DeployStrategyType\":3,\"BatchInterval\":0,\"MinAvailable\":1,\"Force\":true},\"StartTime\":\"2024-12-20 17:00:17\",\"EndTime\":\"\",\"Status\":\"Error\",\"CurrentBatchStatus\":\"Finish\",\"ErrorMessage\":\"\",\"BetaBatchDetail\":null,\"OtherBatchDetail\":[{\"OldPods\":[],\"NewPods\":[{\"PodId\":\"app0925-4sbct\",\"PodVersion\":\"\",\"CreateTime\":\"2024-12-20 17:00:23\",\"Zone\":\"ap-shanghai-2\",\"Webshell\":\"https://tkecache.cloud.tencent.com/xxx\",\"Status\":\"CrashLoopBackOff\",\"PodStatus\":[\"CrashLoopBackOff\"]},{\"PodId\":\"app0925-s4vpj\",\"PodVersion\":\"\",\"CreateTime\":\"2024-12-20 17:00:23\",\"Zone\":\"ap-shanghai-2\",\"Webshell\":\"https://tkecache.cloud.tencent.com/xxx\",\"Status\":\"CrashLoopBackOff\",\"PodStatus\":[\"CrashLoopBackOff\"]}],\"BatchStatus\":\"Finish\",\"PodNum\":3,\"BatchIndex\":0,\"NextBatchStartTime\":0,\"OldPodList\":null,\"NewPodList\":null}],\"OldVersionPodList\":{\"Offset\":0,\"Limit\":1,\"TotalCount\":1,\"PodList\":[{\"Zone\":\"ap-shanghai-2\",\"NodeInfo\":{\"Name\":\"eklet-subnet-8indzsuv-457482\",\"Zone\":\"ap-shanghai-2\",\"SubnetId\":\"subnet-8indzsuv\",\"AvailableIpCount\":\"226\",\"Cidr\":\"10.0.30.0-24\"},\"DeployVersion\":\"20241202165113\",\"RestartCount\":0,\"Ready\":true,\"StartTime\":\"2024-12-19T03:12:44Z\",\"ContainerState\":\"running\",\"Unhealthy\":null,\"UnhealthyWarningMsg\":\"\",\"VersionId\":\"revision-57moqvm5\",\"ApplicationName\":\"app0925\",\"Status\":\"Running\",\"CreateTime\":\"2024-12-19 11:11:32\",\"Webshell\":\"https://tkecache.cloud.tencent.com/xxx\",\"PodId\":\"app0925-jt5bn\",\"PodIp\":\"10.0.30.158\"}],\"RequestId\":\"\"},\"CurrentBatchIndex\":0,\"NewVersionPackageInfo\":\"K8sEventDemo-1.0.jar\",\"NewDeployVersion\":\"20241202165113\",\"OldDeployVersion\":\"20241202165113\",\"NextBatchStartTime\":null}",
+          "example": "无",
           "member": "TemDeployApplicationDetailInfo",
           "name": "Result",
           "output_required": true,
@@ -3114,7 +3125,7 @@
         {
           "disabled": false,
           "document": "命名空间id",
-          "example": "en-xxxxxx",
+          "example": "[\"en-xxxxxx\"]",
           "member": "string",
           "name": "EnvironmentIds",
           "required": true,
@@ -3138,7 +3149,7 @@
         {
           "disabled": false,
           "document": "返回状态列表",
-          "example": "1",
+          "example": "无",
           "member": "NamespaceStatusInfo",
           "name": "Result",
           "output_required": true,
@@ -3615,7 +3626,7 @@
         {
           "disabled": false,
           "document": "条目",
-          "example": "[{\"ApplicationName\":\"app0925\",\"Webshell\":\"https://tkecache.cloud.tencent.com/xxxxxx\",\"PodId\":\"app0925-xxxxxx\"}]",
+          "example": "无",
           "member": "RunVersionPod",
           "name": "PodList",
           "output_required": true,
@@ -3711,7 +3722,7 @@
         {
           "disabled": false,
           "document": "返回结果",
-          "example": "1",
+          "example": "true",
           "member": "bool",
           "name": "Result",
           "output_required": true,
@@ -3851,7 +3862,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "service name",
+          "document": "服务名称",
           "example": "name-xxx",
           "member": "string",
           "name": "Name",
@@ -3907,7 +3918,7 @@
         {
           "disabled": false,
           "document": "内网ip",
-          "example": "172.xx.xx.xx",
+          "example": "[\"10.0.0.x\"]",
           "member": "string",
           "name": "ClusterIp",
           "output_required": true,
@@ -3939,7 +3950,7 @@
         },
         {
           "disabled": false,
-          "document": "子网ID，只在类型为vpc访问时才有值",
+          "document": "子网 ID，只在类型为 vpc 访问时才有值，可在私有网络控制台子网页查看，或通过查询子网列表接口获取",
           "example": "subnet-xxxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -3950,8 +3961,8 @@
         },
         {
           "disabled": false,
-          "document": "负载均衡ID，只在外网访问和vpc内访问才有值，默认自动创建",
-          "example": "10.xx.xx.xx",
+          "document": "负载均衡实例 ID，只在外网访问和 vpc 内访问时才有值（默认自动创建），可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取",
+          "example": "lb-xxxxxx",
           "member": "string",
           "name": "LoadBalanceId",
           "output_required": true,
@@ -4112,6 +4123,7 @@
           "example": "9090",
           "member": "int64",
           "name": "Port",
+          "output_required": true,
           "required": false,
           "type": "int",
           "value_allowed_null": false
@@ -4122,6 +4134,7 @@
           "example": "/metrics",
           "member": "string",
           "name": "Path",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -4138,6 +4151,7 @@
           "example": "1",
           "member": "int64",
           "name": "MinAliveInstances",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -4148,6 +4162,7 @@
           "example": "5",
           "member": "int64",
           "name": "MaxAliveInstances",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -4158,16 +4173,18 @@
           "example": "1",
           "member": "int64",
           "name": "EsStrategy",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "弹性扩缩容条件值",
+          "document": "弹性扩缩容条件值，单位：%",
           "example": "50",
           "member": "uint64",
           "name": "Threshold",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -4178,6 +4195,7 @@
           "example": "version-test",
           "member": "string",
           "name": "VersionId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -4298,7 +4316,7 @@
         },
         {
           "disabled": false,
-          "document": "仅当健康检查类型为 HttpGet\\TcpSocket 时有效，表示请求路径",
+          "document": "仅当健康检查类型为 HttpGet\\TcpSocket 时有效，表示请求端口",
           "example": "80",
           "member": "int64",
           "name": "Port",
@@ -4371,7 +4389,7 @@
         {
           "disabled": false,
           "document": "指标度量\nCPU（CPU使用率，%）\nMEMORY（内存使用率，%）\nCPU_CORE_USED（CPU使用量，core）\nMEMORY_SIZE_USED(内存使用量，MiB)\nNETWORK_BANDWIDTH_RECEIVE(网络入带宽，MBps)\nNETWORK_BANDWIDTH_TRANSMIT(网络出带宽，MBps)\nNETWORK_TRAFFIC_RECEIVE(网络入流量，MiB/s)\nNETWORK_TRAFFIC_TRANSMIT(网络出流量，MiB/s)\nNETWORK_PACKETS_RECEIVE(网络入包量，Count/s)\nNETWORK_PACKETS_TRANSMIT(网络出包量，Count/s)\nFS_IOPS_WRITE(磁盘写次数，Count/s)\nFS_IOPS_READ(磁盘读次数，Count/s)\nFS_SIZE_WRITE(磁盘写大小，MiB/s)\nFS_SIZE_READ(磁盘读大小，MiB/s)",
-          "example": "1",
+          "example": "CPU",
           "member": "string",
           "name": "Metrics",
           "output_required": true,
@@ -4393,7 +4411,7 @@
         {
           "disabled": false,
           "document": "是否启用",
-          "example": "1",
+          "example": "true",
           "member": "bool",
           "name": "Enabled",
           "output_required": true,
@@ -4431,7 +4449,7 @@
         },
         {
           "disabled": false,
-          "document": "ip version",
+          "document": "IP 地址版本，如 IPV4、IPV6",
           "example": "IPV4",
           "member": "string",
           "name": "AddressIPVersion",
@@ -4442,7 +4460,7 @@
         },
         {
           "disabled": false,
-          "document": "ingress name",
+          "document": "Ingress 名称",
           "example": "ingress name",
           "member": "string",
           "name": "IngressName",
@@ -4454,7 +4472,7 @@
         {
           "disabled": false,
           "document": "rules 配置",
-          "example": "rules 配置",
+          "example": "无",
           "member": "IngressRule",
           "name": "Rules",
           "output_required": true,
@@ -4464,7 +4482,7 @@
         },
         {
           "disabled": false,
-          "document": "clb ID",
+          "document": "负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取",
           "example": "clb-xxx",
           "member": "string",
           "name": "ClbId",
@@ -4487,7 +4505,7 @@
         {
           "disabled": false,
           "document": "tls 配置\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "tls 配置",
+          "example": "无",
           "member": "IngressTls",
           "name": "Tls",
           "output_required": true,
@@ -4542,7 +4560,7 @@
         {
           "disabled": false,
           "document": "重定向模式，可选值：\n- AUTO（自动重定向http到https）\n- NONE（不使用重定向）",
-          "example": "1",
+          "example": "AUTO",
           "member": "string",
           "name": "RewriteType",
           "output_required": true,
@@ -4569,8 +4587,8 @@
       "members": [
         {
           "disabled": false,
-          "document": "ingress rule value",
-          "example": "ingress rule value",
+          "document": "HTTP 转发规则取值配置",
+          "example": "无",
           "member": "IngressRuleValue",
           "name": "Http",
           "output_required": true,
@@ -4592,7 +4610,7 @@
         {
           "disabled": false,
           "document": "协议，选项为 http， https，默认为 http",
-          "example": "protocol",
+          "example": "http",
           "member": "string",
           "name": "Protocol",
           "output_required": true,
@@ -4612,6 +4630,7 @@
           "example": "serviceA",
           "member": "string",
           "name": "ServiceName",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -4622,6 +4641,7 @@
           "example": "8080",
           "member": "int64",
           "name": "ServicePort",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -4646,7 +4666,7 @@
         {
           "disabled": false,
           "document": "backend 配置",
-          "example": "{\"ServiceName\": \"serviceA\", \"ServicePort\": 8080}",
+          "example": "无",
           "member": "IngressRuleBackend",
           "name": "Backend",
           "output_required": true,
@@ -4663,9 +4683,10 @@
         {
           "disabled": false,
           "document": "rule 整体配置",
-          "example": "rulePaths 数组",
+          "example": "无",
           "member": "IngressRulePath",
           "name": "Paths",
+          "output_required": true,
           "required": true,
           "type": "list",
           "value_allowed_null": false
@@ -4682,6 +4703,7 @@
           "example": "[\"xx.com\", \"yyy.com\"]",
           "member": "string",
           "name": "Hosts",
+          "output_required": true,
           "required": true,
           "type": "list",
           "value_allowed_null": false
@@ -4692,16 +4714,18 @@
           "example": "secret",
           "member": "string",
           "name": "SecretName",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "SSL Certificate Id",
+          "document": "SSL 证书 ID，可在 SSL 证书控制台证书管理页面查看，或通过 SSL 证书列表接口获取",
           "example": "CertificateId",
           "member": "string",
           "name": "CertificateId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -4736,7 +4760,7 @@
         },
         {
           "disabled": false,
-          "document": "日志集 ID",
+          "document": "日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取",
           "example": "4d43fac5-fc0a-42bf-92a9-ef5b5b245e6a",
           "member": "string",
           "name": "LogsetId",
@@ -4747,7 +4771,7 @@
         },
         {
           "disabled": false,
-          "document": "日志主题 ID",
+          "document": "日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取",
           "example": "dbebda3e-0a9a-4888-9d5c-642bf2ffa183",
           "member": "string",
           "name": "TopicId",
@@ -4962,7 +4986,7 @@
         },
         {
           "disabled": false,
-          "document": "tracking",
+          "document": "回溯解析行数",
           "example": "tracking-xxx",
           "member": "string",
           "name": "Backtracking",
@@ -5020,6 +5044,7 @@
           "example": "cls、kafka",
           "member": "string",
           "name": "OutputType",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -5030,26 +5055,29 @@
           "example": "1",
           "member": "string",
           "name": "ClsLogsetName",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "cls日志主题",
+          "document": "日志服务 CLS 日志主题 ID，可在 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取",
           "example": "1",
           "member": "string",
           "name": "ClsLogTopicId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "cls日志集id",
+          "document": "日志服务 CLS 日志集 ID，可在 CLS 控制台日志集页面查看，或通过查询日志集接口获取",
           "example": "1",
           "member": "string",
           "name": "ClsLogsetId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -5060,6 +5088,7 @@
           "example": "1",
           "member": "string",
           "name": "ClsLogTopicName",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -5947,6 +5976,7 @@
           "example": "1",
           "member": "string",
           "name": "EnvironmentId",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -5957,16 +5987,18 @@
           "example": "1",
           "member": "string",
           "name": "EnvironmentName",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
         },
         {
           "disabled": false,
-          "document": "TCB envId | EKS clusterId",
+          "document": "集群 ID（TCB 环境 ID 或 EKS 集群 ID），可在容器服务控制台集群列表中查看，或通过查询集群列表接口获取",
           "example": "env-xxx | cls-xxx",
           "member": "string",
           "name": "ClusterId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -5977,6 +6009,7 @@
           "example": "normal |  unavailable",
           "member": "string",
           "name": "ClusterStatus",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -5984,9 +6017,10 @@
         {
           "disabled": false,
           "document": "环境启动状态（不在启动中为null）\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "example": "无",
           "member": "TemEnvironmentStartingStatus",
           "name": "EnvironmentStartingStatus",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -5994,9 +6028,10 @@
         {
           "disabled": false,
           "document": "环境停止状态（不在停止中为null）\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "example": "无",
           "member": "TemEnvironmentStoppingStatus",
           "name": "EnvironmentStoppingStatus",
+          "output_required": true,
           "required": false,
           "type": "object",
           "value_allowed_null": true
@@ -6031,7 +6066,7 @@
         },
         {
           "disabled": false,
-          "document": "node子网ID",
+          "document": "节点子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取",
           "example": "subnet-xxxxxx",
           "member": "string",
           "name": "SubnetId",
@@ -6081,7 +6116,7 @@
         },
         {
           "disabled": false,
-          "document": "值",
+          "document": "值。请勿在此填入真实口令、Token 等凭据明文。",
           "example": "1",
           "member": "string",
           "name": "Value",
@@ -6135,6 +6170,7 @@
           "example": "1",
           "member": "int64",
           "name": "Port",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -6145,6 +6181,7 @@
           "example": "1",
           "member": "int64",
           "name": "TargetPort",
+          "output_required": true,
           "required": true,
           "type": "int",
           "value_allowed_null": false
@@ -6152,9 +6189,10 @@
         {
           "disabled": false,
           "document": "协议栈 TCP/UDP",
-          "example": "1",
+          "example": "TCP",
           "member": "string",
           "name": "Protocol",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -6165,6 +6203,7 @@
           "example": "service123",
           "member": "string",
           "name": "ServiceName",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -6812,7 +6851,7 @@
         {
           "disabled": false,
           "document": "服务类型：如：EXTERNAL，VPC，CLUSTER",
-          "example": "ClusterIP",
+          "example": "EXTERNAL",
           "member": "string",
           "name": "Type",
           "output_required": true,
@@ -6844,7 +6883,7 @@
         },
         {
           "disabled": false,
-          "document": "集群外方位vip",
+          "document": "集群外访问vip",
           "example": "202.0.0.2",
           "member": "string",
           "name": "ExternalIp",
@@ -6855,7 +6894,7 @@
         },
         {
           "disabled": false,
-          "document": "子网id",
+          "document": "子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取",
           "example": "subnet-123",
           "member": "string",
           "name": "SubnetId",
@@ -6866,7 +6905,7 @@
         },
         {
           "disabled": false,
-          "document": "vpc id",
+          "document": "私有网络 VPC ID，可在私有网络控制台 VPC 页面查看，或通过查询私有网络列表接口获取",
           "example": "vpc-123",
           "member": "string",
           "name": "VpcId",
@@ -6877,7 +6916,7 @@
         },
         {
           "disabled": false,
-          "document": "LoadBalance Id",
+          "document": "负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取",
           "example": "clb-123",
           "member": "string",
           "name": "LoadBalanceId",
@@ -7033,7 +7072,7 @@
         {
           "disabled": false,
           "document": "日志输出配置 -- 已废弃\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "example": "无",
           "member": "LogOutputConf",
           "name": "LogOutputConf",
           "output_required": true,
@@ -7065,7 +7104,7 @@
         },
         {
           "disabled": false,
-          "document": "建构任务ID",
+          "document": "构建任务ID",
           "example": "1",
           "member": "string",
           "name": "BuildTaskId",
@@ -7143,7 +7182,7 @@
         {
           "disabled": false,
           "document": "可用区",
-          "example": "1",
+          "example": "[\"ap-shanghai-2\"]",
           "member": "string",
           "name": "Zones",
           "output_required": true,
@@ -7154,7 +7193,7 @@
         {
           "disabled": false,
           "document": "节点信息",
-          "example": "1",
+          "example": "无",
           "member": "NodeInfo",
           "name": "NodeInfos",
           "output_required": true,
@@ -7165,7 +7204,7 @@
         {
           "disabled": false,
           "document": "实例信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "example": "无",
           "member": "DescribeRunPodPage",
           "name": "PodList",
           "output_required": true,
@@ -7176,7 +7215,7 @@
         {
           "disabled": false,
           "document": "工作负载信息\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "1",
+          "example": "无",
           "member": "WorkloadInfo",
           "name": "WorkloadInfo",
           "output_required": true,
@@ -7338,6 +7377,7 @@
           "example": "1",
           "member": "string",
           "name": "VolumeName",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -7348,6 +7388,7 @@
           "example": "1",
           "member": "string",
           "name": "MountPath",
+          "output_required": true,
           "required": true,
           "type": "string",
           "value_allowed_null": false
@@ -7469,7 +7510,7 @@
         {
           "disabled": false,
           "document": "错误原因",
-          "example": "errormesage",
+          "example": "errormessage",
           "member": "string",
           "name": "ErrorMessage",
           "output_required": true,
@@ -7772,7 +7813,7 @@
         },
         {
           "disabled": false,
-          "document": "环境锁，1为上锁，0则为上锁",
+          "document": "环境锁，1为上锁，0则为未上锁",
           "example": "1",
           "member": "int64",
           "name": "Locked",
@@ -8171,7 +8212,7 @@
         },
         {
           "disabled": false,
-          "document": "cpu规格",
+          "document": "cpu规格，单位：核",
           "example": "2",
           "member": "float",
           "name": "CpuSpec",
@@ -8182,7 +8223,7 @@
         },
         {
           "disabled": false,
-          "document": "内存规格",
+          "document": "内存规格，单位：GiB",
           "example": "4",
           "member": "float",
           "name": "MemorySpec",
@@ -9068,7 +9109,7 @@
         },
         {
           "disabled": false,
-          "document": "企业版规格：basic-基础班 ，standard-标准版，premium-高级版",
+          "document": "企业版规格：basic-基础版，standard-标准版，premium-高级版",
           "example": "basic",
           "member": "string",
           "name": "EnterpriseInstanceType",

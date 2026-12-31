@@ -7943,6 +7943,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>",
+          "example": "2026-04-30T14:20:31+08:00",
+          "member": "string",
+          "name": "LastMessageTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -14113,12 +14124,21 @@
         },
         {
           "disabled": false,
-          "document": "<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>",
+          "document": "<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>",
           "example": "user_6a58d4ca-689b-43e5-b23d-804c4f1c5856",
           "member": "string",
           "name": "AgentId",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否使用AgentId筛选会话</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IgnoreAgentId",
+          "required": false,
+          "type": "bool"
         }
       ],
       "type": "object"
@@ -16507,7 +16527,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "skillID",
+          "document": "<p>skillID</p>",
           "example": "9e488e0c-ee1f-4b1c-b745-0e0e6f97e8c3",
           "member": "string",
           "name": "SkillId",
@@ -16516,7 +16536,7 @@
         },
         {
           "disabled": false,
-          "document": "空间ID",
+          "document": "<p>空间ID</p>",
           "example": "default_space",
           "member": "string",
           "name": "SpaceId",
@@ -16525,7 +16545,7 @@
         },
         {
           "disabled": false,
-          "document": "版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)",
+          "document": "<p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>",
           "example": "无",
           "member": "Filter",
           "name": "VersionFilterList",
@@ -16540,7 +16560,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "skill详情",
+          "document": "<p>skill详情</p>",
           "example": "无",
           "member": "SkillDetail",
           "name": "SkillDetail",
@@ -21488,17 +21508,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>top_p</p>\n注意：此字段可能返回 null，表示取不到有效值。",
-          "example": "0.6",
-          "member": "float",
-          "name": "TopP",
-          "output_required": false,
-          "required": false,
-          "type": "float",
-          "value_allowed_null": true
-        },
-        {
-          "disabled": false,
           "document": "<p>top_k</p>",
           "example": "1",
           "member": "int64",
@@ -21507,6 +21516,17 @@
           "required": false,
           "type": "int",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>top_p</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0.6",
+          "member": "float",
+          "name": "TopP",
+          "output_required": false,
+          "required": false,
+          "type": "float",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -24191,7 +24211,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "插件配置\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>插件配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PluginConfig",
           "name": "Config",
@@ -24202,7 +24222,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间，unix时间戳",
+          "document": "<p>创建时间，unix时间戳</p>",
           "example": "1780047312",
           "member": "string",
           "name": "CreateTime",
@@ -24213,7 +24233,7 @@
         },
         {
           "disabled": false,
-          "document": "插件运营管理信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>插件运营管理信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PluginOperation",
           "name": "Operation",
@@ -24224,7 +24244,7 @@
         },
         {
           "disabled": false,
-          "document": "插件id",
+          "document": "<p>插件id</p>",
           "example": "0960ae93-80a0-408d-928b-f484064f834a",
           "member": "string",
           "name": "PluginId",
@@ -24235,7 +24255,7 @@
         },
         {
           "disabled": false,
-          "document": "插件版本号",
+          "document": "<p>插件版本号</p>",
           "example": "1",
           "member": "int64",
           "name": "PluginVersion",
@@ -24246,7 +24266,7 @@
         },
         {
           "disabled": false,
-          "document": "插件基础信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>插件基础信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PluginProfile",
           "name": "Profile",
@@ -24257,7 +24277,7 @@
         },
         {
           "disabled": false,
-          "document": "插件统计信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>插件统计信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PluginStatistics",
           "name": "Statistics",
@@ -24279,7 +24299,7 @@
         },
         {
           "disabled": false,
-          "document": "工具列表\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>工具列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "Tool",
           "name": "ToolList",
@@ -24290,7 +24310,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间，Unix时间戳",
+          "document": "<p>更新时间，Unix时间戳</p>",
           "example": "1780047312",
           "member": "string",
           "name": "UpdateTime",
@@ -24301,7 +24321,7 @@
         },
         {
           "disabled": false,
-          "document": "用户维度的插件状态信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>用户维度的插件状态信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "PluginUserState",
           "name": "UserState",
@@ -29112,7 +29132,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>枚举值:<br>| uint | 描述 |<br>| --- | --- |<br>| 0 |  |<br>| 1 | 不推送 |<br>| 2 | 微信公众号 |<br>| 3 | 企业微信 AI 机器人 |</p>",
+          "document": "<p>枚举值:<br>| uint | 描述 |<br>| --- | --- |<br>| 0 |  |<br>| 1 | 不推送 |<br>| 2 | 微信公众号 |<br>| 3 | 企业微信 AI 机器人 |<br>| 4 | 企业微信 webhook 推送机器人 |<br>| 5 | 钉钉机器人 |<br>| 6 | 飞书机器人 |</p>",
           "example": "2",
           "member": "int64",
           "name": "PushChannel",

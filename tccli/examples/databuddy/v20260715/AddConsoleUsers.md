@@ -6,8 +6,9 @@ Input:
 
 ```
 tccli databuddy AddConsoleUsers --cli-unfold-argument  \
-    --UserUins 700002692363 \
-    --RoleIds 2002
+    --RoleIds 2001 \
+    --UserNames coo*****@tencent.com \
+    --CamRoleId 461************5406
 ```
 
 Output: 
@@ -17,7 +18,7 @@ Output:
         "Data": {
             "Status": true
         },
-        "RequestId": "5412bd73-9874-44be-955a-077d92a4f94a"
+        "RequestId": "3973283a-8bdb-4d5f-a375-c0f9b1fb14bb"
     }
 }
 ```

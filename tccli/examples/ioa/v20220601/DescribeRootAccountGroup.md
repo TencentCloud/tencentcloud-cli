@@ -13,7 +13,7 @@ Output:
     "Response": {
         "Data": {
             "Description": "这里是该分组的描述",
-            "ExtraInfo": "{\"salt\": \"xf681fafy\"}",
+            "ExtraInfo": "{\"salt\": \"******\"}",
             "Id": 14632,
             "IdPath": "14632",
             "IdPathArr": [
@@ -23,7 +23,7 @@ Output:
             "ImportEnable": false,
             "ImportType": "zijian",
             "Itime": "2023-04-18 23:01:11",
-            "MiniIamId": "1256733004o8vX5K5hVcGCeQKddLZNmf",
+            "MiniIamId": "EXAMPLE_MINI_IAM_ID",
             "Name": "全网账户",
             "NamePath": "全网账户",
             "OrgId": "0",

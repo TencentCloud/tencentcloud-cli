@@ -14,112 +14,44 @@ Output:
         "Members": [
             {
                 "AccountGroup": null,
-                "AppId": "1300846651",
+                "AppId": "1302477603",
+                "CfwCapable": 0,
                 "CfwInstanceId": "",
-                "CfwManaged": 0,
+                "CfwManaged": 1,
+                "CfwPayStatus": 0,
                 "CfwShareRole": "none",
                 "CfwShareRoleDisplay": "none",
                 "CfwSharerAppId": "",
-                "MemberCreateTime": "2022-10-20 15:38:57",
-                "MemberId": "mem-1300846651-100011949846",
-                "Nickname": "焦糖小蛋糕",
-                "NodeName": "Root",
-                "PolicyAnalysisEnabled": 0,
-                "Role": "admin",
-                "RoleDisplay": "admin",
-                "SubAccountCount": 0
-            },
-            {
-                "AccountGroup": {
-                    "GroupId": "acg-rwqqudnm",
-                    "GroupName": "生产账号组1组"
-                },
-                "AppId": "1300448058",
-                "CfwInstanceId": "",
-                "CfwManaged": 0,
-                "CfwShareRole": "none",
-                "CfwShareRoleDisplay": "none",
-                "CfwSharerAppId": "",
-                "MemberCreateTime": "2025-12-22 20:46:59",
-                "MemberId": "mem-1300846651-100011616646",
-                "Nickname": "天空之蓝",
+                "CfwSharerMemberId": "",
+                "IsCfwPostPay": 0,
+                "JoinType": "Create",
+                "MemberCreateTime": "2026-04-07 11:50:55",
+                "MemberId": "mem-tencent-47b8063dcacdf755",
+                "Nickname": "映射计费测试账号1302477603",
                 "NodeName": "Root",
                 "PolicyAnalysisEnabled": 0,
                 "Role": "delegatedAdmin",
                 "RoleDisplay": "delegatedAdmin",
-                "SubAccountCount": 0
-            },
-            {
-                "AccountGroup": null,
-                "AppId": "1327492904",
-                "CfwInstanceId": "",
-                "CfwManaged": 0,
-                "CfwShareRole": "none",
-                "CfwShareRoleDisplay": "none",
-                "CfwSharerAppId": "",
-                "MemberCreateTime": "2024-06-24 14:51:35",
-                "MemberId": "mem-1300846651-100037509558",
-                "Nickname": "fengqqian",
-                "NodeName": "Root",
-                "PolicyAnalysisEnabled": 0,
-                "Role": "delegatedAdmin",
-                "RoleDisplay": "delegatedAdmin",
-                "SubAccountCount": 0
-            },
-            {
-                "AccountGroup": null,
-                "AppId": "1314933167",
-                "CfwInstanceId": "",
-                "CfwManaged": 0,
-                "CfwShareRole": "none",
-                "CfwShareRoleDisplay": "none",
-                "CfwSharerAppId": "",
-                "MemberCreateTime": "2022-11-09 15:09:35",
-                "MemberId": "mem-1300846651-100028354982",
-                "Nickname": "少年时",
-                "NodeName": "Root",
-                "PolicyAnalysisEnabled": 0,
-                "Role": "delegatedAdmin",
-                "RoleDisplay": "delegatedAdmin",
-                "SubAccountCount": 0
-            },
-            {
-                "AccountGroup": null,
-                "AppId": "1315399711",
-                "CfwInstanceId": "",
-                "CfwManaged": 0,
-                "CfwShareRole": "none",
-                "CfwShareRoleDisplay": "none",
-                "CfwSharerAppId": "",
-                "MemberCreateTime": "2022-11-26 19:29:43",
-                "MemberId": "mem-1300846651-100028671395",
-                "Nickname": "美式",
-                "NodeName": "Root",
-                "PolicyAnalysisEnabled": 0,
-                "Role": "member",
-                "RoleDisplay": "member",
-                "SubAccountCount": 0
-            },
-            {
-                "AccountGroup": null,
-                "AppId": "1314503630",
-                "CfwInstanceId": "",
-                "CfwManaged": 0,
-                "CfwShareRole": "none",
-                "CfwShareRoleDisplay": "none",
-                "CfwSharerAppId": "",
-                "MemberCreateTime": "2022-10-20 17:04:50",
-                "MemberId": "mem-1300846651-100027980407",
-                "Nickname": "测试部门",
-                "NodeName": "测试的部门1号",
-                "PolicyAnalysisEnabled": 0,
-                "Role": "member",
-                "RoleDisplay": "member",
-                "SubAccountCount": 0
+                "SgFreeClaimed": 1,
+                "SgManaged": 0,
+                "SubAccountCount": 0,
+                "Uin": "100014712605",
+                "WafPayStatus": 0,
+                "WafShareRole": "none",
+                "WafShareTaskPending": 0
             }
         ],
-        "RequestId": "c4feaf81-782f-43cb-9053-4a5982e84a15",
-        "TotalCount": 6
+        "TotalCount": 8,
+        "WafSharerCandidates": [
+            {
+                "AppId": "260104534",
+                "MemberId": "mem-tencent-ba58871492594704",
+                "Nickname": "josephtest",
+                "NodeName": "test_part",
+                "Uin": "700002536529"
+            }
+        ],
+        "RequestId": "a893c9b5-c7e8-4a4a-a203-128cc147bc5c"
     }
 }
 ```
@@ -133,7 +65,7 @@ Input:
 ```
 tccli fwm DescribeOrganMembers --cli-unfold-argument  \
     --Filters.0.Name MemberId \
-    --Filters.0.Values mem-tencent-e4f32cfd87465a17 \
+    --Filters.0.Values mem-tencent-47b8063dcacdf755 \
     --Filters.0.OperatorType 1
 ```
 
@@ -144,30 +76,44 @@ Output:
         "Members": [
             {
                 "AccountGroup": null,
-                "AppId": "1300448058",
-                "CfwCapable": 1,
-                "CfwInstanceId": "cfw-xd187r139omunry8u9",
+                "AppId": "1302477603",
+                "CfwCapable": 0,
+                "CfwInstanceId": "",
                 "CfwManaged": 1,
-                "CfwPayStatus": 2,
-                "CfwShareRole": "sharer",
-                "CfwShareRoleDisplay": "sharer",
+                "CfwPayStatus": 0,
+                "CfwShareRole": "none",
+                "CfwShareRoleDisplay": "none",
                 "CfwSharerAppId": "",
+                "CfwSharerMemberId": "",
                 "IsCfwPostPay": 0,
-                "JoinType": "Invite",
-                "MemberCreateTime": "2025-11-13 11:08:53",
-                "MemberId": "mem-tencent-e4f32cfd87465a17",
-                "Nickname": "天空之蓝",
+                "JoinType": "Create",
+                "MemberCreateTime": "2026-04-07 11:50:55",
+                "MemberId": "mem-tencent-47b8063dcacdf755",
+                "Nickname": "映射计费测试账号1302477603",
                 "NodeName": "Root",
                 "PolicyAnalysisEnabled": 0,
-                "Role": "admin",
-                "RoleDisplay": "admin",
-                "SgManaged": 1,
+                "Role": "delegatedAdmin",
+                "RoleDisplay": "delegatedAdmin",
+                "SgFreeClaimed": 1,
+                "SgManaged": 0,
                 "SubAccountCount": 0,
-                "Uin": "100011616646"
+                "Uin": "100014712605",
+                "WafPayStatus": 0,
+                "WafShareRole": "none",
+                "WafShareTaskPending": 0
             }
         ],
         "TotalCount": 1,
-        "RequestId": "685b9a3f-5501-4caf-b72d-b730cd576b92"
+        "WafSharerCandidates": [
+            {
+                "AppId": "260104534",
+                "MemberId": "mem-tencent-ba58871492594704",
+                "Nickname": "josephtest",
+                "NodeName": "test_part",
+                "Uin": "700002536529"
+            }
+        ],
+        "RequestId": "d1b6489c-c661-4b47-8212-a6c90aee5052"
     }
 }
 ```

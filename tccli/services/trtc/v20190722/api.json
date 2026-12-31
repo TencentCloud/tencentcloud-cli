@@ -63,6 +63,13 @@
       "output": "CreateCloudTranscriptionResponse",
       "status": "online"
     },
+    "CreateImageModerationSync": {
+      "document": "图片同步内容理解接口",
+      "input": "CreateImageModerationSyncRequest",
+      "name": "图片内容理解同步接口",
+      "output": "CreateImageModerationSyncResponse",
+      "status": "online"
+    },
     "CreateLiveStreamModeration": {
       "document": "启动一路直播流审核。服务端异步拉流、定频截帧、音频切片、送审，通过回调返回结果。一次一个任务（一路流）。您可以通过此接口实现如下目标：\n●指定内容参数（LiveModerationParams）来指定内容理解需要的详细参数。\n●指定存储参数（LiveModerationStorageParams）将命中的切片文件指定上传到您希望的云存储，目前支持腾讯云（对象存储COS）以及第三方AWS（S3）和阿里云（OSS）",
       "input": "CreateLiveStreamModerationRequest",
@@ -1181,6 +1188,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>",
+          "example": "AZR",
+          "member": "string",
+          "name": "ModelType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
           "document": "<p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>",
           "example": "1000",
           "member": "uint64",
@@ -1241,6 +1257,15 @@
           "name": "FilterPunc",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ASR模型扩展参数。</p>",
+          "example": "{\"lang_id_mode\": 0}",
+          "member": "string",
+          "name": "AsrExtendParams",
+          "required": false,
+          "type": "string"
         }
       ],
       "usage": "in"
@@ -1379,6 +1404,15 @@
           "name": "LanguageCode",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
+          "required": false,
+          "type": "int"
         }
       ],
       "type": "object"
@@ -2656,6 +2690,197 @@
       ],
       "type": "object"
     },
+    "CreateImageModerationSyncRequest": {
+      "document": "CreateImageModerationSync请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>sdkappid app账号</p>",
+          "example": "1400706048",
+          "member": "uint64",
+          "name": "Sdkappid",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>",
+          "example": "3_1_2_1400706048",
+          "member": "string",
+          "name": "BizType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>",
+          "example": "132werqwerwqerwe",
+          "member": "string",
+          "name": "DataId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>",
+          "example": "png",
+          "member": "string",
+          "name": "FileFormat",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>",
+          "example": "clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>",
+          "example": "3u2tAwY1AaIeldhwCB3VBIh9yDnt5yk5Ymno02SIEiBqWQkS1a",
+          "member": "string",
+          "name": "FileContent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>",
+          "example": "https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileUrl",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateImageModerationSyncResponse": {
+      "document": "CreateImageModerationSync返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回传入的DataId</p>",
+          "example": "132werqwerwqerwe",
+          "member": "string",
+          "name": "DataId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核返回的任务id</p>",
+          "example": "650584411837832899",
+          "member": "string",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件名</p>",
+          "example": "clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "FileName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>1：语音。 2：图片。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "MediaType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "Suggest",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>",
+          "example": "81",
+          "member": "int64",
+          "name": "Rate",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>",
+          "example": "Polity",
+          "member": "string",
+          "name": "Label",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子标签</p>",
+          "example": "politics_img_national_leader",
+          "member": "string",
+          "name": "SubLabel",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片链接地址</p>",
+          "example": "https://open-test-1256845520.cos.ap-chengdu.myqcloud.com/clipboard_20261215_113127.png",
+          "member": "string",
+          "name": "Image",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>图片ocr识别文字</p>",
+          "example": "号13156792342",
+          "member": "string",
+          "name": "ImageOcr",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>审核明细</p>",
+          "example": "无",
+          "member": "ModerationCheckDetail",
+          "name": "CheckDetail",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateLiveStreamModerationRequest": {
       "document": "CreateLiveStreamModeration请求参数结构体",
       "members": [
@@ -2979,10 +3204,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>",
+          "document": "<p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>",
           "example": "无",
           "member": "VoiceConversationLLMConfig",
           "name": "LLMConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>",
+          "example": "无",
+          "member": "VoiceConversationADPConfig",
+          "name": "ADPConfig",
           "required": false,
           "type": "object"
         },
@@ -7373,7 +7607,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "CDN转推URL，只支持rtmp链接。\n注：若更新转推时，URL有任何变化，都会断流重推。",
+          "document": "<p>CDN转推URL，只支持RTMP链接。注：若更新转推时，URL有任何变化，都会断流重推。建议接入<a href=\"https://cloud.tencent.com/document/product/647/88552\">推流回调</a>，及时感知推流状态。推流失败时，可以更换推流URL后重推。</p>",
           "example": "rtmp://***&txTime=686F7239",
           "member": "string",
           "name": "PublishCdnUrl",
@@ -7382,7 +7616,7 @@
         },
         {
           "disabled": false,
-          "document": "是否是腾讯云CDN，0为转推非腾讯云CDN，1为转推腾讯CDN，不携带该参数默认为1。注意：1，为避免误产生转推费用，该参数建议明确填写，转推非腾讯云CDN时会产生转推费用，详情参见接口文档说明；2，国内站默认只支持转推腾讯云CDN，如您有转推第三方CDN需求，请联系腾讯云技术支持。",
+          "document": "<p>是否是腾讯云CDN，0为转推非腾讯云CDN，1为转推腾讯CDN，不携带该参数默认为1。注意：1，为避免误产生转推费用，该参数建议明确填写，转推非腾讯云CDN时会产生转推费用，详情参见接口文档说明；2，国内站默认只支持转推腾讯云CDN，如您有转推第三方CDN需求，请联系腾讯云技术支持。</p>",
           "example": "1",
           "member": "uint64",
           "name": "IsTencentCdn",
@@ -8795,10 +9029,19 @@
         },
         {
           "disabled": false,
-          "document": "<p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>",
+          "document": "<p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>",
           "example": "无",
           "member": "VoiceConversationLLMConfig",
           "name": "LLMConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>",
+          "example": "无",
+          "member": "VoiceConversationADPConfig",
+          "name": "ADPConfig",
           "required": false,
           "type": "object"
         },
@@ -12095,6 +12338,15 @@
         },
         {
           "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
           "document": "<p>json字符串，用于拓展用法</p>",
           "example": "\"{\\\"fieldA\\\": \\\"test\\\"}\"",
           "member": "string",
@@ -12238,6 +12490,15 @@
           "example": "0",
           "member": "uint64",
           "name": "AlignmentMode",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "TextNormMode",
           "required": false,
           "type": "int"
         },
@@ -13801,6 +14062,129 @@
         }
       ],
       "type": "object"
+    },
+    "VoiceConversationADPConfig": {
+      "document": "腾讯云智能体开发平台（ADP）对话端专用配置。\n详见 https://cloud.tencent.com/document/product/1759/129202 。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ADP 应用密钥 AppKey。</p>",
+          "example": "PeuuFrjfphBedXLCrMBHXKmCCjyoJYYDlDySHCdomYuHlEVCqoTHTFoKpFgOIUUuKGWOyLEhZwxjtWbsJXALHlvLRMBDnlcIXbVCLXbNFLEaANoBQpXEcezNBlCnoIOZ",
+          "member": "string",
+          "name": "AppKey",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>ADP 对话端请求地址。</p>",
+          "example": "https://wss.lke.cloud.tencent.com/adp/v2/chat",
+          "member": "string",
+          "name": "Url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>",
+          "example": "TCADP/glm-5",
+          "member": "string",
+          "name": "ModelName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>",
+          "example": "你是腾讯云智能客服助手，请用简洁的中文回答用户问题",
+          "member": "string",
+          "name": "SystemRole",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>",
+          "example": "user_123",
+          "member": "string",
+          "name": "UserId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>",
+          "example": "张三",
+          "member": "string",
+          "name": "UserName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>",
+          "example": "conv_20261223_001",
+          "member": "string",
+          "name": "ConversationId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>",
+          "example": "disable",
+          "member": "string",
+          "name": "SearchNetwork",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>",
+          "example": "disable",
+          "member": "string",
+          "name": "WorkflowStatus",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>",
+          "example": "enable",
+          "member": "string",
+          "name": "Stream",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>",
+          "example": "20",
+          "member": "uint64",
+          "name": "StreamingThrottle",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启多意图。默认false。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "EnableMultiIntent",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>",
+          "example": "无",
+          "member": "KeyValueItem",
+          "name": "CustomVariables",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "usage": "in"
     },
     "VoiceConversationConfig": {
       "document": "AI对话的任务参数。",

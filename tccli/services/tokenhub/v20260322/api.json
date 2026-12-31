@@ -8,7 +8,7 @@
       "status": "online"
     },
     "CreateEndpoint": {
-      "document": "创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。",
+      "document": "<p>创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。</p>",
       "input": "CreateEndpointRequest",
       "name": "创建推理服务",
       "output": "CreateEndpointResponse",
@@ -26,6 +26,13 @@
       "input": "CreateGlossaryEntriesRequest",
       "name": "批量创建术语条目",
       "output": "CreateGlossaryEntriesResponse",
+      "status": "online"
+    },
+    "CreateLogUsageDetailExport": {
+      "document": "创建 TokenHub / TokenPlan 调用明细的异步导出任务。\n\n用于将调用明细导出为 CSV 文件，导出内容与 DescribeLogUsageDetail 列表一致（相同的筛选条件），并额外包含 is_postpaid（是否后付费）与 settlement_status（结算状态）两列。\n\n任务创建成功后返回 ExportId，前端通过 DescribeLogUsageDetailExport 轮询任务状态，状态为 Completed 时返回下载链接（COS 签名地址，1 小时有效）。\n\n约束说明：\n- 可导出时间跨度上限为主题实际保留期（通过 DescribeLogUsageDetailExport 的 RetentionDays 获知），超出保留期的部分会被自动裁剪，并在响应中通过 Truncated 标记\n- 若请求的时间范围完全早于保留期，返回 InvalidParameter\n- 导出为异步任务，单次数据量较大时耗时为分钟级，请轮询获取结果\n- 结算状态需调用 billing-api 查询，若其不可用则该列留空，不影响导出本身",
+      "input": "CreateLogUsageDetailExportRequest",
+      "name": "创建调用明细异步导出任务",
+      "output": "CreateLogUsageDetailExportResponse",
       "status": "online"
     },
     "CreateTokenPlanApiKeys": {
@@ -50,7 +57,7 @@
       "status": "online"
     },
     "DeleteEndpoint": {
-      "document": "删除推理服务。\n\n删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。",
+      "document": "<p>删除推理服务。 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。</p>",
       "input": "DeleteEndpointRequest",
       "name": "删除推理服务",
       "output": "DeleteEndpointResponse",
@@ -85,7 +92,7 @@
       "status": "online"
     },
     "DescribeApiKeyList": {
-      "document": "查询 API 密钥列表。\n\n查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。",
+      "document": "<p>查询 API 密钥列表。\n\n查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。</p>",
       "input": "DescribeApiKeyListRequest",
       "name": "查询 API 密钥列表",
       "output": "DescribeApiKeyListResponse",
@@ -120,14 +127,14 @@
       "status": "online"
     },
     "DescribeModelEndpointList": {
-      "document": "查询模型接入点列表。\n\n以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。",
+      "document": "查询模型接入点列表。\n\n以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。支持按 Scope、WorkspaceId 控制查询范围。",
       "input": "DescribeModelEndpointListRequest",
       "name": "查询模型接入点列表",
       "output": "DescribeModelEndpointListResponse",
       "status": "online"
     },
     "DescribeModelList": {
-      "document": "查询模型列表。\n\n支持按模型 ID、模型名称等条件筛选，支持分页和排序。",
+      "document": "<p>查询模型列表。\n\n支持按模型 ID、模型名称等条件筛选，支持分页和排序。</p>",
       "input": "DescribeModelListRequest",
       "name": "查询模型列表",
       "output": "DescribeModelListResponse",
@@ -190,7 +197,7 @@
       "status": "online"
     },
     "DescribeUsageRankList": {
-      "document": "查询用量排行列表。\n\n指标族（MetricType）\n- `tokens`（默认）：Token 用量统计。支持 Dimension = apikey / endpoint / model。\n  返回指标：TotalToken（总）/ InputTotalToken（输入）/ OutputTotalToken（输出）/ CacheTotalToken（读缓存）。\n- `search`：联网搜索用量统计。支持 Dimension = apikey / endpoint / model。\n  返回指标：SearchRequestCount（搜索请求数）/ SearchCount（搜索引擎调用次数）。\n- `apikey_usage`：APIKey 锚定用量统计（某 APIKey 下按模型或接入点展开）。支持 Dimension = endpoint / model。\n  返回指标：TotalToken（总 Token）/ InputTotalToken（输入 Token）/ OutputTotalToken（输出 Token）/ CacheTotalToken（读缓存）/ RequestCount（请求次数）/ SuccessCount（成功次数）。\n\n响应内容\n- MetricType 字段用于切换指标族，响应回显 MetricType 与 MetricKeys。\n- TotalStats：时间窗内全部对象的整段聚合值。\n- PageStats：当前翻页内对象的整段聚合值。\n- TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。",
+      "document": "<p>查询用量排行列表。\n\n指标族（MetricType）\n- `tokens`（默认）：Token 用量统计。支持 Dimension = apikey / endpoint / model。\n  返回指标：TotalToken（总）/ InputTotalToken（输入）/ OutputTotalToken（输出）/ CacheTotalToken（读缓存）。\n- `search`：联网搜索用量统计。支持 Dimension = apikey / endpoint / model。\n  返回指标：SearchRequestCount（搜索请求数）/ SearchCount（搜索引擎调用次数）。\n- `apikey_usage`：APIKey 锚定用量统计（某 APIKey 下按模型或接入点展开）。支持 Dimension = endpoint / model。\n  返回指标：TotalToken（总 Token）/ InputTotalToken（输入 Token）/ OutputTotalToken（输出 Token）/ CacheTotalToken（读缓存）/ RequestCount（请求次数）/ SuccessCount（成功次数）。\n\n响应内容\n- MetricType 字段用于切换指标族，响应回显 MetricType 与 MetricKeys。\n- TotalStats：时间窗内全部对象的整段聚合值。\n- PageStats：当前翻页内对象的整段聚合值。\n- TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。</p>",
       "input": "DescribeUsageRankListRequest",
       "name": "查询用量排行列表",
       "output": "DescribeUsageRankListResponse",
@@ -218,7 +225,7 @@
       "status": "online"
     },
     "ModifyEndpoint": {
-      "document": "修改推理服务。\n\n修改推理服务的属性，支持修改服务名称、QPM/TPM 限流上限、TPM 包续费设置、智能路由开关和手动重试 TPM 购买。\n\n注意事项：\n- 不支持通过本接口切换计费类型（ChargeType），计费类型仅可在创建推理服务（CreateEndpoint）时指定。\n- 不支持通过本接口修改 TPM 预付费保障包的 quota（TpmInputLimit/TpmOutputLimit/TimeSpan），这些值仅可在创建推理服务时指定。\n- 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。",
+      "document": "<p>修改推理服务。\n\n修改推理服务的属性，支持修改服务名称、QPM/TPM 限流上限、TPM 包续费设置、智能路由开关和手动重试 TPM 购买。\n\n注意事项：\n- 不支持通过本接口切换计费类型（ChargeType），计费类型仅可在创建推理服务（CreateEndpoint）时指定。\n- 不支持通过本接口修改 TPM 预付费保障包的 quota（TpmInputLimit/TpmOutputLimit/TimeSpan），这些值仅可在创建推理服务时指定。\n- 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。</p>",
       "input": "ModifyEndpointRequest",
       "name": "修改推理服务",
       "output": "ModifyEndpointResponse",
@@ -272,7 +279,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API 密钥 ID。",
+          "document": "<p>API 密钥 ID。</p>",
           "example": "ak-20260320-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -282,7 +289,7 @@
         },
         {
           "disabled": false,
-          "document": "名称。",
+          "document": "<p>名称。</p>",
           "example": "my-api-key",
           "member": "string",
           "name": "Name",
@@ -292,7 +299,7 @@
         },
         {
           "disabled": false,
-          "document": "API 密钥值。接口返回脱敏值",
+          "document": "<p>API 密钥值。接口返回脱敏值</p>",
           "example": "sk-abc***defg",
           "member": "string",
           "name": "ApiKey",
@@ -302,7 +309,7 @@
         },
         {
           "disabled": false,
-          "document": "备注。",
+          "document": "<p>备注。</p>",
           "example": "test api key",
           "member": "string",
           "name": "Remark",
@@ -312,7 +319,7 @@
         },
         {
           "disabled": false,
-          "document": "平台类型。当前支持填值：maas",
+          "document": "<p>平台类型。当前支持填值：maas</p>",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -322,7 +329,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号。",
+          "document": "<p>主账号。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -332,7 +339,7 @@
         },
         {
           "disabled": false,
-          "document": "子账号。",
+          "document": "<p>子账号。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "SubUin",
@@ -342,7 +349,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。取值：enable（启用）、disable（禁用）。",
+          "document": "<p>状态。取值：enable（启用）、disable（禁用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -352,7 +359,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。",
+          "document": "<p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>",
           "example": "all",
           "member": "string",
           "name": "BindType",
@@ -362,7 +369,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "CreateTime",
@@ -372,7 +379,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -382,7 +389,7 @@
         },
         {
           "disabled": false,
-          "document": "应用 ID。",
+          "document": "<p>应用 ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -392,7 +399,7 @@
         },
         {
           "disabled": false,
-          "document": "是否可编辑。true 表示可编辑，false 表示不可编辑。",
+          "document": "<p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>",
           "example": "true",
           "member": "bool",
           "name": "Editable",
@@ -402,7 +409,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定资源列表，区分 endpoint 和 model 类型。",
+          "document": "<p>绑定资源列表，区分 endpoint 和 model 类型。</p>",
           "example": "无",
           "member": "BindingItem",
           "name": "BindingItems",
@@ -412,7 +419,7 @@
         },
         {
           "disabled": false,
-          "document": "IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。",
+          "document": "<p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>",
           "example": "[\"1.1.1.1\"]",
           "member": "string",
           "name": "IpWhitelist",
@@ -422,7 +429,7 @@
         },
         {
           "disabled": false,
-          "document": "当Platform为maas时该字段为空",
+          "document": "<p>当Platform为maas时该字段为空</p>",
           "example": "张三",
           "member": "string",
           "name": "Creator",
@@ -432,7 +439,7 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额信息多维度列表。未配置限额时不返回该字段。",
+          "document": "<p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>",
           "example": "无",
           "member": "QuotaInfo",
           "name": "QuotaSet",
@@ -442,10 +449,20 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽",
+          "document": "<p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>",
           "example": "active",
           "member": "string",
           "name": "QuotaStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>所属企业空间 ID。</p>",
+          "example": "ws-a1b2c3d4",
+          "member": "string",
+          "name": "WorkspaceId",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -894,6 +911,193 @@
       ],
       "type": "object"
     },
+    "CreateLogUsageDetailExportRequest": {
+      "document": "CreateLogUsageDetailExport请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>起始时间，RFC3339 格式（例如：2026-10-01T00:00:00+08:00）。最大 32 字符。必填。</p>",
+          "example": "2026-12-16T00:00:00+08:00",
+          "member": "string",
+          "name": "From",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结束时间，RFC3339 格式（例如：2026-10-02T00:00:00+08:00）。最大 32 字符。必填，且必须晚于 From。</p>",
+          "example": "2026-12-16T00:08:00+08:00",
+          "member": "string",
+          "name": "To",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>服务类型。必填。取值：</p><ul><li>tokenhub：TokenHub 按量付费</li><li>token_plan_personal_common：TokenPlan 个人版</li><li>token_plan_personal_hy：TokenPlan 个人版（混元）</li><li>token_plan_enterprise：TokenPlan 企业版</li></ul>",
+          "example": "tokenhub",
+          "member": "string",
+          "name": "ServiceType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序方向。取值：</p><ul><li>asc：按时间升序</li><li>desc：按时间降序（默认）</li></ul>",
+          "example": "desc",
+          "member": "string",
+          "name": "Sort",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>在线推理服务 ID（endpoint id）。选填，仅 tokenhub 场景生效。可通过 DescribeEndpointList 接口获取。</p>",
+          "example": "tokenhub",
+          "member": "string",
+          "name": "ServiceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐 ID。选填，仅 token_plan_enterprise 场景生效。可通过 DescribeTokenPlanList 接口获取。</p>",
+          "example": "tp-8a2c4e6g",
+          "member": "string",
+          "name": "TeamId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>APIKey ID 精确过滤。选填。可通过 DescribeApiKeyList 或 DescribeTokenPlanApiKeyList 接口获取。</p>",
+          "example": "ak-9b4d7f2a1c",
+          "member": "string",
+          "name": "ApiKeyId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP 状态码过滤（如 200、429）。选填，仅 tokenhub 场景生效。取值为三位数字字符串。</p>",
+          "example": "429",
+          "member": "string",
+          "name": "Status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模糊搜索关键字（匹配 request_id / api_key_id 等）。选填。支持字母、数字、点、下划线和中划线，最大 128 字符。</p>",
+          "example": "3fad097a-10d7-4311-920e-9fa4313a2369",
+          "member": "string",
+          "name": "Keyword",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型分类过滤。选填。取值：llm / embedding / multimodal / vision / speech。</p>",
+          "example": "llm",
+          "member": "string",
+          "name": "ModelType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模型 ID 精确过滤（如 glm-4.5-turbo）。选填。可通过 DescribeModelList 接口获取。</p>",
+          "example": "glm-4.5-turbo",
+          "member": "string",
+          "name": "ModelId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLogUsageDetailExportResponse": {
+      "document": "CreateLogUsageDetailExport返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>导出任务 ID。</p>",
+          "example": "lexp-mock-dmm8s4i9mfug",
+          "member": "string",
+          "name": "ExportId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务状态。取值：</p><ul><li>pending：排队中，等待后台推进</li><li>exporting：CLS 导出中</li><li>merging：CLS 已完成，正在回填结算状态并生成文件</li><li>completed：已完成，DownloadUrl 可用</li><li>failed：失败</li><li>expired：已过期</li></ul>",
+          "example": "pending",
+          "member": "string",
+          "name": "Status",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际生效的起始时间，RFC3339 格式。若请求的 From 早于日志保留期，会被裁剪到此值，此时 Truncated 为 true。</p>",
+          "example": "2026-12-15T00:00:00+08:00",
+          "member": "string",
+          "name": "EffectiveFrom",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志主题当前保留天数。由 CLS 主题配置动态读取，非固定值。</p>",
+          "example": "30",
+          "member": "int64",
+          "name": "RetentionDays",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否因超出日志保留期被裁剪。为 true 表示请求的起始时间早于保留期，仅导出了保留期内的数据。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Truncated",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>预估导出条数。预检为强制步骤，创建前必定执行；本字段为预检得到的精确行数。</p>",
+          "example": "12500000",
+          "member": "int64",
+          "name": "EstimatedRows",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际创建的分片数。CLS 单任务有 5000 万条上限，数据量较大时会自动分片。</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "ShardCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateTokenPlanApiKeysRequest": {
       "document": "CreateTokenPlanApiKeys请求参数结构体",
       "members": [
@@ -1258,7 +1462,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "平台类型。当前支持填值：maas",
+          "document": "<p>平台类型。当前支持填值：maas</p>",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -1267,7 +1471,7 @@
         },
         {
           "disabled": false,
-          "document": "返回数量，默认为 20，最大值为 100。",
+          "document": "<p>返回数量，默认为 20，最大值为 100。</p>",
           "example": "20",
           "member": "int64",
           "name": "Limit",
@@ -1276,7 +1480,7 @@
         },
         {
           "disabled": false,
-          "document": "偏移量，默认为 0。",
+          "document": "<p>偏移量，默认为 0。</p>",
           "example": "0",
           "member": "int64",
           "name": "Offset",
@@ -1285,7 +1489,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。",
+          "document": "<p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>",
           "example": "无",
           "member": "RequestFilter",
           "name": "Filters",
@@ -1294,7 +1498,7 @@
         },
         {
           "disabled": false,
-          "document": "排序条件列表。支持的排序字段：apiKeyName",
+          "document": "<p>排序条件列表。支持的排序字段：apiKeyName</p>",
           "example": "无",
           "member": "RequestSort",
           "name": "Sorts",
@@ -1309,7 +1513,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API 密钥列表。",
+          "document": "<p>API 密钥列表。</p>",
           "example": "无",
           "member": "ApiKeyDetail",
           "name": "ApiKeySet",
@@ -1319,7 +1523,7 @@
         },
         {
           "disabled": false,
-          "document": "符合条件的 API 密钥总数。",
+          "document": "<p>符合条件的 API 密钥总数。</p>",
           "example": "50",
           "member": "int64",
           "name": "TotalCount",
@@ -1341,7 +1545,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "平台类型。当前支持填值：maas",
+          "document": "<p>平台类型。当前支持填值：maas</p>",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -1350,7 +1554,7 @@
         },
         {
           "disabled": false,
-          "document": "API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。",
+          "document": "<p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>",
           "example": "ak-20260320-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -1359,7 +1563,7 @@
         },
         {
           "disabled": false,
-          "document": "API 密钥明文，与 ApiKeyId 至少需传入其一。",
+          "document": "<p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>",
           "example": "sk-xxx",
           "member": "string",
           "name": "ApiKey",
@@ -1374,7 +1578,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "API 密钥 ID。",
+          "document": "<p>API 密钥 ID。</p>",
           "example": "ak-20260320-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -1384,7 +1588,7 @@
         },
         {
           "disabled": false,
-          "document": "名称。",
+          "document": "<p>名称。</p>",
           "example": "my-api-key",
           "member": "string",
           "name": "Name",
@@ -1394,7 +1598,7 @@
         },
         {
           "disabled": false,
-          "document": "API 密钥值（明文）。",
+          "document": "<p>API 密钥值（明文）。</p>",
           "example": "sk-abcdefghijklmnopqrstuvwxyz123456",
           "member": "string",
           "name": "ApiKey",
@@ -1404,7 +1608,7 @@
         },
         {
           "disabled": false,
-          "document": "备注。",
+          "document": "<p>备注。</p>",
           "example": "test api key",
           "member": "string",
           "name": "Remark",
@@ -1414,7 +1618,7 @@
         },
         {
           "disabled": false,
-          "document": "平台类型。枚举：maas",
+          "document": "<p>平台类型。枚举：maas</p>",
           "example": "maas",
           "member": "string",
           "name": "Platform",
@@ -1424,7 +1628,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号。",
+          "document": "<p>主账号。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -1434,7 +1638,7 @@
         },
         {
           "disabled": false,
-          "document": "子账号。",
+          "document": "<p>子账号。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "SubUin",
@@ -1444,7 +1648,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。取值：enable（启用）、disable（禁用）。",
+          "document": "<p>状态。取值：enable（启用）、disable（禁用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -1454,7 +1658,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。",
+          "document": "<p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>",
           "example": "all",
           "member": "string",
           "name": "BindType",
@@ -1464,7 +1668,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "CreateTime",
@@ -1474,7 +1678,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。格式：YYYY-MM-DD HH:mm:ss。",
+          "document": "<p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>",
           "example": "2026-03-01 00:00:00",
           "member": "string",
           "name": "UpdateTime",
@@ -1484,7 +1688,7 @@
         },
         {
           "disabled": false,
-          "document": "应用 ID。",
+          "document": "<p>应用 ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -1494,7 +1698,7 @@
         },
         {
           "disabled": false,
-          "document": "是否可编辑。true 表示可编辑，false 表示不可编辑。",
+          "document": "<p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>",
           "example": "true",
           "member": "bool",
           "name": "Editable",
@@ -1504,7 +1708,7 @@
         },
         {
           "disabled": false,
-          "document": "绑定资源列表，区分 endpoint 和 model 类型。",
+          "document": "<p>绑定资源列表，区分 endpoint 和 model 类型。</p>",
           "example": "无",
           "member": "BindingItem",
           "name": "BindingItems",
@@ -1514,7 +1718,7 @@
         },
         {
           "disabled": false,
-          "document": "IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。",
+          "document": "<p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>",
           "example": "[\"1.1.1.1\"]",
           "member": "string",
           "name": "IpWhitelist",
@@ -1524,7 +1728,7 @@
         },
         {
           "disabled": false,
-          "document": "当Platform为maas时该字段为空",
+          "document": "<p>当Platform为maas时该字段为空</p>",
           "example": "张三",
           "member": "string",
           "name": "Creator",
@@ -1534,7 +1738,7 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额多维度信息。未配置限额时不返回该字段。",
+          "document": "<p>Token 限额多维度信息。未配置限额时不返回该字段。</p>",
           "example": "无",
           "member": "QuotaInfo",
           "name": "QuotaSet",
@@ -1544,7 +1748,7 @@
         },
         {
           "disabled": false,
-          "document": "Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽",
+          "document": "<p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>",
           "example": "active",
           "member": "string",
           "name": "QuotaStatus",
@@ -2144,6 +2348,26 @@
           "value_allowed_null": false
         },
         {
+          "disabled": false,
+          "document": "<p>是否开通 Flex 低优模式</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "FlexEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前用户该模型生效的 Flex TPM 额度</p>",
+          "example": "1000000",
+          "member": "int64",
+          "name": "FlexTpmLimit",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
           "name": "RequestId",
@@ -2734,7 +2958,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "套餐 ID。可通过 DescribeTokenPlanList 接口获取。",
+          "document": "<p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -2749,7 +2973,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "套餐 ID。",
+          "document": "<p>套餐 ID。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -2759,7 +2983,7 @@
         },
         {
           "disabled": false,
-          "document": "套餐名称。",
+          "document": "<p>套餐名称。</p>",
           "example": "生产环境套餐",
           "member": "string",
           "name": "Name",
@@ -2769,7 +2993,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 APP ID。",
+          "document": "<p>主账号 APP ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -2779,7 +3003,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 UIN。",
+          "document": "<p>主账号 UIN。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -2789,7 +3013,7 @@
         },
         {
           "disabled": false,
-          "document": "状态。取值：enable（启用）、disable（停用）。",
+          "document": "<p>状态。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -2799,7 +3023,7 @@
         },
         {
           "disabled": false,
-          "document": "关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。",
+          "document": "<p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>",
           "example": "none",
           "member": "string",
           "name": "StopReason",
@@ -2809,7 +3033,7 @@
         },
         {
           "disabled": false,
-          "document": "可创建APIKey 上限。",
+          "document": "<p>可创建APIKey 上限。</p>",
           "example": "1000",
           "member": "int64",
           "name": "ApiKeyMax",
@@ -2819,7 +3043,7 @@
         },
         {
           "disabled": false,
-          "document": "云计费预付费资源包 ID。",
+          "document": "<p>云计费预付费资源包 ID。</p>",
           "example": "pre-abc12345",
           "member": "string",
           "name": "PrepayResourceID",
@@ -2829,7 +3053,7 @@
         },
         {
           "disabled": false,
-          "document": "创建人，子账号创建的套餐将展示子账号UIN。",
+          "document": "<p>创建人，子账号创建的套餐将展示子账号UIN。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "Creator",
@@ -2839,7 +3063,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。",
+          "document": "<p>创建时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "CreatedAt",
@@ -2849,7 +3073,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。",
+          "document": "<p>更新时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "UpdatedAt",
@@ -2859,7 +3083,7 @@
         },
         {
           "disabled": false,
-          "document": "套餐包基本信息",
+          "document": "<p>套餐包基本信息</p>",
           "example": "无",
           "member": "TokenPlanPackageInfo",
           "name": "PackageInfo",
@@ -2869,7 +3093,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。",
+          "document": "<p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>",
           "example": "1",
           "member": "int64",
           "name": "AutoRenewFlag",
@@ -2879,7 +3103,17 @@
         },
         {
           "disabled": false,
-          "document": "当前已创建的 API Key 数量",
+          "document": "<p>降配预检信息</p>",
+          "example": "无",
+          "member": "TokenPlanDowngradeSpec",
+          "name": "DowngradeSpec",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>当前已创建的 API Key 数量</p>",
           "example": "5",
           "member": "int64",
           "name": "ApiKeyCount",
@@ -2889,7 +3123,7 @@
         },
         {
           "disabled": false,
-          "document": "当前周期 Token 用量明细",
+          "document": "<p>当前周期 Token 用量明细</p>",
           "example": "无",
           "member": "TokenSummary",
           "name": "TokenSummary",
@@ -2899,12 +3133,42 @@
         },
         {
           "disabled": false,
-          "document": "套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）",
+          "document": "<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>",
           "example": "enterprise",
           "member": "string",
           "name": "ProductType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>",
+          "example": "locked",
+          "member": "string",
+          "name": "SpecRuleStatus",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>",
+          "example": "50000",
+          "member": "int64",
+          "name": "SpecChargeMin",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>",
+          "example": "50000",
+          "member": "int64",
+          "name": "SpecChargeStep",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -4745,7 +5009,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "限额包 ID。",
+          "document": "<p>限额包 ID。</p>",
           "example": "limit-6xaznx2ke5",
           "member": "string",
           "name": "PkgId",
@@ -4755,7 +5019,7 @@
         },
         {
           "disabled": false,
-          "document": "限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。",
+          "document": "<p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>",
           "example": "1",
           "member": "int64",
           "name": "Status",
@@ -4765,7 +5029,7 @@
         },
         {
           "disabled": false,
-          "document": "限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。",
+          "document": "<p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>",
           "example": "d",
           "member": "string",
           "name": "CycleUnit",
@@ -4775,7 +5039,7 @@
         },
         {
           "disabled": false,
-          "document": "维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。",
+          "document": "<p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>",
           "example": "1000",
           "member": "string",
           "name": "CycleCredits",
@@ -4785,7 +5049,7 @@
         },
         {
           "disabled": false,
-          "document": "维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。",
+          "document": "<p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>",
           "example": "0",
           "member": "string",
           "name": "CycleUsed",
@@ -4795,7 +5059,7 @@
         },
         {
           "disabled": false,
-          "document": "限额生效起始时间。",
+          "document": "<p>限额生效起始时间。</p>",
           "example": "2026-06-09T00:00:00+08:00",
           "member": "datetime_iso",
           "name": "StartTime",
@@ -4805,12 +5069,22 @@
         },
         {
           "disabled": false,
-          "document": "限额过期时间。",
+          "document": "<p>限额过期时间。</p>",
           "example": "2046-06-09T21:12:17+08:00",
           "member": "datetime_iso",
           "name": "ExpireTime",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>月度重置日，1–31；仅月度周期返回。</p>",
+          "example": "9",
+          "member": "int64",
+          "name": "MonthStartDay",
+          "output_required": false,
+          "type": "int",
           "value_allowed_null": false
         }
       ],
@@ -4902,11 +5176,11 @@
       "type": "object"
     },
     "RequestFilter": {
-      "document": "过滤条件",
+      "document": "<p>过滤条件</p>",
       "members": [
         {
           "disabled": false,
-          "document": "过滤字段名称。",
+          "document": "<p>过滤字段名称。</p>",
           "example": "ResourceType",
           "member": "string",
           "name": "Name",
@@ -4915,7 +5189,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。",
+          "document": "<p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>",
           "example": "EXACT",
           "member": "string",
           "name": "Op",
@@ -4924,7 +5198,7 @@
         },
         {
           "disabled": false,
-          "document": "过滤值列表。最多支持 10 个。",
+          "document": "<p>过滤值列表。最多支持 10 个。</p>",
           "example": "[\"model\"]",
           "member": "string",
           "name": "Values",
@@ -4935,11 +5209,11 @@
       "usage": "in"
     },
     "RequestSort": {
-      "document": "排序条件",
+      "document": "<p>排序条件</p>",
       "members": [
         {
           "disabled": false,
-          "document": "排序字段名称。",
+          "document": "<p>排序字段名称。</p>",
           "example": "CreatedAt",
           "member": "string",
           "name": "Name",
@@ -4948,7 +5222,7 @@
         },
         {
           "disabled": false,
-          "document": "排序方向。取值：ASC（升序）、DESC（降序）。",
+          "document": "<p>排序方向。取值：ASC（升序）、DESC（降序）。</p>",
           "example": "DESC",
           "member": "string",
           "name": "Order",
@@ -5045,11 +5319,11 @@
       "usage": "out"
     },
     "TokenPlanApiKeyInfo": {
-      "document": "Token Plan API Key 详情",
+      "document": "Token Plan 企业版 API Key 详情",
       "members": [
         {
           "disabled": false,
-          "document": "API Key ID。",
+          "document": "<p>API Key ID。</p>",
           "example": "ak-tp-20260401-a1b2c3d4",
           "member": "string",
           "name": "ApiKeyId",
@@ -5059,7 +5333,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 密钥值（脱敏）。",
+          "document": "<p>API Key 密钥值（脱敏）。</p>",
           "example": "sk-tp-xxxxxxxx",
           "member": "string",
           "name": "ApiKey",
@@ -5069,7 +5343,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 名称。",
+          "document": "<p>API Key 名称。</p>",
           "example": "生产环境主Key",
           "member": "string",
           "name": "Name",
@@ -5079,7 +5353,7 @@
         },
         {
           "disabled": false,
-          "document": "所属套餐 ID。",
+          "document": "<p>所属套餐 ID。</p>",
           "example": "tp-ent-abcdefgh",
           "member": "string",
           "name": "TeamId",
@@ -5089,7 +5363,7 @@
         },
         {
           "disabled": false,
-          "document": "账号APP ID。",
+          "document": "<p>账号APP ID。</p>",
           "example": "1300000001",
           "member": "string",
           "name": "AppId",
@@ -5099,7 +5373,7 @@
         },
         {
           "disabled": false,
-          "document": "主账号 UIN。",
+          "document": "<p>主账号 UIN。</p>",
           "example": "100000000001",
           "member": "string",
           "name": "Uin",
@@ -5109,7 +5383,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 可用模型列表（JSON 数组字符串）。",
+          "document": "<p>API Key 可用模型列表（JSON 数组字符串）。</p>",
           "example": "[\"glm-5\",\"kimi-k2.5\",\"tc-code-latest\"]",
           "member": "string",
           "name": "AllowedModels",
@@ -5119,7 +5393,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 是否可用。取值：enable（启用）、disable（停用）。",
+          "document": "<p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "Status",
@@ -5129,7 +5403,7 @@
         },
         {
           "disabled": false,
-          "document": "API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）",
+          "document": "<p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>",
           "example": "NORMAL",
           "member": "string",
           "name": "StopReason",
@@ -5139,7 +5413,7 @@
         },
         {
           "disabled": false,
-          "document": "用户侧开关。取值：enable（启用）、disable（停用）。",
+          "document": "<p>用户侧开关。取值：enable（启用）、disable（停用）。</p>",
           "example": "enable",
           "member": "string",
           "name": "UseStatus",
@@ -5149,7 +5423,7 @@
         },
         {
           "disabled": false,
-          "document": "密钥版本号。",
+          "document": "<p>密钥版本号。</p>",
           "example": "1",
           "member": "int64",
           "name": "KeyVersion",
@@ -5159,7 +5433,7 @@
         },
         {
           "disabled": false,
-          "document": "最近一次重置时间。（ISO 8601）",
+          "document": "<p>最近一次重置时间。（ISO 8601）</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "LastRotatedAt",
@@ -5169,7 +5443,7 @@
         },
         {
           "disabled": false,
-          "document": "创建人，如果是子账号创建，则该值为子账号UIN。",
+          "document": "<p>创建人，如果是子账号创建，则该值为子账号UIN。</p>",
           "example": "100000000002",
           "member": "string",
           "name": "Creator",
@@ -5179,7 +5453,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间。",
+          "document": "<p>创建时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "CreatedAt",
@@ -5189,7 +5463,7 @@
         },
         {
           "disabled": false,
-          "document": "更新时间。",
+          "document": "<p>更新时间。</p>",
           "example": "2026-04-01T00:00:00Z",
           "member": "datetime_iso",
           "name": "UpdatedAt",
@@ -5199,7 +5473,7 @@
         },
         {
           "disabled": false,
-          "document": "TPM 限制（Tokens Per Minute）。",
+          "document": "<p>TPM 限制（Tokens Per Minute）。</p>",
           "example": "1000000",
           "member": "int64",
           "name": "TPM",
@@ -5209,12 +5483,32 @@
         },
         {
           "disabled": false,
-          "document": "套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）",
+          "document": "<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>",
           "example": "enterprise",
           "member": "string",
           "name": "ProductType",
           "output_required": false,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>",
+          "example": "[\"1.2.3.4\",\"10.0.0.0/24\"]",
+          "member": "string",
+          "name": "IpWhitelist",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "OverageEnabled",
+          "output_required": false,
+          "type": "bool",
           "value_allowed_null": false
         }
       ],
@@ -5411,6 +5705,52 @@
           "name": "OverageEnabled",
           "output_required": false,
           "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "TokenPlanDowngradeSpec": {
+      "document": "Token Plan企业版降配预检信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否可降配</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>",
+          "example": "100000",
+          "member": "int64",
+          "name": "MinDowngradeSpec",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>降配预检结果原因说明</p>",
+          "example": "no prepay resource",
+          "member": "string",
+          "name": "Message",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>不可降配原因码列表</p>",
+          "example": "[1]",
+          "member": "int64",
+          "name": "ReasonCodes",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         }
       ],

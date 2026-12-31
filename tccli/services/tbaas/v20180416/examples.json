@@ -1,5 +1,13 @@
 {
   "actions": {
+    "AllocateGrouptoMember": [
+      {
+        "document": "",
+        "input": "https://tbaas.tencentcloudapi.com/?Action=AllocateGrouptoMember\n&Module=group\n&Operation=group_allocate_to_member\n&ClusterId=251005746bc2g9najfrfo\n&GroupId=383\n&MemberName=测试SDK\n&MemberUin=304**4\n&MemberAppid=251**3\n&AllocateGroupId=384\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"2a042f2c-fb5c-4567-aefa-5de9db1900c6\"\n    }\n}",
+        "title": "AllocateGrouptoMember"
+      }
+    ],
     "ApplyChainMakerBatchUserCert": [
       {
         "document": "",
@@ -40,6 +48,14 @@
         "title": "用户证书下载"
       }
     ],
+    "ExportCrossRegionLocalConfigFile": [
+      {
+        "document": "ExportCrossRegionLocalConfigFile",
+        "input": "POST / HTTP/1.1\nHost: tbaas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ExportCrossRegionLocalConfigFile\n<公共请求参数>\n\n{\n    \"AppIdList\": [\n        \"251**6\"\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"eac6b301-a322-493a-8e36-83b295459397\",\n        \"CrossRegionConfigFileName\": \"腾讯云TBaaS_251005746.tbaas\",\n        \"CrossRegionConfigFile\": \"LS0tLS1CRUdJTiBD\"\n    }\n}",
+        "title": "ExportCrossRegionLocalConfigFile"
+      }
+    ],
     "GetBlockList": [
       {
         "document": "",
@@ -64,6 +80,14 @@
         "title": "GetClusterSummary"
       }
     ],
+    "GetConsortiumMemberAuthData": [
+      {
+        "document": "",
+        "input": "https://tbaas.tencentcloudapi.com/?Action=GetConsortiumMemberAuthData\n&Module=consortium_mng\n&Operation=consortium_member_auth_data\n&MemberUin=257**2\n&MemberAppId=251**6\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08653cdb-55cb-45d0-a70f-33c834e30381\"\n    }\n}",
+        "title": "GetConsortiumMemberAuthData"
+      }
+    ],
     "GetInvokeTx": [
       {
         "document": "查询异步模式下Invoke接口的调用结果",
@@ -86,6 +110,30 @@
         "input": "https://tbaas.tencentcloudapi.com/?Action=GetTransactionDetailForUser\n&Module=transaction\n&Operation=transaction_detail_for_user\n&ClusterId=251005746bcd6xjfka7pi\n&GroupName=org2\n&ChannelName=tyler\n&BlockId=0\n&TransactionId=42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"BlockHash\": \"a0f1bd5819e1e664873c3d903d005f9f24661986c2c4c541a185f613fdeaff52\",\n        \"BlockHeight\": 1,\n        \"BlockId\": 0,\n        \"ChannelName\": \"tyler\",\n        \"ContractName\": \"fact\",\n        \"CreateOrgName\": \"org2\",\n        \"CreateTime\": \"2019-10-28 18:48:28\",\n        \"EndorserOrgList\": [\n            {\n                \"EndorserGroupName\": \"org2\",\n                \"EndorserPeerList\": [\n                    \"Admin.org2.bcd6xjfka7pi\"\n                ]\n            }\n        ],\n        \"RequestId\": \"a13c4aed-ba4a-4357-850a-66707d7d5e74\",\n        \"TransactionData\": \"{\\\"chaincode_spec\\\":{\\\"timeout\\\":0,\\\"type\\\":\\\"UNDEFINED\\\"}}\",\n        \"TransactionHash\": \"42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\",\n        \"TransactionId\": \"42c562517707bf53f08fe6e5a1cf5f50c784352ff0d8166e77514ebe518bd6c0\",\n        \"TransactionStatus\": \"VALID\",\n        \"TransactionType\": \"CONFIG\"\n    }\n}",
         "title": "获取交易详情"
+      }
+    ],
+    "InviteConsortiumMember": [
+      {
+        "document": "",
+        "input": "https://tbaas.tencentcloudapi.com/?Action=InviteConsortiumMember\n&Module=consortium_mng\n&Operation=consortium_member_invite\n&MemberName=tencent123\n&MemberUin=257*2\n&PhoneNumber=*\n&Email=test@qq.com\n&Notes=test1\n&InviteReason=test1\n&ConsortiumId=10\n&MemberAppId=251006112\n&<公共请求参数>",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"08653cdb-55cb-45d0-a70f-33c834e30381\"\n    }\n}",
+        "title": "InviteConsortiumMember"
+      }
+    ],
+    "InviteConsortiumMemberJoinFabricChannel": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: tbaas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: InviteConsortiumMemberJoinFabricChannel\n<公共请求参数>\n\n{\n    \"ClusterId\": \"fabric-abdcefghs\",\n    \"ChannelId\": 1,\n    \"ConsortiumMemberAppId\": \"*\",\n    \"LimitOrdererCount\": 1\n}",
+        "output": "{\n    \"Response\": {\n        \"EventId\": \"1\",\n        \"RequestId\": \"50533882-ef90-488b-8e20-00783c3c7a37\"\n    }\n}",
+        "title": "邀请联盟成员加入通道"
+      }
+    ],
+    "InviteExternalMemberJoinFabricChannel": [
+      {
+        "document": "InviteExternalMemberJoinFabricChannel",
+        "input": "POST / HTTP/1.1\nHost: tbaas.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: InviteExternalMemberJoinFabricChannel\n<公共请求参数>\n\n{\n    \"ClusterId\": \"fabric-abdcefghs\",\n    \"ChannelId\": 0,\n    \"ExternalBaaSId\": 1,\n    \"ExternalMemberAppId\": \"*\",\n    \"LimitOrdererCount\": 0\n}",
+        "output": "{\n    \"Response\": {\n        \"EventId\": 4221,\n        \"RequestId\": \"84525365-ce82-42dc-9f58-830fbe506d20\"\n    }\n}",
+        "title": "InviteExternalMemberJoinFabricChannel"
       }
     ],
     "Invoke": [

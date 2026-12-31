@@ -2374,6 +2374,14 @@
         "title": "上报测试用例"
       }
     ],
+    "RestoreRecycleBinFiles": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: wedata.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: RestoreRecycleBinFiles\n<公共请求参数>\n\n{\n    \"ProjectId\": \"1460947878944567296\",\n    \"RecycleFiles\": [\n        {\n            \"ItemId\": \"48fd8809-a974-4013-844f-66a86e93bf4d\",\n            \"ItemName\": \"ffffff.ipynb\",\n            \"ItemType\": \"notebook\",\n            \"SourceType\": \"code_studio\",\n            \"AccessScope\": \"SHARED\",\n            \"ParentFolderId\": \"\",\n            \"TrashPath\": \"/ffffff.ipynb\"\n        }\n    ]\n}",
+        "output": "{\n    \"Response\": {\n        \"Error\": {\n            \"Code\": \"InvalidParameter\",\n            \"Message\": \"参数验证失败:回收站中文件不存在或已被删除\"\n        },\n        \"RequestId\": \"8432f01c-e7b7-4ae3-94a2-def7cbe21e29\"\n    }\n}",
+        "title": "批量恢复回收站中文件示例"
+      }
+    ],
     "ResumeIntegrationTask": [
       {
         "document": "继续集成任务",

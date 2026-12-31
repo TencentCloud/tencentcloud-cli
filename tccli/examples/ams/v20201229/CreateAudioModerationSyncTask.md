@@ -10,7 +10,8 @@ tccli ams CreateAudioModerationSyncTask --cli-unfold-argument  \
     --FileUrl https://test.myqcloud.com/test.mp3 \
     --DataId test0000000000001 \
     --Name test_file \
-    --FileFormat mp3
+    --FileFormat mp3 \
+    --BizTag Department-A
 ```
 
 Output: 
@@ -28,6 +29,19 @@ Output:
         "TextResults": [
             {
                 "Label": "Normal",
+                "HitInfos": [
+                    {
+                        "Type": "1",
+                        "Keyword": "Text",
+                        "LibName": "lib1",
+                        "Positions": [
+                            {
+                                "Start": 0,
+                                "End": 0
+                            }
+                        ]
+                    }
+                ],
                 "Score": 0,
                 "Keywords": [],
                 "Suggestion": "Pass",

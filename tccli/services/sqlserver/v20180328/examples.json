@@ -600,6 +600,22 @@
         "title": "查询日志实例列表"
       }
     ],
+    "DescribeLoginEventHistory": [
+      {
+        "document": "按账号 + 事件类型 + 时间窗 + 分页排序，返回明细列表与总行数。",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLoginEventHistory\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-j8kv137v\",\n    \"LoginName\": \"Super\",\n    \"ActionId\": \"LGIS\",\n    \"StartTime\": \"2026-10-08 00:00:00\",\n    \"EndTime\": \"2026-10-14 00:00:00\",\n    \"PageIndex\": 1,\n    \"PageSize\": 20,\n    \"SortColumn\": \"EventTimeLocal\",\n    \"SortDirection\": \"desc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceId\": \"mssql-j8kv137v\",\n        \"TotalCount\": 122,\n        \"EventHistorySet\": [\n            {\n                \"LoginName\": \"Super\",\n                \"ActionId\": \"LGIS\",\n                \"ActionIdDesc\": \"LOGIN SUCCEEDED\",\n                \"EventTimeUtc\": \"2026-10-09 06:30:17.303\",\n                \"EventTimeLocal\": \"2026-10-09 14:30:17.303\",\n                \"SessionId\": 58,\n                \"HostName\": \"DESKTOP-ABC123\",\n                \"ClientIp\": \"100.108.52.34\",\n                \"ApplicationName\": \"SQLServerCEIP\",\n                \"Succeeded\": 1\n            }\n        ],\n        \"RequestId\": \"5729760c-db94-4c71-a1ee-ebd43adae189\"\n    }\n}",
+        "title": "查询账号登录事件历史明细"
+      }
+    ],
+    "DescribeLoginEventStatistics": [
+      {
+        "document": "按账号过滤 + 时间窗 + 分页排序，返回整体概览与账号维度聚合。",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeLoginEventStatistics\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-j8kv137v\",\n    \"LoginName\": \"Super\",\n    \"StartTime\": \"2026-10-07 00:00:00\",\n    \"EndTime\": \"2026-10-14 23:59:59\",\n    \"PageIndex\": 1,\n    \"PageSize\": 20,\n    \"SortColumn\": \"LoginName\",\n    \"SortDirection\": \"asc\"\n}",
+        "output": "{\n    \"Response\": {\n        \"InstanceId\": \"mssql-j8kv137v\",\n        \"TotalCount\": 1,\n        \"OverallEventSet\": [\n            {\n                \"LoginName\": \"ALL\",\n                \"LoginFailedCount\": 0,\n                \"LoginSuccessCount\": 48,\n                \"LoginCount\": 48,\n                \"LogoutCount\": 38,\n                \"LoginFailedPercentage\": 0.0,\n                \"LoginSuccessPercentage\": 100.0,\n                \"DistinctIpCount\": 14,\n                \"DistinctHostCount\": 0\n            }\n        ],\n        \"PerLoginEventSet\": [\n            {\n                \"LoginName\": \"Super\",\n                \"LoginFailedCount\": 0,\n                \"LoginSuccessCount\": 24,\n                \"LoginCount\": 24,\n                \"LogoutCount\": 19,\n                \"DistinctIpCount\": 9,\n                \"DistinctHostCount\": 0,\n                \"LoginFailedPercentage\": 0.0,\n                \"LoginSuccessPercentage\": 100.0,\n                \"LastLoginSuccessTimeUtc\": \"2026-10-09 06:30:17.303\",\n                \"LastLoginSuccessTimeLocal\": \"2026-10-09 14:30:17.303\"\n            }\n        ],\n        \"RequestId\": \"5729760c-db94-4c71-a1ee-ebd43adae189\"\n    }\n}",
+        "title": "查询账号登录事件统计"
+      }
+    ],
     "DescribeLogs": [
       {
         "document": "",
@@ -934,6 +950,14 @@
         "title": "将实例mssql-njj2mtpl备注修改为noteMsg"
       }
     ],
+    "ModifyDBInstancePasswordPolicy": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyDBInstancePasswordPolicy\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 0,\n        \"RequestId\": \"5d15a2d5-b9f5-47ba-912b-cf4a4ff6c9b3\"\n    }\n}",
+        "title": "开启强密码策略"
+      }
+    ],
     "ModifyDBInstanceProject": [
       {
         "document": "",
@@ -1062,6 +1086,14 @@
         "title": "修改日志"
       }
     ],
+    "ModifyLoginStatus": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyLoginStatus\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-9yefamu9\",\n    \"AccountSet\": [\n        \"Login1\"\n    ],\n    \"LoginStatus\": \"enable\"\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"17f30165-2d7b-4be9-8c83-06d4db8c25cb\"\n    }\n}",
+        "title": "查询权限"
+      }
+    ],
     "ModifyMaintenanceSpan": [
       {
         "document": "修改实例的可维护时间窗：修改为每周的周一，周二，周三，从0点开始持续6个小时。",
@@ -1130,6 +1162,14 @@
         "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: OpenLog\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-8eei3sy5\",\n    \"LogType\": \"auditLog\",\n    \"LogExpireDay\": 30,\n    \"HighLogExpireDay\": 7\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"e8e9d3de-b429-460c-9a95-aa2805f42be2\"\n    }\n}",
         "title": "开启日志"
+      }
+    ],
+    "PauseDBInstance": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: PauseDBInstance\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssql-jxi6f1gp\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 1008360,\n        \"RequestId\": \"9b5af888-5477-43fe-9c1a-6020836092cc\"\n    }\n}",
+        "title": "暂停实例"
       }
     ],
     "QueryMigrationCheckProcess": [
@@ -1226,6 +1266,14 @@
         "input": "https://sqlserver.tencentcloudapi.com/?Action=StartBackupMigration\n&InstanceId=mssql-rdc0gajn\n&BackupMigrationId=mssql-backup-migration-kpl74n9l\n&<公共请求参数>",
         "output": "{\n    \"Response\": {\n        \"FlowId\": 1001399,\n        \"RequestId\": \"551b4694-5f0b-43e7-a62d-94afb2af4d3d\"\n    }\n}",
         "title": "启动全量迁移任务"
+      }
+    ],
+    "StartDBInstance": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: sqlserver.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: StartDBInstance\n<公共请求参数>\n\n{\n    \"InstanceId\": \"mssqlcustom-cxf925xr\"\n}",
+        "output": "{\n    \"Response\": {\n        \"FlowId\": 0,\n        \"RequestId\": \"36485b46-d546-42aa-9eb9-3fb97b85b5d9\"\n    }\n}",
+        "title": "启动实例"
       }
     ],
     "StartIncrementalMigration": [

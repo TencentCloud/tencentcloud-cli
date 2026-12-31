@@ -307,12 +307,14 @@ class ActionCommand(BaseCommand):
             action_parameters = self.cli_unfold_argument.build_action_parameters(parsed_args)
         else:
             action_parameters = self._build_action_parameters(parsed_args, self.argument_map)
-        skip_sign = bool(getattr(self._action_caller, "skip_credential_refresh", False))
+        skip_sign = bool(self._action_model.get("skip_credential_refresh", False)
+                         or getattr(self._action_caller, "skip_credential_refresh", False))
         debug.log_action_context(
             self._service_name, self._version, self._action_name,
             parsed_globals, action_parameters, skip_sign=skip_sign)
         if not skip_sign:
-            credentials.maybe_refresh_credential(parsed_globals.profile if parsed_globals.profile else "default")
+            profile_name = parsed_globals.profile or os.environ.get(Options_define.ENV_PROFILE) or "default"
+            credentials.maybe_refresh_credential(profile_name)
         return self._action_caller(action_parameters, vars(parsed_globals))
 
     def _call_with_depth_guard(self, args, parsed_globals):
@@ -373,12 +375,14 @@ class ActionCommand(BaseCommand):
                 parsed_args, extra_unfold_args=extra_unfold_args or None)
         else:
             action_parameters = self._build_action_parameters(parsed_args, self.argument_map)
-        skip_sign = bool(getattr(self._action_caller, "skip_credential_refresh", False))
+        skip_sign = bool(self._action_model.get("skip_credential_refresh", False)
+                         or getattr(self._action_caller, "skip_credential_refresh", False))
         debug.log_action_context(
             self._service_name, self._version, self._action_name,
             parsed_globals, action_parameters, skip_sign=skip_sign)
         if not skip_sign:
-            credentials.maybe_refresh_credential(parsed_globals.profile if parsed_globals.profile else "default")
+            profile_name = parsed_globals.profile or os.environ.get(Options_define.ENV_PROFILE) or "default"
+            credentials.maybe_refresh_credential(profile_name)
         return self._action_caller(action_parameters, vars(parsed_globals))
     def create_help_command(self):
         return ActionHelpCommand(self._service_name, self._version, self._action_name)
@@ -610,7 +614,7 @@ class ActionCommand(BaseCommand):
         if getattr(parsed_globals, Options_define.Profile):
             self.profile = getattr(parsed_globals, Options_define.Profile)
         else:
-            self.profile = "default"
+            self.profile = os.environ.get(Options_define.ENV_PROFILE) or "default"
 
     def _get_call_mode(self, parsed_globals):
         if getattr(parsed_globals, Options_define.GenerateCliSkeleton.replace('-', '_'), None):

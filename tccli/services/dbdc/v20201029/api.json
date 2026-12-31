@@ -1,5 +1,12 @@
 {
   "actions": {
+    "AddDBCustomClusterContainerSubnets": {
+      "document": "该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。",
+      "input": "AddDBCustomClusterContainerSubnetsRequest",
+      "name": "增加集群容器子网",
+      "output": "AddDBCustomClusterContainerSubnetsResponse",
+      "status": "online"
+    },
     "AddNodesToDBCustomCluster": {
       "document": "该接口（AddNodesToDBCustomCluster）用于为 DB Custom 集群添加已存在的节点。",
       "input": "AddNodesToDBCustomClusterRequest",
@@ -47,6 +54,27 @@
       "input": "DeleteDBCustomNodesDisasterRecoverGroupRequest",
       "name": "移除节点的置放群组",
       "output": "DeleteDBCustomNodesDisasterRecoverGroupResponse",
+      "status": "online"
+    },
+    "DescribeDBCustomAddons": {
+      "document": "该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。",
+      "input": "DescribeDBCustomAddonsRequest",
+      "name": "查询组件列表",
+      "output": "DescribeDBCustomAddonsResponse",
+      "status": "online"
+    },
+    "DescribeDBCustomClusterAddonConfig": {
+      "document": "该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。",
+      "input": "DescribeDBCustomClusterAddonConfigRequest",
+      "name": "查询集群中组件的配置",
+      "output": "DescribeDBCustomClusterAddonConfigResponse",
+      "status": "online"
+    },
+    "DescribeDBCustomClusterAddons": {
+      "document": "该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表",
+      "input": "DescribeDBCustomClusterAddonsRequest",
+      "name": "查询集群的组件列表",
+      "output": "DescribeDBCustomClusterAddonsResponse",
       "status": "online"
     },
     "DescribeDBCustomClusterDetail": {
@@ -217,6 +245,13 @@
       "output": "IsolateDBCustomNodeResponse",
       "status": "online"
     },
+    "ModifyDBCustomClusterAddon": {
+      "document": "该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。",
+      "input": "ModifyDBCustomClusterAddonRequest",
+      "name": "修改集群中组件的配置",
+      "output": "ModifyDBCustomClusterAddonResponse",
+      "status": "online"
+    },
     "ModifyDBCustomClusterAttributes": {
       "document": "该接口（ModifyDBCustomClusterAttributes）用于修改 DB Custom 集群的属性。",
       "input": "ModifyDBCustomClusterAttributesRequest",
@@ -351,6 +386,52 @@
     "serviceShortName": "dbdc"
   },
   "objects": {
+    "AddDBCustomClusterContainerSubnetsRequest": {
+      "document": "AddDBCustomClusterContainerSubnets请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>",
+          "example": "dbcc-vduu0jih",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>",
+          "example": "[\"subnet-clk8il4i\"]",
+          "member": "string",
+          "name": "SubnetIds",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "AddDBCustomClusterContainerSubnetsResponse": {
+      "document": "AddDBCustomClusterContainerSubnets返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>本次添加容器子网的任务ID</p>",
+          "example": "100",
+          "member": "uint64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "AddNodesToDBCustomClusterRequest": {
       "document": "AddNodesToDBCustomCluster请求参数结构体",
       "members": [
@@ -608,6 +689,15 @@
           "example": "无",
           "member": "Tag",
           "name": "Tags",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件配置</p>",
+          "example": "无",
+          "member": "DBCustomAddonSpec",
+          "name": "Addons",
           "required": false,
           "type": "list"
         },
@@ -1070,6 +1160,86 @@
       ],
       "type": "object"
     },
+    "DBCustomAddon": {
+      "document": "DB Custom 组件信息。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件展示名称</p>",
+          "example": "防删组件",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件版本</p>",
+          "example": "v1.0.0",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件描述</p>",
+          "example": "在 K8s 准入层拦截对业务 Pod 的误删除/误驱逐操作，避免因人为误操作或外部组件 Bug 导致的实例不可用。",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "DefaultEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DBCustomAddonSpec": {
+      "document": "创建 DB Custom 集群时的组件配置参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "required": true,
+          "type": "bool"
+        }
+      ],
+      "usage": "in"
+    },
     "DBCustomCluster": {
       "document": "DB Custom 集群信息。",
       "members": [
@@ -1179,6 +1349,72 @@
           "example": "true",
           "member": "bool",
           "name": "DeletionProtection",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "DBCustomClusterAddon": {
+      "document": "DB Custom 集群的组件信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>展示名称</p>",
+          "example": "防删组件",
+          "member": "string",
+          "name": "DisplayName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件版本</p>",
+          "example": "v1.0.0",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件描述</p>",
+          "example": "在 K8s 准入层拦截对业务 Pod 的误删除/误驱逐操作，避免因人为误操作或外部组件 Bug 导致的实例不可用。",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Applied",
           "output_required": false,
           "type": "bool",
           "value_allowed_null": false
@@ -1589,6 +1825,16 @@
           "example": "img-1tmhysjj",
           "member": "string",
           "name": "ImageId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>",
+          "example": "PUBLIC_IMAGE",
+          "member": "string",
+          "name": "ImageType",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -2243,6 +2489,156 @@
           "name": "TaskId",
           "output_required": false,
           "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDBCustomAddonsRequest": {
+      "document": "DescribeDBCustomAddons请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "DescribeDBCustomAddonsResponse": {
+      "document": "DescribeDBCustomAddons返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>DB Custom 支持的组件列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DBCustomAddon",
+          "name": "AddonSet",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDBCustomClusterAddonConfigRequest": {
+      "document": "DescribeDBCustomClusterAddonConfig请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群 ID</p>",
+          "example": "dbcc-nrd9rncx",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDBCustomClusterAddonConfigResponse": {
+      "document": "DescribeDBCustomClusterAddonConfig返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件配置</p>",
+          "example": "{\"Rules\":[{\"Priority\":1,\"Action\":\"PROTECT\",\"Namespace\":\"mysql\"},{\"Priority\":2,\"Action\":\"UNPROTECT\",\"Labels\":[{\"Key\":\"protect\",\"Value\":\"false\"}],\"LabelOperator\":\"AND\"}]}",
+          "member": "string",
+          "name": "AddonConfig",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件版本号</p>",
+          "example": "v1.0.0",
+          "member": "string",
+          "name": "Version",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>",
+          "example": "true",
+          "member": "bool",
+          "name": "Applied",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDBCustomClusterAddonsRequest": {
+      "document": "DescribeDBCustomClusterAddons请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群 ID</p>",
+          "example": "dbcc-nrd9rncx",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeDBCustomClusterAddonsResponse": {
+      "document": "DescribeDBCustomClusterAddons返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>组件列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DBCustomClusterAddon",
+          "name": "AddonSet",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": true
         },
         {
@@ -5240,6 +5636,70 @@
         }
       ],
       "usage": "out"
+    },
+    "ModifyDBCustomClusterAddonRequest": {
+      "document": "ModifyDBCustomClusterAddon请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>集群 ID</p>",
+          "example": "dbcc-nrd9rncx",
+          "member": "string",
+          "name": "ClusterId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件名称</p>",
+          "example": "PodProtector",
+          "member": "string",
+          "name": "AddonName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>",
+          "example": "false",
+          "member": "bool",
+          "name": "Enabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>",
+          "example": "{\"Rules\":[{\"Priority\":1,\"Action\":\"PROTECT\",\"Namespace\":\"mysql\"},{\"Priority\":2,\"Action\":\"UNPROTECT\",\"Labels\":[{\"Key\":\"protect\",\"Value\":\"false\"}],\"LabelOperator\":\"AND\"}]}",
+          "member": "string",
+          "name": "AddonConfig",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyDBCustomClusterAddonResponse": {
+      "document": "ModifyDBCustomClusterAddon返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>任务 ID</p>",
+          "example": "588",
+          "member": "uint64",
+          "name": "TaskId",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "ModifyDBCustomClusterAttributesRequest": {
       "document": "ModifyDBCustomClusterAttributes请求参数结构体",

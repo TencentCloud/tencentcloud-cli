@@ -13,14 +13,16 @@ Output:
 ```
 {
     "Response": {
-        "ErrorCode": "ResourceNotFound.TaskId",
-        "ErrorMessage": "task not found or expired",
+        "Error": {
+            "Code": "ResourceNotFound.TaskId",
+            "Message": "task not found or expired"
+        },
         "RequestId": "cec25a1e-0875-44f0-87da-2a1ebabee48b"
     }
 }
 ```
 
-**Example 2: 回包较为完整的示例**
+**Example 2: 任务执行失败（Status=FAIL）**
 
 
 
@@ -28,7 +30,36 @@ Input:
 
 ```
 tccli mps QueryHunyuan3DTask --cli-unfold-argument  \
-    --TaskId r_75466f84b0b911f1b1b66aacb78dd458
+    --TaskId 251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0
+```
+
+Output: 
+```
+{
+    "Response": {
+        "CreateTime": "2026-09-15T03:56:40Z",
+        "ErrorCode": "InternalError.ModelInference",
+        "ErrorMessage": "model inference failed",
+        "FaceCount": 500000,
+        "Prompt": "a cute chicken, cartoon style",
+        "Status": "FAIL",
+        "TaskId": "251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0",
+        "TaskType": "text_to_3d",
+        "UpdateTime": "2026-09-15T04:00:14Z",
+        "RequestId": "531aa6de-1144-4797-9b87-b8c79c998160"
+    }
+}
+```
+
+**Example 3: 回包较为完整的示例**
+
+
+
+Input: 
+
+```
+tccli mps QueryHunyuan3DTask --cli-unfold-argument  \
+    --TaskId 251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0
 ```
 
 Output: 
@@ -47,7 +78,7 @@ Output:
             }
         ],
         "Status": "DONE",
-        "TaskId": "r_75466f84b0b911f1b1b66aacb78dd458",
+        "TaskId": "251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0",
         "TaskType": "text_to_3d",
         "UpdateTime": "2026-09-15T04:00:14Z",
         "RequestId": "531aa6de-1144-4797-9b87-b8c79c998160"
@@ -55,7 +86,7 @@ Output:
 }
 ```
 
-**Example 3: 返回RefImage**
+**Example 4: 本地排队中（Status=WAIT）**
 
 
 
@@ -63,7 +94,31 @@ Input:
 
 ```
 tccli mps QueryHunyuan3DTask --cli-unfold-argument  \
-    --TaskId r_e6fb6e39b0ba11f1b1b66aacb78dd458
+    --TaskId 251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0
+```
+
+Output: 
+```
+{
+    "Response": {
+        "CreateTime": "2026-09-15T03:56:40Z",
+        "QueuePosition": 2,
+        "RequestId": "7b545f16-7552-4cc9-acfc-04cdc60581e8",
+        "Status": "WAIT",
+        "TaskId": "251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0"
+    }
+}
+```
+
+**Example 5: 返回RefImage**
+
+
+
+Input: 
+
+```
+tccli mps QueryHunyuan3DTask --cli-unfold-argument  \
+    --TaskId 251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0
 ```
 
 Output: 
@@ -72,10 +127,10 @@ Output:
     "Response": {
         "CreateTime": "2026-09-15T04:07:01Z",
         "FaceCount": 500000,
-        "Progress": 0,
+        "Progress": 45,
         "RefImage": "https://hunyuan-base-test-1258344703.cos.ap-guangzhou.myqcloud.com/public/test/eba3542f-5e19-4862-b95d-c2d28e7ef91e-latent.png",
         "Status": "RUN",
-        "TaskId": "r_e6fb6e39b0ba11f1b1b66aacb78dd458",
+        "TaskId": "251006278-Aigc3D-5531e1ec2e06aafda997b5479ff5f3d0",
         "TaskType": "image_to_3d",
         "UpdateTime": "2026-09-15T04:07:18Z",
         "RequestId": "7b545f16-7552-4cc9-acfc-04cdc60581e8"

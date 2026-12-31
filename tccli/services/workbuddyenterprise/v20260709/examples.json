@@ -46,6 +46,12 @@
         "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAgentSession\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2087791755109965825\"\n}",
         "output": "{\n    \"Response\": {\n        \"SessionId\": \"sess-9f3c1a2b7d4e\",\n        \"EndpointSet\": [\n            {\n                \"EndpointType\": \"PUBLIC\",\n                \"Url\": \"https://736918300000000001-tc-nanjing.example-workbuddy.com\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
         "title": "创建 Agent 会话"
+      },
+      {
+        "document": "创建会话时通过 SessionConfig 叠加 Skill、专家、MCP、系统提示词、模型与环境变量，仅作用于当前会话。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: CreateAgentSession\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"VersionId\": \"2087791755109965825\",\n    \"SessionConfig\": {\n        \"Skills\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"Type\": \"BUILTIN\",\n                    \"Id\": \"skill_xxx\",\n                    \"Version\": \"1.0.0\"\n                }\n            ]\n        },\n        \"Experts\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"Id\": \"expert_xxx\",\n                    \"Source\": \"MARKET\"\n                }\n            ]\n        },\n        \"Mcp\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"ConnectorId\": \"enterprise_key-ad6ece796283\"\n                }\n            ]\n        },\n        \"SystemPrompt\": {\n            \"Mode\": \"APPEND\",\n            \"Content\": \"回答尽量简短。\"\n        },\n        \"Model\": \"glm-5\",\n        \"Envs\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"Key\": \"MY_FLAG\",\n                    \"Value\": \"on\"\n                }\n            ]\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SessionId\": \"sess-9f3c1a2b7d4e\",\n        \"EndpointSet\": [\n            {\n                \"EndpointType\": \"PUBLIC\",\n                \"Url\": \"https://736918300000000001-tc-nanjing.example-workbuddy.com\"\n            }\n        ],\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "创建 Agent 会话并设置会话级临时配置"
       }
     ],
     "CreateAgentVersion": [
@@ -356,6 +362,20 @@
         "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentRouting\n<公共请求参数>\n\n{\n    \"AgentId\": \"736918300000000001\",\n    \"RoutingSet\": [\n        {\n            \"VersionId\": \"2087791755109965825\",\n            \"Weight\": 0.8\n        },\n        {\n            \"VersionId\": \"2087791755109965826\",\n            \"Weight\": 0.2\n        }\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"AgentId\": \"736918300000000001\",\n        \"AgentName\": \"客服助手\",\n        \"Description\": \"自动回复客户问题\",\n        \"AvatarUrl\": \"https://cos.example.com/avatar.png\",\n        \"IsDebug\": false,\n        \"RoutingSet\": [\n            {\n                \"VersionId\": \"2087791755109965825\",\n                \"Weight\": 0.8\n            },\n            {\n                \"VersionId\": \"2087791755109965826\",\n                \"Weight\": 0.2\n            }\n        ],\n        \"CreatedTime\": \"2026-08-01T10:00:00Z\",\n        \"ModifiedTime\": \"2026-08-10T15:30:00Z\",\n        \"A2AConfig\": {\n            \"A2AEnabled\": true,\n            \"A2APublicRef\": \"a2a://workbuddy/736918300000000001\",\n            \"A2AEndpoint\": \"https://a2a.example.com/card/736918300000000001\",\n            \"A2AStatus\": \"REGISTERED\"\n        },\n        \"AccountId\": \"1438693592234206274\",\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
         "title": "修改 Agent 路由配置"
+      }
+    ],
+    "ModifyAgentSession": [
+      {
+        "document": "只传 SessionConfig、不传 SessionName，不改会话名称，响应回显当前名称与 SessionConfigProcessed。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSession\n<公共请求参数>\n\n{\n    \"SessionId\": \"736918300000000002\",\n    \"AgentId\": \"736918300000000001\",\n    \"SessionConfig\": {\n        \"Mcp\": {\n            \"Mode\": \"APPEND\",\n            \"Items\": [\n                {\n                    \"ConnectorId\": \"enterprise_key-ad6ece796283\"\n                }\n            ]\n        },\n        \"Model\": \"glm-5\"\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SessionId\": \"736918300000000002\",\n        \"SessionName\": \"季度报表答疑\",\n        \"SessionConfigProcessed\": true,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "仅更新会话级配置"
+      },
+      {
+        "document": "同时传 SessionName 与 SessionConfig：先改名，再应用会话级配置（非原子操作，配置失败时改名已生效）。",
+        "input": "POST / HTTP/1.1\nHost: workbuddyenterprise.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyAgentSession\n<公共请求参数>\n\n{\n    \"SessionId\": \"736918300000000002\",\n    \"AgentId\": \"736918300000000001\",\n    \"SessionName\": \"季度报表答疑\",\n    \"SessionConfig\": {\n        \"SystemPrompt\": {\n            \"Mode\": \"APPEND\",\n            \"Content\": \"回答结尾必须带上标记 SPNEW\"\n        },\n        \"Envs\": {\n            \"Mode\": \"OVERRIDE\",\n            \"Items\": [\n                {\n                    \"Key\": \"MY_FLAG\",\n                    \"Value\": \"on\"\n                }\n            ]\n        }\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"SessionId\": \"736918300000000002\",\n        \"SessionName\": \"季度报表答疑\",\n        \"SessionConfigProcessed\": true,\n        \"RequestId\": \"3c6d138e-1234-5678-9abc-def012345678\"\n    }\n}",
+        "title": "修改会话名称并更新会话级配置"
       }
     ],
     "ModifyAgentVersion": [

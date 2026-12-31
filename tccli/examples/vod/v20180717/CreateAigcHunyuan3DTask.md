@@ -13,7 +13,8 @@ tccli vod CreateAigcHunyuan3DTask --cli-unfold-argument  \
     --OutputConfig.StorageMode Temporary \
     --SessionId my*******Id \
     --SessionContext *********Context \
-    --TasksPriority 1
+    --TasksPriority 1 \
+    --Footnote image****
 ```
 
 Output: 

@@ -2162,6 +2162,14 @@
         "title": "获取全网勒索态势"
       }
     ],
+    "DescribeRaspAutoOpenConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cwp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: DescribeRaspAutoOpenConfig\n<公共请求参数>\n\n{}",
+        "output": "{\n    \"Response\": {\n        \"Config\": {\n            \"MemShellDefEnable\": 1,\n            \"PerformanceLimitCpu\": 90,\n            \"PerformanceLimitMem\": 90,\n            \"PerformanceLimitMemAmount\": 500,\n            \"SafeInject\": 0,\n            \"VulDefAction\": 0,\n            \"VulDefEnable\": 1,\n            \"VulDefMode\": 0\n        },\n        \"ContainerSwitch\": 0,\n        \"HostSwitch\": 0,\n        \"RequestId\": \"c48902c9-8b96-4ad6-a3cb-2d577e4a0ac3\"\n    }\n}",
+        "title": "查询应用防护自动配置"
+      }
+    ],
     "DescribeRaspEventCWP": [
       {
         "document": "漏洞防御告警事件-主机",
@@ -3916,6 +3924,14 @@
         "input": "POST / HTTP/1.1\nHost: cwp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRansomDefenseStrategyStatus\n<公共请求参数>\n\n{\n    \"Status\": 1,\n    \"IsAll\": 1,\n    \"IdList\": [\n        1\n    ]\n}",
         "output": "{\n    \"Response\": {\n        \"RequestId\": \"935e27b1-d675-4509-80bf-96fbf0764237\"\n    }\n}",
         "title": "批量修改防勒索策略状态"
+      }
+    ],
+    "ModifyRaspAutoOpenConfig": [
+      {
+        "document": "",
+        "input": "POST / HTTP/1.1\nHost: cwp.tencentcloudapi.com\nContent-Type: application/json\nX-TC-Action: ModifyRaspAutoOpenConfig\n<公共请求参数>\n\n{\n    \"HostSwitch\": 1,\n    \"ContainerSwitch\": 1,\n    \"Config\": {\n        \"VulDefEnable\": 1,\n        \"VulDefMode\": 0,\n        \"VulDefAction\": 0,\n        \"MemShellDefEnable\": 1,\n        \"SafeInject\": 0,\n        \"PerformanceLimitCpu\": 90,\n        \"PerformanceLimitMem\": 90,\n        \"PerformanceLimitMemAmount\": 500\n    }\n}",
+        "output": "{\n    \"Response\": {\n        \"RequestId\": \"7bcf3e3a-7b97-4855-a4d4-dfdd77b6b38c\"\n    }\n}",
+        "title": "修改应用防护自动开启默认配置"
       }
     ],
     "ModifyRaspMaxCpu": [

@@ -2063,8 +2063,8 @@
       "document": "云原生实例详情",
       "members": [
         {
-          "disabled": false,
-          "document": "ID值",
+          "disabled": true,
+          "document": "<p>ID值</p>",
           "example": "101",
           "member": "int64",
           "name": "ID",
@@ -2074,7 +2074,17 @@
         },
         {
           "disabled": false,
-          "document": "内核版本类型",
+          "document": "<p>Id</p>",
+          "example": "13",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内核版本类型</p>",
           "example": "TbaseV3",
           "member": "string",
           "name": "InstanceType",
@@ -2084,7 +2094,7 @@
         },
         {
           "disabled": false,
-          "document": "集群名字",
+          "document": "<p>集群名字</p>",
           "example": "cdwpg_test",
           "member": "string",
           "name": "InstanceName",
@@ -2094,7 +2104,7 @@
         },
         {
           "disabled": false,
-          "document": "集群状态",
+          "document": "<p>集群状态</p>",
           "example": "Serving",
           "member": "string",
           "name": "Status",
@@ -2104,7 +2114,7 @@
         },
         {
           "disabled": false,
-          "document": "集群状态详情",
+          "document": "<p>集群状态详情</p>",
           "example": "运行中",
           "member": "string",
           "name": "StatusDesc",
@@ -2114,7 +2124,7 @@
         },
         {
           "disabled": false,
-          "document": "集群状态信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>集群状态信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "无",
           "member": "InstanceStateInfo",
           "name": "InstanceStateInfo",
@@ -2123,8 +2133,8 @@
           "value_allowed_null": true
         },
         {
-          "disabled": false,
-          "document": "集群id",
+          "disabled": true,
+          "document": "<p>集群id</p>",
           "example": "cdwpg-xdfsfds",
           "member": "string",
           "name": "InstanceID",
@@ -2134,7 +2144,7 @@
         },
         {
           "disabled": false,
-          "document": "创建时间",
+          "document": "<p>创建时间</p>",
           "example": "2022-09-05 20:00:01",
           "member": "string",
           "name": "CreateTime",
@@ -2144,7 +2154,7 @@
         },
         {
           "disabled": false,
-          "document": "地域",
+          "document": "<p>地域</p>",
           "example": "ap-chongqing",
           "member": "string",
           "name": "Region",
@@ -2154,7 +2164,7 @@
         },
         {
           "disabled": false,
-          "document": "地区",
+          "document": "<p>地区</p>",
           "example": "ap-chongqing-1",
           "member": "string",
           "name": "Zone",
@@ -2164,7 +2174,7 @@
         },
         {
           "disabled": false,
-          "document": "地域详情",
+          "document": "<p>地域详情</p>",
           "example": "ap-chongqing",
           "member": "string",
           "name": "RegionDesc",
@@ -2174,7 +2184,7 @@
         },
         {
           "disabled": false,
-          "document": "地区详情",
+          "document": "<p>地区详情</p>",
           "example": "ap-chongqing-1",
           "member": "string",
           "name": "ZoneDesc",
@@ -2184,7 +2194,7 @@
         },
         {
           "disabled": false,
-          "document": "标签",
+          "document": "<p>标签</p>",
           "example": "无",
           "member": "Tag",
           "name": "Tags",
@@ -2194,7 +2204,7 @@
         },
         {
           "disabled": false,
-          "document": "内核版本",
+          "document": "<p>内核版本</p>",
           "example": "3.16.9.3",
           "member": "string",
           "name": "Version",
@@ -2204,7 +2214,7 @@
         },
         {
           "disabled": false,
-          "document": "字符集",
+          "document": "<p>字符集</p>",
           "example": "utf-8",
           "member": "string",
           "name": "Charset",
@@ -2214,7 +2224,7 @@
         },
         {
           "disabled": false,
-          "document": "CN节点列表",
+          "document": "<p>CN节点列表</p>",
           "example": "无",
           "member": "InstanceNodeGroup",
           "name": "CNNodes",
@@ -2224,7 +2234,7 @@
         },
         {
           "disabled": false,
-          "document": "DN节点列表",
+          "document": "<p>DN节点列表</p>",
           "example": "无",
           "member": "InstanceNodeGroup",
           "name": "DNNodes",
@@ -2234,7 +2244,7 @@
         },
         {
           "disabled": false,
-          "document": "地域id",
+          "document": "<p>地域id</p>",
           "example": "19",
           "member": "int64",
           "name": "RegionId",
@@ -2244,7 +2254,7 @@
         },
         {
           "disabled": false,
-          "document": "地区id",
+          "document": "<p>地区id</p>",
           "example": "190001",
           "member": "int64",
           "name": "ZoneId",
@@ -2254,7 +2264,7 @@
         },
         {
           "disabled": false,
-          "document": "私有网络",
+          "document": "<p>私有网络</p>",
           "example": "vpc-1asw4o73",
           "member": "string",
           "name": "VpcId",
@@ -2264,7 +2274,7 @@
         },
         {
           "disabled": false,
-          "document": "子网",
+          "document": "<p>子网</p>",
           "example": "subnet-rdlodajk",
           "member": "string",
           "name": "SubnetId",
@@ -2274,7 +2284,7 @@
         },
         {
           "disabled": false,
-          "document": "过期时间",
+          "document": "<p>过期时间</p>",
           "example": "0000.00.00 00:00:00",
           "member": "string",
           "name": "ExpireTime",
@@ -2284,7 +2294,7 @@
         },
         {
           "disabled": false,
-          "document": "计费方式",
+          "document": "<p>计费方式</p>",
           "example": "POSTPAID_BY_HOUR",
           "member": "string",
           "name": "PayMode",
@@ -2294,7 +2304,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费",
+          "document": "<p>自动续费</p>",
           "example": "true",
           "member": "bool",
           "name": "RenewFlag",
@@ -2304,7 +2314,7 @@
         },
         {
           "disabled": false,
-          "document": "集群id",
+          "document": "<p>集群id</p>",
           "example": "cdwpg-cdsxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2314,7 +2324,7 @@
         },
         {
           "disabled": false,
-          "document": "访问信息",
+          "document": "<p>访问信息</p>",
           "example": "无",
           "member": "AccessInfo",
           "name": "AccessDetails",
@@ -2324,7 +2334,7 @@
         },
         {
           "disabled": false,
-          "document": "集群是否跨az，为0不跨az；为1跨az",
+          "document": "<p>集群是否跨az，为0不跨az；为1跨az</p>",
           "example": "0",
           "member": "int64",
           "name": "IsAz",
@@ -2334,7 +2344,7 @@
         },
         {
           "disabled": false,
-          "document": "备可用区",
+          "document": "<p>备可用区</p>",
           "example": "ap-beijing-7",
           "member": "string",
           "name": "SecondaryZone",
@@ -2344,7 +2354,7 @@
         },
         {
           "disabled": false,
-          "document": "备子网",
+          "document": "<p>备子网</p>",
           "example": "subnet-xxx",
           "member": "string",
           "name": "SecondarySubnet",
@@ -2354,7 +2364,7 @@
         },
         {
           "disabled": false,
-          "document": "访问信息",
+          "document": "<p>访问信息</p>",
           "example": "[{\"address\":\"10.0.0.55:9000\",\"protocol\":\"tcp\"}]",
           "member": "string",
           "name": "AccessInfo",
@@ -2364,7 +2374,7 @@
         },
         {
           "disabled": false,
-          "document": "GTM节点信息",
+          "document": "<p>GTM节点信息</p>",
           "example": "无",
           "member": "InstanceNodeGroup",
           "name": "GTMNodes",
@@ -2657,8 +2667,8 @@
       "document": "精简集群信息",
       "members": [
         {
-          "disabled": false,
-          "document": "ID",
+          "disabled": true,
+          "document": "<p>ID</p>",
           "example": "1323",
           "member": "int64",
           "name": "ID",
@@ -2668,7 +2678,17 @@
         },
         {
           "disabled": false,
-          "document": "集群Id",
+          "document": "<p>Id</p>",
+          "example": "123",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群Id</p>",
           "example": "cdwpg-dscxxxx",
           "member": "string",
           "name": "InstanceId",
@@ -2678,7 +2698,7 @@
         },
         {
           "disabled": false,
-          "document": "集群名字",
+          "document": "<p>集群名字</p>",
           "example": "cdwpg-test",
           "member": "string",
           "name": "InstanceName",
@@ -2688,7 +2708,7 @@
         },
         {
           "disabled": false,
-          "document": "内核版本",
+          "document": "<p>内核版本</p>",
           "example": "3.16.4.8",
           "member": "string",
           "name": "Version",
@@ -2698,7 +2718,7 @@
         },
         {
           "disabled": false,
-          "document": "地域",
+          "document": "<p>地域</p>",
           "example": "ap-beijing",
           "member": "string",
           "name": "Region",
@@ -2708,7 +2728,7 @@
         },
         {
           "disabled": false,
-          "document": "地域Id",
+          "document": "<p>地域Id</p>",
           "example": "8",
           "member": "int64",
           "name": "RegionId",
@@ -2718,7 +2738,7 @@
         },
         {
           "disabled": false,
-          "document": "地域详情",
+          "document": "<p>地域详情</p>",
           "example": "ap-beijing",
           "member": "string",
           "name": "RegionDesc",
@@ -2728,7 +2748,7 @@
         },
         {
           "disabled": false,
-          "document": "地区",
+          "document": "<p>地区</p>",
           "example": "ap-beijing-6",
           "member": "string",
           "name": "Zone",
@@ -2738,7 +2758,7 @@
         },
         {
           "disabled": false,
-          "document": "地区id",
+          "document": "<p>地区id</p>",
           "example": "800005",
           "member": "int64",
           "name": "ZoneId",
@@ -2748,7 +2768,7 @@
         },
         {
           "disabled": false,
-          "document": "地区详情",
+          "document": "<p>地区详情</p>",
           "example": "ap-beijing-6",
           "member": "string",
           "name": "ZoneDesc",
@@ -2758,7 +2778,7 @@
         },
         {
           "disabled": false,
-          "document": "私有网络",
+          "document": "<p>私有网络</p>",
           "example": "vpc-1asw4o73",
           "member": "string",
           "name": "VpcId",
@@ -2768,7 +2788,7 @@
         },
         {
           "disabled": false,
-          "document": "子网",
+          "document": "<p>子网</p>",
           "example": "subnet-rdlodajk",
           "member": "string",
           "name": "SubnetId",
@@ -2778,7 +2798,7 @@
         },
         {
           "disabled": false,
-          "document": "开始时间",
+          "document": "<p>开始时间</p>",
           "example": "2025-02-20 11:37:11",
           "member": "string",
           "name": "CreateTime",
@@ -2788,7 +2808,7 @@
         },
         {
           "disabled": false,
-          "document": "过期时间",
+          "document": "<p>过期时间</p>",
           "example": "0000.00.00 00:00:00",
           "member": "string",
           "name": "ExpireTime",
@@ -2798,7 +2818,7 @@
         },
         {
           "disabled": false,
-          "document": "访问地址",
+          "document": "<p>访问地址</p>",
           "example": "[{\"address\":\"10.0.16.27:9000\",\"protocol\":\"tcp\"}]",
           "member": "string",
           "name": "AccessInfo",
@@ -2808,7 +2828,7 @@
         },
         {
           "disabled": false,
-          "document": "计费方式",
+          "document": "<p>计费方式</p>",
           "example": "POSTPAID_BY_HOUR",
           "member": "string",
           "name": "PayMode",
@@ -2818,7 +2838,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费",
+          "document": "<p>自动续费</p>",
           "example": "true",
           "member": "bool",
           "name": "RenewFlag",
@@ -3969,8 +3989,8 @@
       "document": "集群信息",
       "members": [
         {
-          "disabled": false,
-          "document": "ID",
+          "disabled": true,
+          "document": "<p>ID</p>",
           "example": "1232",
           "member": "int64",
           "name": "ID",
@@ -3981,7 +4001,18 @@
         },
         {
           "disabled": false,
-          "document": "集群Id",
+          "document": "<p>Id</p>",
+          "example": "1232",
+          "member": "int64",
+          "name": "Id",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群Id</p>",
           "example": "cdwpg-dscxxxx",
           "member": "string",
           "name": "InstanceId",
@@ -3992,7 +4023,7 @@
         },
         {
           "disabled": false,
-          "document": "集群名字",
+          "document": "<p>集群名字</p>",
           "example": "cdwpg-test",
           "member": "string",
           "name": "InstanceName",
@@ -4003,7 +4034,7 @@
         },
         {
           "disabled": false,
-          "document": "内核版本",
+          "document": "<p>内核版本</p>",
           "example": "3.16.4.8",
           "member": "string",
           "name": "Version",
@@ -4014,7 +4045,7 @@
         },
         {
           "disabled": false,
-          "document": "地域",
+          "document": "<p>地域</p>",
           "example": "eu-frankfurt",
           "member": "string",
           "name": "Region",
@@ -4025,7 +4056,7 @@
         },
         {
           "disabled": false,
-          "document": "地区",
+          "document": "<p>地区</p>",
           "example": "eu-frankfurt-1",
           "member": "string",
           "name": "Zone",
@@ -4035,8 +4066,8 @@
           "value_allowed_null": false
         },
         {
-          "disabled": false,
-          "document": "私有网络",
+          "disabled": true,
+          "document": "<p>私有网络</p>",
           "example": "vpc-5wsen2rn",
           "member": "string",
           "name": "UserVPCID",
@@ -4047,7 +4078,18 @@
         },
         {
           "disabled": false,
-          "document": "子网",
+          "document": "<p>私有网络</p>",
+          "example": "vpc-5wsen2rn",
+          "member": "string",
+          "name": "UserVPCId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": true,
+          "document": "<p>子网</p>",
           "example": "subnet-d05spb5o",
           "member": "string",
           "name": "UserSubnetID",
@@ -4058,7 +4100,18 @@
         },
         {
           "disabled": false,
-          "document": "开始时间",
+          "document": "<p>子网</p>",
+          "example": "subnet-d05spb5o",
+          "member": "string",
+          "name": "UserSubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>开始时间</p>",
           "example": "2025-03-03 14:25:01",
           "member": "string",
           "name": "CreateTime",
@@ -4069,7 +4122,7 @@
         },
         {
           "disabled": false,
-          "document": "到期时间",
+          "document": "<p>到期时间</p>",
           "example": "0000.00.00 00:00:00",
           "member": "string",
           "name": "ExpireTime",
@@ -4080,7 +4133,7 @@
         },
         {
           "disabled": false,
-          "document": "访问地址",
+          "document": "<p>访问地址</p>",
           "example": "192.168.22.104:9000",
           "member": "string",
           "name": "AccessInfo",
@@ -4091,7 +4144,7 @@
         },
         {
           "disabled": false,
-          "document": "自动续费开关，0为不自动续费，1为自动续费",
+          "document": "<p>自动续费开关，0为不自动续费，1为自动续费</p>",
           "example": "1",
           "member": "int64",
           "name": "RenewFlag",
@@ -4102,8 +4155,8 @@
         },
         {
           "disabled": false,
-          "document": "计费方式",
-          "example": "{\"ChargeType\":\"POSTPAID_BY_HOUR\",\"RenewFlag\":0,\"TimeSpan\":1,\"TimeUnit\":\"h\"}",
+          "document": "<p>计费方式</p>",
+          "example": "无",
           "member": "ChargeProperties",
           "name": "ChargeProperties",
           "output_required": false,
@@ -4113,8 +4166,8 @@
         },
         {
           "disabled": false,
-          "document": "资源集合",
-          "example": "[{\"Count\":2,\"DiskSpec\":{\"DiskCount\":10,\"DiskSize\":20,\"DiskType\":\"CLOUD_HSSD\"},\"SpecName\":\"S_4_16_H_CN\",\"Type\":\"cn\"},{\"Count\":2,\"DiskSpec\":{\"DiskCount\":10,\"DiskSize\":20,\"DiskType\":\"CLOUD_HSSD\"},\"SpecName\":\"S_4_16_H\",\"Type\":\"dn\"}]",
+          "document": "<p>资源集合</p>",
+          "example": "无",
           "member": "ResourceInfo",
           "name": "Resources",
           "output_required": false,
@@ -4124,8 +4177,8 @@
         },
         {
           "disabled": false,
-          "document": "标签列表",
-          "example": "{\"TagKey\":\"k1\"，\"TagValue\":\"v1\"}",
+          "document": "<p>标签列表</p>",
+          "example": "无",
           "member": "Tag",
           "name": "Tags",
           "output_required": false,
@@ -4135,7 +4188,7 @@
         },
         {
           "disabled": false,
-          "document": "集群状态",
+          "document": "<p>集群状态</p>",
           "example": "0",
           "member": "int64",
           "name": "Status",

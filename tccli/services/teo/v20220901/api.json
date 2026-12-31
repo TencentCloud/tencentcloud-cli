@@ -42,6 +42,13 @@
       "output": "CheckFreeCertificateVerificationResponse",
       "status": "online"
     },
+    "CheckResource": {
+      "document": "检查资源是否存在",
+      "input": "CheckResourceRequest",
+      "name": "检查资源是否存在",
+      "output": "CheckResourceResponse",
+      "status": "online"
+    },
     "ConfirmMultiPathGatewayOriginACL": {
       "document": "本接口用于多通道安全加速网关回源 IP 网段发生变更时，确认已将最新回源 IP 网段更新至源站防火墙。",
       "input": "ConfirmMultiPathGatewayOriginACLRequest",
@@ -92,7 +99,7 @@
       "status": "online"
     },
     "CreateConfigGroupVersion": {
-      "document": "在版本管理模式下，用于创建指定配置组的新版本。",
+      "document": "在版本管理模式下，用于创建指定配置组的新版本。\n\n配置内容有两种提交方式，请根据待提交版本配置的大小通过 InputType 参数指定：\n\n- InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交版本配置。\n- InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成创建指定配置组的新版本。",
       "input": "CreateConfigGroupVersionRequest",
       "name": "创建配置组版本",
       "output": "CreateConfigGroupVersionResponse",
@@ -217,6 +224,13 @@
       "output": "CreateLogAnalysisDownloadTaskResponse",
       "status": "online"
     },
+    "CreateLogStore": {
+      "document": "通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。\n同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。",
+      "input": "CreateLogStoreRequest",
+      "name": "创建日志库",
+      "output": "CreateLogStoreResponse",
+      "status": "online"
+    },
     "CreateMultiPathGateway": {
       "document": "通过本接口创建多通道安全加速网关，包括云上网关（腾讯云创建和管理的网关）和自有网关（用户部署的私有网关），需要通过接口 DescribeMultiPathGateway，查询状态为 online 即创建成功。",
       "input": "CreateMultiPathGatewayRequest",
@@ -274,7 +288,7 @@
       "status": "online"
     },
     "CreateRealtimeLogDeliveryTask": {
-      "document": "本接口用于创建实时日志投递任务。\n\n**限制规则**\n\n同一实体（七层域名、四层代理实例、边缘函数实例）在同一 `LogType` + `Area` 组合下，每种 `TaskType` 仅允许创建一个任务。不同 `LogType` 的互斥规则如下：\n\n| LogType | 互斥的 TaskType |\n| --- | --- |\n| 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |\n\n当 `TaskType` 为 `log_analysis` 时：\n\n- 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。\n- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。\n\n**建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。",
+      "document": "本接口用于创建实时日志投递任务。\n\n**限制规则**\n\n同一实体（七层域名、四层代理实例、边缘函数实例）在同一 `LogType` + `Area` 组合下，每种 `TaskType` 仅允许创建一个任务。不同 `LogType` 的互斥规则如下：\n\n| LogType | 互斥的 TaskType |\n| --- | --- |\n| 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |\n\n当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：\n\n- 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。\n- 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。\n\n**建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。",
       "input": "CreateRealtimeLogDeliveryTaskRequest",
       "name": "创建实时日志投递任务",
       "output": "CreateRealtimeLogDeliveryTaskResponse",
@@ -469,6 +483,13 @@
       "output": "DeleteLoadBalancerResponse",
       "status": "online"
     },
+    "DeleteLogStore": {
+      "document": "通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。\n删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。\n若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。",
+      "input": "DeleteLogStoreRequest",
+      "name": "删除日志库",
+      "output": "DeleteLogStoreResponse",
+      "status": "online"
+    },
     "DeleteMultiPathGateway": {
       "document": "通过本接口删除多通道安全加速网关，包括自有网关和云上网关。",
       "input": "DeleteMultiPathGatewayRequest",
@@ -617,7 +638,7 @@
       "status": "online"
     },
     "DescribeConfigGroupVersionDetail": {
-      "document": "在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。版本管理功能内测中，当前仅白名单开放。",
+      "document": "在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。\n\n版本配置文件的内容根据文件大小采用以下两种返回方式：\n\n- 不超过 10 MB：同时返回 Content（版本文件的内容）和 ContentDownloadUrl（版本文件的下载链接）参数，您可以通过任一参数获取版本配置文件的内容。\n- 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取版本配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。",
       "input": "DescribeConfigGroupVersionDetailRequest",
       "name": "查询配置组版本详情",
       "output": "DescribeConfigGroupVersionDetailResponse",
@@ -833,6 +854,13 @@
       "output": "DescribeInferenceServiceDeploymentRecordsResponse",
       "status": "online"
     },
+    "DescribeInferenceServiceInstances": {
+      "document": "用于查询指定推理服务的实例列表，常用于查看推理服务的部署实例及其运行状态。",
+      "input": "DescribeInferenceServiceInstancesRequest",
+      "name": "查询推理服务实例",
+      "output": "DescribeInferenceServiceInstancesResponse",
+      "status": "online"
+    },
     "DescribeInferenceServiceMonitorData": {
       "document": "查询推理服务监控数据，支持 CPU、内存、GPU、显存使用率和实例数量等指标，可指定时间范围和聚合粒度，最多查询最近 30 天的数据。",
       "input": "DescribeInferenceServiceMonitorDataRequest",
@@ -908,6 +936,13 @@
       "input": "DescribeLogAnalysisStatisticsRequest",
       "name": "查询日志分析统计结果",
       "output": "DescribeLogAnalysisStatisticsResponse",
+      "status": "online"
+    },
+    "DescribeLogStores": {
+      "document": "通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。",
+      "input": "DescribeLogStoresRequest",
+      "name": "查询日志库列表",
+      "output": "DescribeLogStoresResponse",
       "status": "online"
     },
     "DescribeMultiPathGateway": {
@@ -1275,7 +1310,7 @@
       "status": "online"
     },
     "ExportZoneConfig": {
-      "document": "导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（ImportZoneConfig）进行配置导入。",
+      "document": "导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（[ImportZoneConfig](https://cloud.tencent.com/document/product/1552/113229)）进行配置导入。\n\n导出的配置内容根据配置文件大小采用以下两种返回方式：\n- 不超过 10 MB：同时返回 Content（导出的配置内容）和 ContentDownloadUrl（配置文件下载链接）参数，您可以通过任一参数获取导出的配置内容。\n- 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。",
       "input": "ExportZoneConfigRequest",
       "name": "导出站点配置",
       "output": "ExportZoneConfigResponse",
@@ -1296,7 +1331,7 @@
       "status": "online"
     },
     "ImportZoneConfig": {
-      "document": "导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（DescribeZoneConfigImportResult）获取本次导入任务执行的结果。",
+      "document": "导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（[DescribeZoneConfigImportResult](https://cloud.tencent.com/document/product/1552/113231)）获取本次导入任务执行的结果。\n\n配置内容支持以下两种提交方式，请根据待导入配置内容的大小通过 InputType 参数指定：\n\n- InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交待导入的配置内容。\n- InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成配置的导入。",
       "input": "ImportZoneConfigRequest",
       "name": "导入站点配置",
       "output": "ImportZoneConfigResponse",
@@ -1517,6 +1552,13 @@
       "input": "ModifyLoadBalancerRequest",
       "name": "修改负载均衡实例",
       "output": "ModifyLoadBalancerResponse",
+      "status": "online"
+    },
+    "ModifyLogStore": {
+      "document": "通过本接口修改日志库。\n根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。\n当前可支持修改日志库内日志留存时长（RetentionDays）。",
+      "input": "ModifyLogStoreRequest",
+      "name": "修改日志库",
+      "output": "ModifyLogStoreResponse",
       "status": "online"
     },
     "ModifyMultiPathGateway": {
@@ -5856,6 +5898,33 @@
       ],
       "usage": "out"
     },
+    "CheckResourceRequest": {
+      "document": "CheckResource请求参数结构体",
+      "members": [],
+      "type": "object"
+    },
+    "CheckResourceResponse": {
+      "document": "CheckResource返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源是否存在</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsExistsResource",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "ClientAttestationRule": {
       "document": "客户端认证规则",
       "members": [
@@ -6743,7 +6812,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 边缘函数配置组</li><li>web_security： Web 防护配置组</li></ul>",
+          "document": "<p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，现使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>",
           "example": "l7_acceleration",
           "member": "string",
           "name": "GroupType",
@@ -6804,7 +6873,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "配置组类型，可选项如下：<li>l7_acceleration: 七层加速配置组；</li><li>edge_functions: 边缘函数配置组。</li><li>web_security: Web 防护配置组。</li>",
+          "document": "<p>配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，请使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>",
           "example": "l7_acceleration",
           "member": "string",
           "name": "ConfigGroupType",
@@ -6815,7 +6884,7 @@
         },
         {
           "disabled": false,
-          "document": "工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li>",
+          "document": "<p>工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li></p>",
           "example": "immediate_effect",
           "member": "string",
           "name": "WorkMode",
@@ -7479,11 +7548,11 @@
         },
         {
           "disabled": false,
-          "document": "<p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href=\"https://cloud.tencent.com/document/product/1552/125342\">配置组语法说明</a>。</p>",
+          "document": "<p>待提交的版本配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href=\"https://cloud.tencent.com/document/product/1552/125342\">配置组语法说明</a>。注意：当 InputType 为 Content（或不传）时本参数必填，且配置内容大小不能超过 10 MB；当 InputType 为 UploadId 时本参数不能传入。</p>",
           "example": "{\"FormatVersion\": \"1.0\"***}",
           "member": "string",
           "name": "Content",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -8798,6 +8867,70 @@
       ],
       "type": "object"
     },
+    "CreateLogStoreRequest": {
+      "document": "CreateLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志库所属站点 ID 。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>",
+          "example": "web-attack",
+          "member": "string",
+          "name": "LogType",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Area",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateLogStoreResponse": {
+      "document": "CreateLogStore返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>本次创建出的日志库 ID 。</p>",
+          "example": "06b54125-f624-421c-b577-dcf12fa077f8",
+          "member": "string",
+          "name": "LogStoreId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "CreateMultiPathGatewayLineRequest": {
       "document": "CreateMultiPathGatewayLine请求参数结构体",
       "members": [
@@ -9417,7 +9550,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href=\"https://cloud.tencent.com/document/product/1552/124661\"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>",
+          "document": "<p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href=\"https://cloud.tencent.com/document/product/1552/124661\"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>",
           "example": "cls",
           "member": "string",
           "name": "TaskType",
@@ -12109,6 +12242,42 @@
       ],
       "type": "object"
     },
+    "DeleteLogStoreRequest": {
+      "document": "DeleteLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>待删除的日志库所属站点 ID 。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待删除的日志库 ID 。</p>",
+          "example": "06b54125-f624-421c-b577-dcf12fa077f8",
+          "member": "string",
+          "name": "LogStoreId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DeleteLogStoreResponse": {
+      "document": "DeleteLogStore返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DeleteMultiPathGatewayLineRequest": {
       "document": "DeleteMultiPathGatewayLine请求参数结构体",
       "members": [
@@ -13334,7 +13503,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "站点 ID。",
+          "document": "<p>站点 ID。</p>",
           "example": "zone-2jwahzkd4cn0",
           "member": "string",
           "name": "ZoneId",
@@ -13343,7 +13512,7 @@
         },
         {
           "disabled": false,
-          "document": "版本 ID。",
+          "document": "<p>版本 ID。VersionId 在创建版本接口（CreateConfigGroupVersion）的出参中会返回。也可通过查询配置组版本列表接口（DescribeConfigGroupVersions）获取。</p>",
           "example": "ver-2jwahzkd4cn0",
           "member": "string",
           "name": "VersionId",
@@ -13358,7 +13527,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "版本信息。",
+          "document": "<p>版本信息。</p>",
           "example": "无",
           "member": "ConfigGroupVersionInfo",
           "name": "ConfigGroupVersionInfo",
@@ -13368,7 +13537,7 @@
         },
         {
           "disabled": false,
-          "document": "版本文件的内容。以 JSON 格式返回。",
+          "document": "<p>版本文件的内容，仅当版本文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，详情可参考 <a href=\"https://cloud.tencent.com/document/product/1552/125342\">配置组语法说明</a>。</p>",
           "example": "{\"FormatVersion\": \"1.0\"***}",
           "member": "string",
           "name": "Content",
@@ -15712,6 +15881,107 @@
       ],
       "type": "object"
     },
+    "DescribeInferenceServiceInstancesRequest": {
+      "document": "DescribeInferenceServiceInstances请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID。</p>",
+          "example": "zone-3w4******yv9",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>推理服务 ID。</p>",
+          "example": "inf-p9o******pha",
+          "member": "string",
+          "name": "ServiceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件，多个条件为且关系，Filters.Values 的上限为 20。不填写该参数时，返回当前推理服务下符合其他查询条件的所有实例。</p><p>入参限制：<br>Filter.Name：过滤条件名称。当前支持以下取值：</p><ul><li>Status：按状态过滤。</li></ul>",
+          "example": "无",
+          "member": "Filter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序字段。</p><p>枚举值：</p><ul><li>CreateTime： 实例创建时间。</li></ul><p>默认值：CreateTime</p>",
+          "example": "CreateTime",
+          "member": "string",
+          "name": "SortBy",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>排序方式。</p><p>枚举值：</p><ul><li>Asc： 升序方式；</li><li>Desc： 降序方式。</li></ul><p>默认值：Desc。</p>",
+          "example": "Desc",
+          "member": "string",
+          "name": "SortOrder",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询偏移量。</p><p>默认值：0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询限制数目。</p><p>默认值：20。</p><p>最大值：1000。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeInferenceServiceInstancesResponse": {
+      "document": "DescribeInferenceServiceInstances返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>符合当前查询条件的实例总数。</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>推理服务的实例列表。</p>",
+          "example": "无",
+          "member": "InferenceServiceInstance",
+          "name": "Instances",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
     "DescribeInferenceServiceMonitorDataRequest": {
       "document": "DescribeInferenceServiceMonitorData请求参数结构体",
       "members": [
@@ -16622,6 +16892,80 @@
           "name": "Records",
           "output_required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogStoresRequest": {
+      "document": "DescribeLogStores请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>[\"*\"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>",
+          "example": "[\"*\"]",
+          "member": "string",
+          "name": "ZoneIds",
+          "required": true,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>",
+          "example": "无",
+          "member": "AdvancedFilter",
+          "name": "Filters",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询限制数目，默认值：20，最大值 100。</p>",
+          "example": "20",
+          "member": "int64",
+          "name": "Limit",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分页查询偏移量，默认为 0。</p>",
+          "example": "0",
+          "member": "int64",
+          "name": "Offset",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribeLogStoresResponse": {
+      "document": "DescribeLogStores返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>符合条件的日志库列表。</p>",
+          "example": "无",
+          "member": "LogStore",
+          "name": "LogStores",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>符合条件的日志库总数。</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "TotalCount",
+          "output_required": true,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -21504,7 +21848,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "站点 ID。",
+          "document": "<p>站点 ID。</p>",
           "example": "zone-2zpqp7qztest",
           "member": "string",
           "name": "ZoneId",
@@ -21513,7 +21857,7 @@
         },
         {
           "disabled": false,
-          "document": "导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li> AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li> Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。",
+          "document": "<p>导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li>AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li>Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。</p>",
           "example": "[\"L7AccelerationConfig\"]",
           "member": "string",
           "name": "Types",
@@ -21528,7 +21872,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "导出的配置的具体内容。以 JSON 格式返回，按照 UTF-8 方式进行编码。配置内容可参考下方示例。",
+          "document": "<p>导出的配置内容，仅当导出配置文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，按照 UTF-8 方式进行编码，配置内容可参考下方示例。</p>",
           "example": "{\"FormatVersion\": \"1.0\"***}",
           "member": "string",
           "name": "Content",
@@ -23801,11 +24145,11 @@
         },
         {
           "disabled": false,
-          "document": "<p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」或「站点加速-规则引擎」，传入对应的字段即可，详情可以参考下方示例。<br>注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。</p>",
+          "document": "<p>待导入的配置内容，适用于快速导入的场景。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」、「站点加速-规则引擎」或「站点加速-规则引擎-站点级自定义变量」，传入对应的字段即可，详情可以参考下方示例。注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。「站点加速-规则引擎-站点级自定义变量」对应字段 ZoneCustomVariables。Content 中未包含该字段时，将清空站点上已有的站点级自定义变量；该字段已传入，且 CustomVariables、CustomVariableOperations 均为空列表时，同样清空。版本管理发布或回滚到未包含该字段的版本时，也会清空站点级自定义变量，效果与回滚到当时未配置该项的版本一致。若 Content 已包含该字段，但上述两个子字段未同时给出，将导致导入失败。<br>注意：InputType 为 Content（或不传）时本参数必填，且不能超过 10 MB；为 UploadId 时不能传入</p>",
           "example": "{\"FormatVersion\": \"1.0\"***}",
           "member": "string",
           "name": "Content",
-          "required": true,
+          "required": false,
           "type": "string"
         }
       ],
@@ -25217,6 +25561,42 @@
           "member": "string",
           "name": "ActiveStatus",
           "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "InferenceServiceInstance": {
+      "document": "推理服务的实例信息。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实例 ID。</p>",
+          "example": "02f6a2bd************81d0ee3170a0111044",
+          "member": "string",
+          "name": "InstanceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实例状态。</p><p>枚举值：</p><ul><li>Pending： 等待中；</li><li>Running： 运行中；</li><li>Succeeded： 成功结束；</li><li>Failed： 失败结束；</li><li>Unknown： 未知状态。</li></ul>",
+          "example": "Running",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p>",
+          "example": "2026-12-21T19:48:00+08:00",
+          "member": "datetime_iso",
+          "name": "CreateTime",
+          "output_required": false,
           "type": "string",
           "value_allowed_null": false
         }
@@ -26753,6 +27133,128 @@
           "example": "无",
           "member": "string",
           "name": "LogJson",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "LogStore": {
+      "document": "日志分析日志库。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>日志库所属站点 ID 。</p>",
+          "example": "zone-3x0dzc4lashq",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库 ID 。</p>",
+          "example": "961e2791-3227-4393-bc3e-13e4e847db31",
+          "member": "string",
+          "name": "LogStoreId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>",
+          "example": "l7-access-logs",
+          "member": "string",
+          "name": "LogType",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>",
+          "example": "mainland",
+          "member": "string",
+          "name": "Area",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库当前存储量，单位：<code>Byte</code> 。</p>",
+          "example": "8816539",
+          "member": "int64",
+          "name": "UsedStorageSize",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "output_required": true,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志来源明细列表。</p>",
+          "example": "无",
+          "member": "LogStoreDataSource",
+          "name": "DataSources",
+          "output_required": true,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间。</p>",
+          "example": "2026-11-10T12:51:52Z",
+          "member": "datetime_iso",
+          "name": "CreateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新时间。</p>",
+          "example": "2026-11-10T09:15:08Z",
+          "member": "datetime_iso",
+          "name": "UpdateTime",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "LogStoreDataSource": {
+      "document": "日志库内日志来源，当前支持的日志来源为实时日志投递任务。\n可通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询对应实时日志投递任务详情。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>实时日志投递任务归属站点 ID 。</p>",
+          "example": "zone-3x1re9lqcrem",
+          "member": "string",
+          "name": "ZoneId",
+          "output_required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>写入本日志库的实时日志投递任务 ID 。</p>",
+          "example": "cb9c2068-171f-4614-9819-e46ccd7174ae",
+          "member": "string",
+          "name": "RealtimeLogDeliveryTaskId",
           "output_required": true,
           "type": "string",
           "value_allowed_null": false
@@ -28938,6 +29440,51 @@
     },
     "ModifyLoadBalancerResponse": {
       "document": "ModifyLoadBalancer返回参数结构体",
+      "members": [
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogStoreRequest": {
+      "document": "ModifyLogStore请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>待修改的日志库所属站点 ID。</p>",
+          "example": "zone-3qcox8or8ccl",
+          "member": "string",
+          "name": "ZoneId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>待修改的日志库 ID 。</p>",
+          "example": "035d6960-3ee3-4132-9768-57b19f544193",
+          "member": "string",
+          "name": "LogStoreId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>",
+          "example": "31",
+          "member": "int64",
+          "name": "RetentionDays",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyLogStoreResponse": {
+      "document": "ModifyLogStore返回参数结构体",
       "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
@@ -31978,7 +32525,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "源站类型，取值有：\n<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>\n<li>COS：腾讯云 COS 对象存储源站；</li>\n<li>AWS_S3：AWS S3 对象存储源站；</li>\n<li>ORIGIN_GROUP：源站组类型源站；</li>\n<li>VOD：云点播；</li>\n<li>SPACE：源站卸载，当前仅白名单开放；</li>\n<li>LB：负载均衡，当前仅白名单开放。</li>",
+          "document": "<p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>",
           "example": "ip_domain",
           "member": "string",
           "name": "OriginType",
@@ -31987,7 +32534,7 @@
         },
         {
           "disabled": false,
-          "document": "源站地址，根据 OriginType 的取值分为以下情况：\n<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>\n<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>\n<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>\n<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>\n<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>\n<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>\n<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>",
+          "document": "<p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>",
           "example": "qq.com",
           "member": "string",
           "name": "Origin",
@@ -31996,7 +32543,7 @@
         },
         {
           "disabled": false,
-          "document": "备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。",
+          "document": "<p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>",
           "example": "\"origin-07fa3f6c-4498-11ed-a368-5254006ca63d\"",
           "member": "string",
           "name": "BackupOrigin",
@@ -32005,7 +32552,7 @@
         },
         {
           "disabled": false,
-          "document": "指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：\n<li>on：使用私有鉴权；</li>\n<li>off：不使用私有鉴权。</li>不填写时，默认值为off。",
+          "document": "<p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。",
           "example": "on",
           "member": "string",
           "name": "PrivateAccess",
@@ -32014,7 +32561,7 @@
         },
         {
           "disabled": false,
-          "document": "私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。",
+          "document": "<p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>",
           "example": "无",
           "member": "PrivateParameter",
           "name": "PrivateParameters",
@@ -32023,7 +32570,7 @@
         },
         {
           "disabled": false,
-          "document": "自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。\n当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。\n当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。\n当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。",
+          "document": "<p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>",
           "example": "www.tencentcloud.com",
           "member": "string",
           "name": "HostHeader",
@@ -32032,7 +32579,7 @@
         },
         {
           "disabled": true,
-          "document": "VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。",
+          "document": "<p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>",
           "example": "无",
           "member": "int64",
           "name": "VodeoSubAppId",
@@ -32041,7 +32588,7 @@
         },
         {
           "disabled": true,
-          "document": "VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： \n<li>All：当前应用下所有存储桶；</li> \n<li>Bucket：指定的某一个存储桶。</li>",
+          "document": "<p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>",
           "example": "无",
           "member": "string",
           "name": "VodeoDistributionRange",
@@ -32050,7 +32597,7 @@
         },
         {
           "disabled": true,
-          "document": "VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。",
+          "document": "<p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>",
           "example": "无",
           "member": "string",
           "name": "VodeoBucketId",
@@ -32059,7 +32606,7 @@
         },
         {
           "disabled": false,
-          "document": "云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。",
+          "document": "<p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>",
           "example": "bucket",
           "member": "string",
           "name": "VodOriginScope",
@@ -32068,7 +32615,7 @@
         },
         {
           "disabled": false,
-          "document": "VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。",
+          "document": "<p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>",
           "example": "9lh4zav2ctts0ao",
           "member": "string",
           "name": "VodBucketId",

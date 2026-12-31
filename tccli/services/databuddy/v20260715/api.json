@@ -42,6 +42,13 @@
       "output": "CreateCatalogResponse",
       "status": "online"
     },
+    "CreateCompute": {
+      "document": "创建计算资源",
+      "input": "CreateComputeRequest",
+      "name": "创建计算资源",
+      "output": "CreateComputeResponse",
+      "status": "online"
+    },
     "CreateConsoleGroup": {
       "document": "创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。",
       "input": "CreateConsoleGroupRequest",
@@ -50,7 +57,7 @@
       "status": "online"
     },
     "CreateExperiment": {
-      "document": "创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf 与 TrainingData。",
+      "document": "创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf、TrainingData 与 ResourceGroupId。",
       "input": "CreateExperimentRequest",
       "name": "创建实验",
       "output": "CreateExperimentResponse",
@@ -110,6 +117,13 @@
       "input": "CreateSchemaRequest",
       "name": "创建Schema",
       "output": "CreateSchemaResponse",
+      "status": "online"
+    },
+    "CreateSemanticModel": {
+      "document": "创建语义实体（YAML格式）",
+      "input": "CreateSemanticModelRequest",
+      "name": "创建语义模型",
+      "output": "CreateSemanticModelResponse",
       "status": "online"
     },
     "CreateTags": {
@@ -322,6 +336,13 @@
       "output": "GetCatalogResponse",
       "status": "online"
     },
+    "GetCompute": {
+      "document": "查询计算资源详情",
+      "input": "GetComputeRequest",
+      "name": "查询计算资源详情",
+      "output": "GetComputeResponse",
+      "status": "online"
+    },
     "GetFile": {
       "document": "获取文件的元信息，可选包含文件内容，支持按版本读取历史快照。\n\n**前置条件**\n1. FileId 与 FilePath 二选一，至少传一个；同时传时以 FileId 为准；\n2. 对应文件必须存在，且调用方对该文件有读权限；\n3. 传 VersionId 时该版本必须存在。\n\n**错误码（Module 均为 `Studio`）**\n\n| 错误码（Code） | InnerCode | 描述 | 处理建议 |\n| --- | --- | --- | --- |\n| `MissingParameter.WorkspaceId` | 1030001 | 缺少 WorkspaceId | 请传入 WorkspaceId |\n| `MissingParameter.FileId` | 1030003 | FileId 与 FilePath 同时为空 | FileId 与 FilePath 二选一，至少传一个 |\n| `InvalidParameterValue.FileType` | 1030102 | FileType 取值不支持 | FileType 取 FILE/NOTEBOOK_FILE/SQL_FILE |\n| `ResourceNotFound.FileNotFound` | 1030203 | 文件不存在或已删除 | 请确认 FileId 或 FilePath |\n| `ResourceNotFound.FileVersionNotFound` | 1030205 | 指定的文件版本不存在 | 请确认 VersionId，或调用 ListFileVersions 获取 |\n| `UnauthorizedOperation.FileReadDenied` | 1030304 | 对该文件无读权限 | 请联系文件负责人或空间管理员授权 |\n| `InternalError` | 1030900 | 服务内部异常 | 请携带 RequestId 联系支持 |",
       "input": "GetFileRequest",
@@ -470,7 +491,7 @@
       "status": "online"
     },
     "KillWorkflowRun": {
-      "document": "终止工作流的运行",
+      "document": "终止工作流的运行。WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 三者至少指定一项；同时指定时，按 WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 的顺序只取第一个生效",
       "input": "KillWorkflowRunRequest",
       "name": "终止工作流的运行",
       "output": "KillWorkflowRunResponse",
@@ -826,6 +847,13 @@
       "output": "UpdateCatalogResponse",
       "status": "online"
     },
+    "UpdateCompute": {
+      "document": "更新计算资源",
+      "input": "UpdateComputeRequest",
+      "name": "更新计算资源",
+      "output": "UpdateComputeResponse",
+      "status": "online"
+    },
     "UpdateConsoleGroup": {
       "document": "修改控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。",
       "input": "UpdateConsoleGroupRequest",
@@ -908,6 +936,13 @@
       "input": "UpdateSchemaRequest",
       "name": "修改schema信息",
       "output": "UpdateSchemaResponse",
+      "status": "online"
+    },
+    "UpdateSemanticModel": {
+      "document": "更新语义实体（YAML格式）",
+      "input": "UpdateSemanticModelRequest",
+      "name": "更新语义模型",
+      "output": "UpdateSemanticModelResponse",
       "status": "online"
     },
     "UpdateTable": {
@@ -1007,21 +1042,39 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>用户 UIN 列表，单次最多100个</p>",
-          "example": "[\"700002692363\"]",
+          "document": "<p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>",
+          "example": "[\"2001\"]",
           "member": "string",
-          "name": "UserUins",
+          "name": "RoleIds",
           "required": true,
           "type": "list"
         },
         {
           "disabled": false,
-          "document": "<p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>",
-          "example": "[\"2002\"]",
+          "document": "<p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>",
+          "example": "[\"700003248056\"]",
           "member": "string",
-          "name": "RoleIds",
-          "required": true,
+          "name": "UserUins",
+          "required": false,
           "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>",
+          "example": "[\"coo*****@tencent.com\"]",
+          "member": "string",
+          "name": "UserNames",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>",
+          "example": "461************5406",
+          "member": "string",
+          "name": "CamRoleId",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -1053,7 +1106,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "操作是否成功",
+          "document": "<p>操作是否成功</p>",
           "example": "true",
           "member": "bool",
           "name": "Status",
@@ -1441,6 +1494,84 @@
           "output_required": false,
           "required": false,
           "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "AnalysisAgentModelChange": {
+      "document": "分析智能体单个真实模型的变更。ModelId 去掉 custom-local: 前缀后不得重复。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "当前编辑者目录中的完整模型 ID，不能是 Auto。",
+          "example": "deepseek-v4-pro",
+          "member": "string",
+          "name": "ModelId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "未传保留原状态；允许禁用全部真实模型。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "true",
+          "member": "bool",
+          "name": "Enabled",
+          "output_required": false,
+          "required": true,
+          "type": "bool",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "high",
+          "member": "string",
+          "name": "DefaultEffort",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "AnalysisAgentModelPolicyPatch": {
+      "document": "分析智能体模型策略增量，V1 / V2 共用。",
+      "members": [
+        {
+          "disabled": false,
+          "document": "必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "string",
+          "name": "ExpectedRevision",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "auto",
+          "member": "string",
+          "name": "DefaultModelId",
+          "output_required": false,
+          "required": true,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "只提交有变动的模型；未提交的模型配置不变。",
+          "example": "无",
+          "member": "AnalysisAgentModelChange",
+          "name": "Changes",
+          "output_required": false,
+          "required": true,
+          "type": "list",
           "value_allowed_null": false
         }
       ],
@@ -2374,12 +2505,12 @@
       "usage": "both"
     },
     "AutoMlConf": {
-      "document": "AutoML配置",
+      "document": "AutoML配置（仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要）。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 的默认值见字段说明",
       "members": [
         {
           "disabled": false,
-          "document": "评估指标：acc/auc/f1/mse/mae/rmse",
-          "example": "auc",
+          "document": "评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）",
+          "example": "auto",
           "member": "string",
           "name": "EvaluationMetric",
           "output_required": false,
@@ -2389,8 +2520,8 @@
         },
         {
           "disabled": false,
-          "document": "搜索空间列表",
-          "example": "[\"lr:0.01-0.1\"]",
+          "document": "搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法",
+          "example": "[\"sklearn\",\"xgboost\",\"lightgbm\"]",
           "member": "string",
           "name": "SearchSpace",
           "output_required": false,
@@ -3184,6 +3315,375 @@
       ],
       "usage": "both"
     },
+    "ComputeAccessInfo": {
+      "document": "计算资源接入方式信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "接入连接详情",
+          "example": "\"jdbc:presto://xxx:8080\"",
+          "member": "string",
+          "name": "AccessConnectionDetail",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）",
+          "example": "1",
+          "member": "int64",
+          "name": "AccessType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ComputeBasicInfo": {
+      "document": "计算资源基本信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）",
+          "example": "\"cluster-a\"",
+          "member": "string",
+          "name": "ClusterType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>引擎 ID</p>",
+          "example": "\"engine-001\"",
+          "member": "string",
+          "name": "EngineId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用",
+          "example": "5",
+          "member": "int64",
+          "name": "ExecAvailableStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>",
+          "example": "\"res-c319c0a4\"",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名称</p>",
+          "example": "\"name\"",
+          "member": "string",
+          "name": "ResourceName",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）",
+          "example": "1",
+          "member": "int64",
+          "name": "ResourceStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）",
+          "example": "1",
+          "member": "int64",
+          "name": "ResourceType",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>",
+          "example": "3",
+          "member": "int64",
+          "name": "FlinkSQLStatus",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值",
+          "example": "\"res-c319c0a4\"",
+          "member": "string",
+          "name": "ComputeResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）",
+          "example": "\"postpaid\"",
+          "member": "string",
+          "name": "BillType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
+    "ComputeConfig": {
+      "document": "计算资源配置信息",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启自动启停（默认 true）</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AutoStartStop",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>",
+          "example": "60",
+          "member": "int64",
+          "name": "AutoStopSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>",
+          "example": "\"cluster-a\"",
+          "member": "string",
+          "name": "ClusterType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "ComputeType",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>扩展信息（JSON 字符串）</p>",
+          "example": "\"{}\"",
+          "member": "string",
+          "name": "Ext",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GPU 机器数量，范围 [1, 50]</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "InstanceCount",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>GPU 机器规格，如 GN10X.2XLARGE40</p>",
+          "example": "\"GN10X.2XLARGE40\"",
+          "member": "string",
+          "name": "InstanceType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MLEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "MaxCU",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>",
+          "example": "32",
+          "member": "int64",
+          "name": "MaxConcurrency",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "MaxInstances",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "MinCU",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>交互式集群：最小实例数</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "MinInstances",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>",
+          "example": "1",
+          "member": "int64",
+          "name": "SingleInstanceQuota",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规格标识</p>",
+          "example": "\"{}\"",
+          "member": "string",
+          "name": "Spec",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>规格快照（JSON 字符串）</p>",
+          "example": "\"{}\"",
+          "member": "string",
+          "name": "SpecSnapshot",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子网 ID</p>",
+          "example": "\"subnet-xxxx\"",
+          "member": "string",
+          "name": "SubnetId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>VPC ID</p>",
+          "example": "\"vpc-xxxx\"",
+          "member": "string",
+          "name": "VpcId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>计算资源id</p>",
+          "example": "res-f558d8ea",
+          "member": "string",
+          "name": "BoundResourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>",
+          "example": "\"res-c319c0a4\"",
+          "member": "string",
+          "name": "BoundComputeResourceId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>可用区</p>",
+          "example": "广州2去",
+          "member": "string",
+          "name": "Zone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "ConsoleGroupInfo": {
       "document": "控制台用户组信息（对外标准版，与内部 UserGroupRoleInfo 解耦）",
       "members": [
@@ -3807,6 +4307,150 @@
       ],
       "usage": "out"
     },
+    "CreateComputeRequest": {
+      "document": "CreateCompute请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID</p>",
+          "example": "17697667906247629",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>计算资源名称，字母、数字、下划线，最大 128 字符</p>",
+          "example": "openapi-bugfix-0827-03",
+          "member": "string",
+          "name": "ResourceName",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段",
+          "example": "2",
+          "member": "int64",
+          "name": "ResourceType",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid",
+          "example": "postpaid",
+          "member": "string",
+          "name": "BillType",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源配置信息</p>",
+          "example": "无",
+          "member": "ComputeConfig",
+          "name": "Config",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效",
+          "example": "1",
+          "member": "int64",
+          "name": "CreateType",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述信息，最大 300 字符，可选</p>",
+          "example": "\"desc\"",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎",
+          "example": "\"engine-001\"",
+          "member": "string",
+          "name": "EngineId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "引擎镜像版本，可选。对应引擎镜像 ID，如 \"Standard-S 1.1\"、\"Ai-Universal\"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错",
+          "example": "Standard-S 1.1",
+          "member": "string",
+          "name": "EngineVersion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费",
+          "example": "无",
+          "member": "PayInfoOpenAPI",
+          "name": "PayInfo",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateComputeResponse": {
+      "document": "CreateCompute返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>创建计算资源返回结果</p>",
+          "example": "无",
+          "member": "CreateComputeRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateComputeRsp": {
+      "document": "创建计算资源返回结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "[已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值",
+          "example": "\"res-c319c0a4\"",
+          "member": "string",
+          "name": "ResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值",
+          "example": "\"res-c319c0a4\"",
+          "member": "string",
+          "name": "ComputeResourceId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "CreateConsoleGroupRequest": {
       "document": "CreateConsoleGroup请求参数结构体",
       "members": [
@@ -3883,7 +4527,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>",
+          "document": "<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>",
           "example": "17678671667189298",
           "member": "string",
           "name": "WorkspaceId",
@@ -3919,7 +4563,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>",
+          "document": "<p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>",
           "example": "842713669035552768",
           "member": "string",
           "name": "StudioId",
@@ -3928,7 +4572,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>实验标签列表（可选），key/value 均为字符串</p>",
+          "document": "<p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>",
           "example": "无",
           "member": "ExperimentTag",
           "name": "Tags",
@@ -3937,7 +4581,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>",
+          "document": "<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>",
           "example": "无",
           "member": "AutoMlConf",
           "name": "AutoMlConf",
@@ -3946,7 +4590,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>",
+          "document": "<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>",
           "example": "无",
           "member": "TrainingData",
           "name": "TrainingData",
@@ -3955,7 +4599,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>",
+          "document": "<p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>",
           "example": "rg-1",
           "member": "string",
           "name": "ResourceGroupId",
@@ -4524,15 +5168,6 @@
         },
         {
           "disabled": false,
-          "document": "<p>任务提示词</p>",
-          "example": "你好",
-          "member": "string",
-          "name": "Prompt",
-          "required": true,
-          "type": "string"
-        },
-        {
-          "disabled": false,
           "document": "<p>六段 cron 表达式</p>",
           "example": "0 0 9 * * *",
           "member": "string",
@@ -4560,7 +5195,16 @@
         },
         {
           "disabled": false,
-          "document": "<p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>",
+          "document": "<p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>",
+          "example": "你好",
+          "member": "string",
+          "name": "Prompt",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>",
           "example": "870276404603285504",
           "member": "string",
           "name": "AnalysisSpaceId",
@@ -4620,6 +5264,60 @@
           "name": "Files",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": true,
+          "document": "<p>标准时区，如 <code>Asia/Shanghai</code></p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启失败告警</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>",
+          "example": "[{\"notificationId\":\"nid-8a2f4c\",\"name\":\"我的企微群\"},{\"notificationId\":\"nid-email01\",\"name\":\"团队邮箱\",\"channelType\":\"EMAIL\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>",
+          "example": "WECOM_PUSH,GOVERNANCE",
+          "member": "string",
+          "name": "Tags",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -4760,6 +5458,61 @@
         }
       ],
       "usage": "out"
+    },
+    "CreateSemanticModelRequest": {
+      "document": "CreateSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "version: 1.0model:  name: wintersliu0902  label:    - wintersliu0902  description: wintersliu0902  type: DEF",
+          "member": "string",
+          "name": "YamlContent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Async",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "CreateSemanticModelResponse": {
+      "document": "CreateSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "YamlOpRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "CreateTagInfo": {
       "document": "创建标签入参（CreateTags 接口 Tags 列表的元素）",
@@ -6771,6 +7524,24 @@
           "name": "WorkspaceId",
           "required": true,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -7658,11 +8429,11 @@
       "usage": "both"
     },
     "ExperimentTag": {
-      "document": "实验标签",
+      "document": "实验标签（调用方自定义的 key/value 键值对，非数据资产标签）",
       "members": [
         {
           "disabled": false,
-          "document": "标签键",
+          "document": "标签键（调用方自定义，系统保留 key 会被忽略）",
           "example": "env",
           "member": "string",
           "name": "Key",
@@ -7673,7 +8444,7 @@
         },
         {
           "disabled": false,
-          "document": "标签值",
+          "document": "标签值（调用方自定义）",
           "example": "prod",
           "member": "string",
           "name": "Value",
@@ -7877,7 +8648,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "特征表全名",
+          "document": "特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取",
           "example": "cat.schema.table",
           "member": "string",
           "name": "TableName",
@@ -7888,7 +8659,7 @@
         },
         {
           "disabled": false,
-          "document": "关联键",
+          "document": "关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致",
           "example": "[\"user_id\"]",
           "member": "string",
           "name": "LookupKey",
@@ -7899,7 +8670,7 @@
         },
         {
           "disabled": false,
-          "document": "时间戳关联键",
+          "document": "时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn",
           "example": "ts",
           "member": "string",
           "name": "TimestampLookupKey",
@@ -7910,7 +8681,7 @@
         },
         {
           "disabled": false,
-          "document": "特征列名列表",
+          "document": "特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "[\"feature1\"]",
           "member": "string",
           "name": "FeatureNames",
@@ -9585,6 +10356,50 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。",
+          "example": "无",
+          "member": "AnalysisAgentHealth",
+          "name": "Health",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>",
+          "example": "READY",
+          "member": "string",
+          "name": "PrepareStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近一次准备失败的原因，仅 FAILED 时有值</p>",
+          "example": "知识库同步失败",
+          "member": "string",
+          "name": "PrepareError",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>",
+          "example": "TRACEABLE",
+          "member": "string",
+          "name": "ReportStyle",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -9755,6 +10570,188 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
+        }
+      ],
+      "usage": "out"
+    },
+    "GetComputeRequest": {
+      "document": "GetCompute请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "工作空间 ID",
+          "example": "\"ws-001\"",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致",
+          "example": "\"res-001\"",
+          "member": "string",
+          "name": "ComputeResourceId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "GetComputeResponse": {
+      "document": "GetCompute返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "查询计算资源详情返回结果",
+          "example": "无",
+          "member": "GetComputeRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "GetComputeRsp": {
+      "document": "查询计算资源详情返回结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "接入信息列表",
+          "example": "无",
+          "member": "ComputeAccessInfo",
+          "name": "AccessInfos",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "基本信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ComputeBasicInfo",
+          "name": "BasicInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）",
+          "example": "\"postpaid\"",
+          "member": "string",
+          "name": "BillType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表",
+          "example": "[\"read\",\"read1\",\"delete\",\"edit\",\"manage\",\"run\",\"stop\",\"use\"]",
+          "member": "string",
+          "name": "Capabilities",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "创建时间，Unix 时间戳（毫秒）",
+          "example": "1710000000000",
+          "member": "string",
+          "name": "CreateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "创建者",
+          "example": "\"user001\"",
+          "member": "string",
+          "name": "Creator",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "描述信息",
+          "example": "\"desc\"",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "引擎 ID",
+          "example": "\"engine-001\"",
+          "member": "string",
+          "name": "EngineId",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "引擎地域",
+          "example": "\"ap-guangzhou\"",
+          "member": "string",
+          "name": "EngineRegion",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "到期时间，Unix 时间戳（毫秒）",
+          "example": "0",
+          "member": "string",
+          "name": "ExpirationTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "付费信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PayInfoOpenAPI",
+          "name": "PayInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "资源配置信息\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ComputeConfig",
+          "name": "ResourceConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "更新时间，Unix 时间戳（毫秒）",
+          "example": "1710000000000",
+          "member": "string",
+          "name": "UpdateTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -11050,6 +12047,24 @@
           "name": "FetchOption",
           "required": false,
           "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -11937,6 +12952,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "{\"Key\":\"key1\",\"Value\":\"value2\"}",
+          "member": "string",
+          "name": "OutputParams",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -12819,7 +13845,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>是否只终止处于等待中（Pending）状态的运行。非必填，默认 false</p>",
+          "document": "<p>是否只终止处于准备中（Pending）状态的运行，即已获得并发、任务尚未开始下发的运行；不包含排队等待并发中的运行。非必填，默认 false。仅在未指定 WorkflowRunIds 且 KillAllRuns未指定 或为 false 时生效</p>",
           "example": "true",
           "member": "bool",
           "name": "OnlyKillPendingRuns",
@@ -12856,7 +13882,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "列名",
+          "document": "列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "target",
           "member": "string",
           "name": "ColumnName",
@@ -14552,6 +15578,28 @@
           "required": false,
           "type": "list",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1",
+          "example": "1",
+          "member": "int64",
+          "name": "PageNumber",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10",
+          "example": "20",
+          "member": "int64",
+          "name": "PageSize",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -15489,7 +16537,7 @@
           "type": "list"
         },
         {
-          "disabled": false,
+          "disabled": true,
           "document": "<p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>",
           "example": "order",
           "member": "string",
@@ -16043,15 +17091,6 @@
           "name": "Types",
           "required": false,
           "type": "list"
-        },
-        {
-          "disabled": false,
-          "document": "<p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>",
-          "example": "tag1",
-          "member": "string",
-          "name": "KeyWord",
-          "required": false,
-          "type": "string"
         },
         {
           "disabled": false,
@@ -18385,7 +19424,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "版本号",
+          "document": "<p>版本号</p>",
           "example": "1",
           "member": "string",
           "name": "Version",
@@ -18396,7 +19435,7 @@
         },
         {
           "disabled": false,
-          "document": "模型版本uri",
+          "document": "<p>模型版本uri</p>",
           "example": "Uri",
           "member": "string",
           "name": "Uri",
@@ -18407,7 +19446,7 @@
         },
         {
           "disabled": false,
-          "document": "描述信息",
+          "document": "<p>描述信息</p>",
           "example": "Comment",
           "member": "string",
           "name": "Comment",
@@ -18418,7 +19457,7 @@
         },
         {
           "disabled": false,
-          "document": "扩展参数",
+          "document": "<p>扩展参数</p>",
           "example": "无",
           "member": "KVPair",
           "name": "Properties",
@@ -18429,7 +19468,7 @@
         },
         {
           "disabled": false,
-          "document": "别名",
+          "document": "<p>别名</p>",
           "example": "[\"别名1\",\"别名2\"]",
           "member": "string",
           "name": "Aliases",
@@ -18440,7 +19479,7 @@
         },
         {
           "disabled": false,
-          "document": "审计信息",
+          "document": "<p>审计信息</p>",
           "example": "无",
           "member": "Audit",
           "name": "Audit",
@@ -18451,7 +19490,7 @@
         },
         {
           "disabled": false,
-          "document": "Catalog Name",
+          "document": "<p>数据目录名</p>",
           "example": "CatalogName",
           "member": "string",
           "name": "CatalogName",
@@ -18462,7 +19501,7 @@
         },
         {
           "disabled": false,
-          "document": "Schema Name",
+          "document": "<p>Schema名</p>",
           "example": "SchemaName",
           "member": "string",
           "name": "SchemaName",
@@ -18473,7 +19512,7 @@
         },
         {
           "disabled": false,
-          "document": "Model Name",
+          "document": "<p>模型名字</p>",
           "example": "ModelName",
           "member": "string",
           "name": "ModelName",
@@ -18484,7 +19523,7 @@
         },
         {
           "disabled": false,
-          "document": "标签列表",
+          "document": "<p>标签列表</p>",
           "example": "无",
           "member": "AssetTagVote",
           "name": "Tags",
@@ -18495,7 +19534,7 @@
         },
         {
           "disabled": false,
-          "document": "资产全局唯一ID",
+          "document": "<p>资产全局唯一ID</p>",
           "example": "tccatalog.v1.uid3742685767363361395@1300055887_ap-guangzhou_MODEL_VERSION",
           "member": "string",
           "name": "AssetGuid",
@@ -18634,7 +19673,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源连接ID（仅 CONNECTION 来源时返回）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据源连接ID（仅 CONNECTION 来源时返回）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "17676143448574812",
           "member": "string",
           "name": "ConnectionId",
@@ -18645,7 +19684,7 @@
         },
         {
           "disabled": false,
-          "document": "数据源连接名称（仅CatalogSource=CONNECTION）\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "<p>数据源连接名称（仅CatalogSource=CONNECTION）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "my_mysql",
           "member": "string",
           "name": "ConnectionName",
@@ -18653,6 +19692,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据源类型（仅 CONNECTION 来源时返回）</p>",
+          "example": "MYSQL",
+          "member": "string",
+          "name": "ConnectionType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -19206,6 +20256,45 @@
           "output_required": false,
           "required": false,
           "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "PayInfoOpenAPI": {
+      "document": "付费信息（OpenAPI）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0",
+          "example": "0",
+          "member": "int64",
+          "name": "AutoRenew",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "购买/续费时长，包年包月必填，最少 1，最长 120",
+          "example": "1",
+          "member": "int64",
+          "name": "TimeSpan",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y",
+          "example": "\"m\"",
+          "member": "string",
+          "name": "TimeUnit",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],
@@ -21317,6 +22406,72 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": true,
+          "document": "<p>标准时区</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败告警开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>",
+          "example": "[{\"notificationId\":\"nid-9b3e5d\",\"name\":\"新企微群\"},{\"notificationId\":\"nid-email02\",\"name\":\"值班邮箱\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务标签，英文逗号分隔；无标签时为空。</p>",
+          "example": "WECOM_PUSH,GOVERNANCE",
+          "member": "string",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "both"
@@ -21352,6 +22507,122 @@
           "example": "https://example.com",
           "member": "string",
           "name": "CosUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "ScheduledTaskPromptBlock": {
+      "document": "定时任务结构化提示词块（与 ChatDataClaw prompt[] 对齐）：文件类块的临时签名 URL 不可持久化，后端按 Name 与 Files 匹配存稳定引用、执行时现签",
+      "members": [
+        {
+          "disabled": false,
+          "document": "块类型：text / resource_link / image / resource（与对话 ChatDataClaw 一致；选表/选指标块暂不支持）",
+          "example": "text",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "文本内容（type=text 时必填非空）",
+          "example": "分析这个文件",
+          "member": "string",
+          "name": "Text",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源 URI（resource_link 块必填；为临时签名 URL，后端按 Name 与 Files 匹配转存稳定引用、执行时现签；纯外链原样存储，失效风险由调用方自担）",
+          "example": "https://example.com/report.xlsx",
+          "member": "string",
+          "name": "Uri",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "资源名（原始文件名；resource_link/image 块与 Files.Name 匹配的关键键）",
+          "example": "my_report",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "展示标题（可空）",
+          "example": "my_report",
+          "member": "string",
+          "name": "Title",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "MIME 类型",
+          "example": "text/plain",
+          "member": "string",
+          "name": "MimeType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "前端 _meta 扁平结构的 JSON 字符串透传（含 base64 内嵌图片等；后端不解析、原样存储与回放）",
+          "example": "{\"size\":1024}",
+          "member": "string",
+          "name": "MetaJson",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选表块服务端字段：Catalog 来源（仅 uri=databuddy://table/... 有意义；仅供后端绑定分析空间，不透传 ACP）</p>",
+          "example": "HIVE",
+          "member": "string",
+          "name": "CatalogSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选表块服务端字段：直连数据源连接 ID（与 CatalogSource 配套；仅供后端绑定分析空间，不透传 ACP）</p>",
+          "example": "17676143448574812",
+          "member": "string",
+          "name": "ConnectionId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>选指标块服务端字段：指标模型 ID（非表 uri 的 resource_link 块；仅供后端写入分析空间，不透传 ACP）</p>",
+          "example": "17676143448574813",
+          "member": "string",
+          "name": "ResourceId",
           "output_required": false,
           "required": false,
           "type": "string",
@@ -23808,6 +25079,36 @@
           "output_required": false,
           "type": "object",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）",
+          "example": "false",
+          "member": "bool",
+          "name": "IsDeleted",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "删除人 UIN（仅 IsDeleted=true 时有值）",
+          "example": "100000000001",
+          "member": "string",
+          "name": "DeletedBy",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）",
+          "example": "1735689600000",
+          "member": "string",
+          "name": "DeletedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
         }
       ],
       "usage": "out"
@@ -24356,7 +25657,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "Catalog名称",
+          "document": "Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）",
           "example": "my_catalog",
           "member": "string",
           "name": "Catalog",
@@ -24367,7 +25668,7 @@
         },
         {
           "disabled": false,
-          "document": "Schema名称",
+          "document": "Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）",
           "example": "my_schema",
           "member": "string",
           "name": "Schema",
@@ -24378,7 +25679,7 @@
         },
         {
           "disabled": false,
-          "document": "Table名称",
+          "document": "Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）",
           "example": "my_table",
           "member": "string",
           "name": "Table",
@@ -24389,7 +25690,7 @@
         },
         {
           "disabled": false,
-          "document": "目标标签列",
+          "document": "目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列",
           "example": "无",
           "member": "Label",
           "name": "TargetLabel",
@@ -24400,7 +25701,7 @@
         },
         {
           "disabled": false,
-          "document": "忽略的列",
+          "document": "忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "DiscardedLabels",
@@ -24411,7 +25712,7 @@
         },
         {
           "disabled": false,
-          "document": "预测列",
+          "document": "时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "PredictionLabel",
@@ -24444,7 +25745,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Catalog名称",
+          "document": "结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）",
           "example": "my_catalog",
           "member": "string",
           "name": "StorageCatalog",
@@ -24455,7 +25756,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Schema名称",
+          "document": "结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）",
           "example": "my_schema",
           "member": "string",
           "name": "StorageSchema",
@@ -24466,7 +25767,7 @@
         },
         {
           "disabled": false,
-          "document": "结果集Table名称",
+          "document": "结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）",
           "example": "result_table",
           "member": "string",
           "name": "StorageTable",
@@ -24477,7 +25778,7 @@
         },
         {
           "disabled": false,
-          "document": "选中的列",
+          "document": "选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）",
           "example": "无",
           "member": "Label",
           "name": "SelectedLabels",
@@ -24701,6 +26002,15 @@
           "name": "ReportStyle",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>",
+          "example": "无",
+          "member": "AnalysisAgentModelPolicyPatch",
+          "name": "ModelPolicyPatch",
+          "required": false,
+          "type": "object"
         }
       ],
       "type": "object"
@@ -24740,6 +26050,17 @@
           "required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "仅提交模型策略时返回更新后的版本。\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "0",
+          "member": "string",
+          "name": "PolicyRevision",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -24833,6 +26154,104 @@
         }
       ],
       "usage": "both"
+    },
+    "UpdateComputeRequest": {
+      "document": "UpdateCompute请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>工作空间 ID</p>",
+          "example": "\"ws-001\"",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致",
+          "example": "\"res-001\"",
+          "member": "string",
+          "name": "ComputeResourceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源配置信息</p>",
+          "example": "无",
+          "member": "ComputeConfig",
+          "name": "Config",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>描述信息</p>",
+          "example": "\"desc\"",
+          "member": "string",
+          "name": "Description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>计算资源名称</p>",
+          "example": "\"name\"",
+          "member": "string",
+          "name": "ResourceName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>",
+          "example": "[\"Config\"]",
+          "member": "string",
+          "name": "UpdateFields",
+          "required": false,
+          "type": "list"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateComputeResponse": {
+      "document": "UpdateCompute返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>更新计算资源返回结果</p>",
+          "example": "无",
+          "member": "UpdateComputeRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateComputeRsp": {
+      "document": "更新计算资源返回结果",
+      "members": [
+        {
+          "disabled": false,
+          "document": "操作是否成功",
+          "example": "true",
+          "member": "bool",
+          "name": "Status",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
     },
     "UpdateConsoleGroupRequest": {
       "document": "UpdateConsoleGroup请求参数结构体",
@@ -25799,6 +27218,69 @@
           "name": "Files",
           "required": false,
           "type": "list"
+        },
+        {
+          "disabled": true,
+          "document": "<p>标准时区</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "Timezone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>失败告警开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "AlarmEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>告警渠道</p>",
+          "example": "[{\"notificationId\":\"nid-9b3e5d\",\"name\":\"新企微群\"},{\"notificationId\":\"nid-email02\",\"name\":\"值班邮箱\"}]",
+          "member": "string",
+          "name": "AlarmChannels",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>",
+          "example": "无",
+          "member": "ScheduledTaskPromptBlock",
+          "name": "Prompts",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>",
+          "example": "870276404603285504",
+          "member": "string",
+          "name": "AnalysisSpaceId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>",
+          "example": "Asia/Shanghai",
+          "member": "string",
+          "name": "TimeZone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>",
+          "example": "tag1,tag2",
+          "member": "string",
+          "name": "Tags",
+          "required": false,
+          "type": "string"
         }
       ],
       "type": "object"
@@ -25955,6 +27437,70 @@
         }
       ],
       "usage": "in"
+    },
+    "UpdateSemanticModelRequest": {
+      "document": "UpdateSemanticModel请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>YAML</p>",
+          "example": "version: 1.0model:  name: wintersliu0902  label:    - wintersliu0902  description: wintersliu0902  type: DEF",
+          "member": "string",
+          "name": "YamlContent",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>工作空间ID</p>",
+          "example": "17697410068842890",
+          "member": "string",
+          "name": "WorkspaceId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>异步开关,缺省false保持同步</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Async",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Force",
+          "required": false,
+          "type": "bool"
+        }
+      ],
+      "type": "object"
+    },
+    "UpdateSemanticModelResponse": {
+      "document": "UpdateSemanticModel返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>返回结果</p>",
+          "example": "无",
+          "member": "YamlOpRsp",
+          "name": "Data",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
     },
     "UpdateTableColumnRequest": {
       "document": "UpdateTableColumn请求参数结构体",
@@ -26429,6 +27975,24 @@
           "example": "这是描述信息",
           "member": "string",
           "name": "NewComment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据源连接ID，可选（融合版新增字段）",
+          "example": "example1",
+          "member": "string",
+          "name": "ConnectionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。",
+          "example": "METALAKE",
+          "member": "string",
+          "name": "CatalogSource",
           "required": false,
           "type": "string"
         }
@@ -27565,7 +29129,7 @@
       "members": [
         {
           "disabled": false,
-          "document": "排队模式，ON（默认）, OFF\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "排队模式，决定运行数达到最大并发数上限时的处理方式。ON：排队等待，最长等待 48 小时，超时后自动跳过；OFF：直接跳过本次运行。取值：ON、OFF。非必填，默认 OFF\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "OFF",
           "member": "string",
           "name": "QueuingMode",
@@ -27576,7 +29140,7 @@
         },
         {
           "disabled": false,
-          "document": "\t\n默认值为1\n\nQueuingMode为ON时，MaxConcurrentNum 设置才生效；只能输入大于0的整数，输入非法值自动转换为1\n注意：此字段可能返回 null，表示取不到有效值。",
+          "document": "同一工作流同时运行的实例数上限。默认值为 1，只能输入大于 0 的整数，输入非法值自动转换为 1。排队模式为 ON 或 OFF 时均生效\n注意：此字段可能返回 null，表示取不到有效值。",
           "example": "1",
           "member": "int64",
           "name": "MaxConcurrentNum",
@@ -29249,6 +30813,17 @@
           "required": false,
           "type": "object",
           "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>任务输出参数（JSON 字符串）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "\"{\"key1\":\"value2\"}\"",
+          "member": "string",
+          "name": "OutputParams",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -29740,6 +31315,28 @@
           "output_required": false,
           "required": false,
           "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAM用户绑定的手机号</p>",
+          "example": "177****9454",
+          "member": "string",
+          "name": "PhoneNum",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAM用户绑定的邮箱地址</p>",
+          "example": "clar*******@tencent.com",
+          "member": "string",
+          "name": "Email",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         }
       ],

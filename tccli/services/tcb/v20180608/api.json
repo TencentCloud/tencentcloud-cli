@@ -532,6 +532,13 @@
       "output": "DescribeMySQLTaskStatusResponse",
       "status": "online"
     },
+    "DescribePGRealtimeSettings": {
+      "document": "查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置",
+      "input": "DescribePGRealtimeSettingsRequest",
+      "name": "查询 Realtime 设置信息",
+      "output": "DescribePGRealtimeSettingsResponse",
+      "status": "online"
+    },
     "DescribePGUserMigration": {
       "document": "本接口（DescribePGUserMigration）用于查询目标环境指定 migration 详情。",
       "input": "DescribePGUserMigrationRequest",
@@ -833,6 +840,13 @@
       "output": "ModifyPGInstanceSpecResponse",
       "status": "online"
     },
+    "ModifyPGRealtimeSettings": {
+      "document": "修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。\n\n使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。\n\n资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`",
+      "input": "ModifyPGRealtimeSettingsRequest",
+      "name": "修改Realtime设置",
+      "output": "ModifyPGRealtimeSettingsResponse",
+      "status": "online"
+    },
     "ModifyPlatformEnv": {
       "document": "修改平台版环境信息",
       "input": "ModifyPlatformEnvRequest",
@@ -899,7 +913,7 @@
     "PurgePlatformHTTPServiceCache": {
       "document": "本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。",
       "input": "PurgePlatformHTTPServiceCacheRequest",
-      "name": "清除平台下HTTP服务域名缓存",
+      "name": "清除平台HTTP服务域名缓存",
       "output": "PurgePlatformHTTPServiceCacheResponse",
       "status": "online"
     },
@@ -1256,7 +1270,18 @@
           "member": "string",
           "name": "SourceType",
           "output_required": false,
-          "required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>来源网络类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC请求</li></ul>",
+          "example": "PUBLIC",
+          "member": "string",
+          "name": "SourceNetworkType",
+          "output_required": false,
+          "required": false,
           "type": "string",
           "value_allowed_null": false
         },
@@ -1830,6 +1855,39 @@
         },
         {
           "disabled": false,
+          "document": "<p>github OAuth client id</p>",
+          "example": "********************",
+          "member": "string",
+          "name": "ExternalGithubClientId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>github 启用开关</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "ExternalGithubEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>github OAuth client secret(敏感)</p>",
+          "example": "******",
+          "member": "string",
+          "name": "ExternalGithubSecret",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>启用手机号登录</p>",
           "example": "true",
           "member": "bool",
@@ -1837,6 +1895,28 @@
           "output_required": false,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>OAuth默认回调URL</p>",
+          "example": "https://example.com/auth/callback",
+          "member": "string",
+          "name": "ExternalRedirectUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>JWT过期时间(秒)</p>",
+          "example": "3600",
+          "member": "int64",
+          "name": "JwtExp",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -1892,6 +1972,435 @@
           "output_required": false,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>确认邮件主题</p>",
+          "example": "Confirm your signup",
+          "member": "string",
+          "name": "MailerSubjectsConfirmation",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱变更邮件主题</p>",
+          "example": "请确认更换邮箱",
+          "member": "string",
+          "name": "MailerSubjectsEmailChange",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邀请邮件主题</p>",
+          "example": "你收到了一份账号邀请",
+          "member": "string",
+          "name": "MailerSubjectsInvite",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>魔法链接邮件主题</p>",
+          "example": "您的登录验证码",
+          "member": "string",
+          "name": "MailerSubjectsMagicLink",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>重认证邮件主题</p>",
+          "example": "请验证你的身份",
+          "member": "string",
+          "name": "MailerSubjectsREAUTHENTICATION",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码恢复邮件主题</p>",
+          "example": "重置你的密码",
+          "member": "string",
+          "name": "MailerSubjectsRecovery",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码已变更通知邮件主题</p>",
+          "example": "密码已修改",
+          "member": "string",
+          "name": "MailerSubjectsPasswordChangedNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱已变更通知邮件主题</p>",
+          "example": "邮箱已更换",
+          "member": "string",
+          "name": "MailerSubjectsEmailChangedNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机号已变更通知邮件主题</p>",
+          "example": "手机号已更换",
+          "member": "string",
+          "name": "MailerSubjectsPhoneChangedNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份已绑定通知邮件主题</p>",
+          "example": "已关联登录方式",
+          "member": "string",
+          "name": "MailerSubjectsIdentityLinkedNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份已解绑通知邮件主题</p>",
+          "example": "已解除关联登录方式",
+          "member": "string",
+          "name": "MailerSubjectsIdentityUnLinkedNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MFA因子已绑定通知邮件主题</p>",
+          "example": "已绑定 MFA 验证因子",
+          "member": "string",
+          "name": "MailerSubjectsMfaFactorEnrolledNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MFA因子已解绑通知邮件主题</p>",
+          "example": "已移除 MFA 验证因子",
+          "member": "string",
+          "name": "MailerSubjectsMfaFactorUnEnrolledNotification",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<a href=\"{{ .ConfirmationURL }}\">确认邮箱</a>",
+          "member": "string",
+          "name": "MailerTemplatesConfirmationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>{{ .NewEmail }}</p><a href=\"{{ .ConfirmationURL }}\">确认更换</a>",
+          "member": "string",
+          "name": "MailerTemplatesEmailChangeContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<a href=\"{{ .ConfirmationURL }}\">接受邀请</a>",
+          "member": "string",
+          "name": "MailerTemplatesInviteContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<h1>{{ .Token }}</h1><a href=\"{{ .ConfirmationURL }}\">登录</a>",
+          "member": "string",
+          "name": "MailerTemplatesMagicLinkContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<h1>{{ .Token }}</h1>",
+          "member": "string",
+          "name": "MailerTemplatesREAUTHENTICATIONContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<a href=\"{{ .ConfirmationURL }}\">重置密码</a>",
+          "member": "string",
+          "name": "MailerTemplatesRecoveryContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>密码已修改</p>",
+          "member": "string",
+          "name": "MailerTemplatesPasswordChangedNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>邮箱由 {{ .OldEmail }} 变更为 {{ .Email }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesEmailChangedNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>手机号由 {{ .OldPhone }} 变更为 {{ .Phone }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesPhoneChangedNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>已关联 {{ .Provider }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesIdentityLinkedNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>已解除 {{ .Provider }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesIdentityUnLinkedNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>已添加 {{ .FactorType }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesMfaFactorEnrolledNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>",
+          "example": "<p>已移除 {{ .FactorType }}</p>",
+          "member": "string",
+          "name": "MailerTemplatesMfaFactorUnEnrolledNotificationContent",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsPasswordChangedEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsEmailChangedEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsPhoneChangedEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsIdentityLinkedEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsIdentityUnLinkedEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsMfaFactorEnrolledEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "MailerNotificationsMfaFactorUnEnrolledEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>确认邮件回跳URL相对路径</p>",
+          "example": "/verify",
+          "member": "string",
+          "name": "MailerUrlPathsConfirmation",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邮箱变更邮件回跳URL相对路径</p>",
+          "example": "/verify",
+          "member": "string",
+          "name": "MailerUrlPathsEmailChange",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>邀请邮件回跳URL相对路径</p>",
+          "example": "/verify",
+          "member": "string",
+          "name": "MailerUrlPathsInvite",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码恢复邮件回跳URL相对路径</p>",
+          "example": "/verify",
+          "member": "string",
+          "name": "MailerUrlPathsRecovery",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码最短长度</p>",
+          "example": "8",
+          "member": "int64",
+          "name": "PasswordMinLength",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>密码必需字符类别</p>",
+          "example": "abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789:!@#$%^&*()",
+          "member": "string",
+          "name": "PasswordRequiredCharacters",
+          "output_required": false,
+          "required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -1962,6 +2471,116 @@
         },
         {
           "disabled": false,
+          "document": "<p>允许加密断言</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "SamlAllowEncryptedAssertions",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用SAML</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SamlEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SAML对外URL</p>",
+          "example": "https://example.com/auth/v1",
+          "member": "string",
+          "name": "SamlExternalUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>启用CAPTCHA</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SecurityCaptchaEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAPTCHA提供商(hcaptcha/turnstile)</p>",
+          "example": "turnstile",
+          "member": "string",
+          "name": "SecurityCaptchaProvider",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CAPTCHA密钥(敏感)</p>",
+          "example": "******",
+          "member": "string",
+          "name": "SecurityCaptchaSecret",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>允许手动绑定identity</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SecurityManualLinkingEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>refresh token复用窗口(秒)</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "SecurityRefreshTokenReuseInterval",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>SecurityUpdatePwdReAuth</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "SecurityUpdatePwdReAuth",
+          "output_required": false,
+          "required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>主站URL</p>",
+          "example": "https://test-app.example.com",
+          "member": "string",
+          "name": "SiteUrl",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>是否免短信验证直接确认手机号</p>",
           "example": "true",
           "member": "bool",
@@ -1969,6 +2588,17 @@
           "output_required": false,
           "required": false,
           "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>同一手机号最短发信间隔(秒)</p>",
+          "example": "5",
+          "member": "int64",
+          "name": "SmsMaxFrequency",
+          "output_required": false,
+          "required": false,
+          "type": "int",
           "value_allowed_null": false
         },
         {
@@ -2249,7 +2879,7 @@
         {
           "disabled": false,
           "document": "<p>当短信自定义模板含多个占位符时，平台只负责生成验证码值，其余占位符由调用方在此提供。  无需提供验证码对应的占位的值，验证码由云开发平台侧生成。 如果是命名占位的服务商的短信模板，这里的参数按照需要对应的占位的key和value，会按照对应的key和value在发送短信时，填充到模板中。 如果是序号占位的服务商的短信模板，这里的参数不需要key, 只需要填写对应的value, 会按照填写的顺序依次填充到模板中。</p><p>参数格式：必须是json类型的字符串</p>",
-          "example": "[{\\\"key\\\":\\\"name\\\",\\\"value\\\":\\\"登录验证\\\"}]",
+          "example": "[{\"key\":\"name\",\"value\":\"登录验证\"}]",
           "member": "string",
           "name": "SmsBYOTemplateExtendParam",
           "output_required": false,
@@ -2593,6 +3223,36 @@
         },
         {
           "disabled": false,
+          "document": "<p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-12-17T08:01:33Z",
+          "member": "datetime_iso",
+          "name": "ConfirmationSentAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-25T08:43:55Z",
+          "member": "datetime_iso",
+          "name": "RecoverySentAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-12-17T10:20:41Z",
+          "member": "datetime_iso",
+          "name": "EmailChangeSentAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>",
           "example": "{\"provider\":\"email\",\"providers\":[\"email\"]}",
           "member": "string",
@@ -2613,6 +3273,36 @@
         },
         {
           "disabled": false,
+          "document": "<p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-12-18T08:00:00Z",
+          "member": "datetime_iso",
+          "name": "BannedUntil",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否匿名用户</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "IsAnonymous",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否SSO用户</p>",
+          "example": "true",
+          "member": "bool",
+          "name": "IsSsoUser",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
           "document": "<p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
           "example": "2026-07-29T09:00:00Z",
           "member": "datetime_iso",
@@ -2627,6 +3317,26 @@
           "example": "2026-07-29T09:00:00Z",
           "member": "datetime_iso",
           "name": "UpdatedAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-08-25T07:28:14Z",
+          "member": "datetime_iso",
+          "name": "LastSignInAt",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>",
+          "example": "2026-12-17T11:30:00Z",
+          "member": "datetime_iso",
+          "name": "DeletedAt",
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
@@ -3195,6 +3905,95 @@
       ],
       "usage": "out"
     },
+    "CfsConfig": {
+      "document": "同[CfsConfig](https://document.capi.woa.com/document/product/583/17244#CfsConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsIns",
+          "name": "CfsInsList",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "CfsIns": {
+      "document": "同[CfsInsInfo](https://document.capi.woa.com/document/product/583/17244#CfsInsInfo)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>文件系统ID</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-xxxxxxxx",
+          "member": "string",
+          "name": "CfsId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>mount id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cfs-xxxxxxxx",
+          "member": "string",
+          "name": "MountInsId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>本地mount路径</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/mnt/",
+          "member": "string",
+          "name": "LocalMountDir",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>远程mount地址</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/remotedir",
+          "member": "string",
+          "name": "RemoteMountDir",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10000",
+          "member": "string",
+          "name": "UserId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>用户组id</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "10000",
+          "member": "string",
+          "name": "UserGroupId",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "CheckTcbServiceRequest": {
       "document": "CheckTcbService请求参数结构体",
       "members": [],
@@ -3231,6 +4030,15 @@
           "example": "[\"my-vue-app\"]",
           "member": "string",
           "name": "ServiceNameList",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>同时过滤多种类型资源</p>",
+          "example": "[\"statis-hosting\"]",
+          "member": "string",
+          "name": "DeployTypes",
           "required": false,
           "type": "list"
         }
@@ -5296,12 +6104,30 @@
         },
         {
           "disabled": false,
+          "document": "<p>单实例多并发配置。只支持Web函数。</p>",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>",
           "example": "3",
           "member": "int64",
           "name": "InitTimeout",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -5314,7 +6140,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>函数的私有网络配置</p>",
+          "document": "<p>函数的私有网络配置</p><p>云函数绑定 VPC 会消耗 HAVIP，每个私有网络、子网与安全组组合消耗 1 个 HAVIP，每个账号默认允许创建 10 个 HAVIP，即可绑定 10 个 VPC。详见 <a href=\"https://cloud.tencent.com/document/product/215/36691\">HAVIP 概述</a> 与 <a href=\"https://cloud.tencent.com/document/product/215/36692\">HAVIP 限制说明</a>。</p>",
           "example": "无",
           "member": "FunctionVpcConfig",
           "name": "VpcConfig",
@@ -5332,10 +6158,28 @@
         },
         {
           "disabled": false,
+          "document": "<p>死信队列参数</p>",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>公网访问配置</p>",
           "example": "无",
           "member": "FunctionPublicNetConfig",
           "name": "PublicNetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置参数，用于云函数挂载文件系统</p>",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
           "required": false,
           "type": "object"
         },
@@ -5383,6 +6227,15 @@
           "name": "DnsCache",
           "required": false,
           "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网访问配置</p>",
+          "example": "无",
+          "member": "IntranetConfigIn",
+          "name": "IntranetConfig",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -6012,6 +6865,84 @@
       ],
       "type": "object"
     },
+    "CurveDataItem": {
+      "document": "资源监控曲线返回数据",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源id</p>",
+          "example": "***e*s*o***o********************ce*******************************-lulu",
+          "member": "string",
+          "name": "ResourceID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子资源id</p>",
+          "example": "subresourceid",
+          "member": "string",
+          "name": "SubresourceID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控曲线数值列表</p>",
+          "example": "[0]",
+          "member": "float",
+          "name": "Values",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>监控曲线对应的时间戳列表</p>",
+          "example": "[1794499200]",
+          "member": "int64",
+          "name": "Time",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "CurveResource": {
+      "document": "查询指定资源监控曲线的参数",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>资源id</p>",
+          "example": "****************************|**********************************ld-lulu",
+          "member": "string",
+          "name": "ResourceID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>子资源id</p>",
+          "example": "*********oc-b-12****************",
+          "member": "string",
+          "name": "SubresourceID",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "CustomAuthProvider": {
       "document": "自定义OAuth Provider",
       "members": [
@@ -6488,6 +7419,45 @@
         }
       ],
       "usage": "in"
+    },
+    "DeadLetterConfig": {
+      "document": "同[DeadLetterConfig](https://document.capi.woa.com/document/product/583/17244#DeadLetterConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>类型（如 cos、cmq）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "CMQ-QUEUE",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>资源名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "cmq-test-queue",
+          "member": "string",
+          "name": "Name",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>过滤类型</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "暂无使用",
+          "member": "string",
+          "name": "FilterType",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
     },
     "DeleteAIModelRequest": {
       "document": "DeleteAIModel请求参数结构体",
@@ -9258,7 +10228,7 @@
         },
         {
           "disabled": false,
-          "document": "<h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>SQL型数据库相关指标</h4><li> MysqlStorageUsage: 关系型数据库容量，单位MB </li><li> MysqlCCU: CCU </li><li> MysqlCpuUsageRate:CPU利用率 </li><li> MysqlDbConnections:数据库连接数 </li><li> MysqlMemoryUse: 内存使用量，单位MB </li><li> MysqlSlowQueries:慢查询数 </li><li> MysqlTps: 提交数 </li><li> MysqlQps: QPS </li><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>云托管相关指标</h4><li>TkeRspTimeService ： 响应时间，单位毫秒</li><li>TkeCpuUsedService ： CPU使用量</li><li>TkeMemUsedService ： 内存使用量</li><li>TkeQPSService ： QPS</li><li>TkePodNumService ： 实例个数</li><li>TkeHttpServiceNatPkg ： 外网出流量，单位byte</li><li>TkeCUUsedService ： 内存使用量(CU单位)</li><li>TkeInvokeNumService ： 调用量</li><li>TkeHttpErrorService ： 错误响应（404、500等）</li><h4>静态网站托管相关指标</h4><li>StaticFsFluxPkg：流量，单位byte</li><li>StaticFsSizePkg：存储容量，单位MB</li><h4>身份认证相关指标</h4><li>AuthInvocationNumPkg：调用次数</li><h4>API调用相关指标</h4><li>GwCloudDevelopmentSecureCallsInvocation：云开发API调用次数</li><li>GwWXInvocation：小程序API调用次数</li><h4>HTTP网关相关指标</h4><li>GwCloudDevelopmentStandardCallsInvocation：HTTP调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>用户登录相关指标</h4><li>DayActiveLoginAnonymousUser：匿名用户登录日活</li><li>DayActiveLoginAllUser ： 全部用户登录日活</li><li>DayActiveLoginExternalUser ： 外部用户登录日活</li><li>DayActiveLoginInternalUser ： 内部用户登录日活</li><h4>环境QPS相关指标</h4><li>EnvQPSAll：环境总QPS</li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>PostgreSQL相关指标</h4><li>PostgreSQLCpu：CPU使用率，单位%</li><li>PostgreSQLMemory：内存使用量，独享单位MB，共享单位字节</li><li>PostgreSQLStorageCurve：存储使用量，独享单位GB，共享单位字节</li><li>PostgreSQLConnections：总连接数</li><li>PostgreSQLActiveConns：活跃连接数</li><li>PostgreSQLIdleConns：空闲连接数</li><li>PostgreSQLMemoryRate：内存使用率，单位%，仅独享</li><li>PostgreSQLStorageRate：存储使用率，单位%，仅独享</li><li>PostgreSQLQps：QPS，单位次/秒，仅独享</li><li>PostgreSQLTps：TPS，单位次/秒，仅独享</li><li>PostgreSQLReadWriteCalls：读写次数，仅独享</li><li>PostgreSQLReadCalls：读次数，仅独享</li><li>PostgreSQLWriteCalls：写次数，仅独享</li><li>PostgreSQLSqlRuntimeAvg：SQL平均执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSqlRuntimeMax：SQL最大执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSqlRuntimeMin：SQL最小执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSlowQueryCnt：慢查询数，仅独享</li><li>PostgreSQLLongQuery：长查询数，仅独享</li><li>PostgreSQLLongXact：长事务数，仅独享</li><li>PostgreSQLLongWaiting：长等待数，仅独享</li><li>PostgreSQLDeadlocks：死锁数，仅独享</li><h4>实时推送相关指标</h4><li> RealtimeConnectionsCluster: 并发客户端数 </li><li> RealtimeChannelJoins: 频道加入次数 </li><li> RealtimeBroadcastEvents: 广播事件数 </li><li> RealtimePresenceEvents: Presence 事件数 </li><li> RealtimeDbEvents: 数据库变更（Postgres Changes）事件数 </li><li> RealtimePayloadSizeP50: 消息负载大小 P50，单位byte </li><li> RealtimeDbBroadcastLagP50: 数据库变更广播延迟 P50，单位ms </li><li> RealtimeReadRlsP50: 私有频道订阅 RLS 鉴权耗时 P50，单位ms </li><li> RealtimeWriteRlsP50: 私有频道发布 RLS 鉴权耗时 P50，单位ms</li>",
+          "document": "<h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>SQL型数据库相关指标</h4><li> MysqlStorageUsage: 关系型数据库容量，单位MB </li><li> MysqlCCU: CCU </li><li> MysqlCpuUsageRate:CPU利用率 </li><li> MysqlDbConnections:数据库连接数 </li><li> MysqlMemoryUse: 内存使用量，单位MB </li><li> MysqlSlowQueries:慢查询数 </li><li> MysqlTps: 提交数 </li><li> MysqlQps: QPS </li><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>云托管相关指标</h4><li>TkeRspTimeService ： 响应时间，单位毫秒</li><li>TkeCpuUsedService ： CPU使用量</li><li>TkeMemUsedService ： 内存使用量</li><li>TkeQPSService ： QPS</li><li>TkePodNumService ： 实例个数</li><li>TkeHttpServiceNatPkg ： 外网出流量，单位byte</li><li>TkeCUUsedService ： 内存使用量(CU单位)</li><li>TkeInvokeNumService ： 调用量</li><li>TkeHttpErrorService ： 错误响应（404、500等）</li><h4>静态网站托管相关指标</h4><li>StaticFsFluxPkg：流量，单位byte</li><li>StaticFsSizePkg：存储容量，单位MB</li><h4>身份认证相关指标</h4><li>AuthInvocationNumPkg：调用次数</li><h4>API调用相关指标</h4><li>GwCloudDevelopmentSecureCallsInvocation：云开发API调用次数</li><li>GwWXInvocation：小程序API调用次数</li><h4>HTTP网关相关指标</h4><li>GwCloudDevelopmentStandardCallsInvocation：HTTP调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>用户登录相关指标</h4><li>DayActiveLoginAnonymousUser：匿名用户登录日活</li><li>DayActiveLoginAllUser ： 全部用户登录日活</li><li>DayActiveLoginExternalUser ： 外部用户登录日活</li><li>DayActiveLoginInternalUser ： 内部用户登录日活</li><h4>环境QPS相关指标</h4><li>EnvQPSAll：环境总QPS</li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>PostgreSQL相关指标</h4><li>PostgreSQLCpu：CPU使用率，单位%</li><li>PostgreSQLMemory：内存使用量，独享单位MB，共享单位字节</li><li>PostgreSQLStorageCurve：存储使用量，独享单位GB，共享单位字节</li><li>PostgreSQLConnections：总连接数</li><li>PostgreSQLActiveConns：活跃连接数</li><li>PostgreSQLIdleConns：空闲连接数</li><li>PostgreSQLMemoryRate：内存使用率，单位%，仅独享</li><li>PostgreSQLStorageRate：存储使用率，单位%，仅独享</li><li>PostgreSQLQps：QPS，单位次/秒，仅独享</li><li>PostgreSQLTps：TPS，单位次/秒，仅独享</li><li>PostgreSQLReadWriteCalls：读写次数，仅独享</li><li>PostgreSQLReadCalls：读次数，仅独享</li><li>PostgreSQLWriteCalls：写次数，仅独享</li><li>PostgreSQLSqlRuntimeAvg：SQL平均执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSqlRuntimeMax：SQL最大执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSqlRuntimeMin：SQL最小执行耗时，单位毫秒，仅独享</li><li>PostgreSQLSlowQueryCnt：慢查询数，仅独享</li><li>PostgreSQLLongQuery：长查询数，仅独享</li><li>PostgreSQLLongXact：长事务数，仅独享</li><li>PostgreSQLLongWaiting：长等待数，仅独享</li><li>PostgreSQLDeadlocks：死锁数，仅独享</li><h4>实时推送相关指标</h4><li> RealtimeConnectionsCluster: 并发客户端数 </li><li> RealtimeChannelJoins: 频道加入次数 </li><li> RealtimeBroadcastEvents: 广播事件数 </li><li> RealtimePresenceEvents: Presence 事件数 </li><li> RealtimeDbEvents: 数据库变更（Postgres Changes）事件数 </li><li> RealtimePayloadSizeP50: 消息负载大小 P50，单位byte </li><li> RealtimeDbBroadcastLagP50: 数据库变更广播延迟 P50，单位ms </li><li> RealtimeReadRlsP50: 私有频道订阅 RLS 鉴权耗时 P50，单位ms </li><li> RealtimeWriteRlsP50: 私有频道发布 RLS 鉴权耗时 P50，单位ms</li><h4>构建 CPU 相关指标</h4><li>CiCpuCoreHoursEnv:流水线构建 CPU 用量，单位核·时</li><li>CiCpuCoreHoursCloudbaseRun: 云托管构建 CPU 用量，单位核·时</li><li>CiCpuCoreHoursStaticHosting: 静态托管构建 CPU 用量，单位核·时</li><li>CiCpuCoreHoursCustom: 多资源流水线构建 CPU 用量，单位核·时</li>",
           "example": "DbSizepkg",
           "member": "string",
           "name": "MetricName",
@@ -9327,6 +10297,15 @@
           "name": "Period",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>批量查询监控数据的资源id列表，支持的指标如下：</p><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>HTTP 网关展示相关指标</h4>  <li>GatewayShowHttpInvokeNum: HTTP 请求次数</li>  <li>GatewayShowHttpCostTotal: HTTP 请求累计耗时</li>  <li>GatewayShowHttpHTTP2XX: HTTP 2xx 响应次数</li>  <li>GatewayShowHttpHTTP4XX: HTTP 4xx 响应次数</li>  <li>GatewayShowHttpHTTP5XX: HTTP 5xx 响应次数</li>  <li>GatewayShowHttpHTTPError: HTTP 错误响应次数</li>  <li>GatewayShowHttpHTTP401: HTTP 401 响应次数</li>  <li>GatewayShowHttpHTTP403: HTTP 403 响应次数</li>  <li>GatewayShowHttpHTTP502: HTTP 502 响应次数</li><h4>网关资源 QPS 相关指标</h4>  <li>GatewayTraceResourceQPS: 资源在统计周期内的峰值每秒请求数</li>",
+          "example": "无",
+          "member": "CurveResource",
+          "name": "Resources",
+          "required": false,
+          "type": "list"
         }
       ],
       "type": "object"
@@ -9412,6 +10391,16 @@
           "name": "Statistics",
           "output_required": true,
           "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>批量返回的资源的监控曲线列表</p>",
+          "example": "无",
+          "member": "CurveDataItem",
+          "name": "CurveDataList",
+          "output_required": false,
+          "type": "list",
           "value_allowed_null": false
         },
         {
@@ -9672,6 +10661,16 @@
     "DescribeEnvInfoResponse": {
       "document": "DescribeEnvInfo返回参数结构体",
       "members": [
+        {
+          "disabled": false,
+          "document": "<p>环境资源详情</p>",
+          "example": "",
+          "member": "EnvInfoInner",
+          "name": "EnvInfo",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": false
+        },
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -10485,6 +11484,173 @@
           "name": "Data",
           "output_required": false,
           "type": "object",
+          "value_allowed_null": false
+        },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePGRealtimeSettingsRequest": {
+      "document": "DescribePGRealtimeSettings请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云开发环境id</p>",
+          "example": "ma****-d1gwjmgcb793fde86",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "DescribePGRealtimeSettingsResponse": {
+      "document": "DescribePGRealtimeSettings返回参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否挂起。<b>全局生效</b>(所有节点):设为 true 时立即断开该全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Suspend",
+          "output_required": true,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PrivateOnly",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PresenceEnabled",
+          "output_required": false,
+          "type": "bool",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。压测/生产口径可调(如 50000)。</p><p>默认值：200</p>",
+          "example": "200",
+          "member": "int64",
+          "name": "MaxConcurrentUsers",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p><p>默认值：100</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxEventsPerSecond",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大 join 数。超限新 join 被限流。容量口径:按重连风暴规模预留(如 40000 在线 / 30s 重连 ≈ 1300/s,配 3000 = 2 倍余量)。</p><p>默认值：100</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxJoinsPerSecond",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p><p>默认值：100000</p>",
+          "example": "100000",
+          "member": "int64",
+          "name": "MaxBytesPerSecond",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p><p>默认值：100</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxChannelsPerClient",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p><p>默认值：1000</p>",
+          "example": "1000",
+          "member": "int64",
+          "name": "MaxPresenceEventsPerSecond",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单条消息最大负载(KB)。超限消息被拒。</p><p>默认值：3000</p>",
+          "example": "3000",
+          "member": "int64",
+          "name": "MaxPayloadSizeInKB",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。</p><p>默认值：1</p>",
+          "example": "2",
+          "member": "int64",
+          "name": "ConnectionPool",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p><p>默认值：1</p>",
+          "example": "4",
+          "member": "int64",
+          "name": "PostgresChangesPool",
+          "output_required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>编辑更新时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>",
+          "example": "2026-10-15T07:11:16Z",
+          "member": "datetime_iso",
+          "name": "UpdatedTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>",
+          "example": "2026-10-13T08:32:58Z",
+          "member": "datetime_iso",
+          "name": "CreatedTime",
+          "output_required": false,
+          "type": "string",
           "value_allowed_null": false
         },
         {
@@ -12153,6 +13319,11 @@
       ],
       "usage": "in"
     },
+    "EipConfig": {
+      "document": "同[EipConfigOut](https://document.capi.woa.com/document/product/583/17244#EipConfigOut)",
+      "members": [],
+      "usage": "both"
+    },
     "EipOutConfig": {
       "document": "同[EipOutConfig](https://document.capi.woa.com/document/product/583/17244#EipOutConfig)",
       "members": [
@@ -12829,6 +14000,22 @@
       ],
       "usage": "out"
     },
+    "EnvInfoInner": {
+      "document": "EnvInfo，环境详细信息（公司内部版）",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>当前周期结束时间</p>",
+          "example": "2026-04-30 23:59:59",
+          "member": "string",
+          "name": "CircleEndTime",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "out"
+    },
     "EnvPkgCreditsUsage": {
       "document": "模块内资源点用量及原始用量数据结构",
       "members": [
@@ -13470,6 +14657,7 @@
           "example": "vpc-********",
           "member": "string",
           "name": "VpcId",
+          "output_required": true,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -13480,6 +14668,18 @@
           "example": "subnet-********",
           "member": "string",
           "name": "SubnetId",
+          "output_required": true,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全组的 id</p>",
+          "example": "sg-********",
+          "member": "string",
+          "name": "SecurityGroupId",
+          "output_required": false,
           "required": false,
           "type": "string",
           "value_allowed_null": false
@@ -13929,6 +15129,26 @@
         },
         {
           "disabled": false,
+          "document": "<p>关联的 Layer（注意：文档字段名为 Layers）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "LayerVersionInfo",
+          "name": "Layers",
+          "output_required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>死信队列</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>函数创建时间</p>",
           "example": "2026-08-20 10:53:26",
           "member": "string",
@@ -13939,6 +15159,16 @@
         },
         {
           "disabled": false,
+          "document": "<p>公网访问配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "PublicNetConfig",
+          "name": "PublicNetConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
           "document": "<p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>",
           "example": "FALSE",
           "member": "string",
@@ -13946,6 +15176,16 @@
           "output_required": false,
           "type": "string",
           "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
         },
         {
           "disabled": false,
@@ -14003,6 +15243,56 @@
           "example": "无",
           "member": "AgentRuntimeCodeImageConfig",
           "name": "ImageConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>",
+          "example": "WS",
+          "member": "string",
+          "name": "ProtocolType",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>协议参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>单实例并发</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
+          "output_required": false,
+          "type": "object",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>",
+          "example": "TRUE",
+          "member": "string",
+          "name": "DnsCache",
+          "output_required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>内网访问配置</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "IntranetConfigOut",
+          "name": "IntranetConfig",
           "output_required": false,
           "type": "object",
           "value_allowed_null": true
@@ -15355,6 +16645,121 @@
       ],
       "usage": "out"
     },
+    "InstanceConcurrencyConfig": {
+      "document": "同[InstanceConcurrencyConfig](https://document.capi.woa.com/document/product/583/17244#InstanceConcurrencyConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否开启智能动态并发</p>",
+          "example": "FALSE",
+          "member": "string",
+          "name": "DynamicEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>单实例并发数最大值</p>",
+          "example": "1",
+          "member": "uint64",
+          "name": "MaxConcurrency",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>安全隔离开关</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FALSE",
+          "member": "string",
+          "name": "InstanceIsolationEnabled",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Session-Based",
+          "member": "string",
+          "name": "Type",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>动态并发参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "MixNodeConfig",
+          "name": "MixNodeConfig",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>会话配置参数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "SessionConfig",
+          "name": "SessionConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "IntranetConfigIn": {
+      "document": "云函数内网访问配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "IpFixed",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "usage": "in"
+    },
+    "IntranetConfigOut": {
+      "document": "内网配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>是否固定内网 IP</p>",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "IpFixed",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>若已启用固定内网IP，则该字段返回使用的IP列表</p>",
+          "example": "[\"string\"]",
+          "member": "string",
+          "name": "IpAddress",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "KVPair": {
       "document": "键值对",
       "members": [
@@ -15379,6 +16784,111 @@
           "required": true,
           "type": "string",
           "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
+    "LayerVersionInfo": {
+      "document": "同[LayerVersionInfo](https://document.capi.woa.com/document/product/583/17244#LayerVersionInfo)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>适用的运行时列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "[\"string\"]",
+          "member": "string",
+          "name": "CompatibleRuntimes",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>创建时间</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "2024-11-22 16:52:21",
+          "member": "string",
+          "name": "AddTime",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本描述</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "a layer",
+          "member": "string",
+          "name": "Description",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>许可证信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "info",
+          "member": "string",
+          "name": "LicenseInfo",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>版本号（整数）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "LayerVersion",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>层名称</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "layer-name",
+          "member": "string",
+          "name": "LayerName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>状态（如 &quot;Active&quot;）</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Active",
+          "member": "string",
+          "name": "Status",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>Stamp 字段</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "Default",
+          "member": "string",
+          "name": "Stamp",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>标签列表</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "Tag",
+          "name": "Tags",
+          "output_required": false,
+          "required": false,
+          "type": "list",
+          "value_allowed_null": true
         }
       ],
       "usage": "both"
@@ -16681,6 +18191,34 @@
       ],
       "usage": "out"
     },
+    "MixNodeConfig": {
+      "document": "动态并发配置\n\n同[MixNodeConfig](https://document.capi.woa.com/document/product/583/17244#MixNodeConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>GPU机型名</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "gpu-asdf",
+          "member": "string",
+          "name": "NodeSpec",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>并发个数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "uint64",
+          "name": "Num",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
     "ModifyAIModelStatusRequest": {
       "document": "ModifyAIModelStatus请求参数结构体",
       "members": [
@@ -17337,11 +18875,20 @@
         },
         {
           "disabled": false,
-          "document": "<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>",
+          "document": "<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，开启/关闭公网访问；SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>",
           "example": "无",
           "member": "AccessSourceSetting",
           "name": "Sources",
-          "required": true,
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>本次要设置的来源网络集合</p><p>入参限制：SourceNetworkType = PUBLIC 时，开启/关闭公网访问；SourceNetworkType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>",
+          "example": "无",
+          "member": "AccessSourceSetting",
+          "name": "SourceNetworks",
+          "required": false,
           "type": "list"
         }
       ],
@@ -17741,6 +19288,141 @@
           "type": "string",
           "value_allowed_null": false
         },
+        {
+          "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
+          "member": "string",
+          "name": "RequestId",
+          "type": "string"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPGRealtimeSettingsRequest": {
+      "document": "ModifyPGRealtimeSettings请求参数结构体",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>云开发环境ID</p>",
+          "example": "pg-d5gmaku8f4e2dab50",
+          "member": "string",
+          "name": "EnvId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "Suspend",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PrivateOnly",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>",
+          "example": "false",
+          "member": "bool",
+          "name": "PresenceEnabled",
+          "required": false,
+          "type": "bool"
+        },
+        {
+          "disabled": false,
+          "document": "<p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>",
+          "example": "50002",
+          "member": "int64",
+          "name": "MaxConcurrentUsers",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxEventsPerSecond",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大 join 数。超限新 join 被限流</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxJoinsPerSecond",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>",
+          "example": "100000",
+          "member": "int64",
+          "name": "MaxBytesPerSecond",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>",
+          "example": "100",
+          "member": "int64",
+          "name": "MaxChannelsPerClient",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>",
+          "example": "1000",
+          "member": "int64",
+          "name": "MaxPresenceEventsPerSecond",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单条消息最大负载(KB)。超限消息被拒。</p>",
+          "example": "3000",
+          "member": "int64",
+          "name": "MaxPayloadSizeInKB",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "ConnectionPool",
+          "required": false,
+          "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>",
+          "example": "10",
+          "member": "int64",
+          "name": "PostgresChangesPool",
+          "required": false,
+          "type": "int"
+        }
+      ],
+      "type": "object"
+    },
+    "ModifyPGRealtimeSettingsResponse": {
+      "document": "ModifyPGRealtimeSettings返回参数结构体",
+      "members": [
         {
           "document": "唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。",
           "member": "string",
@@ -18727,7 +20409,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>磁盘大小</p><p>单位：GB</p>",
+          "document": "<p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>",
           "example": "20",
           "member": "int64",
           "name": "PGStorage",
@@ -19565,6 +21247,23 @@
       ],
       "usage": "in"
     },
+    "ProtocolParams": {
+      "document": "同(ProtocolParams)[https://document.capi.woa.com/document/product/583/17244#ProtocolParams]",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>协议参数（HTTP 函数）</p>",
+          "example": "无",
+          "member": "WSParams",
+          "name": "WSParams",
+          "output_required": false,
+          "required": false,
+          "type": "object",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "Provider": {
       "document": "身份源配置信息。描述云开发环境下用户登录身份源的完整配置，定义了用户通过何种方式进入系统并完成身份认证。支持多种类型：包括标准协议身份源（OAuth 2.0、OIDC、SAML 2.0）、内置身份源（邮箱登录、自定义登录）以及通过插件机制扩展的身份源（如 CAS）。每个身份源包含认证配置、启用状态、用户自动注册策略、信息透传模式等核心属性，是登录认证流程的核心数据结构。",
       "members": [
@@ -20101,6 +21800,34 @@
           "output_required": true,
           "required": false,
           "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "PublicNetConfig": {
+      "document": "云函数公网访问配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "是否开启公网访问能力取值['DISABLE','ENABLE']\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "ENABLE",
+          "member": "string",
+          "name": "PublicNetStatus",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "Eip配置\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "无",
+          "member": "EipConfig",
+          "name": "EipConfig",
+          "output_required": false,
+          "required": false,
+          "type": "object",
           "value_allowed_null": true
         }
       ],
@@ -21030,6 +22757,128 @@
       ],
       "type": "object"
     },
+    "SessionConfig": {
+      "document": "会话参数\n\n同[SessionConfig](https://document.capi.woa.com/document/product/583/17244#SessionConfig)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "HEADER",
+          "member": "string",
+          "name": "SessionSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "x-test-",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>最大并发会话数</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1",
+          "member": "int64",
+          "name": "MaximumConcurrencySessionPerInstance",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>生命周期</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1800",
+          "member": "int64",
+          "name": "MaximumTTLInSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>空闲时长</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "1800",
+          "member": "int64",
+          "name": "MaximumIdleTimeInSeconds",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 对应的路径信息</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "/mcp",
+          "member": "string",
+          "name": "SessionPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        },
+        {
+          "disabled": false,
+          "document": "<p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>\n注意：此字段可能返回 null，表示取不到有效值。",
+          "example": "FATAL",
+          "member": "string",
+          "name": "IdleTimeoutStrategy",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": true
+        }
+      ],
+      "usage": "both"
+    },
+    "SessionSourceInfo": {
+      "document": "session 源配置",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>",
+          "example": "HEADER",
+          "member": "string",
+          "name": "SessionSource",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>",
+          "example": "session-xxxx",
+          "member": "string",
+          "name": "SessionName",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        },
+        {
+          "disabled": false,
+          "document": "<p>session 对应的路径信息</p>",
+          "example": "path",
+          "member": "string",
+          "name": "SessionPath",
+          "output_required": false,
+          "required": false,
+          "type": "string",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
+    },
     "StaticCmd": {
       "document": "静态托管的执行命令",
       "members": [
@@ -21858,7 +23707,7 @@
         },
         {
           "disabled": false,
-          "document": "<p>函数的私有网络配置</p>",
+          "document": "<p>函数的私有网络配置</p><p>云函数绑定 VPC 会消耗 HAVIP，每个私有网络、子网与安全组组合消耗 1 个 HAVIP，每个账号默认允许创建 10 个 HAVIP，即可绑定 10 个 VPC。详见 <a href=\"https://cloud.tencent.com/document/product/215/36691\">HAVIP 概述</a> 与 <a href=\"https://cloud.tencent.com/document/product/215/36692\">HAVIP 限制说明</a>。</p>",
           "example": "无",
           "member": "FunctionVpcConfig",
           "name": "VpcConfig",
@@ -21871,6 +23720,15 @@
           "example": "无",
           "member": "FunctionPublicNetConfig",
           "name": "PublicNetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>单实例多并发配置。只支持Web函数。</p>",
+          "example": "无",
+          "member": "InstanceConcurrencyConfig",
+          "name": "InstanceConcurrencyConfig",
           "required": false,
           "type": "object"
         },
@@ -21948,12 +23806,39 @@
         },
         {
           "disabled": false,
+          "document": "<p>函数关联的死信队列信息</p>",
+          "example": "无",
+          "member": "DeadLetterConfig",
+          "name": "DeadLetterConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
+          "document": "<p>文件系统配置入参，用于云函数绑定CFS文件系统</p>",
+          "example": "无",
+          "member": "CfsConfig",
+          "name": "CfsConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>函数初始化执行超时时间</p>",
           "example": "15",
           "member": "int64",
           "name": "InitTimeout",
           "required": false,
           "type": "int"
+        },
+        {
+          "disabled": false,
+          "document": "<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>",
+          "example": "无",
+          "member": "ProtocolParams",
+          "name": "ProtocolParams",
+          "required": false,
+          "type": "object"
         },
         {
           "disabled": false,
@@ -21966,10 +23851,37 @@
         },
         {
           "disabled": false,
+          "document": "<p>内网访问配置</p>",
+          "example": "无",
+          "member": "IntranetConfigIn",
+          "name": "IntranetConfig",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "disabled": false,
           "document": "<p>忽略系统日志上报</p>",
           "example": "FALSE",
           "member": "string",
           "name": "IgnoreSysLog",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "disabled": false,
+          "document": "<p>session源配置</p>",
+          "example": "无",
+          "member": "SessionSourceInfo",
+          "name": "SessionSourceConfig",
+          "required": false,
+          "type": "list"
+        },
+        {
+          "disabled": false,
+          "document": "<p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>",
+          "example": "Session-Based",
+          "member": "string",
+          "name": "RequestType",
           "required": false,
           "type": "string"
         }
@@ -22848,6 +24760,23 @@
         }
       ],
       "type": "object"
+    },
+    "WSParams": {
+      "document": "同[WSParams](https://document.capi.woa.com/document/product/583/17244#WSParams)",
+      "members": [
+        {
+          "disabled": false,
+          "document": "<p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>",
+          "example": "15",
+          "member": "uint64",
+          "name": "IdleTimeOut",
+          "output_required": false,
+          "required": false,
+          "type": "int",
+          "value_allowed_null": false
+        }
+      ],
+      "usage": "both"
     },
     "WxGatewayCustomConfig": {
       "document": "安全网关自定义配置",
