@@ -8,7 +8,7 @@ import tccli.services as Services
 import tccli.options_define as Options_define
 from collections import OrderedDict
 
-from tccli import credentials
+from tccli import credentials, debug
 from tccli.action_caller import get_skip_sign_action_caller
 from tccli.utils import Utils
 from tccli.argument import CLIArgument, CustomArgument, ListArgument, BooleanArgument
@@ -40,8 +40,7 @@ class CLICommand(BaseCommand):
         if args is None:
             args = sys.argv[1:]
 
-        if len(args) > 0 and args[0] == "as":
-            args[0] = "autoscaling"
+        debug.setup_from_args(args)
 
         command_map = self._get_command_map()
         parser = self._create_parser(command_map)
@@ -104,6 +103,8 @@ class CLICommand(BaseCommand):
             else:
                 service_version = version
             command_map[service_name] = ServiceCommand(service_name, service_version)
+        if "autoscaling" in command_map:
+            command_map["as"] = command_map["autoscaling"]
         return command_map
 
     def _get_available_services(self):
@@ -200,6 +201,9 @@ class ServiceCommand(BaseCommand):
         return command_map
 
     def __call__(self, args, parsed_globals):
+        service_version = getattr(parsed_globals, "service_version", None)
+        if service_version and service_version != self._version:
+            return ServiceCommand(self._service_name, service_version)(args, parsed_globals)
         command_map = self._get_command_map()
         service_parser = self._create_parser(command_map)
         parsed_args, remaining = service_parser.parse_known_args(args)
@@ -303,8 +307,12 @@ class ActionCommand(BaseCommand):
             action_parameters = self.cli_unfold_argument.build_action_parameters(parsed_args)
         else:
             action_parameters = self._build_action_parameters(parsed_args, self.argument_map)
-        if not (self._action_model.get("skip_credential_refresh", False)
-                or getattr(self._action_caller, "skip_credential_refresh", False)):
+        skip_sign = bool(self._action_model.get("skip_credential_refresh", False)
+                         or getattr(self._action_caller, "skip_credential_refresh", False))
+        debug.log_action_context(
+            self._service_name, self._version, self._action_name,
+            parsed_globals, action_parameters, skip_sign=skip_sign)
+        if not skip_sign:
             profile_name = parsed_globals.profile or os.environ.get(Options_define.ENV_PROFILE) or "default"
             credentials.maybe_refresh_credential(profile_name)
         return self._action_caller(action_parameters, vars(parsed_globals))
@@ -367,8 +375,12 @@ class ActionCommand(BaseCommand):
                 parsed_args, extra_unfold_args=extra_unfold_args or None)
         else:
             action_parameters = self._build_action_parameters(parsed_args, self.argument_map)
-        if not (self._action_model.get("skip_credential_refresh", False)
-                or getattr(self._action_caller, "skip_credential_refresh", False)):
+        skip_sign = bool(self._action_model.get("skip_credential_refresh", False)
+                         or getattr(self._action_caller, "skip_credential_refresh", False))
+        debug.log_action_context(
+            self._service_name, self._version, self._action_name,
+            parsed_globals, action_parameters, skip_sign=skip_sign)
+        if not skip_sign:
             profile_name = parsed_globals.profile or os.environ.get(Options_define.ENV_PROFILE) or "default"
             credentials.maybe_refresh_credential(profile_name)
         return self._action_caller(action_parameters, vars(parsed_globals))

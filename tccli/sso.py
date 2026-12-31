@@ -9,6 +9,7 @@ import requests
 from six.moves.urllib.parse import urlparse, urlunparse
 
 import tccli.options_define as options_define
+from tccli import debug
 from tccli.utils import Utils
 
 _API_ENDPOINT = "https://cli.cloud.tencent.com"
@@ -115,6 +116,10 @@ def maybe_refresh_credential(profile):
     try:
         now = time.time()
         if cred["expiresAt"] - now > _CRED_REFRESH_SAFE_DUR:
+            debug.debug_log(
+                "Credential check: type=sso, expires in %ds (threshold=%ds, skip refresh)"
+                % (int(cred["expiresAt"] - now), _CRED_REFRESH_SAFE_DUR)
+            )
             return
 
         sso_info = cred["sso"]
@@ -124,6 +129,7 @@ def maybe_refresh_credential(profile):
         if using_cache:
             cache = load_session_cache(auth_url)
             if not cache:
+                debug.debug_log("Credential check: type=sso, session cache missing, skip refresh")
                 return
             token, sso_expires = cache["token"], cache["expiresAt"]
         else:
@@ -132,8 +138,16 @@ def maybe_refresh_credential(profile):
         sso_remaining = int(sso_expires - time.time())
         if sso_remaining < _SKEY_REFRESH_SAFE_DUR:
             # sso can't issue a credential with the minimum duration, re-login is required
+            debug.debug_log(
+                "Credential check: type=sso, login session remaining %ds < %ds, re-login required"
+                % (sso_remaining, _SKEY_REFRESH_SAFE_DUR)
+            )
             return
 
+        debug.debug_log(
+            "Credential check: type=sso, expires in %ds <= %ds, refreshing temporary credential..."
+            % (int(cred["expiresAt"] - now), _CRED_REFRESH_SAFE_DUR)
+        )
         saml_resp = gen_saml_response(
             token, "RoleSAML", sso_info["uin"], "", sso_info["roleConfigurationId"], site
         )
@@ -144,6 +158,7 @@ def maybe_refresh_credential(profile):
         new_cred = assume_role_with_saml(
             saml_resp["SAMLResponse"], principal_arn, role_arn, "ses-%s" % uuid.uuid4(), refresh_dur, site)
         save_credential(new_cred, sso_info, profile)
+        debug.debug_log("SSO temporary credential refreshed and saved to %s" % cred_path)
 
     except KeyError as e:
         print("failed to refresh credential, your credential file(%s) is corrupted, %s" % (cred_path, e))
@@ -151,6 +166,7 @@ def maybe_refresh_credential(profile):
     except Exception as e:
         if using_cache and is_token_expired_error(e):
             delete_session_cache(auth_url)
+            debug.debug_log("SSO session cache deleted due to expired login token")
         print("failed to refresh credential, %s" % e)
 
 
@@ -162,7 +178,7 @@ def verify_login_skey(token, site):
         "Site": site,
         "LoginSkey": token,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -187,7 +203,7 @@ def list_accounts_for_access_assignment(token, site):
             "PageNum": page_num,
             "PageSize": page_size,
         }
-        http_response = requests.post(api_endpoint, json=body)
+        http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
         resp = http_response.json()
         if "Error" in resp:
             raise ValueError(http_response.content)
@@ -220,7 +236,7 @@ def list_role_configurations_for_account(uin, token, site):
             "MaxResults": page_size,
             "NextToken": next_token,
         }
-        http_response = requests.post(api_endpoint, json=body)
+        http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
         try:
             resp = http_response.json()
 
@@ -251,7 +267,7 @@ def gen_saml_response(token, login_type, uin, user_id, conf_id, site):
         "UserId": user_id,
         "RoleConfigurationId": conf_id,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -275,7 +291,7 @@ def assume_role_with_saml(saml_assertion, principal_arn, role_arn, role_ses_name
         "RoleSessionName": role_ses_name,
         "DurationSeconds": dur,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, json=body)
     try:
         resp = http_response.json()
         if "Error" in resp:
@@ -322,7 +338,7 @@ def check_login_state(state):
         "TraceId": str(uuid.uuid4()),
         "State": state,
     }
-    http_response = requests.post(api_endpoint, json=body)
+    http_response = debug.post_with_debug(requests.post, api_endpoint, fold_poll=True, json=body)
     try:
         return http_response.json()
     except Exception:

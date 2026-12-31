@@ -71,6 +71,7 @@ HELPER_MAP = {
     "--language": "specify an output language, valid choices: [zh-CN, en-US], default value: zh-CN",
     "--request-client": "specify a custom request client identifier, used to mark the client name "
                         "(format: ^[0-9a-zA-Z-_,.]+$, max length 128).",
+    "--debug": "Turn on debug logging",
 }
 
 class Loader(object):
@@ -95,7 +96,8 @@ class Loader(object):
     def get_options(self):
         return {
             "help": "show the tccli help info",
-            "--version": "show the version of tccli"
+            "--version": "show the version of tccli",
+            "--debug": HELPER_MAP["--debug"],
         }
 
     def get_cli_option(self):
@@ -187,6 +189,10 @@ class Loader(object):
             "request-client": {
                 "help": HELPER_MAP['--request-client'],
                 "metavar": "request_client",
+            },
+            "debug": {
+                "help": HELPER_MAP['--debug'],
+                "action": "store_true",
             },
         }
 

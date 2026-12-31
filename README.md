@@ -461,3 +461,11 @@ tccli sso login --profile p1 --uin <UIN_1> --rolename <Role_1>
 # 登录 p2（命中共享缓存，跳过浏览器直接签发临时凭证）
 tccli sso login --profile p2 --uin <UIN_2> --rolename <Role_2>
 ```
+
+## 开启调试模式
+您可以在命令中添加 `--debug` 参数（或设置环境变量 `TCCLI_DEBUG=1`）开启调试模式，查看详细的请求与响应日志。
+```bash
+tccli cvm DescribeZones --debug
+# 或通过环境变量开启
+TCCLI_DEBUG=1 tccli cvm DescribeZones
+```
