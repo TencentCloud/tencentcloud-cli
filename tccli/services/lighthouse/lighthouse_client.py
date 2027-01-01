@@ -16,6 +16,7 @@ from tencentcloud.lighthouse.v20200324 import models as models_v20200324
 
 from jmespath import search
 import time
+from tccli.config_path import get_tccli_home
 
 def doModifyFirewallTemplate(args, parsed_globals):
     g_param = parse_global_arg(parsed_globals)
@@ -7015,7 +7016,7 @@ def parse_global_arg(parsed_globals):
         is_exist_profile = False
         g_param["profile"] = os.environ.get("TCCLI_PROFILE", "default")
 
-    configure_path = os.path.join(os.path.expanduser("~"), ".tccli")
+    configure_path = get_tccli_home()
     is_conf_exist, conf_path = Utils.file_existed(configure_path, g_param["profile"] + ".configure")
     is_cred_exist, cred_path = Utils.file_existed(configure_path, g_param["profile"] + ".credential")
 

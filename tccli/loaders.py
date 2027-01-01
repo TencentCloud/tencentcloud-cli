@@ -11,6 +11,7 @@ from tccli.services import SERVICE_VERSIONS
 from collections import OrderedDict
 import tccli.plugin as plugin
 from tccli.self_ref import is_action_self_referencing
+from tccli.config_path import get_tccli_home
 
 BASE_TYPE = ["int64", "uint64", "string", "float", "bool", "date", "datetime", "datetime_iso", "binary"]
 CLI_BASE_TYPE = ["Integer", "String", "Float", "Timestamp", "Boolean", "Binary"]
@@ -211,7 +212,7 @@ class Loader(object):
             location = args.index("--profile") + 1
             if location < len(args):
                 profile = args[location]
-        conf_path = os.path.join(os.path.expanduser("~"), ".tccli")
+        conf_path = get_tccli_home()
         conf = {}
         if Utils.file_existed(conf_path, profile+".configure")[0]:
             conf = Utils.load_json_msg(os.path.join(conf_path, profile+".configure"))
@@ -511,7 +512,7 @@ class Loader(object):
         return self._filling_unfold_param_info(all_param_list, service, version, action)
 
     def _add_array_item(self, param_list, profile):
-        is_conf_exist, conf_path = Utils.file_existed(os.path.join(os.path.expanduser("~"), ".tccli"),
+        is_conf_exist, conf_path = Utils.file_existed(get_tccli_home(),
                                                       profile + ".configure")
         if is_conf_exist:
             array_count = Utils.load_json_msg(conf_path).get("_sys_param", {}).get("arrayCount", 10)

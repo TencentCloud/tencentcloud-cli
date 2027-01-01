@@ -17,6 +17,11 @@ from tccli.action_caller import GenericActionCaller
 from tccli.exceptions import ClientError, ConfigurationError, ParamError
 
 
+@pytest.fixture(autouse=True)
+def isolated_config_home(tmpdir, monkeypatch):
+    monkeypatch.setenv("TCCLI_CONFIG_HOME", str(tmpdir.join(".tccli")))
+
+
 def _build_globals(profile="default"):
     return {
         options_define.SecretId: None,
@@ -105,7 +110,9 @@ def _write_profile(tmpdir, profile, configure, credential=None):
 
 
 def _parse(caller, g_param, tmpdir):
-    with mock.patch.object(os.path, "expanduser", return_value=str(tmpdir)):
+    config_home = str(tmpdir.join(".tccli"))
+    with mock.patch.dict(os.environ, {"TCCLI_CONFIG_HOME": config_home}), \
+            mock.patch.object(os.path, "expanduser", return_value=str(tmpdir)):
         return caller.parse_global_arg(g_param)
 
 

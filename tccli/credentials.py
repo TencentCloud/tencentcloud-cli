@@ -2,6 +2,7 @@ import json
 import os
 
 from tccli import oauth, sso
+from tccli.config_path import get_tccli_home
 
 
 def maybe_refresh_credential(profile):
@@ -22,4 +23,4 @@ def maybe_refresh_credential(profile):
 
 
 def cred_path_of_profile(profile):
-    return os.path.join(os.path.expanduser("~"), ".tccli", profile + ".credential")
+    return os.path.join(get_tccli_home(), profile + ".credential")

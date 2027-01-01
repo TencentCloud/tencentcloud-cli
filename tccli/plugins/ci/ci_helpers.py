@@ -13,6 +13,7 @@ import os
 import sys
 
 from qcloud_cos import CosConfig, CosS3Client, CosServiceError
+from tccli.config_path import get_tccli_home
 
 
 def _load_credential_from_profile(parsed_globals):
@@ -40,7 +41,7 @@ def _load_credential_from_profile(parsed_globals):
 
     # 确定 profile
     profile = parsed_globals.get("profile") or os.environ.get("TCCLI_PROFILE", "default")
-    configure_path = os.path.join(os.path.expanduser("~"), ".tccli")
+    configure_path = get_tccli_home()
 
     # 尝试从 credential 文件加载
     cred_file = os.path.join(configure_path, profile + ".credential")

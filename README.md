@@ -83,6 +83,12 @@ output： 可选参数，请求回包输出格式，支持[json table text]三�
 
 注意：如果环境变量定义了相关配置，则会优先于配置文件生效。分别为 TENCENTCLOUD\_SECRET\_ID，TENCENTCLOUD\_SECRET\_KEY，TENCENTCLOUD\_REGION。
 
+### 配置文件目录
+
+TCCLI 按操作系统选择配置文件目录：Windows 使用 `%APPDATA%\tccli`，macOS 使用 `~/Library/Application Support/tccli`，Linux 和其他系统使用 `$XDG_CONFIG_HOME/tccli`，未设置 `XDG_CONFIG_HOME` 时使用 `~/.config/tccli`。环境变量 `TCCLI_CONFIG_HOME` 的优先级最高，可以用于显式指定目录。
+
+从旧版本升级时，旧目录 `~/.tccli` 不会被继续当作配置目录。可以执行 `tccli configure migrate-legacy` 将旧目录中的配置和凭证复制到当前目录，已经存在的文件不会被覆盖。
+
 2. 命令行模式，通过命令行模式您可以在自动化脚本中配置您的信息。
 ```bash
 # set子命令可以设置某一配置，也可同时配置多个。
